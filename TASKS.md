@@ -1,6 +1,6 @@
 # TASKS.md
 
-## M-1 — Pre-planning and reopened close gate
+## M-1 — Pre-planning and close gate
 
 - [x] **P0** Record Grok 4.5's fresh IDEA review without hiding the reopened verdict.
       Evidence: `reviews/004-grok-4.5-idea-review.md`; DECISIONS [004].
@@ -16,6 +16,8 @@
       `python evidence/p3_epsilon_crosscheck.py` ALL CHECKS PASS (0.352952 rad/orbit converged,
       0.008% from JS; circular trap exact); DECISIONS [006]. **Verdict: PASS** — no new S0; two
       S2 SPEC obligations filed; re-close of IDEA SELECTION is a one-line OWNER/PLANNER action.
+- [x] **P4** Re-close IDEA SELECTION after the P3 PASS and integrate the Official Rules.
+      Evidence: `RULES.md`; BRIEF official rubric and Education track; DECISIONS [007].
 
 ## Human/external blockers
 
@@ -27,25 +29,32 @@
       Use truthful registration data and seek written Devpost/OpenAI confirmation if residence
       is not unambiguously included. **Does not block building; does block a prize-eligibility
       claim.**
-- [ ] **H1** `[H]` Read Official Rules verbatim the moment they post
-      (`openai.devpost.com/rules`); capture eligibility, IP/license, team rules, required
-      artifacts, Codex requirements, demo video/repository requirements, judging schedule, and
-      token terms in BRIEF.md + DECISIONS.
-- [ ] **H2** `[H]` Capture the track/category list, choose the track, and record why.
-- [ ] **H3** `[H]` Submit the token request when the form opens; insert the chosen track into
-      the application draft.
+- [x] **H1** `[H]` Official Rules captured: eligibility, IP/license, team rules, required
+      artifacts, Codex/GPT-5.6 requirements, demo/repository requirements, judging schedule,
+      prizes, and credit terms. Evidence: `RULES.md`; BRIEF.md; DECISIONS [007].
+- [x] **H2** `[H]` Select **Education**. NOETHER's learner, interaction, demonstrated outcome,
+      and impact case are educational; this is a cleaner fit than Developer Tools.
+- [x] **H3a** `[H]` Submit the $100 OpenAI credit request. OWNER reports submission completed
+      2026-07-13 before the 2026-07-17 12:00 PT request cutoff.
+- [ ] **H3b** `[H]` Confirm approval and receipt of the $100 credits. Record the grant date and
+      account expiry (**2026-07-31**) without recording credentials. This does not block local
+      scaffolding or deterministic development.
 - [ ] **H4** `[H]` Verify platform access end-to-end: API key live and one trivial GPT-5.6 call
       succeeds. Record model identifier and response; never commit credentials.
 - [ ] **H5** `[H]` Lightweight problem validation: capture at least three short learner or
       educator reactions to the concrete job in BRIEF.md. Record exact current workaround,
       when they would use it, and which artifact would make it useful. KeplerLab follow-up
       messages count only if they address this job. This may run alongside M0.
+- [ ] **H6** `[H]` Preserve the required Codex Session ID: build the majority of core
+      functionality in one identifiable Codex task, run `/feedback`, and record the resulting
+      Session ID for the Devpost submission. Do not leave this until the final hour.
 
-## M0 onward — hour-zero gate
+## M0 onward — hour-zero gate **OPEN**
 
-Full hour-zero remains blocked on **H1 + H2**, not on H0b. When rules and tracks land, run
-PLAYBOOK §5.2: discovery interrogation → SPEC with script-verified golden examples → executable
-TASKS DAG → DESIGN point of view/reference → one narrow adversarial planning pass → close → M0.
+H1 and H2 are complete. Run PLAYBOOK §5.2 now: discovery interrogation → SPEC with
+script-verified golden examples → executable TASKS DAG → DESIGN point of view/reference → one
+narrow adversarial planning pass → close → M0. H0b affects prize eligibility, not permission to
+build. H3b/H4 block the live GPT call, not deterministic work or product scaffolding.
 
 Provisional milestone shape:
 
@@ -57,6 +66,22 @@ Provisional milestone shape:
 - **M3 Depth/honesty:** malformed hypotheses, out-of-domain refusal, solver disagreement,
   provenance and tolerance disclosure.
 - **M4 Polish/pitch:** visual-system pass, fallback video, timed pitch, submission artifacts.
+
+## Submission lane — cannot be compressed into the final hour
+
+- [ ] **S1** English Devpost story: inspiration, what it does, how built, challenges,
+      accomplishments, learning, and next steps.
+- [ ] **S2** Public YouTube demo, with audio, **under 3:00**, showing the working golden path and
+      explicitly explaining how both Codex and GPT-5.6 were used.
+- [ ] **S3** Repository URL: public with an appropriate license, or private and shared with
+      `testing@devpost.com` and `build-week-event@openai.com`.
+- [ ] **S4** README collaboration account: Codex acceleration; OWNER product/engineering/design
+      decisions; material GPT-5.6/Codex contribution; prior-vs-new work disclosure.
+- [ ] **S5** Working deployment freely accessible through judging end on 2026-08-05.
+- [ ] **S6** `/feedback` Codex Session ID (H6), accurate Built With tags, repository URL, demo
+      URL, track, screenshots, and all fields entered before deadline.
+- [ ] **S7** License/media/privacy audit: original work, compatible dependencies and dataset
+      licenses, no copyrighted music or unauthorized third-party marks, no secrets in history.
 
 Standing rules: deploy day one; rubric becomes acceptance criteria; verification never
 compresses; the last 10% belongs to M4; CORE/STRONG/LUXURY in BRIEF.md is frozen.

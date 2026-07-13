@@ -5,9 +5,11 @@ OpenAI Build Week · July 13–21, 2026 · participant count is volatile · $100
 Submissions close **2026-07-21 17:00 PT** = **2026-07-22 02:00 CEST**. The last 10% of the
 clock belongs to polish and pitch (PLAYBOOK §5.9).
 
-Current state: **NOETHER remains the selected build direction, but IDEA SELECTION closure is
-reopened by DECISIONS [004].** The corrections below are OWNER-authorized in [005]. This is not
-an invitation to restart broad ideation; it is a precise close-gate repair.
+Current state: **IDEA SELECTION is closed and hour-zero planning is unblocked by DECISIONS
+[007].** P3 passed, the Official Rules are captured in `RULES.md`, Education is the selected
+track, and the $100 credit request has been submitted. Credit approval, API access, audience
+validation, and country-of-residence eligibility remain external/open facts; none requires
+restarting broad ideation.
 
 ---
 
@@ -57,19 +59,23 @@ report. Research prototyping is future vision, **not** a Build Week claim. Audie
 has not yet been validated; TASKS H5 records the required lightweight evidence rather than
 pretending it exists.
 
-## Judging criteria (verbatim live Devpost text, captured 2026-07-13)
+## Judging criteria (Official Rules; captured 2026-07-13)
 
-1. **Technological Implementation** — “How thoroughly and skillfully does the project use
-   GPT-5.6? Does the code reflect genuine effort and a working, non-trivial implementation?”
-2. **Design** — “Does the project deliver a working or runnable project that has a complete,
-   coherent product experience — not just a technical proof of concept?”
-3. **Potential Impact** — “Does the project make a credible, specific case for solving a real
-   problem for a real audience — and does the solution actually address that problem based on
-   what's demonstrated?”
-4. **Quality of the Idea** — “Is this a creative, non-obvious use of GPT-5.6 — and does the
-   team demonstrate genuine understanding of the problem space they're working in?”
+Stage 1 is pass/fail: reasonable fit with the selected theme and use of the required APIs/SDKs.
+Stage 2 contains four equally weighted criteria:
 
-Official Rules remain unpublished. Re-verify all text when they post.
+1. **Technological Implementation** — how thoroughly and skillfully the project uses Codex,
+   and whether the code reflects genuine effort and a working, non-trivial implementation.
+2. **Design** — a complete, coherent, working/runnable product experience, not merely a
+   technical proof of concept.
+3. **Potential Impact** — a credible, specific real problem and audience, with a demonstrated
+   solution that actually addresses that problem.
+4. **Quality of the Idea** — creativity, novelty, and differentiation.
+
+Ties break in that order, so Technological Implementation has strategic priority. A qualifying
+project must still use **both Codex and GPT-5.6**, and the under-three-minute demo must explain
+both. `RULES.md` is the complete repo-local compliance contract. The earlier live-page wording
+is historical and does not override the Official Rules.
 
 ## Why GPT-5.6 is load-bearing
 
@@ -104,7 +110,8 @@ so judges can see this is a non-trivial compiler-and-agent loop, not a thin chat
 - Side-by-side candidate and reference visualization.
 - Scoped result report using the status semantics below.
 - One GPT-guided revision driven by typed test failures.
-- Complete runnable golden path, fallback demo video, and public-code readiness if rules require.
+- Complete runnable golden path; public deployment; a public YouTube demo under three minutes;
+  licensed repository access; Codex-collaboration README; and preserved `/feedback` Session ID.
 
 **STRONG (clearly helps placing):**
 
@@ -172,7 +179,7 @@ span only **1.39×10⁻⁷** and would not show the rosette.
 
    > **“Both universes obey their own laws. Only one survives this benchmark.”**
 
-## Application draft (track to be inserted)
+## Application draft — Education
 
 > A learner can feel that a physical explanation is incomplete long before they can turn that
 > intuition into equations, code, and a falsifiable test. NOETHER is a thought-to-experiment
@@ -196,9 +203,10 @@ span only **1.39×10⁻⁷** and would not show the rosette.
 
 ## Open slots (owned by TASKS `[H]` items)
 
-- Official Rules verbatim: **PENDING**; current page is a placeholder.
-- Track/category list and chosen track: **PENDING**.
-- Token grant terms and successful GPT-5.6 API call: **PENDING**.
+- Official Rules: **CAPTURED** in `RULES.md`; required artifacts are now acceptance criteria.
+- Track/category: **EDUCATION SELECTED**.
+- $100 credit request: **SUBMITTED 2026-07-13; approval/receipt pending**. Credits expire
+  2026-07-31. Successful GPT-5.6 API call: **PENDING**.
 - Eligibility: age-of-majority fact resolved; country-of-residence inclusion **OPEN**. The live
   overview says “Only specific countries/territories included”; Albania is listed and Kosovo is
   not. OWNER stated Albanian citizenship, but residence has not been established by the rules.

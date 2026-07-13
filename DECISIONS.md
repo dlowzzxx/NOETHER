@@ -151,3 +151,33 @@ Deviations: Reviewer is not cold (authored [001]-[003]) — disclosed in the rep
 Next/Needs: Re-declaring IDEA SELECTION closed is a one-line PLANNER/OWNER decision ([007]) —
   not performed here (reviewer reports, owner gates). S2-1/S2-2 land as SPEC golden examples at
   hour-zero. H0b stays open as prize-eligibility only; H1/H2 still gate hour-zero.
+
+## [007] 2026-07-13 — OWNER + PLANNER (GPT-5.6 Sol) — IDEA/RULES — P3 accepted; IDEA SELECTION CLOSED; Education chosen
+Status: DECISION — IDEA SELECTION CLOSED; HOUR-ZERO UNBLOCKED
+What: OWNER continued with the P3-passed NOETHER direction, submitted the $100 challenge-credit
+  request, supplied the full Official Rules, and selected from the now-published categories.
+  Recorded the governing compliance contract in RULES.md and selected **Education**: the primary
+  user is a physics learner, the interaction is a guided thought-to-experiment lab, and the
+  demonstrated outcome is scientific reasoning rather than a developer workflow. Replaced the
+  provisional live-page rubric in BRIEF with the Official Rules rubric. The official scoring
+  question explicitly evaluates depth of Codex use; both Codex and GPT-5.6 remain mandatory for
+  qualification and must be explained in the demo. Added the newly discovered submission
+  obligations to CORE/TASKS: public YouTube video with audio under three minutes; repository
+  access and license; README account of human/Codex/GPT-5.6 collaboration; free working access
+  through judging; and the `/feedback` Codex Session ID from the task where most core
+  functionality is built. Recorded the Education prize structure and the credit expiry.
+Why: P3 returned PASS with no S0, satisfying the close gate. H1/H2 were the only hour-zero
+  blockers and are now resolved. Education maximizes honest problem/track fit without changing
+  the product to flatter a category. Official Rules control over provisional landing-page text.
+Files: RULES.md, BRIEF.md, TASKS.md, DECISIONS.md
+Tests: `git diff --check` PASS; `node evidence/epsilon_precession_test.js` PASS with the frozen
+  0.3529808 rad/orbit result. The independent Python cross-check remains preserved as the
+  previously executed [006] evidence; Python was unavailable in this Sol environment for a
+  redundant re-run.
+Deviations: H0b remains OPEN because the Official Rules use country of residence. Albania is on
+  the supported-country list and Kosovo is absent, but Albanian citizenship alone is not treated
+  as Albanian residence. H3 records request submission only; approval/receipt remains H3b. No
+  product scope was added beyond mandatory submission artifacts.
+Next/Needs: Begin hour-zero SPEC/DESIGN/DAG. Keep most core implementation in one identifiable
+  Codex task for `/feedback`; verify a real GPT-5.6 API call once credits arrive; complete H5 in
+  parallel; obtain written eligibility clarification if residence is not unambiguously covered.
