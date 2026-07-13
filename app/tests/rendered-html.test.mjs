@@ -1,11 +1,6 @@
 import assert from "node:assert/strict";
-import { access, readFile, readdir } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
-
-const developmentPreviewMeta =
-  /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
-const templateRoot = new URL("../", import.meta.url);
-const previewRoot = new URL("../app/_sites-preview/", import.meta.url);
 
 async function render() {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -13,75 +8,67 @@ async function render() {
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
+    new Request("http://localhost/", { headers: { accept: "text/html" } }),
+    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
+    { waitUntil() {}, passThroughOnException() {} },
   );
 }
 
-test("server-renders the starter loading skeleton", async () => {
+test("server-renders the NOETHER learning instrument", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, developmentPreviewMeta);
-  assert.match(html, /<title>Your site is taking shape<\/title>/i);
-  assert.match(html, /Codex is working/);
-  assert.match(html, /Your site is taking shape/);
-  assert.match(html, /Codex is building the first version/);
-  assert.match(html, /react-loading-skeleton/);
-  assert.match(html, /role="status"/);
+  assert.match(html, /<title>NOETHER[^<]*turn intuition into an experiment<\/title>/i);
+  assert.match(html, /Do not answer it yet\./);
+  assert.match(html, /eccentric orbit dataset/);
+  assert.match(html, /Learner[^<]*frozen source/);
+  assert.match(html, /GPT proposal/);
+  assert.match(html, /Canonical planning fixture/);
+  assert.match(html, /Belief replay/);
+  assert.doesNotMatch(html, /Your site is taking shape|Codex is working|react-loading-skeleton|codex-preview/i);
 });
 
-test("keeps the loading skeleton scoped and disposable", async () => {
-  const [preview, css, page, layout, packageJson, files] = await Promise.all([
-    readFile(new URL("SkeletonPreview.tsx", previewRoot), "utf8"),
-    readFile(new URL("preview.css", previewRoot), "utf8"),
+test("removes the starter identity and preserves the M0 authority boundary", async () => {
+  const [page, lab, css, layout, packageJson, hosting, envExample] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/noether-lab.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
-    readdir(previewRoot),
+    readFile(new URL("../.openai/hosting.json", import.meta.url), "utf8"),
+    readFile(new URL("../.env.example", import.meta.url), "utf8"),
   ]);
 
-  assert.deepEqual(files.sort(), ["SkeletonPreview.tsx", "preview.css"]);
-  assert.match(preview, /from "react-loading-skeleton"/);
-  assert.match(preview, /baseColor="#eceae7"/);
-  assert.match(preview, /highlightColor="#f9f8f6"/);
-  assert.match(preview, /duration=\{2\.8\}/);
-  assert.match(preview, /sites-skeleton-search-placeholder/);
-  assert.match(packageJson, /"react-loading-skeleton": "3\.5\.0"/);
+  assert.match(page, /<NoetherLab \/>/);
+  assert.match(lab, /createSession|transitionSession|runExperiment/);
+  assert.match(lab, /Evidence absent/);
+  assert.match(lab, /Open the radial range/);
+  assert.match(lab, /Change the semantic class, not the tuning knob/);
+  assert.match(layout, /applicationName:\s*"NOETHER"/);
+  assert.match(layout, /@fontsource-variable\/newsreader/);
+  assert.match(layout, /@fontsource-variable\/ibm-plex-sans/);
+  assert.match(layout, /@fontsource\/ibm-plex-mono/);
+  assert.match(packageJson, /"name": "noether-learning-instrument"/);
+  assert.doesNotMatch(packageJson, /react-loading-skeleton|drizzle|starter/i);
+  const hostingConfig = JSON.parse(hosting);
+  assert.match(hostingConfig.project_id, /^appgprj_/);
+  assert.equal(hostingConfig.d1, null);
+  assert.equal(hostingConfig.r2, null);
+  assert.match(envExample, /requires no secrets/i);
 
-  const shellIndex = preview.indexOf('className="sites-skeleton-shell"');
-  const statusIndex = preview.indexOf('className="sites-skeleton-status"');
-  assert.ok(shellIndex >= 0 && statusIndex > shellIndex);
-  assert.match(css, /position:\s*fixed/);
-  assert.match(css, /inset:\s*0/);
-  assert.match(css, /opacity:\s*0\.52/);
+  assert.match(css, /height:\s*100svh/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
-  assert.doesNotMatch(css, /#020617|canvas|pets|progress/i);
-  assert.doesNotMatch(
-    preview,
-    /loading-spinner|status-mark|status-progress|canvas|cookie|random/i,
-  );
+  assert.match(css, /@media \(max-width:\s*720px\)/);
+  assert.doesNotMatch(css, /(?:linear|radial|conic|repeating-linear|repeating-radial)-gradient\s*\(/i);
+  assert.doesNotMatch(css, /box-shadow|text-shadow/i);
+  const declarationsOutsideTokens = css.replace(/:root\s*\{[\s\S]*?\}/, "");
+  assert.doesNotMatch(declarationsOutsideTokens, /#[\da-f]{3,8}|rgba?\(|hsla?\(/i);
+  assert.doesNotMatch(declarationsOutsideTokens, /border-radius:\s*(?:-?\d|[a-z-]+%)/i);
+  assert.doesNotMatch(declarationsOutsideTokens, /font-family:\s*["']/i);
 
-  assert.match(page, /export const metadata:\s*Metadata/);
-  assert.match(page, /"codex-preview": "development"/);
-  assert.match(page, /<SkeletonPreview \/>/);
-  assert.match(layout, /title:\s*"Starter Project"/);
-  assert.doesNotMatch(layout, /codex-preview|_sites-preview|themeColor|\bViewport\b/);
-  assert.doesNotMatch(css, /(^|\s)(html|body)\s*\{/m);
-
-  await assert.rejects(
-    access(new URL("public/_sites-preview", templateRoot)),
-  );
+  await assert.rejects(access(new URL("../app/_sites-preview/SkeletonPreview.tsx", import.meta.url)));
+  await assert.rejects(access(new URL("../public/file.svg", import.meta.url)));
+  await assert.rejects(access(new URL("../db/index.ts", import.meta.url)));
 });

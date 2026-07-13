@@ -1,8 +1,9 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **PLAN-6 CLOSED — M0 IMPLEMENTATION MAY BEGIN.** PLAN-4 remains verified 18/18 and PLAN-5R3
-closed all Education findings with zero new S0. H7 is the only visual-expression gate and blocks
-M0-2 styling, not M0-0/M0-1 engine and fixture work.
+Status: **M0 IMPLEMENTED AND GREEN — PRIVATE DEPLOYMENT IN PROGRESS; INDEPENDENT VERIFICATION
+PENDING.** PLAN-4 remains verified 18/18. The OWNER rejected both static design references and
+explicitly authorized CORE-CODEX-01 to implement the stronger living product before the next visual
+review; H7 now reviews the working product and does not block M0.
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
 `[x]` verified. `CORE-CODEX-01` is the designated majority-core implementation task.
 
@@ -13,8 +14,8 @@ PRE-0..4 ──→ PLAN-0 ──→ PLAN-1 ──→ PLAN-2 ──→ PLAN-3 ─
 PLAN-4 ──→ PLAN-5[LUNA] ──→ PLAN-5E ──→ PLAN-5R ──→ PLAN-5F ──→ PLAN-5R2
 PLAN-5R2 ──→ PLAN-5F2 ──→ PLAN-5R3 ──→ PLAN-6
 PLAN-6 ──→ M0-0 ──→ M0-1 ──┬──→ M0-3 ──→ M0-4 ──→ M0-5[deploy]
-          │                 └──→ M0-2 ─────┘
-          └──→ H7 ─────────────→ M0-2
+                            └──→ M0-2 ─────┘
+M0-4 ──→ H7[OWNER working-product review]
 
 M0-5 ──→ M1-0[D1] ──→ M1-1[API] ──→ M1-2[live]
 H3b ──→ H4 ────────────────────────┘
@@ -59,11 +60,11 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 - [ ] **H6** `[H]` Keep the majority of M0–M3 work in designated Codex task `CORE-CODEX-01`, run
   `/feedback` there, and preserve its Session ID. Fable/Grok review and Luna verification do not
   implement core. **Due:** 2026-07-20 18:00 CEST. **Blocks:** M4-0.
-- [ ] **H7** `[H]` Approve the V3 five-act Evidence Shutter reference or name one concrete objection.
-  OWNER called V2 “much better” but identified text fit and insufficient educational interaction;
-  V2 remains visual-language reference only. After V3 approval, run one narrow visual-only Codex
-  verification; do not repeat Luna’s PLAN-4 architecture audit. **Due:** before M0-2 styling.
-  **Blocks:** M0-2.
+- [ ] **H7** `[H]` Review the working M0 product. The OWNER rejected both V3 Evidence Shutter and
+  Midnight Ledger as generic/static, preferred elements of V3, and explicitly ordered a stronger
+  interactive synthesis followed immediately by M0 with no intermediate preview. Both references
+  are superseded comparison artifacts. **Due:** at M0 handoff. **Blocks:** final visual freeze and
+  submission capture only; does not block implementation.
 - [ ] **H8** `[H]` Decide by 2026-07-30 whether to fund the capped live path after free credits
   expire July 31; if not, approve recorded-run/fixture fallback for Aug 1–5 judging. **Blocks:**
   claims about live judging-window availability, not the functioning product.
@@ -179,14 +180,14 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 
 ## M0 — deployed walking skeleton
 
-- [ ] **M0-0 — Site/runtime foundation** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **M0-0 — Site/runtime foundation** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** PLAN-6.
   - **Goal:** finish bundled Sites/vinext scaffold inside `app/`, remove starter identity, add
     test/build commands, environment example, and session-only state policy.
-  - **AC:** clean dependency install; `npm run build` and starter test pass; no persistence/auth;
+  - **AC:** clean dependency install; `npm run build` and product identity test pass; no persistence/auth;
     no secret or starter/codex-preview metadata in shipped output.
 
-- [ ] **M0-1 — Contracts, fixtures, validator** `[CORE-CODEX-01 / EXEC-ENGINE]`
+- [R] **M0-1 — Contracts, fixtures, validator** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** M0-0.
   - **Goal:** encode SPEC interpretation v2, compilation v2, experiment, learner-state, failure,
     revision, and belief-replay contracts plus the canonical fixture.
@@ -196,17 +197,17 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
     evidence reflection/revision decision, extra properties, duplicate/missing experiment prediction,
     NaN/Infinity, unsupported/mixed version or kind, model-supplied threshold, and code-shaped fields.
 
-- [ ] **M0-2 — Visual system and experiment shell** `[CORE-CODEX-01 / EXEC-PRODUCT]`
-  - **Depends:** M0-0, H7.
-  - **Goal:** self-host frozen fonts/tokens and reproduce the approved V3 Evidence Shutter reference
-    responsively as five real states, not one dashboard mockup.
+- [R] **M0-2 — Visual system and experiment shell** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** M0-0 plus OWNER sequencing override in DECISIONS [021]; H7 reviews the result.
+  - **Goal:** self-host the implemented fonts/tokens and render one living hypothesis surface across
+    five real states. Do not reproduce either rejected reference or fall back to a dashboard wizard.
   - **AC:** token-enforcement test passes; 1440×900 captures show COMMIT, circular result, eccentric
     result, and REBUILD separately; 390×844 uses one act per screen; no clipped/wrapped-over text;
     truthful provenance remains visible; ≥44px targets, AA small-text contrast, programmatic groups,
     transition focus, pause/scrub, shutter gating, status labels, reduced motion, complete canvas text
     equivalent, and expandable belief trail work; forbidden-list grep is empty.
 
-- [ ] **M0-3 — Deterministic orbit engine** `[CORE-CODEX-01 / EXEC-ENGINE]`
+- [R] **M0-3 — Deterministic orbit engine** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** M0-1.
   - **Goal:** implement both force laws, circular/eccentric contracts, Verlet, RK4, metrics,
     discrimination classifier, scoped statuses, and immutable run data.
@@ -215,7 +216,7 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
     `INCONCLUSIVE`; exact 2,515-sample requirement rejects empty/one-point/short/mismatched/non-finite
     arrays with the right reason; engine API contains no OpenAI dependency.
 
-- [ ] **M0-4 — Planning-fixture end-to-end flow** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **M0-4 — Planning-fixture end-to-end flow** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M0-1, M0-2, M0-3.
   - **Goal:** complete CAPTURE → FORK → COMMIT → BREAK → REBUILD with the visibly labeled
     `CANONICAL PLANNING FIXTURE`, including a basic dual-experiment plot and belief replay.
@@ -227,7 +228,7 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
     decline records null; transfer appears last; completed snapshots are inspect-only; absent
     periapsis is typed N/A, never NaN; GPT prose stays proposal text.
 
-- [ ] **M0-5 — Day-one private deployment** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [C:CORE-CODEX-01] **M0-5 — Day-one private deployment** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M0-4.
   - **Goal:** build, save, and deploy the exact green source through Sites.
   - **AC:** production URL loads fixture golden path on desktop/mobile; deployed commit equals

@@ -1,25 +1,28 @@
 # DESIGN.md — NOETHER visual law
 
-Status: **INTERACTION, ACCESSIBILITY, AND RESPONSIVE CONTRACT FROZEN; VISUAL EXPRESSION REMAINS
-UNFROZEN BEHIND H7 OWNER REVIEW.** PLAN-5R3 passed the final structural findings. V2 established the counterfactual-chamber language; OWNER accepted the direction as
-“much better” but identified text fit and insufficient educational interaction. V3 is now a stateful
-five-act prototype. H7 remains open until the OWNER reviews it.
+Status: **M0 VISUAL IMPLEMENTATION AUTHORIZED; FINAL OWNER VISUAL REVIEW DEFERRED UNTIL THE WORKING
+PRODUCT.** The OWNER rejected both static references as generic, insufficiently interactive, and
+visibly AI-generated. The OWNER explicitly directed CORE-CODEX-01 to synthesize a stronger product
+without another preview gate and to continue through M0 before showing it. H7 therefore no longer
+blocks M0 implementation; approval of the resulting product remains an OWNER judgment at handoff.
 
-## 1. Point of view — FROZEN after approval
+## 1. Point of view — M0 implementation amendment
 
-> **A counterfactual chamber with an evidence shutter: the learner must predict, choose a test, and
-> earn the reveal before the worlds are allowed to speak.**
+> **One living hypothesis thread: the learner's exact phrase branches into competing worlds, becomes
+> a sealed prediction, enters a deterministic experiment, and ends as an inspectable belief diff.**
 
 NOETHER is not a physics dashboard and not a prettier version of the prior PINN. Its first job is
 to make the learner’s invisible problem visible: ordinary AI collapses an ambiguous intuition into
 one confident equation; NOETHER preserves the alternatives and makes the learner do the decisive
 cognitive work. The product should feel like an editorial science exhibit crossed with a precision
-instrument—direct, physical, and legible from across a room.
+instrument—direct, physical, and legible from across a room. It is not a dashboard, a static wizard,
+or a sequence of cards. The same semantic object visibly survives all five acts.
 
-The solver remains honest 2D central-force mechanics. Spatial depth is used only to stage separate
-counterfactual planes, never to imply a 3D force model or add decorative camera spectacle.
+The solver remains honest 2D central-force mechanics. The visual wow moment comes from causal
+interaction—the circular trap becoming an eccentric probe while the equation stays fixed—not false
+3D depth, decorative camera spectacle, or scroll animation.
 
-## 2. Design tokens — FROZEN after approval
+## 2. Design tokens — implemented in M0
 
 Only the token-definition file may contain raw visual values. Product CSS uses variables.
 
@@ -27,32 +30,29 @@ Only the token-definition file may contain raw visual values. Product CSS uses v
 
 | Token | Value | Use |
 |---|---|---|
-| `chalk` | `#f2f0e8` | primary ground and reference trace |
-| `paper` | `#fffdf5` | raised reading surfaces |
-| `ink` | `#0a0a08` | primary type and chamber ground |
-| `inkSoft` | `#24241f` | secondary dark plane |
-| `muted` | `#55554e` | secondary copy on light grounds |
-| `mutedOnDark` | `#bebdb2` | secondary copy and quiet rules on dark grounds |
-| `rule` | `#b9b8ad` | quiet separators |
-| `cobalt` | `#2147ff` | spatial scaffolding and focus |
-| `acid` | `#e5ff32` | active interpretation and candidate trace |
-| `vermilion` | `#ff4d2e` | reference disagreement only |
-| `pass` | `#99e6c4` | scoped internal pass on dark ground |
-| `focus` | `#2147ff` | keyboard focus ring |
+| `night` | `#11171b` | continuous instrument field |
+| `nightDeep` | `#0a0e11` | header, evidence field, and provenance seam |
+| `nightLift` | `#192126` | selected state without floating-card chrome |
+| `nightRule` | `#39464e` | causal and structural rules |
+| `paper` | `#f2eee4` | learner language and reference trace |
+| `paperMuted` | `#b9b5ac` | secondary copy on dark ground |
+| `learner` | `#f0c96a` | learner ownership, source marks, and commitment |
+| `gpt` | `#7192ff` | GPT proposals, brackets, and semantic branches |
+| `engine` | `#d7f542` | deterministic candidate trace and instrument state |
+| `vermilion` | `#ff715b` | reference disagreement only |
+| `mint` | `#6ed5b0` | quiet numerical credibility only |
 
 The palette is flat. No gradients, glows, translucency, or tinted status-card families.
 
 ### Typography
 
-- Display/editorial: **NOETHER Grotesk**, self-hosted, 700/800. It is blunt and compressed, not
-  a literary notebook serif.
-- UI/body: **IBM Plex Sans**, self-hosted, 400/500/600.
+- Learner/editorial language: **Newsreader Variable**, self-hosted, 200–800.
+- UI/body and wordmark: **IBM Plex Sans Variable**, self-hosted, 100–700.
 - Equations/numbers/ids: **IBM Plex Mono**, self-hosted, 400/500; tabular numerals.
-- Scale: 11, 13, 15, 18, 24, 36, 56, 72 px. Display leading 0.88–0.96; body leading 1.45.
+- Scale: 10, 11, 13, 15, 18, 24, 36, 56 px. Display leading 0.98–1.13; body leading 1.45.
 - Uppercase is reserved for short exhibit labels and verdicts, never paragraphs.
 
-Implementation task D0 installs local font assets; production performs no font CDN request.
-`design-reference.html` uses portable fallbacks until those assets exist.
+Font assets ship from locked Fontsource packages; production performs no font CDN request.
 
 ### Geometry and rhythm
 
@@ -81,22 +81,21 @@ At 1440×900 the app is one continuous five-act instrument, not a page containin
 once: **CAPTURE → FORK → COMMIT → BREAK → REBUILD**. Four regions persist:
 
 1. **54 px header:** wordmark/run id, current act, and truthful provenance.
-2. **86 px source ribbon:** exact learner sentence remains visible; the load-bearing phrase is
-   bracketed, and GPT paraphrases never replace it.
-3. **Main workbench:** approximately 430 px learner task at left and a flexible world chamber,
-   shutter, or experiment at right. Only the current cognitive task is dominant.
-4. **78 px belief tape:** immutable snapshots accumulate—words, reviewed map, chosen meaning,
+2. **Persistent source:** the full sentence dominates CAPTURE, then condenses above the living field;
+   the load-bearing phrase stays marked and GPT paraphrases never replace it.
+3. **Living field:** there is no permanent dashboard split. One hypothesis thread changes
+   composition with the cognitive act—annotation, branch, seal, orbit axis, then belief diff.
+4. **78 px provenance seam:** immutable snapshots accumulate—words, reviewed map, chosen meaning,
    learner prediction, experiment, evidence, belief diff. Selecting history inspects, never mutates.
 
 The five acts are visually and behaviorally distinct:
 
-- **CAPTURE:** Thought Buffer at left; source-linked thought units at right. Submitting freezes the
+- **CAPTURE:** source-linked thought units hang directly from exact phrase brackets. Submitting freezes the
   request and locks the buffer; each load-bearing paraphrase requires approve/correct/reject before
   the primary action unlocks. Editing starts a visibly new capture rather than desynchronizing quotes.
-- **FORK:** three world planes fan out from the ambiguous phrase. The learner selects/edits one,
+- **FORK:** three branches grow from the ambiguous phrase. The learner selects/edits one,
   confirms its approved premise links, and fills “this differs because __ changes while __ stays
-  fixed.” The selected plane alone rotates flat into the honest 2D lab; this is the only spatial-
-  depth gesture.
+  fixed.” The selected branch becomes the track entering the honest 2D lab.
 - **COMMIT:** an opaque Evidence Shutter physically covers the lab. It contains outcome, neutral
   experiment choice, reason, confidence, and `LOCK MY PREDICTION`; no orbit or GPT prediction is
   present behind translucent decoration.
@@ -106,7 +105,7 @@ The five acts are visually and behaviorally distinct:
   explanations and belief diff. Only then does GPT's revision appear; the learner accepts/runs or
   declines it. Transfer stays absent until that decision is resolved.
 
-The first static viewport must make the raw thought, five-act rail, and current learner action clear
+The first viewport must make the raw thought, current act, and current learner action clear
 without pretending later evidence already exists. Demo screenshots include separate COMMIT, circular-
 result, and eccentric-result frames rather than one overloaded dashboard shot.
 
@@ -115,8 +114,8 @@ result, and eccentric-result frames rather than one overloaded dashboard shot.
 - **Wordmark:** heavy text `NOETHER` plus mono experiment id; no atom/orbit logo.
 - **Provenance stamp:** explicit `LIVE GPT-5.6`, `RECORDED LIVE RUN`, or `PLANNING FIXTURE` in a
   rectangular mono label.
-- **Act rail:** five text-labeled stages with current/completed/locked semantics; no decorative
-  progress percentage.
+- **Act status:** the header names the current act and position without five equal navigation tabs;
+  progression comes from the growing immutable replay, not a generic stepper.
 - **Source ribbon:** exact learner language with a visible edit affordance before commitment; no chat
   chrome. Source phrases remain visible beside GPT paraphrases.
 - **Thought review:** compact units labeled observation/question/analogy/claim/uncertainty, each with
@@ -125,8 +124,9 @@ result, and eccentric-result frames rather than one overloaded dashboard shot.
 - **World selector:** full-width semantic rows labeled A/B/C; each states what changed in ordinary
   language. Selection requires a short changed-vs-held-fixed contrast. The selected state uses
   position, label, border, and acid fill.
-- **Counterfactual chamber:** pure Canvas/DOM spatial scene of stacked flat planes. Non-selected
-  worlds remain visible as context; no WebGL dependency is required for v1.
+- **Hypothesis thread:** a persistent DOM/SVG/CSS line links exact language, competing meanings,
+  commitment, evidence, and revision. Canvas is reserved for deterministic trajectories; WebGL is
+  unnecessary.
 - **Evidence Shutter:** opaque accessible form that blocks GPT prediction, trajectory, and evidence
   until signature, neutral experiment choice, reason, and confidence are complete. It opens through
   state, not merely animation; keyboard and reduced-motion paths are equivalent.
@@ -220,16 +220,14 @@ Supporting result copy remains exact:
 
 ## 9. Verification
 
-- `design-reference.html` is the interactive V3 Evidence Shutter candidate. It implements the five
-  acts, learner-action gates, dual experiment reveal, belief replay, and mobile act layout without
-  touching product code. It remains reference-only until approved under H7. V1 remains rejected and
-  cannot be used as precedent.
-- After OWNER approval, a fresh visual-only verifier checks the V3 reference for physics honesty,
-  request anchoring, learner-action gating, immutable state order, prediction/transfer non-leakage,
-  responsiveness, accessibility, and forbidden-list compliance. Luna’s 18/18 PLAN-4 architecture
-  verification remains valid and is not repeated.
+- `design-reference.html` and `design-reference-2.html` are superseded comparison artifacts. The
+  OWNER rejected both as final precedent; neither may be mechanically ported into product code.
+- The M0 product under `app/` is now the H7 evaluation artifact. A fresh independent verifier checks
+  it for physics honesty, source anchoring, learner-action gating, immutable state order,
+  prediction/transfer non-leakage, responsiveness, accessibility, and forbidden-list compliance.
+  Luna’s 18/18 PLAN-4 architecture verification remains valid and is not repeated.
 - Product screenshots are captured at 1440×900 and 390×844 plus a keyboard-only walkthrough.
-- At 1440×900, each act's current task, source ribbon, act rail, and belief tape fit without page
+- At 1440×900, each act's current task, source, act status, and provenance seam fit without page
   scrolling. Separate golden captures prove COMMIT, circular `NON-DISCRIMINATING`, eccentric
   `DISCRIMINATING`, and REBUILD; no single screenshot may fake simultaneous lifecycle states.
 - A token test rejects raw hex/rgb/hsl, shadows, radii, and non-token font declarations outside the

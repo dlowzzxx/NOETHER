@@ -630,3 +630,47 @@ Deviations: Verification is DOM-measurement-based rather than visual because scr
 Next/Needs: OWNER opens both references side by side and either approves one, requests a merge
   of specific elements, or rejects both with one concrete objection (H7). The winner's token
   set is transcribed into DESIGN.md §2 before M0-2.
+
+## [021] 2026-07-13 — CORE EXEC + ORCHESTRATOR (GPT-5.6 Sol / CORE-CODEX-01) — H7/M0 — Working product implemented
+Status: M0-0..M0-4 READY FOR INDEPENDENT VERIFICATION — 30/30 TESTS GREEN; PRIVATE DEPLOY IN PROGRESS
+What: The OWNER rejected both `design-reference.html` and `design-reference-2.html` as generic,
+  static-feeling, and visibly AI-generated, then explicitly directed CORE-CODEX-01 to synthesize a
+  stronger design and continue through M0 without another preview stop. Treated that as an OWNER
+  sequencing override: H7 no longer blocks implementation, but final visual approval remains open
+  against the working product. Replaced the Sites starter with a bespoke five-act living hypothesis
+  surface. The learner's exact phrase becomes source-linked GPT annotations, three semantic
+  branches, a sealed learner prediction, one deterministic orbit axis, and an immutable belief diff.
+  The evidence shutter is structurally opaque; the chosen experiment runs first; the circular trap
+  reports scoped nondiscrimination; `OPEN THE RADIAL RANGE` changes only initial conditions; the
+  eccentric probe exposes 20.2°/orbit reference disagreement; reflection and learner belief diff
+  precede a semantic-class revision; accepted Run 002 is tested rather than auto-passed; transfer is
+  last. Material/line ownership remains explicit for learner, GPT proposal, and engine evidence.
+  Added strict v2 contracts/fixtures/validators, an append-only immutable lifecycle state machine,
+  velocity Verlet plus independent RK4, exact paired-sample discrimination, adversarial numerical
+  failure handling, self-hosted Newsreader/IBM Plex typography, responsive `100svh` composition,
+  reduced motion, pause/scrub, canvas text equivalent, and inspect-only replay artifacts. Removed
+  starter skeleton, generic assets, unused auth/database examples and dependencies. M0 is fixture-
+  only: no secret, API call, database, authentication, or hidden network dependency.
+Why: A new skin on the same header/left-form/right-card/footer wizard would preserve the failure the
+  OWNER identified. Continuity of one semantic object makes the interface specific to NOETHER and
+  turns the circular trap into an interaction that teaches experimental discrimination. The product
+  must make learner authorship and evidence order machine-observable, not merely describe them.
+Files: DESIGN.md, TASKS.md, DECISIONS.md, app/.openai/hosting.json, app/.env.example,
+  app/README.md, app/app/{layout,page,globals,noether-lab,orbit-canvas}.tsx, app/lib/session.ts,
+  app/lib/noether/*, app/tests/*, app/package*.json, app/public/favicon.svg, app/worker/index.ts;
+  starter preview/auth/database/example files removed.
+Tests: `npm test` PASS: production vinext build plus 30/30 contract, adversarial validator, orbit
+  engine, server-render, product-identity, and lifecycle tests. `npm run lint` PASS with zero
+  warnings. Strict `tsc --noEmit` PASS. `git diff --check` PASS with line-ending warnings only.
+  Golden engine evidence reproduces 2,515 paired samples; circular `NON_DISCRIMINATING` with
+  reference RMSE 2.1101370199804377e-7; eccentric `DISCRIMINATING`, solver RMSE
+  9.159096726634062e-6, reference RMSE 0.9335933258372409, periapsis advance
+  0.3529808168651041 rad/orbit. The semantic source-strength revision remains a new failed
+  hypothesis (reference RMSE 2.9232603930937353), not a reward.
+Deviations: No browser screenshot/DOM QA is claimed in this EXEC task; the OWNER explicitly deferred
+  viewing until M0 and the Sites build workflow forbids self-directed browser QA without a request.
+  Therefore M0-0..M0-4 are `[R]`, not independently verified `[x]`; H7 and the planned viewport/
+  keyboard walkthrough remain for the OWNER/Luna verification lane. The two references remain in
+  git as superseded history, not product precedent.
+Next/Needs: Commit and push the exact green source, save it as a Sites version, deploy it owner-only,
+  then record the production result as M0-5 and hand the working product to the OWNER.

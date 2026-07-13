@@ -1,38 +1,42 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Starter Project",
-  description: "A clean starting point for building your site.",
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+  title: "NOETHER — turn intuition into an experiment",
+  description:
+    "A scientific-thinking instrument where learners preserve an intuition, predict before reveal, and revise only after deterministic evidence.",
+  applicationName: "NOETHER",
+  openGraph: {
+    title: "NOETHER — turn intuition into an experiment",
+    description:
+      "Your words contain more than one universe. Separate them, predict, test, and revise.",
+    type: "website",
   },
+  twitter: {
+    card: "summary",
+    title: "NOETHER — turn intuition into an experiment",
+    description:
+      "Your words contain more than one universe. Separate them, predict, test, and revise.",
+  },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#090b10",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
