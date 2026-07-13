@@ -593,3 +593,40 @@ Deviations: The V3 visual expression is intentionally not frozen or approved; H7
   styling gate and M0-2 stays blocked. No product/app/deployment implementation begins in PLAN-6.
 Next/Needs: Commit and push this planning package. Begin M0-0 and M0-1 in `CORE-CODEX-01`; OWNER
   reviews `design-reference.html` under H7 before M0-2 styling.
+
+## [020] 2026-07-13 — EXEC-DESIGN (Claude Fable 5), OWNER-directed — H7 — Alternative visual reference: design-reference-2.html ("Midnight Ledger")
+Status: DONE — H7 COMPARISON CANDIDATE; NO FROZEN MATTER TOUCHED
+What: OWNER, unsatisfied with the V3 visual expression, requested a competing UI-only reference
+  for side-by-side H7 judgment. Built design-reference-2.html: same frozen interaction contract
+  as V3 (five acts, persistent 54/86/workbench/78 frame, commitment-gated Evidence Shutter,
+  neutral-then-teaching experiment labels, engine-owned verdicts, canonical copy, belief tape,
+  sealed revision/transfer gating, reduced-motion paths) with a different visual point of view:
+  MATERIAL ENCODES AUTHORSHIP — learner-authored artifacts are warm paper with editorial serif,
+  GPT-5.6 proposals are graphite panels, deterministic evidence is phosphor-on-night; the
+  learner's ledger runs as a paper strip through a dark observatory (source ribbon, task
+  column, tape stubs). Reference trace gold, candidate ice-blue dashed, disagreement vermilion;
+  traces are drawn from real in-page Verlet integration, not decorative curves.
+  Verified by DOM measurement (screenshot capture is broken in this session's browser pane for
+  BOTH references): full golden-path walk passes every gate (lever disabled pre-commit; shutter
+  opens only on lock; circular -> NON-DISCRIMINATING stencil + "OPEN THE RADIAL RANGE";
+  eccentric -> DISCRIMINATING/reference-disagreement + evidence deck; rebuild gated on both
+  runs; revision sealed until belief diff; transfer sealed until decision; 9 ownership-coded
+  tape stubs). Overflow scan (non-scrollable elements whose content exceeds their box):
+  reference-2 = 0 clipped at 1440x900 and 0 at 375x812, no page scroll, mobile primary action
+  on-screen from the first frame. Same scan on V3: 2 clipped at 1440x900 (wordmark +4px, H1
+  +16px) and 4 at mobile (incl. stage-view +105px) — consistent with OWNER's "text not
+  fitting" observation. Trace animation uses a finite wall-clock driver (setInterval + elapsed
+  time) instead of requestAnimationFrame, so runs complete and verdicts fire even in throttled
+  or background tabs, and no infinite repaint loop exists.
+Why: H7 is precisely the OWNER's pending visual judgment; visual expression is explicitly
+  unfrozen behind it (DESIGN.md status line), so a competing skin is opinion-space under the
+  ambiguity procedure. V3 was not modified and remains the incumbent candidate.
+Files: design-reference-2.html, DECISIONS.md
+Tests: in-browser golden-path walk + overflow scans quoted above (Chromium, local static
+  server on port 8734 serving the noether folder read-only).
+Deviations: Verification is DOM-measurement-based rather than visual because screenshot
+  capture times out in this environment; OWNER's eyes are the real H7 instrument. The
+  scratchpad static server may still be running on port 8734; kill the node process to stop it.
+Next/Needs: OWNER opens both references side by side and either approves one, requests a merge
+  of specific elements, or rejects both with one concrete objection (H7). The winner's token
+  set is transcribed into DESIGN.md §2 before M0-2.
