@@ -230,3 +230,48 @@ Next/Needs: OWNER approves or objects to `design-reference.html` (H7) and sends 
   hour-zero planning diff to a fresh Fable/Grok REVIEWER using AGENTS.md's prompt (PLAN-3). Then
   Sol machine-checks findings and closes planning. In parallel: wait for credits/H4 and collect
   H5 reactions. Do not start product UI or engine implementation before PLAN-4.
+
+## [009] 2026-07-13 — REVIEWER (Claude Fable 5) — PLAN-3 — Hour-zero plan pre-mortem: 1 S0, 7 S1, 10 S2 filed
+Status: DONE — FINDINGS FILED; PLAN-4 DISPOSITION REQUIRED
+What: Reviewed only diff b335f62..4a83036 per the AGENTS REVIEWER prompt. Independently
+  recomputed every golden numerical claim in a scratchpad Python reimplementation (agreement
+  <=5e-13 abs on G5/G6 RMSEs; G4/G5 orbit numbers previously double-verified); ran the AGENTS
+  standard build/test commands on the OWNER's Windows machine (build exit 0, tests 2/2); and
+  verified gpt-5.6-sol id, $5/$30 pricing, and reasoning-tokens-count-as-output against the
+  official model page. Headline findings: S0-1 — RULES criterion 1 and the required /feedback
+  Session ID demand Codex-built core functionality, but AGENTS/TASKS never bind EXEC sessions
+  to Codex (irreversible by M4 if unaddressed). S1 set: frozen parameter box breaks the frozen
+  numerics in three regimes (mu<=0.7 escapes: mu=0.5 reaches r=22.5 with no periapsis; mu=5
+  solver RMSE 5.37e-3 > 1e-3 threshold; guard 0.4*2pi mislabels advance for radialT<2.513,
+  e.g. mu=2); the golden revision mu=0.8 has ZERO periapsides inside the frozen 4-period card
+  (radial period 26.12 > 25.13) so the demo's second card renders NaN; the 1,200-output-token
+  cap ignores reasoning-token accounting (official doc confirmed) with no schema-rejection
+  retry; M1-4 freezes/rehearses DEMO.md before M2-0 builds the only orbit view (F6 inversion);
+  limiter arithmetic collides with the plan's own rehearsal/verification schedule, shared-NAT
+  judges, viral-traffic drain of 450 global calls, and the Jul-31 credit expiry vs Aug-5
+  judging end; interpretation schema forces >=2 candidates even for unambiguous input,
+  contradicting SPEC §1; D1 is unbound ("d1": null), schema empty, deny-path throws, and no
+  task proves production D1 before M1-0 depends on it. S2 set (10): unfrozen RMSE sampling
+  cadence (every-step gives 0.9336410 vs frozen 0.9335933 — 5th digit), fixture-exact G6 vs
+  live-variable revision, ceremonial testPlan vs BRIEF's load-bearing wording, unfrozen 0.02
+  advance tolerance in the golden fixture, referenceLength upper bound untested by evidence,
+  GPT free-text rendered in authority UI (injection optics), authoritative dependency map
+  omits H7->M0-2, no residency evidence-readiness task despite RULES' own advice, unproven
+  1440x900 no-scroll geometry (+decorative fail-color in reference h1), and no latency budget
+  for three medium-effort calls in a 55-60s demo. Full scenarios with exact inputs/steps/wrong
+  outcomes: reviews/008-hour-zero-plan-review.md. What survives: constitution, authority
+  boundary, design point of view, golden numbers, clean Windows build, cost math, epsilon
+  range safety.
+Why: PLAN-3 AC requires a failed-project pre-mortem with concrete scenarios and independent
+  recomputation (L4); severity reflects blast radius at the deadline, and S0-1 is the only
+  finding that becomes unfixable once execution history exists.
+Files: reviews/008-hour-zero-plan-review.md, DECISIONS.md
+Tests: node evidence/hour_zero_golden.js exit 0; scratchpad plan3_recompute.py (output quoted
+  in the review); app build + node --test 2/2 PASS on this machine; WebFetch of the official
+  gpt-5.6-sol model page.
+Deviations: none — no SPEC/DESIGN/TASKS/evidence/product file modified; recomputation kept in
+  scratchpad per PLAN-3 constraints. Reviewer authored [001]-[003]/[006]; the plan under
+  attack is Sol's, so cross-vendor author/reviewer separation holds.
+Next/Needs: PLAN-4 machine-checks each finding (script or explicit OWNER disposition), fixes
+  S0-1 in AGENTS/TASKS before any EXEC session, re-freezes SPEC where S1s land, then closes
+  planning per L9.
