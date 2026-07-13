@@ -318,3 +318,26 @@ Next/Needs: Push the full history to the OWNER's private GitHub repo. A fresh Co
   AGENTS plus diff `c37ab1b..HEAD`, checks every PLAN-3 finding against this integration,
   and appends PASS/FAIL without fixing. Return that report here for PLAN-6 close; H7 design approval
   is still required before M0-2 styling.
+
+## [011] 2026-07-13 — VERIFIER (GPT-5.6 Luna) — PLAN-5 — Independent PLAN-4 verification
+Status: PASS — 18/18 dispositions PASS; unresolved S0 count 0; planning remains open
+What: Verified only diff `c37ab1b..d62a44e` against every finding in
+  `reviews/008-hour-zero-plan-review.md`. Codex provenance is bound to `CORE-CODEX-01`; the
+  executable `mu` box, typed periapsis N/A, fixture/live provenance, H4 token/latency gate, D1
+  prerequisite, signed-session/global limiter topology, interpretation schema, RMSE cadence,
+  threshold ownership, authority-text quarantine, H7/H8/H9 gates, demo DAG, and 1440x900 design
+  geometry all have concrete PLAN-4 evidence. No finding remains FAIL and no new S0 was found.
+Why: Fresh verification was required before PLAN-6. The dispositions survive direct source review,
+  exact diff inspection, independent boundary recomputation, and the available evidence scripts;
+  the report records the one environment limitation rather than overstating Python execution.
+Files: reviews/011-plan4-luna-verification.md, DECISIONS.md
+Tests: `node evidence/hour_zero_golden.js` PASS; `node evidence/epsilon_precession_test.js` PASS;
+  `node --check evidence/hour_zero_golden.js` PASS; `git diff --check c37ab1b..d62a44e` PASS;
+  independent Node `mu=0.8` four-period run produced one periapsis angle and typed N/A; read-only
+  contract assertion pass 18/18. `python`/`py` unavailable; the discovered bundled Python is
+  incompatible with the Python evidence scripts, so those two scripts were not claimed as run.
+Deviations: none to repository scope; no planning/product/evidence file was fixed. Browser local-file
+  navigation was blocked by browser policy, so S2-9 uses source geometry arithmetic and does not
+  claim a screenshot capture.
+Next/Needs: PLAN-6 may consume this report for the OWNER-gated freeze/close decision. H4, H7, H8,
+  H9, and CORE-CODEX-01 provenance obligations remain execution/submission gates.
