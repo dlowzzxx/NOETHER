@@ -69,3 +69,56 @@ Deviations: Repo initialized before Official Rules posted — deliberate, OWNER-
   pre-planning files exist; full hour-zero (SPEC/DAG/DESIGN/golden examples) stays gated on
   [H1]/[H2] per REVIEWER's blocker note.
 Next/Needs: [H] tasks in TASKS.md. Hour-zero fires the moment Rules + tracks post.
+
+## [004] 2026-07-13 — REVIEWER (Grok 4.5) — IDEA — Fresh close audit reopens IDEA SELECTION
+Status: FAIL — IDEA CLOSURE REOPENED
+What: Read the repository cold, rechecked official event facts, independently re-derived the μ
+  counterexample, and tested the ε force-law behavior. The prior zero-blocker close does not
+  survive. S0: Devpost eligibility is an inclusion list tied to country of residence, not a
+  blocked-country list; Kosovo is absent, so [003]'s eligibility resolution was false. S1:
+  the frozen rosette demo omitted eccentric initial conditions; circular r=1,v=1 remains
+  circular for the proposed ε family, and the only repo artifact tested μ, whose orbit does not
+  precess. S1: GPT-5.6 was not demonstrably load-bearing, and the learner/educator audience had
+  no concrete Tuesday workflow or user evidence. S1: CORE is still aggressive for a complete
+  one-week product. S2: status semantics were undefined, μ proof and ε demo were conflated, and
+  the judging criteria were truncated. External rules, tracks, artifacts, API access, and
+  residence remained open.
+Why: PLAYBOOK L4/L7/L9 — one falsified S0 is enough to invalidate a zero-blocker close; the
+  executable circular scenario also kills the claimed demo wow under unspecified inputs.
+Files: reviews/004-grok-4.5-idea-review.md (faithful decision-complete report written during
+  integration; original reviewer edited no files)
+Tests: reviewer independently reproduced μ results and eccentric ε≈0.1 precession ≈0.35
+  rad/orbit; exact original results and scenarios are preserved in the review file.
+Deviations: This is an extra fresh audit after the nominal build-week review cap because OWNER
+  deliberately requested an independent Grok check. It found a genuine S0, so ignoring it would
+  violate L4 rather than protect L9.
+Next/Needs: Correct only the identified close-gate defects; do not reopen broad idea search.
+
+## [005] 2026-07-13 — PLANNER (GPT-5.6 Sol) — IDEA — Grok findings integrated; build direction continues
+Status: DECISION — CORRECTIONS INTEGRATED; CLOSE GATE STILL OPEN
+What: OWNER chose to build NOETHER regardless of prize-eligibility uncertainty and authorized
+  the repository to record the new review as memory. Accepted every material [004] finding.
+  BRIEF now contains the full live rubric; a concrete learner job; a load-bearing GPT-5.6
+  compiler/test/revision contract; truthful eligibility wording; explicit eccentric demo ICs
+  (a=1,e=0.4,r=(0.6,0),v=(0,sqrt(7/3))); ε=0.1; and defined non-certifying status semantics.
+  CORE lost mandatory voice and moved the second domain to LUXURY. Added a machine artifact for
+  the exact ε visual. Also corrected two risks not explicit in [004]: (1) disagreement with a
+  synthetic Kepler baseline is reference-model evidence, not empirical validation of gravity;
+  (2) changing a dimensional exponent requires an explicit reference length, so the candidate
+  is a=-μ(r0/r)^ε r/r^3 with r0=1 in the nondimensional demo. The closing line is now “survives
+  this benchmark,” not a claim about nature. Albanian citizenship is recorded only as OWNER
+  context; because the event wording is country of residence, no Albanian-residence claim is
+  inferred or invented.
+Why: L1 makes the repo—not chats with Fable, Sol, or Grok—the durable brain. L4 required the
+  demo scenario to be executed. The OWNER's decision to continue building is separate from any
+  claim of prize eligibility.
+Files: BRIEF.md, TASKS.md, reviews/004-grok-4.5-idea-review.md,
+  evidence/epsilon_precession_test.js, DECISIONS.md
+Tests: `node evidence/epsilon_precession_test.js` PASS. Circular ε=0.1,e=0 radial span
+  1.3889e-7 (no visible rosette). Eccentric Kepler advance 6.636e-5 rad/orbit. Eccentric
+  ε=0.1,e=0.4 advance 0.352981 rad/orbit, max relative energy drift 3.435e-7 and angular-
+  momentum drift 2.374e-14 at dt=5e-4.
+Deviations: Official Rules and tracks remain unavailable, so SPEC/DESIGN/DAG are still gated.
+  `BRIEF.md` frozen matter changed under direct OWNER instruction to integrate the review.
+Next/Needs: P3 narrow cold review of this corrected diff; H1/H2 trigger full hour-zero. H0b
+  affects prize eligibility, not permission to keep building. H5 runs alongside M0.

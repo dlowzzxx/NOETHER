@@ -1,26 +1,58 @@
 # TASKS.md
 
-## M-1 — Pre-planning (now → Official Rules posted)
+## M-1 — Pre-planning and reopened close gate
 
-- [x] **H0** `[H]` Eligibility — RESOLVED 2026-07-13: OWNER is 18; Kosovo not on the event's
-      blocked-country list. (Was gen-2 S0; see DECISIONS 003.)
-- [ ] **H1** `[H]` Read Official Rules **verbatim** the moment they post
-      (openai.devpost.com/rules); paste into BRIEF.md. Flag specifically: IP/license terms,
-      team rules, required submission artifacts (demo video? public repo? — determines repo
-      hygiene), token grant terms. Depends: external page flip (~today).
-- [ ] **H2** `[H]` Capture the track/category list when submissions open; choose track; record
-      choice + why in DECISIONS. Depends: same page flip as H1.
-- [ ] **H3** `[H]` Submit the token request the moment the form opens — application text is
-      ready in BRIEF.md §Application (needs track from H2).
-- [ ] **H4** `[H]` Verify OpenAI platform access end-to-end: API key live, one trivial GPT-5.6
-      call succeeds. Depends: H3 (or existing account).
+- [x] **P0** Record Grok 4.5's fresh IDEA review without hiding the reopened verdict.
+      Evidence: `reviews/004-grok-4.5-idea-review.md`; DECISIONS [004].
+- [x] **P1** Machine-verify the exact ε demo rather than borrowing the μ counterexample.
+      Evidence: `node evidence/epsilon_precession_test.js` passes; eccentric ε=0.1 precession
+      0.35298 rad/orbit; circular trap reproduced; DECISIONS [005].
+- [x] **P2** Correct the frozen demo, status taxonomy, full rubric, concrete user job, and
+      GPT-5.6 load-bearing contract. Evidence: BRIEF.md; DECISIONS [005].
+- [ ] **P3** Narrow cold close-gate review of the corrected diff only. Verify: no new S0;
+      demo parameters match script; GPT compiler/revision loop is materially necessary;
+      user job is credible enough to build. No new broad idea search.
 
-## M0 onward — created at hour-zero (BLOCKED on H1 + H2)
+## Human/external blockers
 
-When H1/H2 land, run PLAYBOOK §5.2 hour-zero: PLANNER discovery interrogation → SPEC v1 with
-machine-verified golden examples → full TASKS DAG (M0 walking skeleton → M1 golden path +
-DEMO.md → M2 wow → M3 edge honesty → M4 polish + pitch) → DESIGN.md + design-reference.html →
-adversarial review (hard cap 2 generations) → PLANNING CLOSED → build.
+- [x] **H0a** `[H]` Age — OWNER states they are 18. Final legal-age interpretation still
+      follows Official Rules when published.
+- [ ] **H0b** `[H]` Country eligibility — OPEN. Live Devpost uses an inclusion list tied to
+      **country of residence**, not a blocked-country list. Albania is included; Kosovo is not.
+      OWNER reports Albanian citizenship, but citizenship alone does not establish residence.
+      Use truthful registration data and seek written Devpost/OpenAI confirmation if residence
+      is not unambiguously included. **Does not block building; does block a prize-eligibility
+      claim.**
+- [ ] **H1** `[H]` Read Official Rules verbatim the moment they post
+      (`openai.devpost.com/rules`); capture eligibility, IP/license, team rules, required
+      artifacts, Codex requirements, demo video/repository requirements, judging schedule, and
+      token terms in BRIEF.md + DECISIONS.
+- [ ] **H2** `[H]` Capture the track/category list, choose the track, and record why.
+- [ ] **H3** `[H]` Submit the token request when the form opens; insert the chosen track into
+      the application draft.
+- [ ] **H4** `[H]` Verify platform access end-to-end: API key live and one trivial GPT-5.6 call
+      succeeds. Record model identifier and response; never commit credentials.
+- [ ] **H5** `[H]` Lightweight problem validation: capture at least three short learner or
+      educator reactions to the concrete job in BRIEF.md. Record exact current workaround,
+      when they would use it, and which artifact would make it useful. KeplerLab follow-up
+      messages count only if they address this job. This may run alongside M0.
 
-Standing rules already in force: deploy on day one (§5.6); rubric-as-ACs (§5.7); verification
-never compresses (§5.1); scope fence in BRIEF.md is frozen matter.
+## M0 onward — hour-zero gate
+
+Full hour-zero remains blocked on **H1 + H2**, not on H0b. When rules and tracks land, run
+PLAYBOOK §5.2: discovery interrogation → SPEC with script-verified golden examples → executable
+TASKS DAG → DESIGN point of view/reference → one narrow adversarial planning pass → close → M0.
+
+Provisional milestone shape:
+
+- **M0 Walking skeleton:** deployed text → GPT candidate ASTs → validated trivial simulation →
+  visible result.
+- **M1 Golden path:** exact eccentric ε demo, named synthetic benchmark, status report, revision
+  loop, and frozen DEMO.md.
+- **M2 Wow:** side-by-side physical interaction plus claim-lineage trace.
+- **M3 Depth/honesty:** malformed hypotheses, out-of-domain refusal, solver disagreement,
+  provenance and tolerance disclosure.
+- **M4 Polish/pitch:** visual-system pass, fallback video, timed pitch, submission artifacts.
+
+Standing rules: deploy day one; rubric becomes acceptance criteria; verification never
+compresses; the last 10% belongs to M4; CORE/STRONG/LUXURY in BRIEF.md is frozen.
