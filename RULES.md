@@ -20,16 +20,16 @@ including any later amendments, control over this summary. Source:
 - The entrant must be a resident of a country or territory where OpenAI API access is supported
   and must not fall within an exclusion in the Official Rules.
 - Albania appears on OpenAI's supported-country list; Kosovo does not. The rule is based on
-  **residence**, not citizenship. The OWNER's Albanian citizenship therefore does not, by itself,
-  settle H0b.
+  **residence**, not citizenship. The OWNER states Albanian residency as well as citizenship, so
+  H0b is resolved subject to truthful, consistent registration details and ordinary verification.
 - Identity, qualifications, and role in the project may be verified before any prize is awarded.
   Registration and submission information must remain truthful. Written clarification should be
   requested from `support@devpost.com` before the deadline if the residence question is ambiguous.
 - Individuals and teams may enter. A team must designate a representative authorized to act for
   the team.
 
-H0b does **not** block building. It does block an unconditional statement that the OWNER is
-prize-eligible until country of residence is confirmed under the rule.
+H0b is **RESOLVED on the OWNER's stated fact of Albanian residency**. No repository entry is a
+substitute for the Sponsor's final eligibility determination.
 
 ## Required build and selected track
 

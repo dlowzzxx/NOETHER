@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOETHER — visual reference</title>
+  <style>
+    :root {
+      --paper: #f1ede3;
+      --paper-raised: #fbf8f1;
+      --ink: #13212c;
+      --ink-muted: #687179;
+      --rule: #c9c1b4;
+      --instrument: #0b1722;
+      --instrument-raised: #122536;
+      --instrument-grid: #294356;
+      --signal: #efb95c;
+      --candidate: #7bb2c9;
+      --pass: #176f63;
+      --pass-soft: #dfece7;
+      --fail: #b43c31;
+      --fail-soft: #f1dfda;
+      --assumption: #91621f;
+      --assumption-soft: #f2e7cf;
+      --focus: #246f96;
+      --font-display: Georgia, "Times New Roman", serif;
+      --font-ui: "Arial Narrow", Arial, sans-serif;
+      --font-mono: "Cascadia Mono", Consolas, monospace;
+      --radius-tag: 2px;
+      --radius-card: 6px;
+      --radius-instrument: 10px;
+      --shadow-instrument: 0 18px 48px rgba(11, 23, 34, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--paper); color: var(--ink); }
+    body { margin: 0; font-family: var(--font-ui); font-size: 15px; line-height: 1.5; }
+    button { font: inherit; }
+    button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+    .shell { max-width: 1440px; margin: 0 auto; padding: 0 32px 64px; }
+    .topbar { min-height: 72px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: baseline; gap: 12px; }
+    .brand strong { font-family: var(--font-display); font-size: 25px; letter-spacing: -0.04em; font-weight: 400; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+    .muted { color: var(--ink-muted); }
+    .provenance { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 11px; }
+    .flag { border: 1px solid var(--ink); border-radius: var(--radius-tag); padding: 5px 8px; background: var(--paper-raised); }
+
+    .intro { display: grid; grid-template-columns: 3fr 9fr; gap: 24px; padding: 28px 0 22px; border-bottom: 1px solid var(--rule); }
+    .intro h1 { margin: 0; max-width: 980px; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 4vw, 55px); line-height: 1.01; letter-spacing: -0.035em; }
+    .intro h1 em { color: var(--fail); font-style: normal; }
+    .intro-meta { padding-top: 8px; }
+    .intro-meta p { margin: 10px 0 0; max-width: 240px; color: var(--ink-muted); }
+
+    .rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0 24px; }
+    .candidate-card { min-height: 154px; padding: 16px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius-card); position: relative; }
+    .candidate-card.selected { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .candidate-card.selected::before { content: "SELECTED"; position: absolute; top: 12px; right: 12px; font: 600 10px var(--font-mono); letter-spacing: 0.1em; }
+    .candidate-card h2 { margin: 18px 0 5px; font-family: var(--font-display); font-size: 22px; font-weight: 400; }
+    .candidate-card p { margin: 0 0 12px; color: var(--ink-muted); }
+    .assumption { display: block; border-top: 1px solid var(--rule); padding-top: 8px; color: var(--assumption); font: 12px var(--font-mono); }
+
+    .experiment { display: grid; grid-template-columns: minmax(0, 8fr) minmax(300px, 4fr); gap: 16px; align-items: stretch; }
+    .instrument { min-height: 520px; position: relative; overflow: hidden; border-radius: var(--radius-instrument); background: var(--instrument); color: var(--paper-raised); box-shadow: var(--shadow-instrument); }
+    .instrument-head { height: 64px; padding: 0 20px; border-bottom: 1px solid var(--instrument-grid); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .legend { display: flex; gap: 18px; font: 11px var(--font-mono); }
+    .legend span::before { content: ""; display: inline-block; width: 22px; margin-right: 7px; vertical-align: middle; border-top: 2px solid var(--signal); }
+    .legend .candidate-line::before { border-color: var(--candidate); border-top-style: dashed; }
+    #orbit { display: block; width: 100%; height: 390px; }
+    .instrument-foot { min-height: 66px; padding: 12px 20px; border-top: 1px solid var(--instrument-grid); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .equation { font: 14px var(--font-mono); color: var(--paper-raised); }
+    .time { color: var(--candidate); font: 12px var(--font-mono); }
+
+    .evidence { display: grid; grid-template-rows: 2fr repeat(3, 1fr); gap: 10px; }
+    .result { padding: 15px 16px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius-card); display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-content: start; }
+    .result.dominant { background: var(--fail-soft); border-color: var(--fail); padding: 20px; }
+    .status { font: 600 12px var(--font-mono); letter-spacing: 0.08em; }
+    .fail { color: var(--fail); }
+    .pass { color: var(--pass); }
+    .metric { grid-column: 1 / -1; margin-top: 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule); padding-top: 12px; }
+    .metric strong { font: 500 29px var(--font-mono); }
+    .result small { color: var(--ink-muted); }
+    .result .compact-value { font: 500 15px var(--font-mono); }
+
+    .lineage { margin-top: 20px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius-card); }
+    .lineage-head { padding: 13px 16px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; }
+    .lineage-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
+    .lineage-step { min-height: 104px; padding: 14px 16px; border-right: 1px solid var(--rule); }
+    .lineage-step:last-child { border-right: 0; background: var(--fail-soft); }
+    .lineage-step strong { display: block; margin: 8px 0 3px; font-family: var(--font-display); font-size: 18px; font-weight: 400; }
+    .lineage-step code { font: 11px var(--font-mono); color: var(--ink-muted); }
+
+    .revision { display: grid; grid-template-columns: 4fr 8fr; gap: 16px; margin-top: 16px; }
+    .revision > div { padding: 18px; border: 1px solid var(--rule); background: var(--paper-raised); border-radius: var(--radius-card); }
+    .revision h3 { margin: 8px 0; font: 400 24px var(--font-display); }
+    .diff { background: var(--assumption-soft) !important; border-color: var(--assumption) !important; }
+    .diff-row { display: grid; grid-template-columns: 1fr 24px 1fr; gap: 8px; padding: 10px 0; border-top: 1px solid var(--rule); font: 12px var(--font-mono); }
+    .diff-row:first-of-type { margin-top: 12px; }
+
+    @media (max-width: 920px) {
+      .shell { padding: 0 18px 40px; }
+      .intro, .experiment, .revision { grid-template-columns: 1fr; }
+      .rail { grid-template-columns: 1fr; }
+      .lineage-grid { grid-template-columns: 1fr; }
+      .lineage-step { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .topbar { align-items: flex-start; padding: 16px 0; }
+      .provenance { flex-direction: column; align-items: flex-end; }
+      .instrument { min-height: 440px; }
+      #orbit { height: 320px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><strong>NOETHER</strong><span class="mono muted">experiment / 01</span></div>
+      <div class="provenance"><span>KEPLER-ECCENTRIC-A1-E04-V1</span><span class="flag">RECORDED GPT-5.6 FIXTURE</span></div>
+    </header>
+
+    <section class="intro">
+      <div class="intro-meta">
+        <span class="eyebrow">Learner intuition</span>
+        <p>NOETHER separates the meanings before it touches the mathematics.</p>
+      </div>
+      <h1>“What if gravity weakens slightly <em>faster</em> than inverse-square?”</h1>
+    </section>
+
+    <section class="rail" aria-label="Competing interpretations">
+      <article class="candidate-card selected"><span class="eyebrow">01 / radial exponent</span><h2>Steeper falloff</h2><p>Keep the strength scale, but change how force decays with distance.</p><span class="assumption">requires explicit reference length r₀</span></article>
+      <article class="candidate-card"><span class="eyebrow">02 / source strength</span><h2>Weaker source</h2><p>Keep inverse-square geometry, but lower the source parameter μ.</p><span class="assumption">changes timescale, not exponent</span></article>
+      <article class="candidate-card"><span class="eyebrow">03 / environment</span><h2>Contextual correction</h2><p>Add a force term that depends on the surrounding environment.</p><span class="assumption">not executable in this v1 lab</span></article>
+    </section>
+
+    <section class="experiment">
+      <div class="instrument">
+        <div class="instrument-head"><span class="eyebrow">Orbit instrument / four periods</span><div class="legend"><span>reference</span><span class="candidate-line">candidate</span></div></div>
+        <canvas id="orbit" width="900" height="390" aria-label="Reference ellipse and precessing candidate orbit"></canvas>
+        <div class="instrument-foot"><div class="equation">a(r) = −μ (r₀ / |r|)<sup>ε</sup> r / |r|³&nbsp;&nbsp; ε=0.1&nbsp;&nbsp; r₀=1</div><div class="time">t = 25.133 / 25.133</div></div>
+      </div>
+
+      <aside class="evidence" aria-label="Scoped result statuses">
+        <article class="result dominant"><span class="eyebrow">Reference-model agreement</span><span class="status fail">FAIL</span><div class="metric"><div><small>position RMSE / tolerance</small><br><strong>0.934</strong></div><span class="mono">&gt; 0.050</span></div><small>Named synthetic Kepler reference · held out · four periods</small></article>
+        <article class="result"><span class="eyebrow">Numerical credibility</span><span class="status pass">PASS</span><small>Verlet ↔ RK4 position RMSE</small><span class="compact-value">9.16×10⁻⁶</span></article>
+        <article class="result"><span class="eyebrow">Formal validity</span><span class="status pass">PASS</span><small>Schema, domain, dimensions, scale</small><span class="compact-value">0 errors</span></article>
+        <article class="result"><span class="eyebrow">Structural consequences</span><span class="status pass">PASS</span><small>max ΔE/E · max ΔL/L</small><span class="compact-value">3.44×10⁻⁷ · 2.37×10⁻¹⁴</span></article>
+      </aside>
+    </section>
+
+    <section class="lineage">
+      <div class="lineage-head"><span class="eyebrow">Claim lineage</span><span class="mono muted">words → meaning → model → test → result</span></div>
+      <div class="lineage-grid">
+        <div class="lineage-step"><span class="eyebrow">Words</span><strong>“faster”</strong><code>source: learner</code></div>
+        <div class="lineage-step"><span class="eyebrow">Meaning</span><strong>Exponent change</strong><code>class: radial_exponent</code></div>
+        <div class="lineage-step"><span class="eyebrow">Model</span><strong>ε = 0.1</strong><code>schema valid · r₀ explicit</code></div>
+        <div class="lineage-step"><span class="eyebrow">Test</span><strong>Orbit benchmark</strong><code>RMSE · 4 periods · τ=0.05</code></div>
+        <div class="lineage-step"><span class="eyebrow">Result</span><strong>Does not survive</strong><code>0.934 &gt; 0.050</code></div>
+      </div>
+    </section>
+
+    <section class="revision">
+      <div><span class="eyebrow">Typed failure packet</span><h3>The mathematics ran. The evidence disagreed.</h3><p class="muted">Internal consistency is preserved separately from reference agreement.</p><code class="mono">REFERENCE_DISAGREEMENT<br>APSIS_ADVANCE 0.352981<br>POSITION_RMSE 0.933593</code></div>
+      <div class="diff"><span class="eyebrow">Semantic revision / awaiting rerun</span><h3>“Maybe I meant weaker everywhere—not a faster falloff.”</h3><div class="diff-row"><span>radial_exponent_change</span><span>→</span><span>source_strength_change</span></div><div class="diff-row"><span>power_law · ε=0.1</span><span>→</span><span>inverse_square · μ=0.8</span></div></div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("orbit");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--instrument");
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--instrument-grid");
+    ctx.lineWidth = 1;
+    for (let x = 50; x < w; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 45; y < h; y += 45) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--signal");
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(-45, 0, 215, 122, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--candidate");
+    ctx.setLineDash([7, 5]);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let t = 0; t <= Math.PI * 8; t += 0.012) {
+      const precession = t * 0.0562;
+      const radius = 154 * (1 - 0.16) / (1 + 0.4 * Math.cos(t));
+      const x = radius * Math.cos(t + precession) - 18;
+      const y = radius * Math.sin(t + precession) * 0.74;
+      if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--signal");
+    ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  </script>
+</body>
+</html>

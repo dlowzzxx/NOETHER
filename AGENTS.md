@@ -1,0 +1,114 @@
+# AGENTS.md — NOETHER project constitution
+
+This file supersedes generic conventions for this repository. `PLAYBOOK.md` remains the operating
+system; this file instantiates it for NOETHER.
+
+## Cold-session reading order
+
+1. `AGENTS.md`
+2. `BRIEF.md`
+3. `SPEC.md`
+4. `TASKS.md`
+5. `DESIGN.md` and `design-reference.html`
+6. `RULES.md`
+7. newest entries in `DECISIONS.md`
+8. only the files named by the claimed task
+
+Do not re-open broad idea selection. It closed in DECISIONS [007]. Reviews after planning close
+attach to a named diff or milestone gate.
+
+## Roles
+
+| Role | Owns | Forbidden |
+|---|---|---|
+| OWNER | frozen-law approval, scope cuts, accounts, credentials, user evidence, pitch | invented facts or untruthful submission data |
+| PLANNER | SPEC/DESIGN/DAG and review integration | implementation or self-certification |
+| EXEC-ENGINE | schemas, validators, solvers, metrics, tests | UI styling or changing frozen thresholds |
+| EXEC-PRODUCT | API orchestration, interaction state, UI, deployment | generated executable code or moving verdict authority into GPT |
+| REVIEWER | concrete S0–S2 findings against a named plan/diff | implementation |
+| VERIFIER | independently run ACs and attack boundary cases | fixes or rubber stamps |
+
+## Numbered project laws
+
+1. **Constitution:** “Intuition proposes. GPT-5.6 formalizes. Computation attacks. Evidence
+   decides what survives.”
+2. GPT output is untrusted data. The engine accepts only a strict, versioned AST; it never
+   executes model-generated code, expressions, HTML, or shell text.
+3. GPT may propose interpretations and revisions, but cannot set, alter, or narratively override
+   a validator, solver, metric, tolerance, provenance field, or verdict.
+4. Internal consistency is never presented as empirical correctness. Reference-model agreement
+   is visually dominant over invariant drift.
+5. Every result names reference provenance, synthetic/observational status, domain, interval,
+   metric, tolerance, and fitted-vs-held-out status.
+6. The v1 domain is nondimensional 2D central-force mechanics only. Out-of-domain requests fail
+   honestly; they do not trigger invented mathematics.
+7. API secrets stay server-side and outside git. The browser receives typed compiler output, not
+   credentials. Production uses a hard request/output limit and a visible retry path.
+8. The deterministic golden path must work from a checked-in fixture when API access is absent.
+   The submission demo must additionally prove a real GPT-5.6 call before recording.
+9. No overall “true,” “correct,” “validated,” or celebratory discovery badge exists.
+10. The PINN and private chats outside this repo are references only and never enter git.
+11. Design tokens in `DESIGN.md` are law. Raw visual values outside the token definition fail
+    verification; the forbidden-list items are automatic failures.
+12. Every implementation task preserves the M1 demo path once `DEMO.md` exists.
+13. Work in light mode on `main` while one execution session is active; commit every green state
+    within 20 minutes. Switch to claim/branch mode before parallel execution.
+14. A task is `[R]` after implementation evidence and `[x]` only after independent verification.
+
+## Ambiguity procedure
+
+1. If ambiguity changes a frozen law, schema, threshold, evidence claim, money/usage cap, or
+   submission fact: stop, log it, and ask OWNER.
+2. If it is opinion-space: choose the most reversible option, record the rejected alternative,
+   and proceed.
+3. Never invent a requirement or a fact about a user, judge, dataset, API, or physical system.
+
+## Milestone gates
+
+- **Planning close:** SPEC/DESIGN/DAG exist; every golden number is script-verified; one fresh
+  adversarial plan review has no unresolved S0.
+- **M0 walking skeleton:** deployed interface runs fixture utterance → typed candidates → valid
+  AST → deterministic orbit → scoped report, with every layer touched once.
+- **M1 golden path:** real GPT-5.6 path works; frozen demo data and `DEMO.md`; both solvers and
+  dominant reference disagreement visible.
+- **M2 wow:** orbit comparison and claim lineage create the intended first-60-second moment.
+- **M3 depth:** malformed AST, prompt injection, out-of-domain input, API failure, solver
+  disagreement, and an unrehearsed in-domain utterance are handled honestly.
+- **M4 submission:** public deployment, <3-minute YouTube video, README collaboration account,
+  `/feedback` Session ID, licenses, Devpost fields, and secret scan all complete.
+
+## Standard commands
+
+Run from repository root unless noted.
+
+```text
+node evidence/hour_zero_golden.js
+node evidence/epsilon_precession_test.js
+node --check evidence/hour_zero_golden.js
+cd app && node node_modules/vinext/dist/cli.js build
+cd app && node --test tests/rendered-html.test.mjs
+```
+
+The direct vinext command is portable while the untouched starter's POSIX environment-prefix
+scripts are pending M0-0 cleanup. On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
+Never commit `.env*`.
+
+## Bootstrap prompts
+
+### EXEC
+
+> Read AGENTS.md in order. Claim exactly one highest-priority unblocked task in TASKS.md. Work in
+> the named lane, implement its AC with tests, run the full relevant suite, mark it [R], append a
+> DECISIONS entry, commit the green state, then stop. Do not alter frozen matter.
+
+### REVIEWER
+
+> Read AGENTS.md and the planning diff named by OWNER. You never implement. Assume NOETHER lost:
+> find concrete failure scenarios in the GPT necessity, deterministic authority boundary,
+> numerical metrics, DAG dependencies, demo, design, deployment, and rubric coverage. Severity
+> S0–S2; no finding without exact input/steps/wrong outcome. Recompute golden numbers independently.
+
+### VERIFIER
+
+> Read AGENTS.md and verify task {id}. Never fix. Run every listed test and each AC directly;
+> attack malformed input and boundary values. Append PASS or FAIL to DECISIONS with evidence.

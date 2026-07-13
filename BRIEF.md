@@ -7,9 +7,9 @@ clock belongs to polish and pitch (PLAYBOOK §5.9).
 
 Current state: **IDEA SELECTION is closed and hour-zero planning is unblocked by DECISIONS
 [007].** P3 passed, the Official Rules are captured in `RULES.md`, Education is the selected
-track, and the $100 credit request has been submitted. Credit approval, API access, audience
-validation, and country-of-residence eligibility remain external/open facts; none requires
-restarting broad ideation.
+track, and the $100 credit request has been submitted. The OWNER states Albanian residency, so
+the residence gate is resolved; credit approval, API access, and audience validation remain
+external/open facts. None requires restarting broad ideation.
 
 ---
 
@@ -174,8 +174,9 @@ span only **1.39×10⁻⁷** and would not show the rosette.
    benchmark while the reference closes.
 5. **0:48–0:60** — The report shows Formal validity, Structural consequences, Numerical
    credibility, and dominant **Reference-model agreement: FAIL**, each scoped. Typed failure
-   returns to GPT-5.6, which revises ε toward the inverse-square limit and explains the lineage.
-   Closing line:
+   returns to GPT-5.6. The learner clarifies “weaker everywhere, not faster falloff,” producing
+   an interpretation-level revision from exponent change to source-strength change—not epsilon
+   tuning and not an automatic pass. The full demo reruns it; the 60-second hook closes:
 
    > **“Both universes obey their own laws. Only one survives this benchmark.”**
 
@@ -195,9 +196,9 @@ span only **1.39×10⁻⁷** and would not show the rosette.
   (PLAYBOOK F11). The PINN is reference-only.
 - Evidence honesty everywhere: measured, observational, analytic, and reconstructed inputs are
   always distinguished.
-- Build proceeds regardless of prize-eligibility uncertainty. Submission identity/residence
-  must remain truthful; Albanian citizenship does not by itself answer a rule written in terms
-  of country of residence.
+- Submission identity/residence must remain truthful. OWNER states Albanian residency and
+  citizenship; this resolves the repository eligibility gate without inventing a different
+  residence claim or pre-empting the Sponsor's final determination.
 - Winning means placing in the prize pool. The independent outcome is a public follow-up to the
   viral KeplerLab post whether or not the project places.
 
@@ -207,7 +208,6 @@ span only **1.39×10⁻⁷** and would not show the rosette.
 - Track/category: **EDUCATION SELECTED**.
 - $100 credit request: **SUBMITTED 2026-07-13; approval/receipt pending**. Credits expire
   2026-07-31. Successful GPT-5.6 API call: **PENDING**.
-- Eligibility: age-of-majority fact resolved; country-of-residence inclusion **OPEN**. The live
-  overview says “Only specific countries/territories included”; Albania is listed and Kosovo is
-  not. OWNER stated Albanian citizenship, but residence has not been established by the rules.
+- Eligibility: **RESOLVED on stated facts**. OWNER states age 18 and Albanian residency;
+  Albania is listed as supported. Registration details must remain truthful and consistent.
 - Lightweight audience/problem evidence: **PENDING**.

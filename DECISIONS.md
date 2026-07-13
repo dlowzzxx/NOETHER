@@ -181,3 +181,52 @@ Deviations: H0b remains OPEN because the Official Rules use country of residence
 Next/Needs: Begin hour-zero SPEC/DESIGN/DAG. Keep most core implementation in one identifiable
   Codex task for `/feedback`; verify a real GPT-5.6 API call once credits arrive; complete H5 in
   parallel; obtain written eligibility clarification if residence is not unambiguously covered.
+
+## [008] 2026-07-13 — OWNER + PLANNER (GPT-5.6 Sol) — HOUR-ZERO — Plan v1 ready for fresh attack
+Status: DONE — PLANNER DRAFT READY FOR REVIEW; PLANNING NOT CLOSED
+What: OWNER stated they also have Albanian residency, resolving H0b on the stated facts, and
+  directed Sol to start and push the model's limits. Created the missing project brain:
+  AGENTS.md; SPEC.md; DESIGN.md; self-contained design-reference.html; and a dependency-walked
+  TASKS DAG. Froze a narrow architecture proposal: one Education web lab; strict central-force
+  AST; no generated code; velocity Verlet plus independent RK4; named synthetic Kepler reference;
+  four separate non-certifying statuses; and immutable run/revision lineage. Repaired P3's open
+  semantic-revision obligation: the golden revision changes from radial-exponent semantics to
+  source-strength semantics and still fails evidence, rather than tuning epsilon until a green
+  badge appears. Added independent Node evidence for compiler diversity, dimensional rejection,
+  solver agreement, reference disagreement, and the semantic diff. Official OpenAI docs establish
+  `gpt-5.6-sol`/`gpt-5.6`, Responses API support, and Structured Outputs support. Chose
+  `responses.parse` + Zod strict formats, three calls maximum, 1,200 output tokens each. Caught
+  public-key credit-drain risk during planning and added a minimal D1 fence: no user content or
+  raw address stored; atomic HMAC-subject 9/day and global 450-call caps; fixture mode unlimited.
+  Initialized the bundled Sites/vinext starter under `app/` and proved the untouched starter can
+  build, but deliberately wrote no product UI before design approval and plan review.
+Why: The architecture makes GPT load-bearing exactly where ambiguity and semantic revision need
+  language intelligence while keeping mathematical/evidential authority deterministic. Rejected:
+  generated Python/equations executed directly (unsafe, unauditable); one generic chat call
+  wrapped around a fixed simulator (not materially necessary); GPU/PINN training (slow, visually
+  weak, outside the learner job); arbitrary physics domains (unverifiable in one week); client-
+  supplied or browser-exposed API keys (unacceptable judge UX/security); unlimited public calls
+  (credit-drain risk); accounts/project persistence (scope without demo value); and parameter-only
+  revision (fails P3's semantic obligation). The design direction—cream laboratory notebook plus
+  one midnight orbit instrument—avoids generic AI-dashboard sameness while making evidence
+  hierarchy visible.
+Files: AGENTS.md, SPEC.md, DESIGN.md, design-reference.html, TASKS.md, BRIEF.md, RULES.md,
+  evidence/hour_zero_golden.js, app/ starter, DECISIONS.md
+Tests: `node evidence/hour_zero_golden.js` PASS: 3/3 semantic classes; missing scale rejected;
+  Verlet↔RK4 RMSE 9.1590967e-6; exponent-reference RMSE 0.9335933; strength-reference RMSE
+  2.9232604; semantic kind changed. `node evidence/epsilon_precession_test.js` PASS: eccentric
+  advance 0.3529808 rad/orbit with frozen drifts. Bundled vinext production build PASS (five
+  environments, 7.5 s); rendered starter test 2/2 PASS. Starter preview returned HTTP 200 at
+  `127.0.0.1:3000`.
+Deviations: OWNER's “let's start / push the limits” authorizes one bounded L10 planning bundle:
+  eligibility record + hour-zero files + deployment-foundation de-risking; it expires here and no
+  product implementation was claimed. Sites' bash initializer could not run because Windows has
+  no WSL distribution, so its exact template-copy/npm-ci behavior was reproduced in `app/` and
+  verified by build. The OpenAI Docs MCP installer was denied by the local executable policy;
+  official developers.openai.com pages were used as the documented fallback. The in-app
+  `open_in_codex` capability was unavailable, so HTTP 200 verified preview startup without visual
+  product QA. These environment deviations do not alter the product contract.
+Next/Needs: OWNER approves or objects to `design-reference.html` (H7) and sends only the new
+  hour-zero planning diff to a fresh Fable/Grok REVIEWER using AGENTS.md's prompt (PLAN-3). Then
+  Sol machine-checks findings and closes planning. In parallel: wait for credits/H4 and collect
+  H5 reactions. Do not start product UI or engine implementation before PLAN-4.
