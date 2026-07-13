@@ -3,202 +3,510 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NOETHER — visual reference</title>
+  <meta name="color-scheme" content="light">
+  <title>NOETHER — Counterfactual chamber</title>
   <style>
     :root {
-      --paper: #f1ede3;
-      --paper-raised: #fbf8f1;
-      --ink: #13212c;
-      --ink-muted: #687179;
-      --rule: #c9c1b4;
-      --instrument: #0b1722;
-      --instrument-raised: #122536;
-      --instrument-grid: #294356;
-      --signal: #efb95c;
-      --candidate: #7bb2c9;
-      --pass: #176f63;
-      --pass-soft: #dfece7;
-      --fail: #b43c31;
-      --fail-soft: #f1dfda;
-      --assumption: #91621f;
-      --assumption-soft: #f2e7cf;
-      --focus: #246f96;
-      --font-display: Georgia, "Times New Roman", serif;
-      --font-ui: "Arial Narrow", Arial, sans-serif;
+      --chalk: #f2f0e8;
+      --paper: #fffdf5;
+      --ink: #0a0a08;
+      --ink-soft: #24241f;
+      --muted: #77776d;
+      --rule: #b9b8ad;
+      --cobalt: #2147ff;
+      --acid: #e5ff32;
+      --vermilion: #ff4d2e;
+      --pass: #99e6c4;
+      --focus: #2147ff;
+      --font-display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      --font-ui: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
       --font-mono: "Cascadia Mono", Consolas, monospace;
-      --radius-tag: 2px;
-      --radius-card: 6px;
-      --radius-instrument: 10px;
-      --shadow-instrument: 0 18px 48px rgba(11, 23, 34, 0.12);
+      --line: 1px;
+      --control-radius: 2px;
     }
 
     * { box-sizing: border-box; }
-    html { background: var(--paper); color: var(--ink); }
-    body { margin: 0; font-family: var(--font-ui); font-size: 15px; line-height: 1.5; }
-    button { font: inherit; }
-    button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    html { background: var(--ink); color: var(--ink); }
+    body { margin: 0; min-width: 320px; font-family: var(--font-ui); background: var(--chalk); }
+    button { color: inherit; font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
-    .shell { max-width: 1440px; margin: 0 auto; padding: 0 32px 64px; }
-    .topbar { min-height: 58px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: baseline; gap: 12px; }
-    .brand strong { font-family: var(--font-display); font-size: 25px; letter-spacing: -0.04em; font-weight: 400; }
-    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
-    .muted { color: var(--ink-muted); }
-    .provenance { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 11px; }
-    .flag { border: 1px solid var(--ink); border-radius: var(--radius-tag); padding: 5px 8px; background: var(--paper-raised); }
-
-    .intro { display: grid; grid-template-columns: 3fr 9fr; gap: 24px; padding: 18px 0 16px; border-bottom: 1px solid var(--rule); }
-    .intro h1 { margin: 0; max-width: 980px; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3vw, 46px); line-height: 1.01; letter-spacing: -0.035em; }
-    .intro h1 em { color: var(--ink); font-style: normal; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-    .intro-meta { padding-top: 8px; }
-    .intro-meta p { margin: 10px 0 0; max-width: 240px; color: var(--ink-muted); }
-
-    .rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 18px; }
-    .candidate-card { min-height: 128px; padding: 14px 16px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius-card); position: relative; }
-    .candidate-card.selected { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-    .candidate-card.selected::before { content: "SELECTED"; position: absolute; top: 12px; right: 12px; font: 600 10px var(--font-mono); letter-spacing: 0.1em; }
-    .candidate-card h2 { margin: 12px 0 4px; font-family: var(--font-display); font-size: 21px; font-weight: 400; }
-    .candidate-card p { margin: 0 0 12px; color: var(--ink-muted); }
-    .assumption { display: block; border-top: 1px solid var(--rule); padding-top: 8px; color: var(--assumption); font: 12px var(--font-mono); }
-
-    .experiment { display: grid; grid-template-columns: minmax(0, 8fr) minmax(300px, 4fr); gap: 16px; align-items: stretch; }
-    .instrument { min-height: 440px; position: relative; overflow: hidden; border-radius: var(--radius-instrument); background: var(--instrument); color: var(--paper-raised); box-shadow: var(--shadow-instrument); }
-    .instrument-head { height: 64px; padding: 0 20px; border-bottom: 1px solid var(--instrument-grid); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .legend { display: flex; gap: 18px; font: 11px var(--font-mono); }
-    .legend span::before { content: ""; display: inline-block; width: 22px; margin-right: 7px; vertical-align: middle; border-top: 2px solid var(--signal); }
-    .legend .candidate-line::before { border-color: var(--candidate); border-top-style: dashed; }
-    #orbit { display: block; width: 100%; height: 310px; }
-    .instrument-foot { min-height: 66px; padding: 12px 20px; border-top: 1px solid var(--instrument-grid); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .equation { font: 14px var(--font-mono); color: var(--paper-raised); }
-    .time { color: var(--candidate); font: 12px var(--font-mono); }
-
-    .evidence { display: grid; grid-template-rows: 2fr repeat(3, 1fr); gap: 10px; }
-    .result { padding: 15px 16px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius-card); display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-content: start; }
-    .result.dominant { background: var(--fail-soft); border-color: var(--fail); padding: 20px; }
-    .status { font: 600 12px var(--font-mono); letter-spacing: 0.08em; }
-    .fail { color: var(--fail); }
-    .pass { color: var(--pass); }
-    .metric { grid-column: 1 / -1; margin-top: 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule); padding-top: 12px; }
-    .metric strong { font: 500 29px var(--font-mono); }
-    .result small { color: var(--ink-muted); }
-    .result .compact-value { font: 500 15px var(--font-mono); }
-
-    .lineage { margin-top: 20px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius-card); }
-    .lineage-head { padding: 13px 16px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; }
-    .lineage-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
-    .lineage-step { min-height: 104px; padding: 14px 16px; border-right: 1px solid var(--rule); }
-    .lineage-step:last-child { border-right: 0; background: var(--fail-soft); }
-    .lineage-step strong { display: block; margin: 8px 0 3px; font-family: var(--font-display); font-size: 18px; font-weight: 400; }
-    .lineage-step code { font: 11px var(--font-mono); color: var(--ink-muted); }
-
-    .revision { display: grid; grid-template-columns: 4fr 8fr; gap: 16px; margin-top: 16px; }
-    .revision > div { padding: 18px; border: 1px solid var(--rule); background: var(--paper-raised); border-radius: var(--radius-card); }
-    .revision h3 { margin: 8px 0; font: 400 24px var(--font-display); }
-    .diff { background: var(--assumption-soft) !important; border-color: var(--assumption) !important; }
-    .diff-row { display: grid; grid-template-columns: 1fr 24px 1fr; gap: 8px; padding: 10px 0; border-top: 1px solid var(--rule); font: 12px var(--font-mono); }
-    .diff-row:first-of-type { margin-top: 12px; }
-
-    @media (max-width: 920px) {
-      .shell { padding: 0 18px 40px; }
-      .intro, .experiment, .revision { grid-template-columns: 1fr; }
-      .rail { grid-template-columns: 1fr; }
-      .lineage-grid { grid-template-columns: 1fr; }
-      .lineage-step { border-right: 0; border-bottom: 1px solid var(--rule); }
-      .topbar { align-items: flex-start; padding: 16px 0; }
-      .provenance { flex-direction: column; align-items: flex-end; }
-      .instrument { min-height: 440px; }
-      #orbit { height: 300px; }
+    .exhibit {
+      width: min(100%, 1600px);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--chalk);
+      border-inline: var(--line) solid var(--ink);
     }
 
-    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+    .topbar {
+      min-height: 56px;
+      display: grid;
+      grid-template-columns: minmax(220px, 0.8fr) 1.2fr auto;
+      align-items: center;
+      border-bottom: var(--line) solid var(--ink);
+      background: var(--paper);
+    }
+
+    .brand, .descriptor, .provenance { min-height: 55px; display: flex; align-items: center; }
+    .brand { gap: 13px; padding: 0 22px; border-right: var(--line) solid var(--ink); }
+    .brand strong { font: 800 25px/1 var(--font-display); letter-spacing: -0.07em; }
+    .brand span, .descriptor, .provenance { font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+    .descriptor { padding: 0 20px; color: var(--muted); }
+    .provenance { padding: 0 17px; background: var(--ink); color: var(--paper); white-space: nowrap; }
+    .provenance::before { content: ""; width: 8px; height: 8px; margin-right: 9px; background: var(--acid); }
+
+    .argument {
+      min-height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: minmax(410px, 39%) minmax(0, 61%);
+      grid-template-rows: minmax(660px, 1fr) 82px;
+    }
+
+    .story {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      border-right: var(--line) solid var(--ink);
+      background: var(--chalk);
+    }
+
+    .thought { padding: 25px 28px 20px; border-bottom: var(--line) solid var(--ink); }
+    .kicker { margin: 0 0 16px; font: 600 10px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+    .thought blockquote { margin: 0; max-width: 31ch; font-size: clamp(20px, 2.2vw, 31px); line-height: 1.08; letter-spacing: -0.03em; }
+    .thought blockquote::before { content: "“"; color: var(--cobalt); font: 800 1.25em/0 var(--font-display); }
+    .thought .source { margin: 15px 0 0; font: 500 11px/1.4 var(--font-mono); color: var(--muted); }
+
+    .fault {
+      display: grid;
+      grid-template-columns: 8px 1fr;
+      background: var(--ink);
+      color: var(--paper);
+      border-bottom: var(--line) solid var(--ink);
+    }
+    .fault::before { content: ""; display: block; background: var(--vermilion); }
+    .fault p { margin: 0; padding: 13px 20px 14px; font-size: 15px; line-height: 1.2; }
+    .fault strong { color: var(--acid); font-weight: 700; }
+
+    .reveal { min-height: 0; display: flex; flex-direction: column; }
+    .reveal h1 {
+      margin: 0;
+      padding: 21px 27px 17px;
+      font: 800 clamp(42px, 4.5vw, 70px)/0.84 var(--font-display);
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+    }
+    .reveal h1 span { display: block; }
+    .reveal h1 .accent { color: var(--cobalt); }
+
+    .world-list { margin-top: auto; border-top: var(--line) solid var(--ink); }
+    .world {
+      width: 100%; min-height: 61px; padding: 0; display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 28px;
+      align-items: stretch; border: 0; border-bottom: var(--line) solid var(--ink);
+      background: var(--paper); cursor: pointer; text-align: left;
+    }
+    .world:last-child { border-bottom: 0; }
+    .world:hover { background: var(--chalk); }
+    .world[aria-pressed="true"] { background: var(--acid); }
+    .world .letter { display: grid; place-items: center; border-right: var(--line) solid var(--ink); font: 700 17px/1 var(--font-mono); }
+    .world .meaning { padding: 10px 13px 9px; }
+    .world .meaning strong { display: block; margin-bottom: 3px; font: 800 13px/1 var(--font-display); letter-spacing: -0.025em; text-transform: uppercase; }
+    .world .meaning span { display: block; font-size: 12px; line-height: 1.18; color: var(--muted); }
+    .world[aria-pressed="true"] .meaning span { color: var(--ink); }
+    .world .arrow { display: grid; place-items: center; font: 500 16px/1 var(--font-mono); }
+
+    .chamber {
+      min-width: 0; min-height: 660px; position: relative; overflow: hidden;
+      display: grid; grid-template-rows: 58px minmax(260px, 1fr) 218px;
+      background: var(--ink); color: var(--paper);
+    }
+
+    .chamber-head {
+      z-index: 2; display: grid; grid-template-columns: 1fr auto;
+      align-items: center; padding: 0 20px; border-bottom: var(--line) solid var(--ink-soft);
+      background: var(--ink); font: 500 10px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .chamber-head strong { color: var(--acid); font-weight: 500; }
+    .chamber-head .spatial-note { color: var(--muted); }
+
+    .space { min-height: 0; position: relative; background: var(--ink); }
+    #chamber-canvas { width: 100%; height: 100%; display: block; }
+    .axis-note { position: absolute; right: 18px; top: 15px; margin: 0; color: var(--muted); font: 500 9px/1.3 var(--font-mono); letter-spacing: 0.08em; text-align: right; text-transform: uppercase; }
+    .legend { position: absolute; left: 19px; bottom: 14px; display: flex; gap: 17px; font: 500 10px/1 var(--font-mono); text-transform: uppercase; }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .legend i { width: 25px; border-top: 2px solid var(--chalk); }
+    .legend .candidate-key i { border-color: var(--acid); border-top-style: dashed; }
+    .pause {
+      position: absolute; right: 16px; bottom: 11px; min-width: 76px; min-height: 32px;
+      border: var(--line) solid var(--muted); border-radius: var(--control-radius);
+      background: var(--ink); color: var(--paper); font: 500 10px/1 var(--font-mono); text-transform: uppercase; cursor: pointer;
+    }
+
+    .evidence-dock { min-height: 0; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.9fr); border-top: var(--line) solid var(--paper); }
+    .verdict { position: relative; padding: 15px 21px 14px; overflow: hidden; background: var(--vermilion); color: var(--ink); }
+    .verdict .overline { margin: 0 0 5px; font: 700 10px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+    .verdict .measure { display: flex; align-items: baseline; gap: 11px; }
+    .verdict .value { font: 800 clamp(48px, 5.4vw, 82px)/0.82 var(--font-display); letter-spacing: -0.085em; }
+    .verdict .threshold { font: 600 10px/1.35 var(--font-mono); text-transform: uppercase; }
+    .verdict h2 { margin: 9px 0 4px; max-width: 16ch; font: 800 clamp(25px, 2.8vw, 40px)/0.88 var(--font-display); letter-spacing: -0.055em; text-transform: uppercase; }
+    .verdict .scope { margin: 0; max-width: 65ch; font: 500 10px/1.4 var(--font-mono); }
+
+    .credibility { display: grid; grid-template-rows: 1fr 1fr 1fr; background: var(--ink); }
+    .check { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 9px 16px; border-bottom: var(--line) solid var(--ink-soft); }
+    .check:last-child { border-bottom: 0; }
+    .check .name { font: 600 9px/1.2 var(--font-mono); letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+    .check .detail { margin-top: 4px; font-size: 11px; line-height: 1.15; color: var(--paper); }
+    .check .state { color: var(--pass); font: 600 10px/1 var(--font-mono); text-transform: uppercase; }
+
+    .lineage {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 150px repeat(5, 1fr);
+      background: var(--paper); border-top: var(--line) solid var(--ink);
+    }
+    .lineage-title { display: flex; align-items: center; padding: 0 20px; border-right: var(--line) solid var(--ink); font: 700 10px/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+    .stage { min-width: 0; display: grid; grid-template-columns: 28px 1fr; align-items: center; padding: 0 11px; border-right: var(--line) solid var(--ink); }
+    .stage:last-child { border-right: 0; background: var(--vermilion); }
+    .stage b { font: 700 11px/1 var(--font-mono); }
+    .stage span { overflow: hidden; font: 600 10px/1.2 var(--font-ui); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 980px) {
+      .argument { grid-template-columns: minmax(340px, 44%) minmax(0, 56%); }
+      .chamber { grid-template-rows: 58px minmax(250px, 1fr) 245px; }
+      .evidence-dock { grid-template-columns: 1fr; }
+      .credibility { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
+      .check { border-right: var(--line) solid var(--ink-soft); border-bottom: 0; }
+      .check:last-child { border-right: 0; }
+      .lineage { grid-template-columns: 110px repeat(5, 1fr); }
+      .stage { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    @media (max-width: 760px) {
+      .exhibit { border-inline: 0; }
+      .topbar { grid-template-columns: 1fr auto; }
+      .brand { border-right: 0; }
+      .brand span::after { content: " · PF"; }
+      .descriptor { display: none; }
+      .provenance { display: none; }
+      .argument { display: block; min-height: auto; }
+      .story { border-right: 0; }
+      .thought { padding: 24px 20px 19px; }
+      .thought blockquote { font-size: 24px; }
+      .reveal h1 { padding: 23px 19px 20px; font-size: clamp(40px, 12vw, 50px); overflow-wrap: anywhere; }
+      .world { min-height: 68px; }
+      .chamber { min-height: 740px; grid-template-rows: 58px 330px auto; }
+      .chamber-head { padding: 0 14px; }
+      .spatial-note { display: none; }
+      .evidence-dock { grid-template-columns: 1fr; }
+      .verdict { min-height: 221px; padding-inline: 18px; }
+      .verdict .value { font-size: 66px; }
+      .credibility { min-height: 155px; grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
+      .check { border-right: 0; border-bottom: var(--line) solid var(--ink-soft); }
+      .lineage { min-height: 270px; grid-template-columns: 64px 1fr; border-top: 0; }
+      .lineage-title { grid-row: 1 / span 5; writing-mode: vertical-rl; transform: rotate(180deg); justify-content: center; border-right: var(--line) solid var(--ink); }
+      .stage { min-height: 54px; grid-column: 2; grid-template-columns: 36px 1fr; border-right: 0; border-bottom: var(--line) solid var(--ink); }
+      .stage:last-child { border-bottom: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
-  <main class="shell">
+  <div class="exhibit">
     <header class="topbar">
-      <div class="brand"><strong>NOETHER</strong><span class="mono muted">experiment / 01</span></div>
-      <div class="provenance"><span>KEPLER-ECCENTRIC-A1-E04-V1</span><span class="flag">CANONICAL PLANNING FIXTURE</span></div>
+      <div class="brand"><strong>NOETHER</strong><span>EXP / 001</span></div>
+      <div class="descriptor">Thought → model → deterministic test → scoped evidence</div>
+      <div class="provenance" aria-label="Planning fixture">Planning fixture</div>
     </header>
 
-    <section class="intro">
-      <div class="intro-meta">
-        <span class="eyebrow">Learner intuition</span>
-        <p>NOETHER separates the meanings before it touches the mathematics.</p>
-      </div>
-      <h1>“What if gravity weakens slightly <em>faster</em> than inverse-square?”</h1>
-    </section>
+    <main class="argument">
+      <section class="story" aria-labelledby="reveal-title">
+        <div class="thought">
+          <p class="kicker">01 / The learner’s raw thought</p>
+          <blockquote>I have this eccentric orbit dataset. What if gravity weakens slightly faster than inverse-square?</blockquote>
+          <p class="source">MESSY INPUT · 109 CHARACTERS · NO EQUATION REQUIRED</p>
+        </div>
 
-    <section class="rail" aria-label="Competing interpretations">
-      <article class="candidate-card selected"><span class="eyebrow">01 / radial exponent</span><h2>Steeper falloff</h2><p>Keep the strength scale, but change how force decays with distance.</p><span class="assumption">requires explicit reference length r₀</span></article>
-      <article class="candidate-card"><span class="eyebrow">02 / source strength</span><h2>Weaker source</h2><p>Keep inverse-square geometry, but lower the source parameter μ.</p><span class="assumption">changes timescale, not exponent</span></article>
-      <article class="candidate-card"><span class="eyebrow">03 / environment</span><h2>Contextual correction</h2><p>Add a force term that depends on the surrounding environment.</p><span class="assumption">not executable in this v1 lab</span></article>
-    </section>
+        <div class="fault">
+          <p>A generic answer <strong>silently chooses one meaning.</strong></p>
+        </div>
 
-    <section class="experiment">
-      <div class="instrument">
-        <div class="instrument-head"><span class="eyebrow">Orbit instrument / four periods</span><div class="legend"><span>reference</span><span class="candidate-line">candidate</span></div></div>
-        <canvas id="orbit" width="900" height="310" aria-label="Reference ellipse and precessing candidate orbit"></canvas>
-        <div class="instrument-foot"><div class="equation">a(r) = −μ (r₀ / |r|)<sup>ε</sup> r / |r|³&nbsp;&nbsp; ε=0.1&nbsp;&nbsp; r₀=1</div><div class="time">t = 25.133 / 25.133</div></div>
-      </div>
+        <div class="reveal">
+          <h1 id="reveal-title"><span>Your words</span><span>contain</span><span class="accent">three</span><span>universes.</span></h1>
+          <div class="world-list" role="group" aria-label="Competing interpretations">
+            <button class="world" type="button" aria-pressed="true" data-world="0">
+              <span class="letter">A</span>
+              <span class="meaning"><strong>The falloff changes</strong><span>Same source scale; force fades faster with distance.</span></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="world" type="button" aria-pressed="false" data-world="1">
+              <span class="letter">B</span>
+              <span class="meaning"><strong>The source changes</strong><span>Inverse-square stays; gravity is weaker everywhere.</span></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="world" type="button" aria-pressed="false" data-world="2">
+              <span class="letter">C</span>
+              <span class="meaning"><strong>The environment changes</strong><span>A surrounding condition modifies the force.</span></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
 
-      <aside class="evidence" aria-label="Scoped result statuses">
-        <article class="result dominant"><span class="eyebrow">Reference-model agreement</span><span class="status fail">FAIL</span><div class="metric"><div><small>position RMSE / tolerance</small><br><strong>0.934</strong></div><span class="mono">&gt; 0.050</span></div><small>Named synthetic Kepler reference · held out · four periods</small></article>
-        <article class="result"><span class="eyebrow">Numerical credibility</span><span class="status pass">PASS</span><small>Verlet ↔ RK4 position RMSE</small><span class="compact-value">9.16×10⁻⁶</span></article>
-        <article class="result"><span class="eyebrow">Formal validity</span><span class="status pass">PASS</span><small>Schema, domain, dimensions, scale</small><span class="compact-value">0 errors</span></article>
-        <article class="result"><span class="eyebrow">Structural consequences</span><span class="status pass">PASS</span><small>max ΔE/E · max ΔL/L</small><span class="compact-value">3.44×10⁻⁷ · 2.37×10⁻¹⁴</span></article>
-      </aside>
-    </section>
+      <section class="chamber" aria-labelledby="chamber-title">
+        <div class="chamber-head">
+          <span id="chamber-title"><strong id="world-name">World A</strong> / radial exponent change / selected by learner</span>
+          <span class="spatial-note">Spatial stack = alternatives · orbit plane = physical model</span>
+        </div>
 
-    <section class="lineage">
-      <div class="lineage-head"><span class="eyebrow">Claim lineage</span><span class="mono muted">words → meaning → model → test → result</span></div>
-      <div class="lineage-grid">
-        <div class="lineage-step"><span class="eyebrow">Words</span><strong>“faster”</strong><code>source: learner</code></div>
-        <div class="lineage-step"><span class="eyebrow">Meaning</span><strong>Exponent change</strong><code>class: radial_exponent</code></div>
-        <div class="lineage-step"><span class="eyebrow">Model</span><strong>ε = 0.1</strong><code>schema valid · r₀ explicit</code></div>
-        <div class="lineage-step"><span class="eyebrow">Test</span><strong>Orbit benchmark</strong><code>RMSE · 4 periods · τ=0.05</code></div>
-        <div class="lineage-step"><span class="eyebrow">Result</span><strong>Does not survive</strong><code>0.934 &gt; 0.050</code></div>
-      </div>
-    </section>
+        <div class="space">
+          <canvas id="chamber-canvas" aria-hidden="true"></canvas>
+          <p class="axis-note" id="equation">a = −μ(r₀/r)⁰·¹ r/r³<br>r₀ = 1 · μ = 1 · ε = 0.1</p>
+          <div class="legend" aria-hidden="true">
+            <span><i></i>Kepler reference</span>
+            <span class="candidate-key"><i></i>Candidate world</span>
+          </div>
+          <button class="pause" type="button" id="pause">Pause trace</button>
+        </div>
 
-    <section class="revision">
-      <div><span class="eyebrow">Typed failure packet</span><h3>The mathematics ran. The evidence disagreed.</h3><p class="muted">Internal consistency is preserved separately from reference agreement.</p><code class="mono">REFERENCE_DISAGREEMENT<br>APSIS_ADVANCE 0.352981<br>POSITION_RMSE 0.933593</code></div>
-      <div class="diff"><span class="eyebrow">Semantic revision / awaiting rerun</span><h3>“Maybe I meant weaker everywhere—not a faster falloff.”</h3><div class="diff-row"><span>radial_exponent_change</span><span>→</span><span>source_strength_change</span></div><div class="diff-row"><span>power_law · ε=0.1</span><span>→</span><span>inverse_square · μ=0.8</span></div></div>
-    </section>
-  </main>
+        <div class="evidence-dock" aria-live="polite">
+          <article class="verdict" id="verdict">
+            <p class="overline" id="verdict-label">Reference-model agreement / fail</p>
+            <div class="measure"><span class="value" id="result-value">0.934</span><span class="threshold" id="result-threshold">POSITION RMSE<br>TOL ≤ 0.050</span></div>
+            <h2 id="result-headline">Does not survive this benchmark.</h2>
+            <p class="scope" id="result-scope">SYNTHETIC KEPLER REFERENCE · 4 PERIODS · HELD-OUT · NOT A CLAIM ABOUT NATURE</p>
+          </article>
+          <div class="credibility" aria-label="Supporting scoped results">
+            <div class="check"><div><div class="name">Formal validity</div><div class="detail">Typed and executable</div></div><div class="state">Pass</div></div>
+            <div class="check"><div><div class="name">Numerical credibility</div><div class="detail">Solver RMSE 9.16×10⁻⁶</div></div><div class="state">Pass</div></div>
+            <div class="check"><div><div class="name">Its own invariants</div><div class="detail">Energy drift &lt; 3.5×10⁻⁷</div></div><div class="state">Hold</div></div>
+          </div>
+        </div>
+
+        <table class="sr-only">
+          <caption>Text equivalent of the active orbit comparison</caption>
+          <tbody>
+            <tr><th>Reference</th><td>Synthetic Kepler reference kepler-eccentric-a1-e04-v1</td></tr>
+            <tr><th>Candidate</th><td>Power law, mu 1, epsilon 0.1, reference length 1</td></tr>
+            <tr><th>Interval</th><td>Four Kepler periods</td></tr>
+            <tr><th>Position RMSE</th><td>0.934</td></tr>
+            <tr><th>Tolerance</th><td>0.050</td></tr>
+            <tr><th>Scoped result</th><td>Reference-model agreement fail</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <nav class="lineage" aria-label="Claim lineage">
+        <div class="lineage-title">Claim lineage</div>
+        <div class="stage"><b>01</b><span>Messy words</span></div>
+        <div class="stage"><b>02</b><span>Meaning A</span></div>
+        <div class="stage"><b>03</b><span>Typed model</span></div>
+        <div class="stage"><b>04</b><span>Deterministic test</span></div>
+        <div class="stage"><b>05</b><span>Scoped failure</span></div>
+      </nav>
+    </main>
+  </div>
 
   <script>
-    const canvas = document.getElementById("orbit");
-    const ctx = canvas.getContext("2d");
-    const w = canvas.width;
-    const h = canvas.height;
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--instrument");
-    ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--instrument-grid");
-    ctx.lineWidth = 1;
-    for (let x = 50; x < w; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 45; y < h; y += 45) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-    ctx.save();
-    ctx.translate(w / 2, h / 2);
-    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--signal");
-    ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.ellipse(-45, 0, 215, 122, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--candidate");
-    ctx.setLineDash([7, 5]);
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let t = 0; t <= Math.PI * 8; t += 0.012) {
-      const precession = t * 0.0562;
-      const radius = 154 * (1 - 0.16) / (1 + 0.4 * Math.cos(t));
-      const x = radius * Math.cos(t + precession) - 18;
-      const y = radius * Math.sin(t + precession) * 0.74;
-      if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    const canvas = document.getElementById("chamber-canvas");
+    const context = canvas.getContext("2d");
+    const buttons = [...document.querySelectorAll(".world")];
+    const pauseButton = document.getElementById("pause");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const css = getComputedStyle(document.documentElement);
+    const colors = {
+      ink: css.getPropertyValue("--ink").trim(),
+      inkSoft: css.getPropertyValue("--ink-soft").trim(),
+      chalk: css.getPropertyValue("--chalk").trim(),
+      muted: css.getPropertyValue("--muted").trim(),
+      cobalt: css.getPropertyValue("--cobalt").trim(),
+      acid: css.getPropertyValue("--acid").trim(),
+      vermilion: css.getPropertyValue("--vermilion").trim()
+    };
+
+    const worlds = [
+      {
+        name: "World A",
+        className: "radial exponent change",
+        equation: "a = −μ(r₀/r)⁰·¹ r/r³<br>r₀ = 1 · μ = 1 · ε = 0.1",
+        label: "Reference-model agreement / fail",
+        value: "0.934",
+        threshold: "POSITION RMSE<br>TOL ≤ 0.050",
+        headline: "Does not survive this benchmark.",
+        scope: "SYNTHETIC KEPLER REFERENCE · 4 PERIODS · HELD-OUT · NOT A CLAIM ABOUT NATURE",
+        state: "fail"
+      },
+      {
+        name: "World B",
+        className: "source strength change",
+        equation: "a = −0.8μ r/r³<br>inverse-square retained · semantic revision",
+        label: "Different hypothesis / not yet run",
+        value: "B",
+        threshold: "NEW AST<br>NEW RUN REQUIRED",
+        headline: "A different meaning needs a different test.",
+        scope: "NO RESULT IS INHERITED FROM WORLD A · REVISION IS NOT AN AUTOMATIC PASS",
+        state: "pending"
+      },
+      {
+        name: "World C",
+        className: "environment-dependent correction",
+        equation: "context term = unspecified<br>no executable model inside v1",
+        label: "Execution boundary / honest refusal",
+        value: "N/A",
+        threshold: "OUTSIDE V1<br>NOT RUN",
+        headline: "Visible, but never fabricated.",
+        scope: "NO GENERATED EQUATION · NO SOLVER OUTPUT · CLARIFY OR CHOOSE A SUPPORTED WORLD",
+        state: "refused"
+      }
+    ];
+
+    let activeWorld = 0;
+    let playing = !reducedMotion.matches;
+    let progress = reducedMotion.matches ? 1 : 0.82;
+    let previousTime = 0;
+    let width = 0;
+    let height = 0;
+
+    function resize() {
+      const bounds = canvas.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, bounds.width);
+      height = Math.max(1, bounds.height);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw();
     }
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--signal");
-    ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
+
+    function pointOnPlane(x, y, depth) {
+      const scale = Math.min(width * 0.31, height * 0.52);
+      const centerX = width * 0.53 + depth * Math.min(width * 0.035, 24);
+      const centerY = height * 0.58 - depth * Math.min(height * 0.18, 48);
+      return {
+        x: centerX + x * scale + y * -scale * 0.44,
+        y: centerY + x * -scale * 0.23 + y * scale * 0.45
+      };
+    }
+
+    function strokePath(points, color, lineWidth, dash = []) {
+      context.beginPath();
+      points.forEach((point, index) => index ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y));
+      context.strokeStyle = color;
+      context.lineWidth = lineWidth;
+      context.setLineDash(dash);
+      context.stroke();
+      context.setLineDash([]);
+    }
+
+    function drawPlane(depth, selected) {
+      const alpha = selected ? 1 : 0.42;
+      const gridColor = selected ? colors.cobalt : colors.muted;
+      context.globalAlpha = alpha;
+      const corners = [[-1.05,-0.78],[1.05,-0.78],[1.05,0.78],[-1.05,0.78],[-1.05,-0.78]].map(([x,y]) => pointOnPlane(x,y,depth));
+      strokePath(corners, colors.cobalt, selected ? 1.6 : 1, []);
+      [-0.5, 0, 0.5].forEach(value => {
+        strokePath([pointOnPlane(value,-0.78,depth), pointOnPlane(value,0.78,depth)], gridColor, 0.55, []);
+        strokePath([pointOnPlane(-1.05,value,depth), pointOnPlane(1.05,value,depth)], gridColor, 0.55, []);
+      });
+
+      const labelPoint = pointOnPlane(-1.03, -0.73, depth);
+      context.fillStyle = selected ? colors.acid : colors.muted;
+      context.font = "600 9px Cascadia Mono, Consolas, monospace";
+      context.fillText(`WORLD ${String.fromCharCode(65 + depth)}${selected ? " / ACTIVE" : ""}`, labelPoint.x + 7, labelPoint.y - 8);
+      context.globalAlpha = 1;
+    }
+
+    function orbitPoints(depth, candidate, completion = 1) {
+      const loops = candidate ? 3.15 : 1;
+      const count = Math.max(2, Math.floor(260 * completion));
+      const points = [];
+      for (let index = 0; index <= count; index += 1) {
+        const t = (index / 260) * Math.PI * 2 * loops;
+        const eccentricity = 0.4;
+        const phase = candidate ? 0.947 * t : t;
+        const radius = 0.54 * (1 - eccentricity * eccentricity) / (1 + eccentricity * Math.cos(phase));
+        points.push(pointOnPlane(radius * Math.cos(t) - 0.08, radius * Math.sin(t), depth));
+      }
+      return points;
+    }
+
+    function draw() {
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = colors.ink;
+      context.fillRect(0, 0, width, height);
+
+      [2, 1, 0].forEach(depth => drawPlane(depth, depth === activeWorld));
+
+      const reference = orbitPoints(activeWorld, false, 1);
+      strokePath(reference, colors.chalk, 2, []);
+
+      if (activeWorld === 0) {
+        const candidate = orbitPoints(activeWorld, true, progress);
+        strokePath(candidate, colors.acid, 2.4, [7, 5]);
+      } else if (activeWorld === 1) {
+        const candidate = orbitPoints(activeWorld, false, Math.min(progress, 0.74));
+        strokePath(candidate, colors.acid, 2.4, [7, 5]);
+      }
+
+      const focus = pointOnPlane(-0.08, 0, activeWorld);
+      context.fillStyle = colors.vermilion;
+      context.beginPath();
+      context.arc(focus.x, focus.y, 4.5, 0, Math.PI * 2);
+      context.fill();
+      context.font = "600 9px Cascadia Mono, Consolas, monospace";
+      context.fillStyle = colors.vermilion;
+      context.fillText("SOURCE", focus.x + 10, focus.y + 4);
+    }
+
+    function animate(time) {
+      if (playing && activeWorld !== 2) {
+        const delta = previousTime ? time - previousTime : 0;
+        progress += delta / 6500;
+        if (progress > 1) progress = 0.04;
+        draw();
+      }
+      previousTime = time;
+      requestAnimationFrame(animate);
+    }
+
+    function selectWorld(index) {
+      activeWorld = index;
+      progress = reducedMotion.matches ? 1 : 0.06;
+      buttons.forEach((button, buttonIndex) => button.setAttribute("aria-pressed", String(buttonIndex === index)));
+      const world = worlds[index];
+      document.getElementById("world-name").textContent = world.name;
+      document.getElementById("chamber-title").lastChild.textContent = ` / ${world.className} / ${index === 0 ? "selected by learner" : "alternative meaning"}`;
+      document.getElementById("equation").innerHTML = world.equation;
+      document.getElementById("verdict-label").textContent = world.label;
+      document.getElementById("result-value").textContent = world.value;
+      document.getElementById("result-threshold").innerHTML = world.threshold;
+      document.getElementById("result-headline").textContent = world.headline;
+      document.getElementById("result-scope").textContent = world.scope;
+      document.getElementById("verdict").style.background = world.state === "fail" ? "var(--vermilion)" : world.state === "pending" ? "var(--acid)" : "var(--chalk)";
+      pauseButton.disabled = index === 2;
+      pauseButton.textContent = index === 2 ? "No trace" : playing ? "Pause trace" : "Play trace";
+      draw();
+    }
+
+    buttons.forEach(button => button.addEventListener("click", () => selectWorld(Number(button.dataset.world))));
+    pauseButton.addEventListener("click", () => {
+      playing = !playing;
+      pauseButton.textContent = playing ? "Pause trace" : "Play trace";
+    });
+    reducedMotion.addEventListener("change", event => {
+      playing = !event.matches;
+      progress = event.matches ? 1 : 0;
+      pauseButton.textContent = playing ? "Pause trace" : "Play trace";
+      draw();
+    });
+    window.addEventListener("resize", resize);
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+    requestAnimationFrame(animate);
   </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **PLAN-3 findings integrated; awaiting independent Codex Luna verification before close.**
+Status: **PLAN-4 verified 18/18 by Codex Luna; visual V1 rejected by OWNER; V2 awaits H7 approval before M0-2.**
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
 `[x]` verified. `CORE-CODEX-01` is the designated majority-core implementation task.
 
@@ -53,8 +53,10 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 - [ ] **H6** `[H]` Keep the majority of M0–M3 work in designated Codex task `CORE-CODEX-01`, run
   `/feedback` there, and preserve its Session ID. Fable/Grok review and Luna verification do not
   implement core. **Due:** 2026-07-20 18:00 CEST. **Blocks:** M4-0.
-- [ ] **H7** `[H]` Approve `design-reference.html` or name one concrete objection. **Due:** before
-  M0-2 product styling. **Blocks:** M0-2.
+- [ ] **H7** `[H]` Approve V2 `design-reference.html` or name one concrete objection. V1 was
+  rejected by OWNER as too similar to the prior PINN, too dashboard-like, and visually generic.
+  After approval, run one narrow visual-only Codex verification of V2; do not repeat Luna’s PLAN-4
+  architecture audit. **Due:** before M0-2 product styling. **Blocks:** M0-2.
 - [ ] **H8** `[H]` Decide by 2026-07-30 whether to fund the capped live path after free credits
   expire July 31; if not, approve recorded-run/fixture fallback for Aug 1–5 judging. **Blocks:**
   claims about live judging-window availability, not the functioning product.
@@ -93,7 +95,7 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
     Evidence: `reviews/008-hour-zero-plan-review.md`; DECISIONS [009]. Verdict: 1 S0, 7 S1,
     10 S2.
 
-- [R] **PLAN-4 — Integrate PLAN-3 findings** `[CORE-CODEX-01 ORCHESTRATOR]`
+- [x] **PLAN-4 — Integrate PLAN-3 findings** `[CORE-CODEX-01 ORCHESTRATOR]`
   - **Depends:** PLAN-3.
   - **Goal:** integrate all findings conservatively without spending this task on duplicate
     verification, per OWNER direction.
@@ -101,18 +103,20 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
     no known S0 remains; git diff is ready for independent Luna verification. Planning is not yet
     declared closed.
 
-- [ ] **PLAN-5 — Independent integration verification** `[H:OWNER→CODEX-LUNA]`
+- [x] **PLAN-5 — Independent integration verification** `[H:OWNER→CODEX-LUNA]`
   - **Depends:** PLAN-4.
   - **Goal:** a fresh Codex Luna task checks the PLAN-4 diff against every PLAN-3 scenario; it does
     not fix findings.
   - **AC:** report contains PASS/FAIL per S0/S1/S2, runs relevant planning evidence, checks DAG
     edges/schema/wording, and appends a DECISIONS entry. Zero unresolved S0 required for PLAN-6.
+    **Evidence:** `reviews/011-plan4-luna-verification.md`; DECISIONS [011]; 18/18 PASS.
 
 - [ ] **PLAN-6 — Freeze and close planning** `[CORE-CODEX-01 ORCHESTRATOR]`
   - **Depends:** PLAN-5.
   - **Goal:** integrate any verifier failures, set SPEC/DESIGN to FROZEN, and open M0 execution.
   - **AC:** OWNER-approved design or H7 remains the only styling gate; readiness checklist cites
-    Luna evidence; planning declared CLOSED in DECISIONS.
+    Luna evidence; planning declared CLOSED in DECISIONS. The V2 visual branch may remain explicitly
+    unfrozen behind H7 while numerical, schema, API-boundary, and DAG law closes.
 
 ## M0 — deployed walking skeleton
 

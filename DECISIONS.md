@@ -341,3 +341,40 @@ Deviations: none to repository scope; no planning/product/evidence file was fixe
   claim a screenshot capture.
 Next/Needs: PLAN-6 may consume this report for the OWNER-gated freeze/close decision. H4, H7, H8,
   H9, and CORE-CODEX-01 provenance obligations remain execution/submission gates.
+
+## [012] 2026-07-13 — OWNER + ORCHESTRATOR (GPT-5.6 Sol / CORE-CODEX-01) — H7 — Visual V1 rejected; counterfactual-chamber V2 proposed
+Status: READY FOR OWNER VISUAL REVIEW — H7 OPEN; VERIFIED ARCHITECTURE UNCHANGED
+What: Consumed Luna’s PLAN-5 report as 18/18 PASS with no unresolved S0 and marked PLAN-4/PLAN-5
+  verified. OWNER then rejected visual V1 because it was too similar to the prior PINN, reduced the
+  product to a generic 2D physics dashboard, and did not make the learner’s problem emotionally
+  legible. Replaced only the visual branch with V2: a learner-first “counterfactual chamber.” The
+  first viewport now exposes the raw utterance, states the silent-collapse failure of generic AI,
+  reveals three materially distinct semantic worlds, stages those worlds as stacked oblique planes,
+  and makes the contrast between internal consistency and reference disagreement the dominant
+  reversal. The physical orbit remains planar; spatial depth represents alternative hypotheses and
+  never claims a 3D force model. Replaced notebook/serif/card/shadow law with a flat editorial-
+  exhibit system: chalk, ink, cobalt, acid, vermilion; square geometry; compressed grotesk type;
+  no shadows, gradients, starfields, dashboard cards, or PINN-instrument precedent. V2 includes
+  clickable semantic worlds, an honest unsupported-world refusal, an animated/reduced-motion orbit
+  trace, text-equivalent evidence, and a five-stage lineage rail.
+Why: The real audience problem is not “I need another orbit calculator.” It is “my intuition has
+  multiple mathematical meanings, and a fluent answer can hide that choice.” Making the semantic
+  fork the visual hero improves Education-track legibility without expanding the verified physics
+  scope. True 3D dynamics would add false scope and obscure the planar central-force claim; an
+  oblique exhibit projection preserves honesty while giving the counterfactuals spatial form.
+Files: BRIEF.md, DESIGN.md, TASKS.md, design-reference.html, DECISIONS.md
+Tests: inline JavaScript parsed with `new Function` under Node; `git diff --check` PASS; Edge headless
+  captures inspected at 1440×900, 390×844, and a tall 390 px mobile viewport. Desktop contains raw
+  thought, all three worlds, chamber, dominant reference failure, supporting scoped results, and
+  complete lineage above fold. First mobile capture exposed display-type overflow; V2 was corrected
+  to fit and the tall capture confirms input → worlds → chamber → verdict → lineage order with no
+  visible horizontal overflow.
+Deviations: The in-app browser cannot reach this host-local preview and blocks local-file navigation;
+  after following its troubleshooting guidance, visual capture used the installed Edge headless
+  renderer against the local file. No product, API, schema, numerical, evidence, or deployment file
+  changed. The Sites design workflow’s multi-option picker was not used because repository policy
+  forbids agent delegation unless the OWNER explicitly requests it; one coherent direction was
+  developed from the OWNER’s concrete rejection instead.
+Next/Needs: OWNER opens `design-reference.html` and either approves V2 or names one concrete
+  objection. On approval, run a narrow visual-only Codex verification of this V2 diff, freeze
+  DESIGN, and unblock M0-2. Do not repeat Luna’s 18/18 architecture audit.

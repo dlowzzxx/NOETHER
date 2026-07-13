@@ -5,12 +5,13 @@ OpenAI Build Week · July 13–21, 2026 · participant count is volatile · $100
 Submissions close **2026-07-21 17:00 PT** = **2026-07-22 02:00 CEST**. The last 10% of the
 clock belongs to polish and pitch (PLAYBOOK §5.9).
 
-Current state: **IDEA SELECTION is closed; PLAN-3 findings are integrated and await independent
-Codex Luna verification before planning closes.** The Official Rules are captured in `RULES.md`,
-Education is selected, and the $100 credit request is submitted. `CORE-CODEX-01` is designated
-to build the majority of core functionality. The OWNER states Albanian residency, so the
-residence gate is resolved; credit approval, API benchmarking, design approval, and audience
-validation remain open facts. None requires restarting broad ideation.
+Current state: **IDEA SELECTION is closed; PLAN-4 passed independent Codex Luna verification
+18/18 with zero unresolved S0.** The Official Rules are captured in `RULES.md`, Education is
+selected, and the $100 credit request is submitted. `CORE-CODEX-01` is designated to build the
+majority of core functionality. The OWNER states Albanian residency, so the residence gate is
+resolved. Visual V1 was rejected as too close to the prior PINN; the counterfactual-chamber V2 is
+now the H7 approval candidate. Credit approval, API benchmarking, design approval, and audience
+validation remain open facts. None requires restarting broad ideation or the verified architecture.
 
 ---
 
