@@ -1,32 +1,41 @@
 # SPEC.md — NOETHER v1
 
-Status: **PLAN-4 INTEGRATED DRAFT — awaiting independent Codex Luna verification.** Frozen
-sections become implementation law only when PLAN-6 closes planning.
+Status: **FROZEN FOR IMPLEMENTATION — PLAN-4 verified 18/18; PLAN-5R3 closed all Education findings with zero new S0.**
+The Luna-verified physics, authority, provenance, and cost boundaries remain unchanged. New learner-
+interaction contracts become implementation law only after every PLAN-5R finding is rechecked and
+PLAN-6 closes.
 
-## 1. Product contract — FROZEN
+## 1. Product contract — EDUCATION-1 draft; narrow review required
 
-Given a learner's ambiguous physical “what if?” and the supplied eccentric-orbit benchmark,
+Given a learner's ambiguous physical “what if?” and the supplied central-force benchmark,
 NOETHER must:
 
-1. expose at least two materially different meanings when the language permits them;
-2. let the learner choose rather than silently resolving the ambiguity;
-3. compile the chosen meaning into a constrained, visible model AST plus a predicted
-   discriminating consequence; deterministic code attaches the benchmark plan and thresholds;
-4. validate and simulate it with deterministic code and two independent numerical methods;
-5. compare it with a named reference under frozen metrics and thresholds;
-6. return typed failures to GPT-5.6 for one interpretation-level revision; and
-7. report lineage and scope without calling any hypothesis true or correct.
+1. preserve the raw thought as a bounded, inspectable map whose nodes retain exact source phrases;
+2. expose at least two materially different meanings when the language permits them;
+3. let the learner choose or edit a meaning rather than silently resolving the ambiguity;
+4. require the learner to commit a qualitative prediction, causal reason, confidence, and choice of
+   experiment before GPT's prediction or any trajectory is revealed;
+5. compile the chosen meaning into a constrained, visible model AST plus a predicted
+   discriminating consequence; deterministic code attaches both experiment plans and thresholds;
+6. validate and simulate the circular and eccentric experiments with deterministic code and two
+   independent numerical methods, explicitly reporting whether each test distinguishes the worlds;
+7. compare the candidate with a named reference under frozen metrics and thresholds;
+8. return typed failures to GPT-5.6 for one interpretation-level revision; and
+9. require a learner-authored belief diff plus one qualitative transfer probe, while reporting
+   lineage and scope without calling any hypothesis true or correct.
 
 The v1 experience is a single-session educational lab. There are no accounts, collaboration,
 saved cloud projects, arbitrary uploaded datasets, GPU jobs, or research-grade claims. The only
 durable production state is privacy-preserving API usage counters needed to protect the project
 credit; no utterance, model, result, IP address, or user profile is stored.
 
-## 2. Glossary — FROZEN
+## 2. Glossary — EDUCATION-1 additions under narrow review
 
 | Name | Meaning |
 |---|---|
 | Utterance | Learner's raw natural-language hypothesis. |
+| Thought unit | Learner-authored observation, question, analogy, causal claim, or uncertainty, paired with an exact source phrase. |
+| Thought link | A typed relation proposed between two thought units; never proof that the relation is physically real. |
 | Interpretation | One semantically distinct meaning GPT surfaces from an utterance. |
 | Semantic class | Stable category describing what changed physically, not just a parameter value. |
 | Model AST | Versioned JSON data accepted by the deterministic engine. Never executable code. |
@@ -35,17 +44,24 @@ credit; no utterance, model, result, IP address, or user profile is stored.
 | Run | Immutable snapshot of utterance, interpretation, AST, plan, outputs, and statuses. |
 | Failure packet | Structured deterministic result returned to GPT for revision. |
 | Revision | New interpretation/AST with an explicit semantic delta from the prior run. |
+| Learner prediction | Immutable pre-reveal commitment: expected signature, experiment choice, reason, and confidence. |
+| Discrimination status | Whether the selected experiment can distinguish the candidate from the named alternative on its tested domain. |
+| Belief diff | Learner-authored before/after statement naming what evidence or clarification changed. |
+| Transfer probe | A new qualitative case used to test whether the learner can carry the distinction beyond the rehearsed input. |
 | Claim lineage | Utterance → interpretation → AST/equation → test → scoped result. |
 
 Forbidden synonyms in product copy: “truth score,” “AI scientist,” “certified physics,” “proved,”
 “correct model,” and “validated against reality.”
 
-## 3. Supported domain and benchmark — FROZEN
+## 3. Supported domain and benchmark — PHYSICS FROZEN; experiment choice added in EDUCATION-1
 
 - Coordinates: nondimensional 2D Cartesian state `(x, y, vx, vy)`.
-- Golden initial condition: `r=(0.6, 0)`, `v=(0, sqrt(7/3))`, corresponding to the supplied
-  Kepler reference with `μ=1`, semi-major axis `a=1`, and eccentricity `e=0.4`.
-- Reference id: `kepler-eccentric-a1-e04-v1`.
+- Experiment A, circular trap: `r=(1, 0)`, `v=(0, 1)`, id `kepler-circular-r1-v1`.
+- Experiment B, eccentric probe: `r=(0.6, 0)`, `v=(0, sqrt(7/3))`, id
+  `kepler-eccentric-a1-e04-v1`; this corresponds to the supplied Kepler reference with `μ=1`,
+  semi-major axis `a=1`, and eccentricity `e=0.4`.
+- The learner chooses A or B before reveal. The complete golden path runs the chosen experiment
+  first and the other second; choice measures experimental judgment and does not hide evidence.
 - Reference provenance: analytic/synthetic inverse-square baseline generated by NOETHER;
   held out from candidate definition; not observational evidence.
 - Comparison interval: four Kepler periods for the result card; eight periods for the demo's
@@ -57,15 +73,25 @@ Forbidden synonyms in product copy: “truth score,” “AI scientist,” “ce
 - Other semantic classes may be surfaced as interpretations, but cannot run unless they compile
   to a supported variant. The UI labels them “not executable in this lab,” not “invalid physics.”
 
-## 4. Typed contracts — FROZEN
+## 4. Typed contracts — EDUCATION-1 additions under narrow review
 
-### 4.1 Interpretation response
+### 4.1 Thought-map and interpretation response
 
 The GPT interpretation call returns strict JSON only:
 
 ```text
-schemaVersion: "noether.interpretation.v1"
+schemaVersion: "noether.interpretation.v2"
 utterance: string (1..500 chars)
+thoughtUnits: array (1..8)
+  id: stable short string
+  kind: "observation" | "question" | "analogy" | "causal_claim" | "uncertainty"
+  paraphrase: string
+  quotedUserWords: string
+  loadBearing: boolean
+thoughtLinks: array (0..10)
+  fromId: thought-unit id
+  toId: thought-unit id
+  relation: "supports" | "depends_on" | "analogizes" | "contradicts" | "questions"
 ambiguityStatus: "unambiguous" | "ambiguous"
 candidates: array (1..4)
   id: stable short string
@@ -74,21 +100,29 @@ candidates: array (1..4)
                  "environment_dependent_correction" | "other_in_domain"
   paraphrase: string
   quotedUserWords: string[] (max 3)
+  premiseIds: thought-unit id[] (1..8 unique)
   hiddenAssumptions: string[] (max 5)
   executableInV1: boolean
 clarifyingQuestion: string | null
 ```
 
-An unambiguous utterance may return one candidate and `ambiguityStatus="unambiguous"`. For an
+Before call 1, the client freezes `requestUtterance`; the response `utterance` must be byte-for-byte
+equal to that snapshot. An unambiguous utterance may return one candidate and
+`ambiguityStatus="unambiguous"`. For an
 unrehearsed, genuinely ambiguous in-domain utterance, acceptance requires at least two distinct
-`semanticClass` values. Rewording the same parameter change does not count.
+`semanticClass` values. Rewording the same parameter change does not count. Every
+`quotedUserWords` value must be an exact, non-empty, case-sensitive substring of the frozen
+`requestUtterance`; thought-link and candidate-premise ids must resolve to returned units. Every
+premise unit must be `loadBearing=true`. A thought link is proposal metadata, not evidence. Editing
+the Thought Buffer after submission starts a new capture, invalidates downstream state, and requires
+a new interpretation operation; the original request snapshot is never rewritten.
 
 ### 4.2 Compile response
 
 The selected interpretation is compiled by GPT into strict JSON:
 
 ```text
-schemaVersion: "noether.compilation.v1"
+schemaVersion: "noether.compilation.v2"
 interpretationId: string
 model:
   schemaVersion: "noether.central-force.v1"
@@ -96,9 +130,10 @@ model:
   mu: finite number in [0.8, 1.2]
   epsilon: finite number in [-0.5, 0.5]       # power_law only
   referenceLength: finite number in (0, 10]  # power_law only
-prediction:
-  observable: "periapsis_advance" | "position_rmse"
-  expectedDirection: "increase" | "decrease" | "nonzero" | "unknown"
+predictions: array (exactly 2; one per frozen experiment)
+  experimentId: "kepler-circular-r1-v1" | "kepler-eccentric-a1-e04-v1"
+  expectedSignature: "closes" | "precesses" | "escapes" | "unknown"
+  expectedSeparation: "overlapping" | "separating" | "unknown"
   rationale: string
 assumptions: string[] (max 8)
 ```
@@ -106,11 +141,19 @@ assumptions: string[] (max 8)
 Deterministic code then attaches, rather than accepting from GPT:
 
 ```text
-testPlan:
-  referenceId: "kepler-eccentric-a1-e04-v1"
-  observables: ["periapsis_advance", "position_rmse"]
-  interval: [0, 25.132741228718345]
-  positionRmseTolerance: 0.05
+testPlans:
+  - experimentId: "kepler-circular-r1-v1"
+    initialState: [1, 0, 0, 1]
+    referenceId: "kepler-circular-r1-v1"
+    observables: ["radial_span", "position_rmse"]
+    interval: [0, 25.132741228718345]
+    positionRmseTolerance: 0.05
+  - experimentId: "kepler-eccentric-a1-e04-v1"
+    initialState: [0.6, 0, 0, 1.5275252316519468]
+    referenceId: "kepler-eccentric-a1-e04-v1"
+    observables: ["periapsis_advance", "position_rmse"]
+    interval: [0, 25.132741228718345]
+    positionRmseTolerance: 0.05
 ```
 
 Unknown fields, non-finite values, unsupported versions/kinds, out-of-range `mu`, missing scales,
@@ -119,21 +162,156 @@ is HTML-escaped and visually labeled `GPT PROPOSAL`; authority terms such as “
 “certified,” “proved,” and “validated” outside `quotedUserWords` reject the response with
 `MODEL_AUTHORITY_LANGUAGE` before rendering.
 
-### 4.3 Failure packet and revision
+The compile request contains the selected/edited interpretation plus both deterministic experiment
+ids/initial states, but must omit the learner's expected signature, experiment choice, reason, and
+confidence. A request-builder test enforces that exclusion so the later side-by-side predictions are
+genuinely independent.
+
+### 4.3 Learner-owned records
+
+These records are local deterministic state. GPT may not author or revise them:
+
+```text
+thoughtMapReview: array (one entry per load-bearing thought unit)
+  thoughtUnitId: string
+  action: "approve" | "correct" | "reject"
+  correctedParaphrase: string (1..280 chars) | null
+
+selectedMeaning:
+  id: stable local string
+  baseInterpretationId: string
+  mode: "accept" | "edit"
+  editedParaphrase: string (1..280 chars) | null
+  approvedPremiseIds: thought-unit id[] (1..8 unique)
+
+forkContrast:
+  selectedMeaningId: string
+  comparedInterpretationId: string
+  changedQuantity: string (1..140 chars)
+  heldFixedQuantity: string (1..140 chars)
+
+learnerPrediction:
+  interpretationId: string
+  expectedSignature: "closes" | "precesses" | "escapes" | "unsure"
+  chosenExperiment: "circular" | "eccentric"
+  reason: string (1..280 chars)
+  confidence: integer 1..5
+
+beliefDiff:
+  beforeMeaning: string (1..280 chars)
+  afterMeaning: string (1..280 chars)
+  changeDriver: "evidence" | "clarification" | "both" | "no_change"
+  remainsUntested: string (1..280 chars)
+
+evidenceReflection:
+  nondiscriminationExplanation: string (1..280 chars)
+  coherenceVsReferenceExplanation: string (1..280 chars)
+
+revisionDecision:
+  revisionId: string
+  decision: "accept" | "decline"
+  resultingRunId: string | null
+
+transferProbe:
+  promptId: "orbit-radius-transfer-v1"
+  selectedOrbit: "A" | "B" | "unsure"
+  response: string (1..280 chars)
+  submittedBeforeFeedback: true
+```
+
+The learner must review every load-bearing paraphrase and write the fork contrast before prediction.
+`correct` requires non-empty `correctedParaphrase`; `approve`/`reject` require null. A rejected unit
+cannot appear in `approvedPremiseIds` or remain a premise of the selected meaning. `mode=edit`
+requires `editedParaphrase`; `mode=accept` requires null. Compile receives the effective learner
+overlay plus approved/corrected premises while the original GPT candidate remains immutable;
+compilation `interpretationId` resolves to `selectedMeaning.id`, not the mutable display text.
+The prediction is snapshotted before compilation/reveal and cannot be mutated. The belief diff
+and both evidence explanations record authorship and reasoning, not an automated correctness score.
+Transfer prompt
+`orbit-radius-transfer-v1` presents Orbit A spanning `r=0.95..1.05` and Orbit B spanning
+`r=0.55..1.45`, then asks which better tests a change in radial falloff and why. It is a new
+qualitative case inside the same domain, not a second simulated domain; feedback appears only after
+submission and required completion uses no fourth GPT call.
+
+### 4.4 Experiment-discrimination record
+
+Deterministic code returns one record per experiment:
+
+```text
+experimentDiscrimination:
+  experimentId: string
+  comparedModelIds: string[2]
+  observable: string
+  measuredSeparation: finite number
+  separationThreshold: finite number
+  status: "DISCRIMINATING" | "NON_DISCRIMINATING" | "INCONCLUSIVE"
+  reasonCode: "BELOW_THRESHOLD" | "ABOVE_THRESHOLD" | "NUMERICAL_UNCERTAINTY" |
+              "INSUFFICIENT_OBSERVATIONS"
+```
+
+For the golden exponent candidate versus the `mu=1` inverse-square reference with `r0=1`, the
+circular initial state is intentionally `NON_DISCRIMINATING`: at `|r|=r0`, the exponent factor is
+exactly one and both models begin on the same circular solution. This statement is scoped to that
+candidate/reference pair and initial state. The eccentric probe samples multiple radii and is
+`DISCRIMINATING` under the frozen reference-RMSE threshold. A nondiscriminating experiment is a
+first-class result, not a failed UI action.
+
+The four-period plan produces exactly 2,515 samples per trajectory: initial state, every 20 steps,
+and the final remainder step. Candidate-primary, candidate-independent, and reference arrays must
+all have that equal count and finite `x/y`; missing/mismatched/short arrays return
+`INCONCLUSIVE / INSUFFICIENT_OBSERVATIONS`. Any non-finite coordinate or derived RMSE returns
+`INCONCLUSIVE / NUMERICAL_UNCERTAINTY`. If candidate solver RMSE exceeds `0.001`, status is likewise
+`INCONCLUSIVE / NUMERICAL_UNCERTAINTY`; otherwise reference position RMSE `>0.05` is
+`DISCRIMINATING` and `<=0.05` is `NON_DISCRIMINATING` over the stated interval. This is a separation
+test, not a statement that either model is true.
+
+### 4.5 Failure packet and revision
 
 The engine returns typed facts only: validation codes, solver disagreement, invariant drifts,
-reference metric, threshold, interval, provenance, and verdicts. A revision response must include
-`fromSemanticClass`, `toSemanticClass`, `semanticDelta`, and a new compilation. The golden
-revision changes `radial_exponent_change` to `source_strength_change`; shrinking epsilon alone
-does not satisfy the semantic-revision AC.
+reference metric, threshold, interval, provenance, and verdicts. After both experiment reports, the
+learner commits both evidence explanations, then authors a clarification and belief diff before the
+third semantic GPT operation. No revision proposal is rendered before that commit. A revision
+response must include
+`revisionId`, `fromSemanticClass`, `toSemanticClass`, `semanticDelta`, and a new compilation. The learner may
+accept and run it or decline, and `revisionDecision` snapshots that choice. Accept requires the linked
+revision run to reach `reported` before transfer; decline requires `resultingRunId=null`. A post-
+response rewrite is preserved but not compiled through a hidden fourth semantic operation. The
+golden revision changes `radial_exponent_change` to `source_strength_change`;
+shrinking epsilon alone does not satisfy the semantic-revision AC.
+
+### 4.6 Immutable belief-replay events
+
+Session state stores an append-only local event log; D1 still stores usage counters only:
+
+```text
+schemaVersion: "noether.belief-replay.v1"
+events: array (strictly contiguous sequence starting at 1)
+  sequence: positive integer
+  type: "request_frozen" | "interpretation_received" | "thought_review_committed" |
+        "meaning_committed" | "learner_prediction_committed" | "compilation_received" |
+        "experiment_reported" | "evidence_reflection_committed" | "belief_diff_committed" |
+        "revision_received" | "revision_decided" | "revision_run_reported" |
+        "transfer_submitted" | "complete"
+  actor: "learner" | "gpt" | "engine"
+  snapshotId: stable local string
+```
+
+The engine rejects duplicate/out-of-order sequence values and impossible transitions. Exactly two
+distinct experiment reports precede evidence reflection. `belief_diff_committed` precedes
+`revision_received`; `revision_decided` precedes transfer; an accepted decision additionally requires
+`revision_run_reported` before transfer, while a declined decision forbids it. `complete` is last.
+Every referenced snapshot is deep-frozen; history views inspect copies and cannot mutate live state.
 
 ## 5. Authority boundary — FROZEN
 
 | Capability | GPT-5.6 | Deterministic code |
 |---|---:|---:|
-| Surface competing meanings | yes | schema-check only |
+| Preserve thought units/source phrases and surface competing meanings | proposes | validates exact quotes, ids, and schema |
 | Explain assumptions and lineage | yes | preserves snapshots |
 | Emit AST and predicted discriminator | yes | accept/reject |
+| Author learner prediction, experiment choice, belief diff, or transfer response | no | records immutable learner input |
+| Reveal GPT prediction or trajectory before learner commitment | no | state-machine rejects |
+| Decide whether an experiment discriminates two named models | no | yes, frozen metric/threshold |
 | Attach metrics, interval, or thresholds | no | yes, frozen here |
 | Execute equations | no | yes |
 | Compute invariants/drift | no | yes |
@@ -170,15 +348,34 @@ Official contract captured 2026-07-13: [GPT-5.6 Sol model](https://developers.op
    time/rotation symmetries imply them. Passing these does not affect reference agreement.
 8. The dominant result is reference-model agreement. No aggregation creates one overall score.
 
-## 7. Run lifecycle and invariants — FROZEN
+## 7. Run lifecycle and invariants — EDUCATION-1 state additions under narrow review
 
 ```text
-idle → interpreting → choosing → compiling → running → reported → revising → running → reported
-          ↘ api_error       ↘ rejected     ↘ numerical_error
+idle → capturing → interpreting → reviewing → choosing → contrasting → predicting → compiling
+          ↘ api_error                                                     ↘ rejected
+      → running_experiment → reported_experiment → running_experiment → reported_both
+             ↘ numerical_error
+      → evidence_reflecting → belief_diff_committed → revising → revision_proposed
+      → revision_deciding ─┬→ accepted → revision_running → revision_reported ─┐
+                           └→ declined ────────────────────────────────────────┤
+                                                                               └→ transfer → complete
 ```
 
 - Each `Run` snapshots all inputs and outputs. Revision creates a new run linked by `parentRunId`;
   it never mutates the prior result.
+- `reviewing` requires an approve/correct/reject overlay for every load-bearing thought unit;
+  `choosing` snapshots the accepted/edited meaning and its approved premises; `contrasting` requires
+  changed-versus-held-fixed learner text before prediction.
+- `predicting` must produce a valid `learnerPrediction` before `compiling`, GPT prediction reveal,
+  or trajectory rendering. The selected interpretation and prediction are immutable afterward.
+- The experiment choice is captured inside `learnerPrediction` before either result appears. The
+  selected test runs first; the other frozen test must also report before evidence reflection.
+- `evidence_reflecting` requires the two learner explanations before `belief_diff_committed` can
+  trigger the hidden revision operation. Transfer remains absent until the revision decision is
+  resolved and, when accepted, its linked run is reported.
+- `complete` requires both experiment reports, evidence reflection, learner-authored `beliefDiff`,
+  `revisionDecision`, and submitted transfer response. Skipping may exit the lab, but the reasoning
+  artifact is visibly incomplete and receives no mastery claim.
 - Only `reported` runs render verdicts. Partial results show progress, not stale verdicts.
 - API, schema, numerical, and out-of-domain failures are distinct states with distinct copy.
 - Retrying an API failure cannot duplicate or overwrite a prior reported run.
@@ -200,11 +397,15 @@ idle → interpreting → choosing → compiling → running → reported → re
 - **Structural consequences:** applicable symmetry consequences and measured drift; individual
   observables may be `NOT APPLICABLE` with a typed reason.
 - **Numerical credibility:** independent-solver RMSE against `0.001` on the stated interval.
+- **Experiment discrimination:** whether the chosen test separates the two named model predictions
+  beyond its frozen threshold; `NON_DISCRIMINATING` is informative, not a model verdict.
 - **Reference-model agreement:** position RMSE against `0.05` for the named synthetic reference.
 
-Visual priority: Reference-model agreement > Numerical credibility > Formal validity >
-Structural consequences. Status words are `PASS`, `FAIL`, or `NOT APPLICABLE`; color is never the
-only carrier.
+Interaction priority: experiment discrimination is dominant while deciding whether a test is
+informative. Once a test is `DISCRIMINATING`, the model report retains the verified priority:
+Reference-model agreement > Numerical credibility > Formal validity > Structural consequences.
+Discrimination uses `DISCRIMINATING`, `NON_DISCRIMINATING`, or `INCONCLUSIVE`; evidence statuses
+use `PASS`, `FAIL`, or `NOT APPLICABLE`. Color is never the only carrier.
 
 ## 9. Golden examples — FROZEN after planning close
 
@@ -213,30 +414,40 @@ Machine evidence: `node evidence/hour_zero_golden.js` and
 
 | ID | Exact input | Exact expected result |
 |---|---|---|
-| G1 | Canonical ambiguous utterance in evidence script | 3 candidates; 3 distinct semantic classes. |
+| G1 | Canonical ambiguous utterance in evidence script | strict schema `noether.interpretation.v2`; response utterance byte-equals request; exact-quote/premise-linked thought map; 3 candidates; 3 distinct semantic classes; no extra keys. |
 | G2 | `power_law, mu=1, epsilon=0.1, referenceLength=1` | zero validation errors. |
 | G3 | G2 without `referenceLength` | reject with `DIMENSIONLESS_RATIO_REQUIRED`. |
-| G4 | Circular `r=(1,0), v=(0,1)`, epsilon=0.1 | radial span `1.3888887617774515e-7`; unsuitable wow input. |
+| G4 | Circular `r=(1,0), v=(0,1)`, epsilon=0.1, r0=1 versus μ=1 inverse-square reference | radial span `1.3888887617774515e-7`; analytically shared circular solution; report `NON_DISCRIMINATING / BELOW_THRESHOLD`. This is the first educational reveal, not an unsuitable input. |
 | G5 | Golden eccentric IC, epsilon=0.1 | advance `0.3529808168651041` rad/orbit; solver RMSE `0.000009159096726634062` PASS; reference RMSE `0.9335933258372409` FAIL; energy drift `<3.5e-7`; angular-momentum drift `<2.4e-14`. |
 | G6 | Canonical fixture failure packet + “weaker everywhere, not faster falloff” | semantic class changes exponent → strength; kind changes `power_law` → `inverse_square`, `mu=0.8`; fixture-exact reference RMSE `2.9232603930937353` FAIL; four-period periapsis advance `NOT APPLICABLE / INSUFFICIENT_PERIAPSES`. A live revision may choose another in-range value and is judged by semantic delta, not G6 digits. |
 | G7 | `mu=0.5` or `mu=5` | reject with `MU_OUT_OF_RANGE`; nothing executes. |
 | G8 | `referenceLength=1000`, unsupported kind, extra key, non-finite value, or model-supplied threshold | strict rejection; nothing executes. |
 | G9 | Out-of-domain request (e.g. quantum field theory) | typed `OUT_OF_DOMAIN`; no fabricated AST. |
 | G10 | “make gravity exactly twice as strong” | one candidate is permitted and labeled unambiguous; its out-of-range compilation is rejected honestly rather than fabricating ambiguity. |
+| G11 | Attempt compile/GPT-prediction reveal/run without a complete learner prediction | reject with `PREDICTION_REQUIRED`; no GPT prediction or trajectory appears. |
+| G12 | Reported runs missing either evidence explanation, belief diff, revision decision/resolved accepted run, or transfer response | may exit, but cannot enter `complete`; artifact labels `REFLECTION_INCOMPLETE`. |
+| G13 | Canonical compilation response | strict `noether.compilation.v2`; exactly one unique prediction for each frozen experiment; no learner commitment fields or extra keys. |
+| G14 | GPT returns an utterance different from frozen request, or any quote outside frozen request | reject with `RETURNED_UTTERANCE_MISMATCH`, `THOUGHT_QUOTE_NOT_IN_REQUEST`, or `CANDIDATE_QUOTE_NOT_IN_REQUEST`; downstream state remains locked. |
+| G15 | Empty, one-point, short, mismatched, or non-finite trajectory arrays | deterministic `INCONCLUSIVE` with `INSUFFICIENT_OBSERVATIONS` or `NUMERICAL_UNCERTAINTY`; never false overlap. |
+| G16 | Revision proposal before belief-diff commit, transfer before decision/resolved accepted run, duplicate sequence, or post-complete mutation | reject with typed replay-order error; no `complete` artifact. |
 
 G6 deliberately remains evidentially wrong. Revision produces a new testable hypothesis, not an
 automatic success state.
 
 ## 10. API orchestration and cost fence — FROZEN
 
-- Maximum three model calls in the full demo: interpret, compile, revise.
+- Maximum three semantic model operations in the full demo: interpret (including thought map),
+  compile, revise. Prediction capture, experiment choice, discrimination, belief diff, and transfer
+  submission are local/deterministic; required completion never adds another semantic operation.
 - H4 measures `gpt-5.6-sol` token usage and latency for interpret/compile/revise at candidate
   reasoning efforts and output caps. PLAN-4 does not guess these values; a later OWNER-approved
   DECISIONS entry freezes the smallest reliable configuration before M1 integration.
 - Maximum utterance length 500 characters; fixed compact system instructions and benchmark
   context; bounded structured output; no growing chat transcript or model tool calls.
-- One retry only for transport/5xx failure. Truncation/schema rejection becomes a typed failure
-  and switches the timed demo to the recorded live run; it does not burn unbounded retries.
+- At most one transport/5xx retry across the entire three-operation flow, for a hard maximum of four
+  HTTP attempts. Every attempt atomically reserves both session and global quota. Truncation/schema
+  rejection becomes a typed failure and switches the timed demo to the recorded live run; it does
+  not burn unbounded retries.
 - Per-session call count is visible; D1 enforcement is 30 calls/signed-session/day plus the H4-
   derived global cap at <=$60 worst-case exposure. OWNER bypass affects the session cap only. No
   background calls. Public live calls remain off until submission to preserve judging capacity.
@@ -248,6 +459,6 @@ automatic success state.
 |---|---|---|---|
 | Q1 | OWNER | OPEN / H3b | When do challenge credits arrive? Gates live model verification only. |
 | Q2 | OWNER | PARTIAL / H4 | Official target is `gpt-5.6-sol`; verify access, token usage, latency, effort, and safe output cap before live integration. |
-| Q3 | OWNER | OPEN / H5 | Do three learners/educators recognize this job and artifact as useful? Gates strength of impact claim, not M0. |
+| Q3 | OWNER | OPEN / H5 | Can three learners explain why the circular test cannot distinguish the worlds, author an evidence-linked belief diff, and attempt the transfer probe? Also record current workaround and use moment. Gates strength of impact claim, not M0. |
 | Q4 | OWNER | RESOLVED | OWNER states age 18 and Albanian residency; eligibility registration must remain consistent. |
 | Q5 | OWNER | OPEN / H8 | Credits expire 2026-07-31 while judging ends 2026-08-05. Decide by 2026-07-30 whether to fund the capped live path afterward; fixture fallback remains functional. |

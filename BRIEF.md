@@ -9,23 +9,35 @@ Current state: **IDEA SELECTION is closed; PLAN-4 passed independent Codex Luna 
 18/18 with zero unresolved S0.** The Official Rules are captured in `RULES.md`, Education is
 selected, and the $100 credit request is submitted. `CORE-CODEX-01` is designated to build the
 majority of core functionality. The OWNER states Albanian residency, so the residence gate is
-resolved. Visual V1 was rejected as too close to the prior PINN; the counterfactual-chamber V2 is
-now the H7 approval candidate. Credit approval, API benchmarking, design approval, and audience
-validation remain open facts. None requires restarting broad ideation or the verified architecture.
+resolved. Visual V1 was rejected as too close to the prior PINN; counterfactual-chamber V2 was a
+material improvement but exposed a deeper gap: it showed the pipeline without yet creating a new
+way to learn. `EDUCATION.md` and the V3 interactive Evidence Shutter reference now encode an OWNER-
+directed expansion—source-linked thought review, prediction before reveal, circular-vs-eccentric
+experiment discrimination, belief revision, and transfer. PLAN-5R found zero S0 but seven S1 and
+five S2 defects. PLAN-5R2 passed ten and returned two bounded failures: empty learner explanations
+could complete, and the mobile action was not actually viewport-resident. PLAN-5F2 repaired both and
+PLAN-5R3 passed the focused recheck with zero new S0. **PLAN-6 is closed for implementation:** the
+Education interaction, contracts, evidence semantics, authority boundary, cost fence, provenance,
+and DAG are frozen. H7 keeps only final visual expression open; credit approval, API
+benchmarking, final interaction/design approval, and audience validation remain open.
 
 ---
 
-## Product definition (selected direction)
+## Product definition (selected direction; frozen for implementation)
 
-NOETHER is a thought-to-experiment compiler for physical intuition. A learner speaks a messy,
-half-formed hypothesis about a supplied orbit or lab dataset. GPT-5.6 makes the thought
-executable: it separates bundled interpretations, exposes assumptions, emits a chosen
-interpretation in a constrained dynamical DSL, and states the consequence it predicts will
-discriminate that interpretation. Deterministic machinery attaches the fixed benchmark contract,
-then attacks that model with formal and dimensional checks, consequences
-derived from its own symmetries, independent numerical solvers, and comparison with a named
-dataset under a stated metric and tolerance. Typed failures return to GPT-5.6 for one semantic
-revision. NOETHER reports what survived, what failed, and the exact domain of that result.
+NOETHER is an interactive apprenticeship in scientific thinking. A learner enters a messy,
+half-formed physical intuition before they know the equation. GPT-5.6 preserves the thought as an
+inspectable map, separates bundled meanings, and proposes explicit assumptions and a constrained
+model—but it does not finish the thought for the learner. The learner chooses the meaning, commits
+to a prediction, and decides which experiment should distinguish the competing worlds before any
+result is revealed. Deterministic machinery then attacks the model with validation, independent
+solvers, derived invariants, experiment-discrimination checks, and a named reference comparison.
+The learner, not GPT, closes the loop by explaining what changed.
+
+The bounded v1 laboratory is nondimensional central-force mechanics. Inside it, learners practice
+and make visible six model-building moves: **separate meanings, name assumptions, predict, select
+and justify a test, read scoped evidence, and revise.** One session does not establish general
+scientific literacy or cross-domain transfer.
 
 ## Constitution (FROZEN)
 
@@ -34,6 +46,8 @@ revision. NOETHER reports what survived, what failed, and the exact domain of th
 - The user's intuition generates candidate explanations; it is never treated as truth.
 - GPT-5.6 is never treated as truth. The deterministic engine accepts only schema-valid ASTs,
   never generated executable code.
+- No plotted result appears before the learner commits a qualitative prediction and experiment
+  choice. GPT may reveal a competing prediction only after that commitment.
 - Internal mathematical consistency is **not** empirical truth. `evidence/mu_test.py` proves
   that a wrong universe can conserve its own invariants beautifully.
 - A baseline model is not nature. Matching or disagreeing with a synthetic Kepler trajectory
@@ -49,18 +63,19 @@ revision. NOETHER reports what survived, what failed, and the exact domain of th
 ## Audience and concrete v1 job
 
 Primary user: a physics learner or autodidact whose intuition outruns their ability to turn a
-question into equations, code, and a falsifiable comparison. Current workarounds are a generic
-LLM answer, a hand-built notebook, or a fixed simulation that cannot express the learner's own
-question. NOETHER's v1 job is:
+question into equations, hold all the variables in working memory, and design a falsifiable test.
+Current workarounds are a generic LLM that answers too early, a hand-built notebook that assumes the
+equation is already known, or a fixed simulation that cannot express the learner's meaning.
+NOETHER's v1 job is:
 
-> Given a messy “what if?” and a supplied central-force orbit dataset, help me see the different
-> models my words could mean, choose one, and run an auditable experiment showing how that model
-> behaves and whether it explains the supplied data.
+> Given a messy physical “what if?”, help me preserve what I meant, separate the possible models,
+> predict what each would do, select and justify a test that can tell them apart, and revise my own
+> understanding after the evidence—without surrendering judgment to the AI.
 
-An educator can use the same flow as a guided what-if lab and export the assumptions/evidence
-report. Research prototyping is future vision, **not** a Build Week claim. Audience intensity
-has not yet been validated; TASKS H5 records the required lightweight evidence rather than
-pretending it exists.
+An educator can inspect the session's on-screen reasoning trail and transfer probe rather than merely
+a final answer.
+Research prototyping and measured learning-gain claims remain future work. TASKS H5 observes the
+specific learner transformation without inventing impact.
 
 ## Judging criteria (Official Rules; captured 2026-07-13)
 
@@ -84,18 +99,21 @@ is historical and does not override the Official Rules.
 
 GPT-5.6 is not decorative narration over a simulator. In the golden path it must:
 
-1. turn one ambiguous utterance plus dataset context into **multiple materially different,
-   typed candidate hypotheses**;
-2. identify the ambiguity that changes the experiment and ask the minimum useful question;
-3. compile the selected meaning into a schema-valid model AST, assumptions, and a predicted
-   discriminating consequence; the deterministic engine—not GPT—attaches metrics and thresholds;
-4. consume structured formal/numerical/data-fit failures and emit a semantically revised AST;
-5. explain the revision with claim lineage: user words → interpretation → equation → test →
-   result, with no authority over the deterministic verdict.
+1. preserve a frozen raw thought as typed observations, questions, analogies, claims, and
+   uncertainties while retaining exact request-anchored source phrases and premise links;
+2. turn that thought plus dataset context into **multiple materially different, typed candidate
+   hypotheses** and ask the minimum ambiguity-changing question;
+3. compile the learner-selected/edited meaning into a schema-valid model AST, assumptions, and one
+   qualitative prediction for each frozen experiment; the engine—not GPT—attaches thresholds;
+4. reveal those predictions only after the learner commits theirs;
+5. consume structured formal/numerical/data-fit failures and emit a semantically revised AST; and
+6. explain the proposed revision only after the learner commits the evidence reflection and belief
+   diff; the learner then accepts/runs or declines before transfer appears.
 
-Without GPT-5.6, the user must already know the equation, parameters, units, and test design—the
-very gap NOETHER addresses. The demo and repository must expose the structured model/tool trace
-so judges can see this is a non-trivial compiler-and-agent loop, not a thin chat front door.
+Without GPT-5.6, this product collapses from open-language interpretation to pre-authored forms that
+require the learner to select or encode the model. The demo and repository must expose the structured
+model/tool trace so judges can see this is a non-trivial compiler-and-agent loop, not a thin chat
+front door.
 
 ## Scope fence (FROZEN; changes require an OWNER-approved DECISIONS entry)
 
@@ -103,7 +121,10 @@ so judges can see this is a non-trivial compiler-and-agent loop, not a thin chat
 
 - Messy text input. Voice is optional unless time remains.
 - One constrained domain: nondimensional 2D central-force mechanics.
-- GPT-5.6 ambiguity → candidate hypotheses → selected DSL AST/prediction → deterministic-test loop.
+- Bounded Thought Buffer → GPT-5.6 thought map/ambiguity → candidate hypotheses → learner prediction
+  → selected DSL AST/GPT prediction → deterministic-test loop.
+- Learner chooses between neutrally labeled near-circular and eccentric setups before reveal; only
+  afterward may the interface name their teaching roles as trap/probe.
 - Explicit assumptions ledger, including reference length when a force exponent changes.
 - Formal/schema and dimensional validation.
 - Applicable symmetry consequences/invariants derived from the candidate model, never assumed.
@@ -113,6 +134,8 @@ so judges can see this is a non-trivial compiler-and-agent loop, not a thin chat
 - Side-by-side candidate and reference visualization.
 - Scoped result report using the status semantics below.
 - One GPT-guided revision driven by typed test failures.
+- Learner-authored nondiscrimination/coherence explanations, belief diff, explicit revision decision,
+  and one unrehearsed qualitative transfer probe in enforced order.
 - Complete runnable golden path; public deployment; a public YouTube demo under three minutes;
   licensed repository access; Codex-collaboration README; and preserved `/feedback` Session ID.
 
@@ -165,23 +188,25 @@ machine-verifies the planned visual: eccentric ε=0.1 advances periapsis by appr
 **<2.4×10⁻¹⁴** at the test step size. It also proves the trap: circular e=0 input has radial
 span only **1.39×10⁻⁷** and would not show the rosette.
 
-1. **0:00–0:10** — Speak: *“I have this eccentric orbit dataset. What if gravity weakens
-   slightly faster than inverse-square?”*
-2. **0:10–0:22** — GPT-5.6 refuses to silently choose. It separates exponent change, strength
-   change, and environment-dependent correction, then identifies the exponent interpretation
-   as the user's choice.
-3. **0:22–0:32** — The trace shows the typed model, r₀ assumption, ε=0.1, observables, and test
-   plan. Formal validity passes; central/time-independent structure implies its own L/E.
-4. **0:32–0:48** — Candidate and reference run side by side. Both are internally coherent;
-   the candidate visibly precesses by ~20.2°/orbit and diverges from the held-out synthetic
-   benchmark while the reference closes.
-5. **0:48–0:60** — The report shows Formal validity, Structural consequences, Numerical
-   credibility, and dominant **Reference-model agreement: FAIL**, each scoped. Typed failure
-   returns to GPT-5.6. The learner clarifies “weaker everywhere, not faster falloff,” producing
-   an interpretation-level revision from exponent change to source-strength change—not epsilon
-   tuning and not an automatic pass. The full demo reruns it; the 60-second hook closes:
+1. **0:00–0:08** — Enter: *“I have this eccentric orbit dataset. What if gravity is a little
+   different around this orbit?”* GPT-5.6 preserves the source phrases and refuses to answer yet.
+2. **0:08–0:17** — Three plausible meanings split from the sentence: source strength, radial
+   falloff, and environmental correction. The learner approves the map, selects radial falloff,
+   and states what changes versus what stays fixed.
+3. **0:17–0:27** — An opaque evidence shutter blocks the lab. Using neutral labels, the learner
+   predicts `CLOSES`, chooses the near-circular orbit, writes one reason, sets confidence 4/5, and
+   locks the commitment. Only then does the independent GPT prediction and typed model appear.
+4. **0:27–0:39** — Both circular traces overlap. NOETHER refuses a green victory and stamps
+   **NON-DISCRIMINATING**: at `r=r₀`, this experiment cannot tell the worlds apart.
+5. **0:39–0:51** — The learner opens the radial range and runs the eccentric probe. The candidate
+   precesses ~20.2°/orbit while remaining numerically credible and internally coherent; it disagrees
+   with the named synthetic reference (RMSE 0.934 > 0.050).
+6. **0:51–1:00** — The learner records why the first test could not discriminate and why invariant
+   conservation is not reference agreement, then commits: “I meant weaker everywhere, not faster
+   falloff.” Only now does GPT propose the semantic revision; the learner accepts linked Run 002,
+   which remains a new hypothesis, not an automatic pass. The replay closes on the lesson:
 
-   > **“Both universes obey their own laws. Only one survives this benchmark.”**
+   > **“The first experiment could not decide between the worlds. The second could.”**
 
 ## Application draft — Education
 

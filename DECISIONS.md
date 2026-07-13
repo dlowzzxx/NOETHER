@@ -378,3 +378,218 @@ Deviations: The in-app browser cannot reach this host-local preview and blocks l
 Next/Needs: OWNER opens `design-reference.html` and either approves V2 or names one concrete
   objection. On approval, run a narrow visual-only Codex verification of this V2 diff, freeze
   DESIGN, and unblock M0-2. Do not repeat Luna’s 18/18 architecture audit.
+
+## [013] 2026-07-13 — OWNER + ORCHESTRATOR (GPT-5.6 Sol / CORE-CODEX-01) — PLAN-5E — Education problem and Intuition Loop integrated
+Status: READY FOR NARROW REVIEW — PLANNING/H7 REMAIN OPEN; VERIFIED PLAN-4 ARCHITECTURE PRESERVED
+What: OWNER accepted V2 as materially better but rejected the remaining product as insufficiently
+  educational, interactive, and grounded in the private discovery chats. Re-read the full supplied
+  private chat corpus through three read-only corpus lanes plus the root synthesis; no private text,
+  paths, or PINN material entered the repository. The recurring learner job is now explicit: preserve
+  a raw physical intuition before fluent AI overwrites it; expose distinct meanings; make the learner
+  predict and select/justify a test; show whether that test can distinguish alternatives; then make
+  the learner author the belief change. Added `EDUCATION.md` and the five-act Intuition Loop:
+  CAPTURE → FORK → COMMIT → BREAK → REBUILD. Replaced the artificially specific canonical utterance
+  (“faster than inverse-square”) with the genuinely ambiguous “gravity is a little different around
+  this orbit.” Interpretation schema v2 adds source-linked thought units/links; compilation v2 adds
+  one independent qualitative prediction for each frozen experiment; learner-owned records
+  add mandatory thought review, changed-vs-held-fixed contrast, immutable prediction/experiment/
+  reason/confidence, belief diff, and unseen transfer response. Compile input explicitly excludes the
+  learner commitment so GPT’s prediction cannot mirror it. The cost fence remains exactly three
+  semantic operations—interpret (including map/forks), compile, revise—with at most one total
+  transport/5xx retry and therefore at most four HTTP attempts; experiment switching, reflection,
+  and transfer are local/deterministic. Revision order is learner clarification first, GPT formal
+  proposal second, accept/decline third; no hidden fourth-call rewrite.
+  Reframed the circular input from a boring numerical trap into the primary educational reversal.
+  For the frozen exponent candidate/reference pair, deterministic evidence now classifies circular
+  as `NON_DISCRIMINATING` (position RMSE 2.1101370199804377e-7, solver RMSE
+  1.4212679163131982e-6) and eccentric as `DISCRIMINATING` (reference RMSE
+  0.9335933258372409, solver RMSE 9.159096726634062e-6) at the frozen 0.05/0.001 thresholds.
+  Rebuilt `design-reference.html` as the interactive V3 Evidence Shutter: reviewed thought units,
+  tactile world fork, opaque prediction gate, neutral pre-reveal experiment labels, animated paired
+  orbit tests, dominant discrimination statuses, learner/GPT prediction ownership, semantic diff,
+  transfer, and responsive belief replay. Natural wrapping/minmax rules address the V2 text-fit issue.
+Why: The corpus does not justify a claim that NOETHER discovers new physics or teaches general
+  scientific literacy in one session. It does justify a distinctive Education problem: curious
+  learners can produce useful pre-mathematical intuitions, while ordinary AI often supplies closure,
+  praise, and one polished interpretation before the learner predicts or tests anything. The bounded
+  orbit lab now lets a target learner practice and visibly demonstrate six model-building moves
+  without broadening the physics scope. The wow is pedagogical rather than decorative: two perfect-
+  looking traces can be useless evidence, and changing initial conditions can make hidden model
+  differences observable. Research cited in EDUCATION supports active/constructive engagement,
+  guardrails, and sycophancy risk; it does not prove NOETHER improves learning. H5 remains the only
+  near-term formative audience evidence and cannot support percentages or mastery claims.
+Files: AGENTS.md, BRIEF.md, EDUCATION.md, SPEC.md, DESIGN.md, TASKS.md,
+  design-reference.html, evidence/hour_zero_golden.js, DECISIONS.md
+Tests: `node evidence/hour_zero_golden.js` PASS with interpretation v2, exact-quote map, G11/G12
+  learner gates, compile-request non-leakage, and both discrimination statuses; `node
+  evidence/epsilon_precession_test.js` PASS with frozen circular span/precession/drifts; inline V3
+  JavaScript parsed with `new Function`; `git diff --check` PASS.
+Deviations: No app/product/API code, numerical law, cost cap, eligibility fact, or private source was
+  changed. No browser screenshot QA was claimed for the new reference; it is an interactive planning
+  artifact pending H7. This task used proactive read-only subagents for corpus coverage and cross-
+  checking, while all repository synthesis/edits remained in CORE-CODEX-01.
+Next/Needs: A fresh reviewer runs PLAN-5R against only the PLAN-5E delta: schema/state/DAG coherence,
+  neutral-label non-leakage, request exclusion, operation/attempt arithmetic, discrimination criteria,
+  revision ownership, transfer ordering, H5 observability, and no new S0. OWNER reviews the V3
+  `design-reference.html` under H7. PLAN-6 may close only after PLAN-5R; M0-2 remains blocked on H7.
+
+## [014] 2026-07-13 — REVIEWER (fresh Codex PLAN-5R) — PLAN-5R — Narrow Education close review
+Status: PASS AT S0 GATE — 0 S0; 7 S1; 5 S2; PLAN-6 NOT READY
+What: Reviewed only the frozen uncommitted PLAN-5E delta against `d5fa455`. Confirmed the genuinely
+  ambiguous canonical input, compile-prompt commitment exclusion, semantic-operation/HTTP-attempt arithmetic,
+  neutral precommit naming, DAG gates, exact golden circular/eccentric thresholds, and no new physics
+  domain. Filed seven S1s: invalid/incomplete strict-v2 fixtures; source quotes not anchored to the
+  request; unrepresentable load-bearing/edit linkage; missing learner evidence for Education criteria
+  4-5; unenforced revision/decision/transfer order; V3 World-B selection receiving World-A evidence;
+  and insufficient/non-finite samples receiving a false nondiscriminating verdict. Filed five S2s:
+  stale experiment/state wording; full plots in the pending lab; mutable replay; noncompliant mobile
+  act layout; and source-visible accessibility failures.
+Why: Zero S0 satisfies the requested PLAN-5R verdict rule, but TASKS says every finding must be fixed
+  and rechecked before PLAN-6. Passing current happy-path scripts cannot certify missing strict
+  fixtures, event ownership/order, or untested error branches.
+Files: reviews/014-plan5r-education-close-review.md, DECISIONS.md
+Tests: `node evidence/hour_zero_golden.js` PASS; `node evidence/epsilon_precession_test.js` PASS;
+  `node --check evidence/hour_zero_golden.js` PASS; inline V3 JavaScript parse PASS;
+  `git diff --check d5fa455 --` PASS. Read-only empty-sample probe reproduced
+  `NON_DISCRIMINATING / BELOW_THRESHOLD` with non-finite RMSE; contrast probes measured 3.07:1 and
+  3.90:1 for small muted text on dark grounds.
+Deviations: none. No product/planning/task/evidence file was edited; TASKS/PLAN-5R remains untouched.
+Next/Needs: Orchestrator fixes all S1s, dispositions S2s (H7 remains the visual gate), reruns the
+  relevant scripts/adversarial probes, and obtains a focused PLAN-5R recheck before PLAN-6.
+
+## [015] 2026-07-13 — ORCHESTRATOR (GPT-5.6 Sol / CORE-CODEX-01) — PLAN-5F — PLAN-5R findings integrated
+Status: READY FOR FOCUSED RECHECK — ALL 12 FINDINGS DISPOSITIONED; PLANNING/H7 REMAIN OPEN
+What: Integrated every PLAN-5R finding without changing the verified numerical thresholds or adding
+  a physics domain. S1-1 split the interpretation, compilation, deterministic-plan, learner-state,
+  revision, and replay fixtures and made the v2 validators reject unknown nested/top-level keys and
+  duplicate experiment predictions. S1-2 froze a client-owned request snapshot, requires byte-equal
+  returned utterance, and validates every quote against that snapshot. S1-3 added explicit
+  `loadBearing`, candidate `premiseIds`, reviewed-premise enforcement, and a learner-owned selected/
+  edited-meaning overlay. S1-4 added the two bounded learner evidence explanations to state,
+  completion, and replay. S1-5 added append-only belief-replay events enforcing reflection and belief
+  diff before GPT revision, revision decision and reported accepted run (or explicit decline) before
+  transfer, and `complete` last. The reference's accepted branch now changes semantic class from
+  radial falloff to source strength, requires an explicit Run 002 action, reports the frozen fixture,
+  and only then reveals transfer; shrinking epsilon is not represented as revision. S1-6 constrains
+  the reference to runnable golden World A while Worlds
+  B/C remain visibly disabled contrasts. S1-7 freezes 2,515 paired samples for the four-period
+  fixture and returns typed `INCONCLUSIVE` for insufficient, mismatched, non-finite, or numerically
+  non-credible evidence.
+  Dispositioned S2-1 by removing the dead experiment-choice lifecycle state while retaining `unsure`
+  only as a qualitative signature; S2-2 by drawing only initial conditions until Run; S2-3 by
+  freezing source, reflection, decision, transfer, and completed snapshots; S2-4 by composing mobile
+  stage-first as one column with sticky action, retained provenance, stacked experiments, and an
+  expandable trail; and S2-5 with >=44px targets, separate AA muted tokens for light/dark grounds,
+  programmatic groups, act-transition focus, pause/scrub, reduced-motion static reveal, and a complete
+  textual experiment equivalent. Corrected one adjacent ambiguity found during integration: the cap
+  is three semantic operations with at most one total transport/5xx retry, hence at most four HTTP
+  attempts, and every attempt reserves quota.
+Why: The review exposed places where the Education story was stronger than the machine-observable
+  contract. The repairs make learner authorship, evidence order, and failure semantics enforceable
+  rather than presentational. Constraining the static reference to one honest executable world is
+  safer than fabricating unimplemented results. Error-shaped data must remain uncertainty, never be
+  interpreted as overlap. The interaction still practices the same bounded six model-building moves
+  in central-force mechanics; it does not claim measured learning impact.
+Files: BRIEF.md, EDUCATION.md, SPEC.md, DESIGN.md, TASKS.md, design-reference.html,
+  evidence/hour_zero_golden.js, DECISIONS.md
+Tests: `node --check evidence/hour_zero_golden.js` PASS; `node evidence/hour_zero_golden.js` PASS
+  including strict-v2, request-mismatch, rejected-premise, replay-order, 2,515-sample, and six
+  adversarial classifier cases; `node evidence/epsilon_precession_test.js` PASS; V3 inline JavaScript
+  parse and 56-unique-id/required-contract check PASS; forbidden visual grep PASS; `git diff --check`
+  PASS with only local line-ending warnings.
+Deviations: No product/app/API/deployment file was changed and no browser screenshot QA is claimed.
+  This remains an interactive planning reference under H7. No private corpus text/path, cost cap,
+  eligibility fact, solver law, golden threshold, or reference evidence changed.
+Next/Needs: A fresh PLAN-5R2 reviewer checks only the seven S1 and five S2 dispositions plus the
+  operation/attempt clarification, editing review/DECISIONS only. PLAN-6 and H7 remain open until
+  that focused report and OWNER visual judgment respectively.
+
+## [016] 2026-07-13 — REVIEWER (fresh Codex PLAN-5R2) — PLAN-5R2 — Focused PLAN-5R disposition recheck
+Status: FAIL — 0 S0; 10/12 FINDINGS PASS; S1-4 AND S2-4 UNRESOLVED; PLAN-6 NOT READY
+What: Rechecked exactly PLAN-5R's seven S1 and five S2 findings plus the semantic-operation/HTTP-
+  attempt clarification against the current PLAN-5F diff. Passed the split strict fixtures, immutable
+  request anchoring, premise/edit overlay, ordered semantic revision path, single runnable world,
+  typed insufficient/non-finite evidence, lifecycle vocabulary, pending-lab rendering, immutable
+  replay controls, and accessibility repairs. The accepted revision genuinely changes radial
+  falloff/power-law to source-strength/inverse-square, exposes an explicit Run 002 action, reports
+  that fixture before revealing transfer, and makes no automatic pass claim. Failed S1-4 because
+  `completionStatus()` still tests learner reflection/diff/decision objects only for truthiness and
+  can return `COMPLETE` for empty explanation objects with the canonical replay. Failed S2-4 because
+  the 390px grid remains `head → stage → body → action`; the >=430px stage plus surrounding chrome
+  and body put the later sticky CTA below the viewport, so one act still does not fit one screen.
+Why: Adding fields does not make a learning outcome observable unless completion validates their
+  bounded non-empty contents. CSS `position: sticky` cannot make a later-flow action visible before
+  the user reaches it. Both are the same concrete failures originally filed, not reopened design or
+  architecture scope.
+Files: reviews/015-plan5r2-focused-recheck.md, DECISIONS.md
+Tests: Fast read-only source/diff recheck only, per bounded direction; no numerical thresholds were
+  recomputed and no implementation files were edited. The current evidence assertions and reference
+  event paths were traced directly, including the accepted Run 002 branch.
+Deviations: none. Idea selection, PLAN-4, numerical thresholds, physics scope, H7 judgment, and all
+  product/planning/evidence files were not reopened or changed.
+Next/Needs: Repair only S1-4 by making completion invoke the bounded learner-state validation with a
+  negative empty-explanation assertion, and S2-4 by making the mobile CTA genuinely present within
+  the one-act viewport rather than later in flow. Recheck only those two findings. PLAN-6 may not
+  proceed; H7 remains independently open.
+
+## [017] 2026-07-13 — ORCHESTRATOR (GPT-5.6 Sol / CORE-CODEX-01) — PLAN-5F2 — Final two PLAN-5R2 failures repaired
+Status: READY FOR TWO-FINDING RECHECK — PLANNING/H7 REMAIN OPEN
+What: Repaired only S1-4 and S2-4 from DECISIONS [016]. Completion now invokes the full bounded
+  learner-state validator as well as belief-replay order. Evidence explanations require non-empty
+  1..280-character text; belief diff, fork contrast, and transfer response receive their declared
+  bounded/type checks. A dedicated empty-explanation fixture now returns `REFLECTION_INCOMPLETE` and
+  is asserted beside the complete and incomplete fixtures. On mobile, the reference is now a fixed
+  `100svh` four-row instrument shell. The workspace has explicit bounded rows for heading, stage,
+  internally scrolling learner controls, and a viewport-resident primary action; the action no
+  longer depends on reaching a later sticky element. The expandable belief trail overlays upward
+  from its 44px row rather than increasing page height or displacing the action.
+Why: Presence of an object is not evidence that a learner supplied an explanation. Completion must
+  enforce the same observable rubric the Education claim uses. Likewise, sticky positioning cannot
+  rescue an action that starts below the scroll position; reserving its row makes the mobile
+  interaction structurally true rather than hopeful CSS.
+Files: BRIEF.md, EDUCATION.md, SPEC.md, DESIGN.md, TASKS.md, design-reference.html,
+  evidence/hour_zero_golden.js, DECISIONS.md
+Tests: `node --check evidence/hour_zero_golden.js` PASS; `node evidence/hour_zero_golden.js` PASS
+  with `emptyExplanationStatus=REFLECTION_INCOMPLETE`; V3 inline JavaScript and 56 unique ids PASS;
+  mobile shell source assertion PASS; `git diff --check` PASS with local line-ending warnings only.
+Deviations: No browser screenshot QA is claimed; H7 still requires OWNER visual judgment. No other
+  PLAN-5R finding, PLAN-4 architecture, numerical threshold, API/cost law, physics scope, or product
+  code was changed.
+Next/Needs: A fresh PLAN-5R3 reviewer rechecks only S1-4 and S2-4, edits review/DECISIONS only, and
+  states whether PLAN-6 may proceed. H7 remains independently open.
+
+## [018] 2026-07-13 — REVIEWER (GPT-5 Codex / PLAN-5R3) — Final two focused findings pass
+Status: PASS — 0 NEW S0 — PLAN-6 MAY PROCEED
+What: Rechecked only S1-4 and S2-4 from PLAN-5R2 against the bounded PLAN-5F2 repair. S1-4 passes:
+  completion invokes the full learner-state validator, both evidence explanations enforce non-empty
+  bounded text, and the empty-explanation negative fixture returns `REFLECTION_INCOMPLETE` under an
+  assertion that ran successfully. S2-4 passes: the <=760px reference is a fixed `100svh` shell with
+  an explicit viewport-resident action row, internal body/stage scrolling, and an absolutely
+  overlaid belief expansion that cannot resize the shell or displace the action.
+Evidence: `node --check evidence/hour_zero_golden.js` PASS; `node evidence/hour_zero_golden.js`
+  PASS with `emptyExplanationStatus=REFLECTION_INCOMPLETE`; targeted source assertions for the
+  viewport shell, reserved action row, internal scroll, belief overlay, and mobile initial state all
+  PASS.
+Scope: No other finding, PLAN-4 matter, threshold, idea, or H7 visual-taste question was reopened.
+  No browser screenshot QA is claimed; H7 remains independently open.
+Next/Needs: PLAN-6 may proceed.
+
+## [019] 2026-07-13 — OWNER-DELEGATED ORCHESTRATOR (GPT-5.6 Sol / CORE-CODEX-01) — PLAN-6 — Planning architecture closed
+Status: CLOSED FOR IMPLEMENTATION — ZERO UNRESOLVED S0; H7 VISUAL EXPRESSION REMAINS OPEN
+What: Consumed PLAN-4's independent 18/18 verification, PLAN-5R's zero-S0 Education review,
+  PLAN-5R2's 10/12 focused result, the bounded PLAN-5F2 repairs, and PLAN-5R3's 2/2 PASS with zero new
+  S0. Froze BRIEF's product definition, EDUCATION's learner contract, SPEC's schemas/state/evidence/
+  authority law, and TASKS' implementation DAG. DESIGN's interaction, accessibility, responsive,
+  and forbidden-list law is frozen; only visual-expression judgment remains behind H7 because the
+  OWNER has not yet approved the repaired V3 reference as final styling precedent.
+Why: Every recorded architecture and Education failure now has independent PASS evidence. Keeping
+  H7 narrow preserves the OWNER's design authority without blocking contracts, fixtures, validators,
+  or the nonvisual site foundation. Closing planning does not imply API access, audience impact,
+  public deployment, or visual approval; those remain explicit H3b/H4/H5/H7/H8/H9 gates.
+Files: BRIEF.md, EDUCATION.md, SPEC.md, DESIGN.md, TASKS.md, DECISIONS.md
+Tests: Relies on DECISIONS [011], [014], [016], and [018] plus the green PLAN-5F2 runs recorded in
+  [017]. Final repository checks are rerun before commit.
+Deviations: The V3 visual expression is intentionally not frozen or approved; H7 remains the sole
+  styling gate and M0-2 stays blocked. No product/app/deployment implementation begins in PLAN-6.
+Next/Needs: Commit and push this planning package. Begin M0-0 and M0-1 in `CORE-CODEX-01`; OWNER
+  reviews `design-reference.html` under H7 before M0-2 styling.

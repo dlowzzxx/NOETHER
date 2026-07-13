@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>NOETHER — Counterfactual chamber</title>
+  <title>NOETHER — Evidence Shutter interaction reference</title>
   <style>
     :root {
       --chalk: #f2f0e8;
       --paper: #fffdf5;
       --ink: #0a0a08;
       --ink-soft: #24241f;
-      --muted: #77776d;
+      --muted: #55554e;
+      --muted-on-dark: #bebdb2;
       --rule: #b9b8ad;
       --cobalt: #2147ff;
       --acid: #e5ff32;
@@ -23,490 +24,1590 @@
       --font-mono: "Cascadia Mono", Consolas, monospace;
       --line: 1px;
       --control-radius: 2px;
+      --header-height: 54px;
+      --source-height: 86px;
+      --tape-height: 78px;
     }
 
     * { box-sizing: border-box; }
     html { background: var(--ink); color: var(--ink); }
-    body { margin: 0; min-width: 320px; font-family: var(--font-ui); background: var(--chalk); }
-    button { color: inherit; font: inherit; }
-    button:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    body { margin: 0; min-width: 320px; background: var(--chalk); font-family: var(--font-ui); }
+    button, input, textarea, select { color: inherit; font: inherit; }
+    input[type="range"] { min-height: 44px; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    button:disabled { cursor: not-allowed; opacity: 0.42; }
+    textarea[readonly] { cursor: default; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
 
-    .exhibit {
+    .app {
       width: min(100%, 1600px);
       min-height: 100vh;
       margin: 0 auto;
-      background: var(--chalk);
       border-inline: var(--line) solid var(--ink);
+      background: var(--chalk);
     }
 
     .topbar {
-      min-height: 56px;
+      min-height: var(--header-height);
       display: grid;
-      grid-template-columns: minmax(220px, 0.8fr) 1.2fr auto;
-      align-items: center;
+      grid-template-columns: minmax(190px, 0.7fr) minmax(520px, 1.8fr) auto;
+      align-items: stretch;
       border-bottom: var(--line) solid var(--ink);
       background: var(--paper);
     }
-
-    .brand, .descriptor, .provenance { min-height: 55px; display: flex; align-items: center; }
-    .brand { gap: 13px; padding: 0 22px; border-right: var(--line) solid var(--ink); }
-    .brand strong { font: 800 25px/1 var(--font-display); letter-spacing: -0.07em; }
-    .brand span, .descriptor, .provenance { font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
-    .descriptor { padding: 0 20px; color: var(--muted); }
-    .provenance { padding: 0 17px; background: var(--ink); color: var(--paper); white-space: nowrap; }
-    .provenance::before { content: ""; width: 8px; height: 8px; margin-right: 9px; background: var(--acid); }
-
-    .argument {
-      min-height: calc(100vh - 56px);
-      display: grid;
-      grid-template-columns: minmax(410px, 39%) minmax(0, 61%);
-      grid-template-rows: minmax(660px, 1fr) 82px;
-    }
-
-    .story {
+    .brand {
       min-width: 0;
-      display: grid;
-      grid-template-rows: auto auto 1fr;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 20px;
       border-right: var(--line) solid var(--ink);
-      background: var(--chalk);
     }
-
-    .thought { padding: 25px 28px 20px; border-bottom: var(--line) solid var(--ink); }
-    .kicker { margin: 0 0 16px; font: 600 10px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
-    .thought blockquote { margin: 0; max-width: 31ch; font-size: clamp(20px, 2.2vw, 31px); line-height: 1.08; letter-spacing: -0.03em; }
-    .thought blockquote::before { content: "“"; color: var(--cobalt); font: 800 1.25em/0 var(--font-display); }
-    .thought .source { margin: 15px 0 0; font: 500 11px/1.4 var(--font-mono); color: var(--muted); }
-
-    .fault {
-      display: grid;
-      grid-template-columns: 8px 1fr;
-      background: var(--ink);
-      color: var(--paper);
-      border-bottom: var(--line) solid var(--ink);
+    .brand strong {
+      font: 800 24px/1 var(--font-display);
+      letter-spacing: -0.07em;
     }
-    .fault::before { content: ""; display: block; background: var(--vermilion); }
-    .fault p { margin: 0; padding: 13px 20px 14px; font-size: 15px; line-height: 1.2; }
-    .fault strong { color: var(--acid); font-weight: 700; }
-
-    .reveal { min-height: 0; display: flex; flex-direction: column; }
-    .reveal h1 {
-      margin: 0;
-      padding: 21px 27px 17px;
-      font: 800 clamp(42px, 4.5vw, 70px)/0.84 var(--font-display);
-      letter-spacing: -0.075em;
+    .brand span, .provenance, .mobile-progress {
+      font: 600 9px/1.2 var(--font-mono);
+      letter-spacing: 0.09em;
       text-transform: uppercase;
     }
-    .reveal h1 span { display: block; }
-    .reveal h1 .accent { color: var(--cobalt); }
-
-    .world-list { margin-top: auto; border-top: var(--line) solid var(--ink); }
-    .world {
-      width: 100%; min-height: 61px; padding: 0; display: grid;
-      grid-template-columns: 48px minmax(0, 1fr) 28px;
-      align-items: stretch; border: 0; border-bottom: var(--line) solid var(--ink);
-      background: var(--paper); cursor: pointer; text-align: left;
+    .act-nav { min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .act-nav button {
+      min-width: 0;
+      border: 0;
+      border-right: var(--line) solid var(--rule);
+      background: var(--paper);
+      padding: 8px 9px;
+      text-align: left;
+      cursor: pointer;
     }
-    .world:last-child { border-bottom: 0; }
-    .world:hover { background: var(--chalk); }
-    .world[aria-pressed="true"] { background: var(--acid); }
-    .world .letter { display: grid; place-items: center; border-right: var(--line) solid var(--ink); font: 700 17px/1 var(--font-mono); }
-    .world .meaning { padding: 10px 13px 9px; }
-    .world .meaning strong { display: block; margin-bottom: 3px; font: 800 13px/1 var(--font-display); letter-spacing: -0.025em; text-transform: uppercase; }
-    .world .meaning span { display: block; font-size: 12px; line-height: 1.18; color: var(--muted); }
-    .world[aria-pressed="true"] .meaning span { color: var(--ink); }
-    .world .arrow { display: grid; place-items: center; font: 500 16px/1 var(--font-mono); }
+    .act-nav button:last-child { border-right: 0; }
+    .act-nav button[aria-current="step"] { background: var(--acid); }
+    .act-nav button[data-complete="true"] { border-bottom: 4px solid var(--cobalt); }
+    .act-nav b {
+      display: block;
+      margin-bottom: 3px;
+      font: 700 9px/1 var(--font-mono);
+    }
+    .act-nav span {
+      display: block;
+      min-width: 0;
+      font: 800 11px/1 var(--font-display);
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+      text-transform: uppercase;
+    }
+    .provenance {
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .provenance::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin-right: 8px;
+      background: var(--acid);
+    }
+    .mobile-progress { display: none; }
 
-    .chamber {
-      min-width: 0; min-height: 660px; position: relative; overflow: hidden;
-      display: grid; grid-template-rows: 58px minmax(260px, 1fr) 218px;
-      background: var(--ink); color: var(--paper);
+    .source-ribbon {
+      min-height: var(--source-height);
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr) auto;
+      align-items: center;
+      border-bottom: var(--line) solid var(--ink);
+      background: var(--chalk);
+    }
+    .source-label {
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      border-right: var(--line) solid var(--ink);
+      font: 700 10px/1.25 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .source-ribbon blockquote {
+      min-width: 0;
+      margin: 0;
+      padding: 14px 22px;
+      font-size: clamp(15px, 1.55vw, 21px);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+    .source-ribbon mark {
+      border-bottom: 3px solid var(--cobalt);
+      background: transparent;
+      color: inherit;
+    }
+    .source-ribbon.compact {
+      min-height: 54px;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .source-ribbon.compact .source-label { border-right: 0; }
+    .source-ribbon.compact blockquote { display: none; }
+    .source-toggle {
+      grid-column: -2 / -1;
+      min-height: 44px;
+      margin-right: 14px;
+      border: var(--line) solid var(--ink);
+      border-radius: var(--control-radius);
+      background: var(--paper);
+      padding: 0 12px;
+      font: 600 9px/1 var(--font-mono);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
-    .chamber-head {
-      z-index: 2; display: grid; grid-template-columns: 1fr auto;
-      align-items: center; padding: 0 20px; border-bottom: var(--line) solid var(--ink-soft);
-      background: var(--ink); font: 500 10px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+    .workspace {
+      min-height: calc(100vh - var(--header-height) - var(--source-height) - var(--tape-height));
+      display: grid;
+      grid-template-columns: minmax(350px, 39%) minmax(0, 61%);
     }
-    .chamber-head strong { color: var(--acid); font-weight: 500; }
-    .chamber-head .spatial-note { color: var(--muted); }
+    .control-panel {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border-right: var(--line) solid var(--ink);
+      background: var(--paper);
+    }
+    .control-head {
+      padding: 22px 26px 16px;
+      border-bottom: var(--line) solid var(--ink);
+    }
+    .eyebrow, .field-label, .micro, .owner-label {
+      font: 700 9px/1.25 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .eyebrow { margin: 0 0 12px; color: var(--cobalt); }
+    .control-head h1 {
+      max-width: 13ch;
+      margin: 0;
+      font: 800 clamp(35px, 4.2vw, 66px)/0.88 var(--font-display);
+      letter-spacing: -0.07em;
+      overflow-wrap: normal;
+      text-transform: uppercase;
+    }
+    .control-head p:last-child {
+      max-width: 55ch;
+      margin: 15px 0 0;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    .control-body {
+      min-height: 0;
+      flex: 1;
+      padding: 18px 26px;
+      overflow: auto;
+    }
+    .act-panel[hidden], .stage-view[hidden] { display: none; }
 
-    .space { min-height: 0; position: relative; background: var(--ink); }
-    #chamber-canvas { width: 100%; height: 100%; display: block; }
-    .axis-note { position: absolute; right: 18px; top: 15px; margin: 0; color: var(--muted); font: 500 9px/1.3 var(--font-mono); letter-spacing: 0.08em; text-align: right; text-transform: uppercase; }
-    .legend { position: absolute; left: 19px; bottom: 14px; display: flex; gap: 17px; font: 500 10px/1 var(--font-mono); text-transform: uppercase; }
-    .legend span { display: inline-flex; align-items: center; gap: 7px; }
-    .legend i { width: 25px; border-top: 2px solid var(--chalk); }
-    .legend .candidate-key i { border-color: var(--acid); border-top-style: dashed; }
-    .pause {
-      position: absolute; right: 16px; bottom: 11px; min-width: 76px; min-height: 32px;
-      border: var(--line) solid var(--muted); border-radius: var(--control-radius);
-      background: var(--ink); color: var(--paper); font: 500 10px/1 var(--font-mono); text-transform: uppercase; cursor: pointer;
+    .thought-buffer, .text-field {
+      width: 100%;
+      border: var(--line) solid var(--ink);
+      border-radius: var(--control-radius);
+      background: var(--chalk);
+      padding: 12px;
+      line-height: 1.35;
+      resize: vertical;
+    }
+    .thought-buffer { min-height: 116px; }
+    .text-field { min-height: 58px; }
+    .field { display: grid; gap: 7px; margin-bottom: 15px; }
+    .field small { color: var(--muted); font-size: 11px; line-height: 1.3; }
+
+    .review-note {
+      margin: 0 0 13px;
+      padding: 10px 12px;
+      border-left: 7px solid var(--cobalt);
+      background: var(--chalk);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .choice-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice {
+      min-width: 0;
+      min-height: 46px;
+      border: var(--line) solid var(--ink);
+      border-radius: var(--control-radius);
+      background: var(--paper);
+      padding: 9px 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .choice[aria-pressed="true"] { background: var(--acid); }
+    .choice strong { display: block; font: 800 11px/1.1 var(--font-display); text-transform: uppercase; }
+    .choice span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.2; }
+
+    .primary-row {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-top: var(--line) solid var(--ink);
+      background: var(--paper);
+    }
+    .primary-row .hint { margin: 0; color: var(--muted); font: 600 9px/1.3 var(--font-mono); text-transform: uppercase; }
+    .primary {
+      min-height: 46px;
+      border: var(--line) solid var(--ink);
+      border-radius: var(--control-radius);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0 18px;
+      font: 700 10px/1 var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .primary.acid { background: var(--acid); color: var(--ink); }
+
+    .stage {
+      min-width: 0;
+      min-height: 520px;
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .stage-view { width: 100%; height: 100%; min-height: inherit; }
+
+    .thought-map { min-height: inherit; display: grid; align-content: center; gap: 18px; padding: 34px clamp(24px, 5vw, 72px); }
+    .thought-node {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      border: var(--line) solid var(--muted-on-dark);
+      background: var(--ink-soft);
+    }
+    .thought-node > b {
+      display: grid;
+      place-items: center;
+      min-height: 74px;
+      padding: 10px;
+      border-right: var(--line) solid var(--muted-on-dark);
+      color: var(--acid);
+      font: 700 9px/1.2 var(--font-mono);
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .node-copy { min-width: 0; padding: 13px 15px; }
+    .node-copy q { display: block; color: var(--paper); font-size: 15px; line-height: 1.25; }
+    .node-copy p { margin: 7px 0 0; color: var(--muted-on-dark); font-size: 12px; line-height: 1.3; }
+    .review-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .review-actions button {
+      min-height: 44px;
+      border: var(--line) solid var(--muted-on-dark);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0 11px;
+      font: 600 9px/1 var(--font-mono);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .review-actions button[aria-pressed="true"] { background: var(--acid); color: var(--ink); }
+    .node-correction {
+      width: 100%; min-height: 58px; margin-top: 8px; border: var(--line) solid var(--muted-on-dark);
+      border-radius: var(--control-radius); background: var(--ink); color: var(--paper); padding: 8px;
     }
 
-    .evidence-dock { min-height: 0; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.9fr); border-top: var(--line) solid var(--paper); }
-    .verdict { position: relative; padding: 15px 21px 14px; overflow: hidden; background: var(--vermilion); color: var(--ink); }
-    .verdict .overline { margin: 0 0 5px; font: 700 10px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
-    .verdict .measure { display: flex; align-items: baseline; gap: 11px; }
-    .verdict .value { font: 800 clamp(48px, 5.4vw, 82px)/0.82 var(--font-display); letter-spacing: -0.085em; }
-    .verdict .threshold { font: 600 10px/1.35 var(--font-mono); text-transform: uppercase; }
-    .verdict h2 { margin: 9px 0 4px; max-width: 16ch; font: 800 clamp(25px, 2.8vw, 40px)/0.88 var(--font-display); letter-spacing: -0.055em; text-transform: uppercase; }
-    .verdict .scope { margin: 0; max-width: 65ch; font: 500 10px/1.4 var(--font-mono); }
+    .world-stage { min-height: inherit; position: relative; display: grid; place-items: center; padding: 36px; }
+    .world-stage::before {
+      content: "SPATIAL DEPTH = ALTERNATIVES / EACH ORBIT REMAINS 2D";
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      color: var(--muted-on-dark);
+      font: 600 8px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+    }
+    .world-fan { width: min(88%, 760px); min-height: 390px; position: relative; }
+    .world-plane {
+      width: min(76%, 570px);
+      min-height: 205px;
+      position: absolute;
+      left: 12%;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      border: 2px solid var(--cobalt);
+      background: var(--ink-soft);
+      color: var(--paper);
+      transform: skewY(-4deg);
+      cursor: pointer;
+      text-align: left;
+    }
+    .world-plane:nth-child(1) { top: 28px; z-index: 3; }
+    .world-plane:nth-child(2) { top: 104px; left: 18%; z-index: 2; }
+    .world-plane:nth-child(3) { top: 180px; left: 24%; z-index: 1; }
+    .world-plane[aria-pressed="true"] { border-color: var(--acid); background: var(--acid); color: var(--ink); z-index: 4; }
+    .world-plane:disabled { opacity: 0.72; cursor: default; }
+    .world-letter { display: grid; place-items: center; border-right: var(--line) solid currentColor; font: 800 22px/1 var(--font-display); }
+    .world-copy { min-width: 0; padding: 18px 20px; }
+    .world-copy b { display: block; font: 800 clamp(18px, 2.3vw, 31px)/0.95 var(--font-display); letter-spacing: -0.045em; text-transform: uppercase; }
+    .world-copy span { display: block; max-width: 46ch; margin-top: 9px; font-size: 12px; line-height: 1.35; }
+    .world-copy em { display: block; margin-top: 13px; font: 600 9px/1.2 var(--font-mono); font-style: normal; text-transform: uppercase; }
 
-    .credibility { display: grid; grid-template-rows: 1fr 1fr 1fr; background: var(--ink); }
-    .check { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 9px 16px; border-bottom: var(--line) solid var(--ink-soft); }
-    .check:last-child { border-bottom: 0; }
-    .check .name { font: 600 9px/1.2 var(--font-mono); letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
-    .check .detail { margin-top: 4px; font-size: 11px; line-height: 1.15; color: var(--paper); }
-    .check .state { color: var(--pass); font: 600 10px/1 var(--font-mono); text-transform: uppercase; }
+    .shutter {
+      min-height: inherit;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(210px, 0.65fr);
+      align-items: stretch;
+      background: var(--chalk);
+      color: var(--ink);
+    }
+    .shutter-message {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 6vw, 72px);
+      border-right: 12px solid var(--ink);
+    }
+    .shutter-message .lock { font: 700 10px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+    .shutter-message h2 {
+      max-width: 10ch;
+      margin: 25px 0;
+      font: 800 clamp(44px, 6vw, 92px)/0.85 var(--font-display);
+      letter-spacing: -0.08em;
+      text-transform: uppercase;
+    }
+    .shutter-message p { max-width: 42ch; margin: 0; font-size: 14px; line-height: 1.4; }
+    .shutter-teeth {
+      display: grid;
+      grid-template-rows: repeat(5, 1fr);
+      background: var(--ink);
+    }
+    .shutter-teeth span { border-bottom: var(--line) solid var(--muted); background: var(--ink-soft); }
+    .shutter-teeth span:nth-child(even) { margin-left: 23%; background: var(--cobalt); }
 
-    .lineage {
+    .lab { min-height: inherit; display: grid; grid-template-rows: 58px minmax(300px, 1fr) auto; }
+    .lab-controls {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-bottom: var(--line) solid var(--muted-on-dark);
+    }
+    .experiment-switch { min-width: 0; display: flex; }
+    .experiment-switch button {
+      min-height: 44px;
+      border: var(--line) solid var(--muted-on-dark);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0 12px;
+      font: 600 9px/1 var(--font-mono);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .experiment-switch button + button { border-left: 0; }
+    .experiment-switch button[aria-pressed="true"] { background: var(--acid); color: var(--ink); }
+    .original-choice { color: var(--muted-on-dark); font: 600 8px/1.3 var(--font-mono); text-align: center; text-transform: uppercase; }
+    .run-button, .pause-button {
+      min-height: 44px;
+      border: var(--line) solid var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0 14px;
+      font: 700 9px/1 var(--font-mono);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .pause-button { background: var(--ink); color: var(--paper); }
+    .scrub-control {
       grid-column: 1 / -1;
-      display: grid; grid-template-columns: 150px repeat(5, 1fr);
-      background: var(--paper); border-top: var(--line) solid var(--ink);
+      display: grid;
+      grid-template-columns: auto minmax(120px, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted-on-dark);
+      font: 600 9px/1 var(--font-mono);
+      text-transform: uppercase;
     }
-    .lineage-title { display: flex; align-items: center; padding: 0 20px; border-right: var(--line) solid var(--ink); font: 700 10px/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
-    .stage { min-width: 0; display: grid; grid-template-columns: 28px 1fr; align-items: center; padding: 0 11px; border-right: var(--line) solid var(--ink); }
-    .stage:last-child { border-right: 0; background: var(--vermilion); }
-    .stage b { font: 700 11px/1 var(--font-mono); }
-    .stage span { overflow: hidden; font: 600 10px/1.2 var(--font-ui); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+    .scrub-control input { width: 100%; }
+    .canvas-wrap { min-height: 0; position: relative; }
+    #orbit-canvas { width: 100%; height: 100%; min-height: 300px; display: block; }
+    .prediction-ledger {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: min(310px, calc(100% - 28px));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: var(--line) solid var(--paper);
+      background: var(--ink);
+    }
+    .prediction-ledger div { min-width: 0; padding: 9px 10px; }
+    .prediction-ledger div + div { border-left: var(--line) solid var(--muted-on-dark); }
+    .prediction-ledger b { display: block; color: var(--acid); font: 700 8px/1 var(--font-mono); text-transform: uppercase; }
+    .prediction-ledger span { display: block; margin-top: 5px; font-size: 11px; line-height: 1.2; overflow-wrap: anywhere; }
+    .orbit-legend {
+      position: absolute;
+      right: 14px;
+      bottom: 13px;
+      display: grid;
+      gap: 7px;
+      font: 600 8px/1 var(--font-mono);
+      text-transform: uppercase;
+    }
+    .orbit-legend span { display: flex; align-items: center; gap: 7px; }
+    .orbit-legend i { width: 25px; border-top: 2px solid var(--chalk); }
+    .orbit-legend .candidate i { border-color: var(--acid); border-top-style: dashed; }
+    .result-band { min-height: 150px; display: grid; grid-template-columns: 190px minmax(0, 1fr) 220px; color: var(--ink); }
+    .result-band.pending { background: var(--chalk); }
+    .result-band.nondiscriminating { background: var(--acid); }
+    .result-band.discriminating { background: var(--vermilion); }
+    .result-status, .result-copy, .result-metric { min-width: 0; padding: 17px 18px; }
+    .result-status { border-right: var(--line) solid var(--ink); }
+    .result-status b { display: block; font: 800 clamp(18px, 2vw, 28px)/0.95 var(--font-display); letter-spacing: -0.04em; overflow-wrap: anywhere; text-transform: uppercase; }
+    .result-status span { display: block; margin-top: 8px; font: 700 8px/1.25 var(--font-mono); text-transform: uppercase; }
+    .result-copy h2 { max-width: 21ch; margin: 0; font: 800 clamp(23px, 2.7vw, 42px)/0.9 var(--font-display); letter-spacing: -0.055em; text-transform: uppercase; }
+    .result-copy p { max-width: 62ch; margin: 10px 0 0; font-size: 11px; line-height: 1.35; }
+    .result-metric { border-left: var(--line) solid var(--ink); font: 600 9px/1.45 var(--font-mono); text-transform: uppercase; }
+    .result-metric strong { display: block; margin-bottom: 6px; font: 800 29px/1 var(--font-display); }
 
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .rebuild-stage { min-height: inherit; display: grid; grid-template-rows: auto 1fr; background: var(--chalk); color: var(--ink); }
+    .semantic-diff { display: grid; grid-template-columns: 1fr 70px 1fr; border-bottom: var(--line) solid var(--ink); }
+    .semantic-diff article { min-width: 0; padding: 22px; }
+    .semantic-diff article:first-child { background: var(--paper); }
+    .semantic-diff article:last-child { background: var(--acid); }
+    .semantic-diff .arrow { display: grid; place-items: center; background: var(--ink); color: var(--paper); font: 800 24px/1 var(--font-display); }
+    .semantic-diff b { display: block; font: 700 9px/1 var(--font-mono); text-transform: uppercase; }
+    .semantic-diff h2 { margin: 10px 0 0; font: 800 clamp(21px, 2.8vw, 38px)/0.94 var(--font-display); letter-spacing: -0.045em; text-transform: uppercase; }
+    .replay-grid { min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+    .replay-card { min-width: 0; padding: 20px; border-right: var(--line) solid var(--ink); }
+    .replay-card:last-child { border-right: 0; }
+    .replay-card b { font: 700 9px/1 var(--font-mono); color: var(--cobalt); text-transform: uppercase; }
+    .replay-card p { margin: 12px 0 0; font-size: 13px; line-height: 1.4; }
 
-    @media (max-width: 980px) {
-      .argument { grid-template-columns: minmax(340px, 44%) minmax(0, 56%); }
-      .chamber { grid-template-rows: 58px minmax(250px, 1fr) 245px; }
-      .evidence-dock { grid-template-columns: 1fr; }
-      .credibility { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
-      .check { border-right: var(--line) solid var(--ink-soft); border-bottom: 0; }
-      .check:last-child { border-right: 0; }
-      .lineage { grid-template-columns: 110px repeat(5, 1fr); }
-      .stage { grid-template-columns: 1fr; gap: 4px; }
+    .rebuild-step {
+      margin: 0 0 18px;
+      padding: 14px;
+      border: var(--line) solid var(--ink);
+      background: var(--chalk);
+    }
+    .rebuild-step[hidden] { display: none; }
+    .rebuild-step h2 { margin: 0 0 12px; font: 800 17px/1 var(--font-display); text-transform: uppercase; }
+    .rebuild-status { margin: 10px 0 0; font: 700 9px/1.35 var(--font-mono); text-transform: uppercase; }
+    .revision-run { width: 100%; margin-top: 10px; background: var(--ink); color: var(--paper); }
+    .revision-report { margin-top: 10px; padding: 12px; border: var(--line) solid var(--ink); background: var(--paper); font-size: 12px; line-height: 1.4; }
+    .revision-report[hidden] { display: none; }
+
+    .belief-tape {
+      min-height: var(--tape-height);
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      border-top: var(--line) solid var(--ink);
+      background: var(--paper);
+    }
+    .belief-items { min-width: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .tape-title, .tape-item { min-width: 0; display: flex; align-items: center; padding: 10px 12px; border-right: var(--line) solid var(--ink); }
+    .tape-title { min-height: 44px; border: 0; border-right: var(--line) solid var(--ink); background: var(--paper); font: 700 9px/1.25 var(--font-mono); letter-spacing: 0.1em; text-align: left; text-transform: uppercase; }
+    .tape-toggle-label { display: none; margin-left: auto; }
+    .tape-item:last-child { border-right: 0; }
+    .tape-item { gap: 8px; color: var(--muted); }
+    .tape-item[data-state="complete"] { color: var(--ink); border-bottom: 4px solid var(--cobalt); }
+    .tape-item[data-state="active"] { color: var(--ink); background: var(--acid); }
+    .tape-item b { flex: 0 0 auto; font: 700 9px/1 var(--font-mono); }
+    .tape-item span { min-width: 0; font: 700 9px/1.2 var(--font-ui); overflow-wrap: anywhere; text-transform: uppercase; }
+
+    @media (max-width: 1040px) {
+      .topbar { grid-template-columns: minmax(160px, 0.5fr) minmax(480px, 1.7fr); }
+      .provenance { display: flex; grid-column: 1 / -1; min-height: 28px; }
+      .workspace { grid-template-columns: minmax(330px, 43%) minmax(0, 57%); }
+      .result-band { grid-template-columns: 155px minmax(0, 1fr); }
+      .result-metric { grid-column: 1 / -1; border-top: var(--line) solid var(--ink); border-left: 0; }
+      .belief-tape { grid-template-columns: 110px minmax(0, 1fr); }
     }
 
     @media (max-width: 760px) {
-      .exhibit { border-inline: 0; }
-      .topbar { grid-template-columns: 1fr auto; }
-      .brand { border-right: 0; }
-      .brand span::after { content: " · PF"; }
-      .descriptor { display: none; }
-      .provenance { display: none; }
-      .argument { display: block; min-height: auto; }
-      .story { border-right: 0; }
-      .thought { padding: 24px 20px 19px; }
-      .thought blockquote { font-size: 24px; }
-      .reveal h1 { padding: 23px 19px 20px; font-size: clamp(40px, 12vw, 50px); overflow-wrap: anywhere; }
-      .world { min-height: 68px; }
-      .chamber { min-height: 740px; grid-template-rows: 58px 330px auto; }
-      .chamber-head { padding: 0 14px; }
-      .spatial-note { display: none; }
-      .evidence-dock { grid-template-columns: 1fr; }
-      .verdict { min-height: 221px; padding-inline: 18px; }
-      .verdict .value { font-size: 66px; }
-      .credibility { min-height: 155px; grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
-      .check { border-right: 0; border-bottom: var(--line) solid var(--ink-soft); }
-      .lineage { min-height: 270px; grid-template-columns: 64px 1fr; border-top: 0; }
-      .lineage-title { grid-row: 1 / span 5; writing-mode: vertical-rl; transform: rotate(180deg); justify-content: center; border-right: var(--line) solid var(--ink); }
-      .stage { min-height: 54px; grid-column: 2; grid-template-columns: 36px 1fr; border-right: 0; border-bottom: var(--line) solid var(--ink); }
-      .stage:last-child { border-bottom: 0; }
+      html, body { height: 100%; overflow: hidden; }
+      .app {
+        height: 100svh;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr) 44px;
+        overflow: hidden;
+        border-inline: 0;
+      }
+      .topbar {
+        position: relative;
+        z-index: 20;
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "brand progress" "provenance provenance";
+      }
+      .brand { grid-area: brand; border-right: var(--line) solid var(--ink); }
+      .brand span { display: none; }
+      .act-nav { display: none; }
+      .mobile-progress { grid-area: progress; display: flex; align-items: center; padding: 0 14px; }
+      .provenance { grid-area: provenance; min-height: 28px; padding: 0 14px; }
+      .source-ribbon { min-height: 72px; grid-template-columns: minmax(0, 1fr) auto; }
+      .source-label { display: none; }
+      .source-ribbon blockquote { padding: 12px 14px; font-size: 14px; }
+      .source-ribbon.compact blockquote { max-height: 42px; overflow: hidden; }
+      .source-toggle { margin-right: 8px; padding-inline: 8px; }
+      .workspace {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas: "head" "stage" "body" "action";
+        grid-template-rows: auto minmax(150px, 1.2fr) minmax(110px, 0.8fr) auto;
+        overflow: hidden;
+      }
+      .control-panel { display: contents; }
+      .control-head { grid-area: head; }
+      .control-body { grid-area: body; }
+      .primary-row { grid-area: action; }
+      .stage { grid-area: stage; }
+      .control-head { padding: 20px 18px 15px; }
+      .control-head h1 { max-width: 12ch; font-size: clamp(38px, 12vw, 53px); }
+      .control-body {
+        min-height: 0;
+        padding: 16px 18px;
+        overflow: auto;
+        overscroll-behavior: contain;
+        background: var(--paper);
+      }
+      .primary-row {
+        position: relative;
+        z-index: 15;
+        grid-template-columns: 1fr;
+        padding: 10px 12px;
+      }
+      .primary-row .hint { display: none; }
+      .primary { width: 100%; min-height: 50px; }
+      .choice-grid, .choice-grid.three { grid-template-columns: 1fr; }
+      .stage {
+        height: auto;
+        min-height: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+        border-block: var(--line) solid var(--ink);
+      }
+      .stage-view { min-height: 100%; }
+      .thought-map { align-content: start; padding: 22px 14px; }
+      .thought-node { grid-template-columns: 74px minmax(0, 1fr); }
+      .world-stage { height: auto; min-height: 100%; padding: 25px 14px; align-items: start; }
+      .world-stage::before { position: static; grid-column: 1; margin-bottom: 12px; }
+      .world-fan { width: 100%; min-height: auto; display: grid; gap: 10px; }
+      .world-plane, .world-plane:nth-child(1), .world-plane:nth-child(2), .world-plane:nth-child(3) {
+        width: 100%; min-height: 128px; position: static; left: auto; top: auto; transform: none;
+      }
+      .world-copy { padding: 14px; }
+      .world-copy b { font-size: 21px; }
+      .shutter { min-height: 100%; grid-template-columns: 1fr; }
+      .shutter-message { min-height: 300px; padding: 30px 20px; border-right: 0; border-bottom: 10px solid var(--ink); }
+      .shutter-message h2 { font-size: clamp(48px, 16vw, 68px); }
+      .shutter-teeth { min-height: 90px; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr; }
+      .shutter-teeth span { border-right: var(--line) solid var(--muted); border-bottom: 0; }
+      .shutter-teeth span:nth-child(even) { margin-left: 0; margin-top: 30%; }
+      .lab { height: auto; min-height: 100%; grid-template-rows: auto 320px auto; }
+      .lab-controls { grid-template-columns: 1fr; }
+      .experiment-switch { display: grid; grid-template-columns: 1fr; }
+      .experiment-switch button + button { border-left: var(--line) solid var(--muted-on-dark); border-top: 0; }
+      .original-choice { padding: 4px; }
+      .prediction-ledger { position: static; width: auto; margin: 10px; }
+      .orbit-legend { bottom: 10px; }
+      .result-band { grid-template-columns: 1fr; }
+      .result-status, .result-metric { border-right: 0; border-left: 0; border-bottom: var(--line) solid var(--ink); }
+      .result-copy h2 { font-size: 30px; }
+      .semantic-diff { grid-template-columns: 1fr; }
+      .semantic-diff .arrow { min-height: 50px; transform: rotate(90deg); }
+      .replay-grid { grid-template-columns: 1fr; }
+      .replay-card { border-right: 0; border-bottom: var(--line) solid var(--ink); }
+      .belief-tape {
+        min-height: 44px;
+        height: 44px;
+        position: relative;
+        z-index: 30;
+        display: block;
+        overflow: visible;
+      }
+      .tape-title { width: 100%; border-right: 0; }
+      .tape-toggle-label { display: inline; }
+      .belief-items {
+        position: absolute;
+        right: 0;
+        bottom: 44px;
+        left: 0;
+        max-height: min(55svh, 420px);
+        overflow: auto;
+        grid-template-columns: 1fr;
+        border-top: var(--line) solid var(--ink);
+        background: var(--paper);
+      }
+      .belief-items[hidden] { display: none; }
+      .tape-item { min-height: 46px; border-right: 0; border-bottom: var(--line) solid var(--ink); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * { scroll-behavior: auto !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="exhibit">
+  <div class="app">
     <header class="topbar">
-      <div class="brand"><strong>NOETHER</strong><span>EXP / 001</span></div>
-      <div class="descriptor">Thought → model → deterministic test → scoped evidence</div>
-      <div class="provenance" aria-label="Planning fixture">Planning fixture</div>
+      <div class="brand"><strong>NOETHER</strong><span>RUN / 001</span></div>
+      <nav class="act-nav" aria-label="Intuition Loop">
+        <button type="button" data-act-jump="0" aria-current="step"><b>01</b><span>Capture</span></button>
+        <button type="button" data-act-jump="1"><b>02</b><span>Fork</span></button>
+        <button type="button" data-act-jump="2"><b>03</b><span>Commit</span></button>
+        <button type="button" data-act-jump="3"><b>04</b><span>Break</span></button>
+        <button type="button" data-act-jump="4"><b>05</b><span>Rebuild</span></button>
+      </nav>
+      <div class="provenance">Planning fixture · synthetic reference</div>
+      <div class="mobile-progress" id="mobile-progress">1 / 5 · Capture</div>
     </header>
 
-    <main class="argument">
-      <section class="story" aria-labelledby="reveal-title">
-        <div class="thought">
-          <p class="kicker">01 / The learner’s raw thought</p>
-          <blockquote>I have this eccentric orbit dataset. What if gravity weakens slightly faster than inverse-square?</blockquote>
-          <p class="source">MESSY INPUT · 109 CHARACTERS · NO EQUATION REQUIRED</p>
+    <section class="source-ribbon" id="source-ribbon" aria-label="Learner's original words">
+      <div class="source-label">Original words<br>never replaced</div>
+      <blockquote id="source-quote"></blockquote>
+      <button class="source-toggle" id="source-toggle" type="button" aria-expanded="true">Collapse</button>
+    </section>
+
+    <main class="workspace">
+      <section class="control-panel">
+        <header class="control-head">
+          <p class="eyebrow" id="act-eyebrow">Act 1 / Preserve the unfinished thought</p>
+          <h1 id="act-title" tabindex="-1">Do not answer it yet.</h1>
+          <p id="act-description">First, make sure the AI preserved what you actually meant.</p>
+        </header>
+
+        <div class="control-body">
+          <section class="act-panel" data-panel="0">
+            <label class="field">
+              <span class="field-label">Thought buffer · max 500 characters</span>
+              <textarea class="thought-buffer" id="thought-buffer" maxlength="500" readonly aria-readonly="true" aria-describedby="source-lock-note"></textarea>
+              <small id="source-lock-note">Frozen request snapshot. Start a new run to change these words; this run never rewrites them.</small>
+            </label>
+            <p class="review-note">GPT has proposed two load-bearing thought units. Review both on the instrument before moving on.</p>
+          </section>
+
+          <section class="act-panel" data-panel="1" hidden>
+            <p class="review-note">A fluent answer would hide this choice. Pick the world you meant, then name the contrast yourself.</p>
+            <div class="field">
+              <span class="field-label">Selected world</span>
+              <p id="selected-world-copy">No world selected.</p>
+            </div>
+            <label class="field">
+              <span class="field-label">What changes?</span>
+              <textarea class="text-field" id="changed-field" maxlength="280" rows="2" placeholder="Describe one property precisely"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">What stays fixed?</span>
+              <textarea class="text-field" id="fixed-field" maxlength="280" rows="2" placeholder="Name one condition held constant"></textarea>
+            </label>
+          </section>
+
+          <section class="act-panel" data-panel="2" hidden>
+            <p class="review-note">GPT prediction and every trajectory are still sealed. “Unsure” is valid. Skipping is not.</p>
+            <div class="field">
+              <span class="field-label" id="signature-label">Expected signature</span>
+              <div class="choice-grid" id="signature-choices" role="group" aria-labelledby="signature-label">
+                <button class="choice" type="button" data-value="closes" aria-pressed="false"><strong>Closes</strong></button>
+                <button class="choice" type="button" data-value="precesses" aria-pressed="false"><strong>Precesses</strong></button>
+                <button class="choice" type="button" data-value="escapes" aria-pressed="false"><strong>Escapes</strong></button>
+                <button class="choice" type="button" data-value="unsure" aria-pressed="false"><strong>Unsure</strong></button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label" id="experiment-label">Which test should separate the worlds?</span>
+              <div class="choice-grid" id="experiment-choices" role="group" aria-labelledby="experiment-label">
+                <button class="choice" type="button" data-value="circular" aria-pressed="false"><strong>Experiment A</strong><span>Initial state: r=1.00, tangential speed=1.00</span></button>
+                <button class="choice" type="button" data-value="eccentric" aria-pressed="false"><strong>Experiment B</strong><span>Initial state: r=0.60, tangential speed=√(7/3)</span></button>
+              </div>
+            </div>
+            <label class="field">
+              <span class="field-label">Your reason</span>
+              <textarea class="text-field" id="prediction-reason" maxlength="280" rows="2" placeholder="Why should this setup reveal the difference?"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">Confidence · <output id="confidence-output">3 / 5</output></span>
+              <input id="confidence" type="range" min="1" max="5" value="3">
+            </label>
+          </section>
+
+          <section class="act-panel" data-panel="3" hidden>
+            <p class="review-note" id="break-instruction">Your prediction is locked. Run the same model under the experiment you chose.</p>
+            <div class="field">
+              <span class="field-label">Locked learner prediction</span>
+              <p id="locked-summary">—</p>
+            </div>
+            <div class="field">
+              <span class="field-label">Why this result matters</span>
+              <p id="break-explanation">A clean-looking trace is not automatically an informative experiment.</p>
+            </div>
+          </section>
+
+          <section class="act-panel" data-panel="4" hidden>
+            <p class="review-note">Run 001 remains immutable. First explain the evidence and commit your belief diff. GPT's revision stays hidden until then.</p>
+            <label class="field">
+              <span class="field-label">Why could the circular overlap not distinguish the models?</span>
+              <textarea class="text-field" id="circular-explanation" data-reflection-field maxlength="360" rows="3" placeholder="Explain the result in your own words"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">How is internal coherence different from agreement with the named reference?</span>
+              <textarea class="text-field" id="coherence-explanation" data-reflection-field maxlength="360" rows="3" placeholder="State the distinction in your own words"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">I meant before…</span>
+              <textarea class="text-field" id="before-belief" data-reflection-field maxlength="280" rows="2" placeholder="Write the meaning you committed to"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">I mean now…</span>
+              <textarea class="text-field" id="after-belief" data-reflection-field maxlength="280" rows="2" placeholder="Write the meaning you hold now"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">I changed this because…</span>
+              <textarea class="text-field" id="belief-driver" data-reflection-field maxlength="280" rows="2" placeholder="Name the evidence or clarification"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">This still does not test…</span>
+              <textarea class="text-field" id="untested" data-reflection-field maxlength="280" rows="2" placeholder="State the remaining uncertainty"></textarea>
+            </label>
+            <section class="rebuild-step" id="revision-step" hidden aria-labelledby="revision-heading">
+              <h2 id="revision-heading" tabindex="-1">GPT formal revision proposal</h2>
+              <p>Use the learner's clarification to change semantic class: restore inverse-square falloff and model a weaker source with μ=0.8 as Run 002.</p>
+              <div class="choice-grid" role="group" aria-labelledby="revision-heading">
+                <button class="choice" type="button" data-revision="accept" aria-pressed="false"><strong>Accept revision</strong><span>Run 002 must report before transfer unlocks.</span></button>
+                <button class="choice" type="button" data-revision="decline" aria-pressed="false"><strong>Decline revision</strong><span>Keep Run 001 as the only run.</span></button>
+              </div>
+              <p class="rebuild-status" id="revision-status">Decision required before transfer.</p>
+              <button class="choice revision-run" id="run-revision" type="button" hidden>Run linked revision · Run 002</button>
+              <div class="revision-report" id="revision-report" hidden>
+                <b>Run 002 · reported planning fixture</b><br>
+                Semantic class: source-strength change · model: inverse square, μ=0.8.<br>
+                Position RMSE against the named reference: 2.923; periapsis advance over this interval:
+                not applicable / insufficient periapses. A semantic revision is a new hypothesis, not an automatic pass.
+              </div>
+            </section>
+            <fieldset class="field rebuild-step" id="transfer-step" hidden>
+              <legend class="field-label" tabindex="-1">Unseen transfer · answer before feedback</legend>
+              <p>Orbit A spans r=0.95–1.05. Orbit B spans r=0.55–1.45. Which better tests a changed radial falloff, and why?</p>
+              <div class="choice-grid three">
+                <button class="choice" type="button" data-transfer="A" aria-pressed="false"><strong>Orbit A</strong></button>
+                <button class="choice" type="button" data-transfer="B" aria-pressed="false"><strong>Orbit B</strong></button>
+                <button class="choice" type="button" data-transfer="unsure" aria-pressed="false"><strong>Unsure</strong></button>
+              </div>
+              <textarea class="text-field" id="transfer-response" maxlength="360" rows="3" placeholder="Give the mechanism before feedback appears"></textarea>
+            </fieldset>
+          </section>
         </div>
 
-        <div class="fault">
-          <p>A generic answer <strong>silently chooses one meaning.</strong></p>
-        </div>
-
-        <div class="reveal">
-          <h1 id="reveal-title"><span>Your words</span><span>contain</span><span class="accent">three</span><span>universes.</span></h1>
-          <div class="world-list" role="group" aria-label="Competing interpretations">
-            <button class="world" type="button" aria-pressed="true" data-world="0">
-              <span class="letter">A</span>
-              <span class="meaning"><strong>The falloff changes</strong><span>Same source scale; force fades faster with distance.</span></span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </button>
-            <button class="world" type="button" aria-pressed="false" data-world="1">
-              <span class="letter">B</span>
-              <span class="meaning"><strong>The source changes</strong><span>Inverse-square stays; gravity is weaker everywhere.</span></span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </button>
-            <button class="world" type="button" aria-pressed="false" data-world="2">
-              <span class="letter">C</span>
-              <span class="meaning"><strong>The environment changes</strong><span>A surrounding condition modifies the force.</span></span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </button>
-          </div>
+        <div class="primary-row">
+          <p class="hint" id="action-hint">Review both thought units to continue.</p>
+          <button class="primary" id="primary-action" type="button" disabled>Separate meanings</button>
         </div>
       </section>
 
-      <section class="chamber" aria-labelledby="chamber-title">
-        <div class="chamber-head">
-          <span id="chamber-title"><strong id="world-name">World A</strong> / radial exponent change / selected by learner</span>
-          <span class="spatial-note">Spatial stack = alternatives · orbit plane = physical model</span>
-        </div>
-
-        <div class="space">
-          <canvas id="chamber-canvas" aria-hidden="true"></canvas>
-          <p class="axis-note" id="equation">a = −μ(r₀/r)⁰·¹ r/r³<br>r₀ = 1 · μ = 1 · ε = 0.1</p>
-          <div class="legend" aria-hidden="true">
-            <span><i></i>Kepler reference</span>
-            <span class="candidate-key"><i></i>Candidate world</span>
-          </div>
-          <button class="pause" type="button" id="pause">Pause trace</button>
-        </div>
-
-        <div class="evidence-dock" aria-live="polite">
-          <article class="verdict" id="verdict">
-            <p class="overline" id="verdict-label">Reference-model agreement / fail</p>
-            <div class="measure"><span class="value" id="result-value">0.934</span><span class="threshold" id="result-threshold">POSITION RMSE<br>TOL ≤ 0.050</span></div>
-            <h2 id="result-headline">Does not survive this benchmark.</h2>
-            <p class="scope" id="result-scope">SYNTHETIC KEPLER REFERENCE · 4 PERIODS · HELD-OUT · NOT A CLAIM ABOUT NATURE</p>
+      <section class="stage" aria-live="polite">
+        <div class="stage-view thought-map" data-view="0">
+          <article class="thought-node" data-review-node>
+            <b>Observation</b>
+            <div class="node-copy">
+              <q>eccentric orbit dataset</q>
+              <p>GPT proposal: there is a supplied trajectory the learner wants to explain.</p>
+              <div class="review-actions" role="group" aria-label="Review observation paraphrase">
+                <button type="button" data-review="approve">Approve</button>
+                <button type="button" data-review="correct">Correct</button>
+                <button type="button" data-review="reject">Reject</button>
+              </div>
+              <textarea class="node-correction" aria-label="Correct observation paraphrase" maxlength="280" rows="2" placeholder="Write the faithful paraphrase" hidden></textarea>
+            </div>
           </article>
-          <div class="credibility" aria-label="Supporting scoped results">
-            <div class="check"><div><div class="name">Formal validity</div><div class="detail">Typed and executable</div></div><div class="state">Pass</div></div>
-            <div class="check"><div><div class="name">Numerical credibility</div><div class="detail">Solver RMSE 9.16×10⁻⁶</div></div><div class="state">Pass</div></div>
-            <div class="check"><div><div class="name">Its own invariants</div><div class="detail">Energy drift &lt; 3.5×10⁻⁷</div></div><div class="state">Hold</div></div>
+          <article class="thought-node" data-review-node>
+            <b>Question</b>
+            <div class="node-copy">
+              <q>gravity is a little different around this orbit</q>
+              <p>GPT proposal: more than one physical property could be “different.”</p>
+              <div class="review-actions" role="group" aria-label="Review question paraphrase">
+                <button type="button" data-review="approve">Approve</button>
+                <button type="button" data-review="correct">Correct</button>
+                <button type="button" data-review="reject">Reject</button>
+              </div>
+              <textarea class="node-correction" aria-label="Correct question paraphrase" maxlength="280" rows="2" placeholder="Write the faithful paraphrase" hidden></textarea>
+            </div>
+          </article>
+        </div>
+
+        <div class="stage-view world-stage" data-view="1" hidden>
+          <div class="world-fan" role="group" aria-label="Competing interpretations">
+            <button class="world-plane" type="button" data-world="exponent" aria-pressed="false">
+              <span class="world-letter">A</span>
+              <span class="world-copy"><b>The falloff changes</b><span>Same source scale; force changes differently with distance.</span><em>Golden fixture · the only runnable world in this reference</em></span>
+            </button>
+            <button class="world-plane" type="button" disabled aria-disabled="true">
+              <span class="world-letter">B</span>
+              <span class="world-copy"><b>The source changes</b><span>Inverse-square shape stays; gravity is weaker everywhere.</span><em>Contrast only · no fixture wired</em></span>
+            </button>
+            <button class="world-plane" type="button" disabled aria-disabled="true">
+              <span class="world-letter">C</span>
+              <span class="world-copy"><b>The environment changes</b><span>A surrounding condition changes the force law.</span><em>Contrast only · outside v1</em></span>
+            </button>
           </div>
         </div>
 
-        <table class="sr-only">
-          <caption>Text equivalent of the active orbit comparison</caption>
-          <tbody>
-            <tr><th>Reference</th><td>Synthetic Kepler reference kepler-eccentric-a1-e04-v1</td></tr>
-            <tr><th>Candidate</th><td>Power law, mu 1, epsilon 0.1, reference length 1</td></tr>
-            <tr><th>Interval</th><td>Four Kepler periods</td></tr>
-            <tr><th>Position RMSE</th><td>0.934</td></tr>
-            <tr><th>Tolerance</th><td>0.050</td></tr>
-            <tr><th>Scoped result</th><td>Reference-model agreement fail</td></tr>
-          </tbody>
-        </table>
-      </section>
+        <div class="stage-view shutter" data-view="2" hidden>
+          <div class="shutter-message">
+            <span class="lock">Evidence shutter / locked</span>
+            <h2>Evidence stays closed.</h2>
+            <p>Commit an outcome, a controlled experiment, a reason, and confidence. Only then may GPT's independent prediction or the orbit appear.</p>
+          </div>
+          <div class="shutter-teeth" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
 
-      <nav class="lineage" aria-label="Claim lineage">
-        <div class="lineage-title">Claim lineage</div>
-        <div class="stage"><b>01</b><span>Messy words</span></div>
-        <div class="stage"><b>02</b><span>Meaning A</span></div>
-        <div class="stage"><b>03</b><span>Typed model</span></div>
-        <div class="stage"><b>04</b><span>Deterministic test</span></div>
-        <div class="stage"><b>05</b><span>Scoped failure</span></div>
-      </nav>
+        <div class="stage-view lab" data-view="3" hidden>
+          <div class="lab-controls">
+            <div class="experiment-switch" role="group" aria-label="Experiment">
+              <button type="button" data-lab-experiment="circular" aria-pressed="true">Experiment A · r=1.00, v=1.00</button>
+              <button type="button" data-lab-experiment="eccentric" aria-pressed="false">Experiment B · r=0.60, v=√(7/3)</button>
+            </div>
+            <div class="original-choice" id="original-choice">Original learner choice: Experiment A</div>
+            <button class="run-button" id="run-test" type="button">Run this test</button>
+            <button class="pause-button" id="pause-test" type="button" disabled>Pause</button>
+            <label class="scrub-control" for="orbit-scrub">
+              <span>Playback</span>
+              <input id="orbit-scrub" type="range" min="0" max="100" value="0" disabled>
+              <output id="orbit-progress">0%</output>
+            </label>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="orbit-canvas" aria-hidden="true"></canvas>
+            <div class="prediction-ledger">
+              <div><b>Learner · locked first</b><span id="learner-prediction">Closes / 3 of 5</span></div>
+              <div><b>GPT proposal · independent</b><span>Near r₀: closes; across radii: precesses</span></div>
+            </div>
+            <div class="orbit-legend" aria-hidden="true">
+              <span><i></i>Named reference</span>
+              <span class="candidate"><i></i>Candidate world</span>
+            </div>
+          </div>
+          <section class="result-band pending" id="result-band">
+            <div class="result-status"><b id="result-status">Test ready</b><span id="result-code">No evidence revealed</span></div>
+            <div class="result-copy"><h2 id="result-headline">Run the experiment you chose.</h2><p id="result-detail">The same candidate model will be used for both initial conditions.</p></div>
+            <div class="result-metric" id="result-metric"><strong>—</strong>Position RMSE<br>threshold 0.050<br>four periods</div>
+          </section>
+          <table class="sr-only" aria-live="polite">
+            <caption>Text equivalent for the active experiment</caption>
+            <tbody id="text-equivalent">
+              <tr><th>Experiment</th><td>Experiment A, initial state r=1.00 and tangential speed=1.00</td></tr>
+              <tr><th>Candidate equation</th><td>a equals minus mu times position vector divided by radius cubed, multiplied by open parenthesis r zero divided by r close parenthesis to epsilon; mu=1, r zero=1, epsilon=0.11</td></tr>
+              <tr><th>Relationship</th><td>Candidate and named reference share source scale; candidate changes radial falloff while reference uses epsilon=0</td></tr>
+              <tr><th>Status</th><td>No experiment run; no path or result revealed</td></tr>
+              <tr><th>Metric</th><td>Position RMSE pending</td></tr>
+              <tr><th>Comparator</th><td>Pending comparison with threshold 0.050 over four periods</td></tr>
+              <tr><th>Reference</th><td>Synthetic Kepler reference</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="stage-view rebuild-stage" data-view="4" hidden>
+          <div class="semantic-diff">
+            <article><b>Learner explanation</b><h2 id="rebuild-learner-copy">Commit your belief diff first</h2></article>
+            <div class="arrow" aria-hidden="true">→</div>
+            <article><b id="rebuild-proposal-label">GPT revision sealed</b><h2 id="rebuild-proposal-copy">Waiting for learner commitment</h2></article>
+          </div>
+          <div class="replay-grid">
+            <article class="replay-card"><b>Human owned</b><p>Meaning, prediction, experiment choice, reason, belief diff, and transfer response.</p></article>
+            <article class="replay-card"><b>GPT-5.6 proposed</b><p>Thought map, competing worlds, typed model, independent discriminator, and formal revision.</p></article>
+            <article class="replay-card"><b>Computation decided</b><p>Validation, trajectories, solver credibility, thresholds, discrimination, and scoped agreement.</p></article>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <nav class="belief-tape" aria-label="Belief replay">
+      <button class="tape-title" id="belief-toggle" type="button" aria-controls="belief-items" aria-expanded="false">Belief replay · immutable trail <span class="tape-toggle-label">Expand</span></button>
+      <div class="belief-items" id="belief-items">
+        <div class="tape-item" data-tape="0" data-state="active"><b>01</b><span>Raw words</span></div>
+        <div class="tape-item" data-tape="1" data-state="locked"><b>02</b><span>Meaning</span></div>
+        <div class="tape-item" data-tape="2" data-state="locked"><b>03</b><span>Prediction</span></div>
+        <div class="tape-item" data-tape="3" data-state="locked"><b>04</b><span>Experiment</span></div>
+        <div class="tape-item" data-tape="4" data-state="locked"><b>05</b><span>Evidence</span></div>
+        <div class="tape-item" data-tape="5" data-state="locked"><b>06</b><span>Belief diff</span></div>
+      </div>
+    </nav>
   </div>
 
   <script>
-    const canvas = document.getElementById("chamber-canvas");
+    const FROZEN_SOURCE_SNAPSHOT = "I have this eccentric orbit dataset. What if gravity is a little different around this orbit?";
+    const HIGHLIGHTED_SOURCE_FRAGMENT = "gravity is a little different around this orbit";
+    const thoughtBuffer = document.getElementById("thought-buffer");
+    const sourceQuote = document.getElementById("source-quote");
+    thoughtBuffer.value = FROZEN_SOURCE_SNAPSHOT;
+    const highlightStart = FROZEN_SOURCE_SNAPSHOT.indexOf(HIGHLIGHTED_SOURCE_FRAGMENT);
+    sourceQuote.append(document.createTextNode(FROZEN_SOURCE_SNAPSHOT.slice(0, highlightStart)));
+    const sourceMark = document.createElement("mark");
+    sourceMark.textContent = HIGHLIGHTED_SOURCE_FRAGMENT;
+    sourceQuote.append(sourceMark, document.createTextNode(FROZEN_SOURCE_SNAPSHOT.slice(highlightStart + HIGHLIGHTED_SOURCE_FRAGMENT.length)));
+    if (highlightStart < 0 || thoughtBuffer.value !== FROZEN_SOURCE_SNAPSHOT) throw new Error("Frozen source snapshot mismatch");
+    document.querySelectorAll("[data-review-node] q").forEach((quote) => {
+      if (!FROZEN_SOURCE_SNAPSHOT.includes(quote.textContent)) throw new Error("Thought-unit quote is not anchored to the frozen request");
+    });
+
+    const acts = [
+      {
+        eyebrow: "Act 1 / Preserve the unfinished thought",
+        title: "Do not answer it yet.",
+        description: "First, make sure the AI preserved what you actually meant.",
+        action: "Separate meanings",
+        hint: "Review both thought units to continue."
+      },
+      {
+        eyebrow: "Act 2 / Expose the hidden choices",
+        title: "One sentence. Three worlds.",
+        description: "Choose a meaning, then explain its contrast in your own words.",
+        action: "Lock this meaning",
+        hint: "Select a world and complete both contrast fields."
+      },
+      {
+        eyebrow: "Act 3 / Predict before reveal",
+        title: "Earn the evidence.",
+        description: "The lab stays physically closed until your commitment is complete.",
+        action: "Lock my prediction",
+        hint: "Outcome, experiment, reason, and confidence are required."
+      },
+      {
+        eyebrow: "Act 4 / Attack the model",
+        title: "Make the worlds disagree.",
+        description: "A clean result matters only if the alternatives predict different things.",
+        action: "Continue to rebuild",
+        hint: "Run both controlled experiments before revising."
+      },
+      {
+        eyebrow: "Act 5 / Explain what changed",
+        title: "You close the loop.",
+        description: "GPT may formalize a revision. Only the learner authors the belief change.",
+        action: "Complete belief replay",
+        hint: "No mastery badge. Preserve what changed and what remains untested."
+      }
+    ];
+
+    let activeAct = 0;
+    let furthestAct = 0;
+    let selectedWorld = "";
+    let signature = "";
+    let selectedExperiment = "";
+    let labExperiment = "circular";
+    let circularRun = false;
+    let eccentricRun = false;
+    let commitmentLocked = false;
+    let reflectionLocked = false;
+    let reflectionSnapshot = null;
+    let revisionChoice = "";
+    let revisionRunReported = false;
+    let transferChoice = "";
+    let runComplete = false;
+    let completedSnapshot = null;
+    let animationFrame = 0;
+    let animationProgress = 0;
+    let animationStartedAt = 0;
+    let animationRunning = false;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const actButtons = [...document.querySelectorAll("[data-act-jump]")];
+    const panels = [...document.querySelectorAll("[data-panel]")];
+    const views = [...document.querySelectorAll("[data-view]")];
+    const tapeItems = [...document.querySelectorAll("[data-tape]")];
+    const primaryAction = document.getElementById("primary-action");
+    const actionHint = document.getElementById("action-hint");
+    const changedField = document.getElementById("changed-field");
+    const fixedField = document.getElementById("fixed-field");
+    const predictionReason = document.getElementById("prediction-reason");
+    const reflectionFields = [...document.querySelectorAll("[data-reflection-field]")];
+    const revisionStep = document.getElementById("revision-step");
+    const runRevisionButton = document.getElementById("run-revision");
+    const revisionReport = document.getElementById("revision-report");
+    const transferStep = document.getElementById("transfer-step");
+    const transferResponse = document.getElementById("transfer-response");
+    const confidence = document.getElementById("confidence");
+    const confidenceOutput = document.getElementById("confidence-output");
+    const canvas = document.getElementById("orbit-canvas");
     const context = canvas.getContext("2d");
-    const buttons = [...document.querySelectorAll(".world")];
-    const pauseButton = document.getElementById("pause");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const runButton = document.getElementById("run-test");
+    const pauseButton = document.getElementById("pause-test");
+    const orbitScrub = document.getElementById("orbit-scrub");
+    const orbitProgress = document.getElementById("orbit-progress");
     const css = getComputedStyle(document.documentElement);
     const colors = {
       ink: css.getPropertyValue("--ink").trim(),
       inkSoft: css.getPropertyValue("--ink-soft").trim(),
       chalk: css.getPropertyValue("--chalk").trim(),
-      muted: css.getPropertyValue("--muted").trim(),
-      cobalt: css.getPropertyValue("--cobalt").trim(),
+      muted: css.getPropertyValue("--muted-on-dark").trim(),
       acid: css.getPropertyValue("--acid").trim(),
-      vermilion: css.getPropertyValue("--vermilion").trim()
+      cobalt: css.getPropertyValue("--cobalt").trim()
     };
 
-    const worlds = [
-      {
-        name: "World A",
-        className: "radial exponent change",
-        equation: "a = −μ(r₀/r)⁰·¹ r/r³<br>r₀ = 1 · μ = 1 · ε = 0.1",
-        label: "Reference-model agreement / fail",
-        value: "0.934",
-        threshold: "POSITION RMSE<br>TOL ≤ 0.050",
-        headline: "Does not survive this benchmark.",
-        scope: "SYNTHETIC KEPLER REFERENCE · 4 PERIODS · HELD-OUT · NOT A CLAIM ABOUT NATURE",
-        state: "fail"
-      },
-      {
-        name: "World B",
-        className: "source strength change",
-        equation: "a = −0.8μ r/r³<br>inverse-square retained · semantic revision",
-        label: "Different hypothesis / not yet run",
-        value: "B",
-        threshold: "NEW AST<br>NEW RUN REQUIRED",
-        headline: "A different meaning needs a different test.",
-        scope: "NO RESULT IS INHERITED FROM WORLD A · REVISION IS NOT AN AUTOMATIC PASS",
-        state: "pending"
-      },
-      {
-        name: "World C",
-        className: "environment-dependent correction",
-        equation: "context term = unspecified<br>no executable model inside v1",
-        label: "Execution boundary / honest refusal",
-        value: "N/A",
-        threshold: "OUTSIDE V1<br>NOT RUN",
-        headline: "Visible, but never fabricated.",
-        scope: "NO GENERATED EQUATION · NO SOLVER OUTPUT · CLARIFY OR CHOOSE A SUPPORTED WORLD",
-        state: "refused"
+    function setAct(index, moveFocus = true) {
+      activeAct = Math.max(0, Math.min(index, acts.length - 1));
+      furthestAct = Math.max(furthestAct, activeAct);
+      panels.forEach((panel) => { panel.hidden = Number(panel.dataset.panel) !== activeAct; });
+      views.forEach((view) => { view.hidden = Number(view.dataset.view) !== activeAct; });
+      actButtons.forEach((button, buttonIndex) => {
+        button.setAttribute("aria-current", buttonIndex === activeAct ? "step" : "false");
+        button.dataset.complete = String(runComplete || buttonIndex < activeAct);
+        button.disabled = buttonIndex > furthestAct;
+      });
+      tapeItems.forEach((item, itemIndex) => {
+        const state = runComplete ? "complete" : itemIndex < activeAct ? "complete" : itemIndex === activeAct ? "active" : "locked";
+        item.dataset.state = state;
+      });
+      const act = acts[activeAct];
+      document.getElementById("act-eyebrow").textContent = act.eyebrow;
+      document.getElementById("act-title").textContent = act.title;
+      document.getElementById("act-description").textContent = act.description;
+      document.getElementById("mobile-progress").textContent = String(activeAct + 1) + " / 5 · " + act.title.split(".")[0];
+      primaryAction.textContent = act.action;
+      actionHint.textContent = act.hint;
+      updateGate();
+      if (commitmentLocked && activeAct < 3) {
+        primaryAction.textContent = "Immutable snapshot";
+        primaryAction.disabled = true;
+        actionHint.textContent = "Inspect this stage through belief replay; the recorded run cannot be changed.";
       }
-    ];
+      if (runComplete && activeAct < 4) {
+        primaryAction.textContent = "Immutable snapshot";
+        primaryAction.disabled = true;
+        actionHint.textContent = "Inspect this stage through belief replay; the completed record cannot be changed.";
+      }
+      if (runComplete && activeAct === 4) {
+        primaryAction.textContent = "Belief replay complete";
+        actionHint.textContent = completedSnapshot.completionCopy;
+      }
+      if (activeAct === 3) resizeCanvas();
+      if (moveFocus) requestAnimationFrame(() => document.getElementById("act-title").focus());
+    }
 
-    let activeWorld = 0;
-    let playing = !reducedMotion.matches;
-    let progress = reducedMotion.matches ? 1 : 0.82;
-    let previousTime = 0;
-    let width = 0;
-    let height = 0;
+    function allThoughtUnitsReviewed() {
+      return [...document.querySelectorAll("[data-review-node]")].every((node) => node.dataset.reviewed === "true");
+    }
 
-    function resize() {
+    function anyThoughtUnitRejected() {
+      return [...document.querySelectorAll("[data-review-node]")].some((node) => node.dataset.reviewAction === "reject");
+    }
+
+    function updateGate() {
+      let enabled = false;
+      if (activeAct === 0) {
+        enabled = allThoughtUnitsReviewed() && !anyThoughtUnitRejected();
+        actionHint.textContent = acts[0].hint;
+        if (anyThoughtUnitRejected()) actionHint.textContent = "A rejected unit cannot support this frozen run. Correct it or start a new run with different source words.";
+      }
+      if (activeAct === 1) {
+        actionHint.textContent = acts[1].hint;
+        enabled = Boolean(selectedWorld === "exponent" && changedField.value.trim() && fixedField.value.trim());
+        if (!selectedWorld) actionHint.textContent = "This reference can run only World A; Worlds B and C remain honest contrasts.";
+      }
+      if (activeAct === 2) enabled = Boolean(signature && selectedExperiment && predictionReason.value.trim());
+      if (activeAct === 3) enabled = circularRun && eccentricRun;
+      if (activeAct === 4) {
+        if (!reflectionLocked) {
+          primaryAction.textContent = "Commit my explanation";
+          actionHint.textContent = "Complete both explanations and all four belief-diff fields before GPT's revision appears.";
+          enabled = reflectionFields.every((field) => field.value.trim());
+        } else if (!revisionChoice) {
+          primaryAction.textContent = "Resolve revision first";
+          actionHint.textContent = "Accept the linked Run 002 proposal or decline it before transfer.";
+          enabled = false;
+        } else if (revisionChoice === "accept" && !revisionRunReported) {
+          primaryAction.textContent = "Run 002 required";
+          actionHint.textContent = "The accepted semantic revision must produce a reported run before transfer.";
+          enabled = false;
+        } else {
+          primaryAction.textContent = "Complete belief replay";
+          actionHint.textContent = "Answer the unseen transfer in your own words before completing the immutable replay.";
+          enabled = Boolean(transferChoice && transferResponse.value.trim());
+        }
+      }
+      if (runComplete) enabled = false;
+      primaryAction.disabled = !enabled;
+    }
+
+    document.querySelectorAll("[data-review-node]").forEach((node) => {
+      const correction = node.querySelector(".node-correction");
+      node.querySelectorAll("[data-review]").forEach((button) => {
+        button.addEventListener("click", () => {
+          node.querySelectorAll("[data-review]").forEach((peer) => peer.setAttribute("aria-pressed", "false"));
+          button.setAttribute("aria-pressed", "true");
+          node.dataset.reviewAction = button.dataset.review;
+          correction.hidden = button.dataset.review !== "correct";
+          node.dataset.reviewed = button.dataset.review === "correct" ? String(Boolean(correction.value.trim())) : "true";
+          updateGate();
+        });
+      });
+      correction.addEventListener("input", () => {
+        if (node.dataset.reviewAction === "correct") node.dataset.reviewed = String(Boolean(correction.value.trim()));
+        updateGate();
+      });
+    });
+
+    document.querySelectorAll("[data-world]").forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedWorld = button.dataset.world;
+        document.querySelectorAll("[data-world]").forEach((peer) => peer.setAttribute("aria-pressed", String(peer === button)));
+        document.getElementById("selected-world-copy").textContent = button.querySelector("b").textContent;
+        updateGate();
+      });
+    });
+
+    function bindExclusiveChoices(containerId, setter) {
+      const container = document.getElementById(containerId);
+      container.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          container.querySelectorAll("button").forEach((peer) => peer.setAttribute("aria-pressed", String(peer === button)));
+          setter(button.dataset.value);
+          updateGate();
+        });
+      });
+    }
+    bindExclusiveChoices("signature-choices", (value) => { signature = value; });
+    bindExclusiveChoices("experiment-choices", (value) => { selectedExperiment = value; });
+
+    [changedField, fixedField, predictionReason].forEach((input) => input.addEventListener("input", updateGate));
+    reflectionFields.forEach((input) => input.addEventListener("input", updateGate));
+    transferResponse.addEventListener("input", updateGate);
+    confidence.addEventListener("input", () => { confidenceOutput.value = confidence.value + " / 5"; });
+
+    document.querySelectorAll("[data-revision]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!reflectionLocked || revisionChoice || runComplete) return;
+        revisionChoice = button.dataset.revision;
+        document.querySelectorAll("[data-revision]").forEach((peer) => {
+          peer.setAttribute("aria-pressed", String(peer === button));
+          peer.disabled = true;
+        });
+        document.getElementById("revision-status").textContent = revisionChoice === "accept"
+          ? "Accepted: run the linked planning fixture before transfer can appear."
+          : "Declined: Run 001 remains the only run.";
+        if (revisionChoice === "accept") {
+          runRevisionButton.hidden = false;
+        } else {
+          transferStep.hidden = false;
+        }
+        updateGate();
+        requestAnimationFrame(() => {
+          if (revisionChoice === "accept") runRevisionButton.focus();
+          else transferStep.querySelector("legend").focus();
+        });
+      });
+    });
+
+    runRevisionButton.addEventListener("click", () => {
+      if (revisionChoice !== "accept" || revisionRunReported || runComplete) return;
+      revisionRunReported = true;
+      runRevisionButton.disabled = true;
+      revisionReport.hidden = false;
+      document.getElementById("revision-status").textContent = "Run 002 reported: semantic revision tested; no automatic pass claimed.";
+      transferStep.hidden = false;
+      updateGate();
+      requestAnimationFrame(() => transferStep.querySelector("legend").focus());
+    });
+    document.querySelectorAll("[data-transfer]").forEach((button) => {
+      button.addEventListener("click", () => {
+        transferChoice = button.dataset.transfer;
+        document.querySelectorAll("[data-transfer]").forEach((peer) => peer.setAttribute("aria-pressed", String(peer === button)));
+        updateGate();
+      });
+    });
+
+    function lockReflection() {
+      reflectionSnapshot = Object.freeze(Object.fromEntries(reflectionFields.map((field) => [field.id, field.value.trim()])));
+      reflectionFields.forEach((field) => {
+        field.value = reflectionSnapshot[field.id];
+        field.disabled = true;
+      });
+      reflectionLocked = true;
+      revisionStep.hidden = false;
+      document.getElementById("rebuild-learner-copy").textContent = reflectionSnapshot["after-belief"];
+      document.getElementById("rebuild-proposal-label").textContent = "GPT proposed Run 002";
+      document.getElementById("rebuild-proposal-copy").textContent = "Change falloff meaning to weaker source; restore inverse square";
+      updateGate();
+      requestAnimationFrame(() => document.getElementById("revision-heading").focus());
+    }
+
+    function completeReplay() {
+      const completionCopy = revisionChoice === "accept"
+        ? "Run 002 reported as a tested planning fixture; the semantic revision did not receive an automatic pass."
+        : "Revision declined; Run 001 remains the only run.";
+      completedSnapshot = Object.freeze({
+        source: FROZEN_SOURCE_SNAPSHOT,
+        selectedWorld,
+        signature,
+        selectedExperiment,
+        predictionReason: predictionReason.value.trim(),
+        confidence: Number(confidence.value),
+        reflection: reflectionSnapshot,
+        revisionChoice,
+        revisionRunReported,
+        transferChoice,
+        transferResponse: transferResponse.value.trim(),
+        completionCopy
+      });
+      runComplete = true;
+      transferResponse.value = completedSnapshot.transferResponse;
+      document.querySelectorAll('[data-panel="4"] textarea, [data-panel="4"] button, [data-lab-experiment], #run-test, #pause-test, #orbit-scrub')
+        .forEach((control) => { control.disabled = true; });
+      primaryAction.textContent = "Belief replay complete";
+      primaryAction.disabled = true;
+      actionHint.textContent = completionCopy;
+      tapeItems.forEach((item) => { item.dataset.state = "complete"; });
+    }
+
+    primaryAction.addEventListener("click", () => {
+      if (activeAct === 2) {
+        commitmentLocked = true;
+        document.querySelectorAll('[data-panel="0"] textarea, [data-review], .node-correction, [data-panel="1"] textarea, [data-world], [data-panel="2"] button, [data-panel="2"] input, [data-panel="2"] textarea')
+          .forEach((control) => { control.disabled = true; });
+        labExperiment = selectedExperiment;
+        document.getElementById("locked-summary").textContent =
+          signature.toUpperCase() + " · Experiment " + (selectedExperiment === "circular" ? "A" : "B") +
+          " · confidence " + confidence.value + "/5 · “" + predictionReason.value.trim() + "”";
+        document.getElementById("learner-prediction").textContent =
+          signature.toUpperCase() + " / " + confidence.value + " of 5";
+        document.getElementById("original-choice").textContent =
+          "Original learner choice: Experiment " + (selectedExperiment === "circular" ? "A" : "B");
+        setLabExperiment(labExperiment);
+      }
+      if (activeAct < 4) setAct(activeAct + 1);
+      else if (!reflectionLocked) lockReflection();
+      else if (
+        revisionChoice
+        && (revisionChoice === "decline" || revisionRunReported)
+        && transferChoice
+        && transferResponse.value.trim()
+      ) completeReplay();
+    });
+
+    actButtons.forEach((button, index) => button.addEventListener("click", () => {
+      if (index <= furthestAct) setAct(index);
+    }));
+
+    const sourceRibbon = document.getElementById("source-ribbon");
+    document.getElementById("source-toggle").addEventListener("click", (event) => {
+      sourceRibbon.classList.toggle("compact");
+      const expanded = !sourceRibbon.classList.contains("compact");
+      event.currentTarget.setAttribute("aria-expanded", String(expanded));
+      event.currentTarget.textContent = expanded ? "Collapse" : "Expand";
+    });
+
+    const beliefToggle = document.getElementById("belief-toggle");
+    const beliefItems = document.getElementById("belief-items");
+    const mobileBeliefQuery = window.matchMedia("(max-width: 760px)");
+    function setBeliefExpanded(expanded) {
+      beliefItems.hidden = !expanded;
+      beliefToggle.setAttribute("aria-expanded", String(expanded));
+      beliefToggle.querySelector(".tape-toggle-label").textContent = expanded ? "Collapse" : "Expand";
+    }
+    setBeliefExpanded(!mobileBeliefQuery.matches);
+    beliefToggle.addEventListener("click", () => setBeliefExpanded(beliefToggle.getAttribute("aria-expanded") !== "true"));
+    mobileBeliefQuery.addEventListener("change", (event) => setBeliefExpanded(!event.matches));
+
+    function setLabExperiment(value) {
+      stopPlayback();
+      labExperiment = value;
+      document.querySelectorAll("[data-lab-experiment]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.labExperiment === value));
+      });
+      animationProgress = 0;
+      setPlaybackProgress(0);
+      if (experimentHasRun(value)) {
+        setPlaybackProgress(1);
+        drawOrbit(1);
+        revealResult(value, false);
+        runButton.textContent = "Result recorded";
+        runButton.disabled = true;
+        pauseButton.disabled = true;
+        orbitScrub.disabled = true;
+      } else {
+        showPendingResult();
+        drawInitialConditions();
+      }
+    }
+
+    document.querySelectorAll("[data-lab-experiment]").forEach((button) => {
+      button.addEventListener("click", () => setLabExperiment(button.dataset.labExperiment));
+    });
+
+    function showPendingResult() {
+      const band = document.getElementById("result-band");
+      band.className = "result-band pending";
+      document.getElementById("result-status").textContent = "Test ready";
+      document.getElementById("result-code").textContent = "No evidence revealed";
+      document.getElementById("result-headline").textContent = "Run this controlled experiment.";
+      document.getElementById("result-detail").textContent = "The candidate equation is unchanged; only the initial conditions differ.";
+      document.getElementById("result-metric").innerHTML = "<strong>—</strong>Position RMSE<br>threshold 0.050<br>four periods";
+      runButton.disabled = false;
+      runButton.textContent = reducedMotion ? "Reveal static result" : "Run this test";
+      pauseButton.disabled = true;
+      orbitScrub.disabled = true;
+      updateTextEquivalent("pending");
+    }
+
+    function showRunningResult() {
+      const band = document.getElementById("result-band");
+      band.className = "result-band pending";
+      document.getElementById("result-status").textContent = "Test running";
+      document.getElementById("result-code").textContent = "Evidence revealing under learner control";
+      document.getElementById("result-headline").textContent = "Playback is not a verdict.";
+      document.getElementById("result-detail").textContent = "Pause or scrub the deterministic trace; the classification appears only when the run completes.";
+      updateTextEquivalent("running");
+    }
+
+    function experimentHasRun(value) {
+      return value === "circular" ? circularRun : eccentricRun;
+    }
+
+    function setPlaybackProgress(progress) {
+      animationProgress = Math.max(0, Math.min(1, progress));
+      orbitScrub.value = String(Math.round(animationProgress * 100));
+      orbitProgress.value = Math.round(animationProgress * 100) + "%";
+    }
+
+    function stopPlayback() {
+      cancelAnimationFrame(animationFrame);
+      animationRunning = false;
+      pauseButton.disabled = true;
+    }
+
+    function finishExperiment() {
+      stopPlayback();
+      setPlaybackProgress(1);
+      drawOrbit(1);
+      revealResult(labExperiment, true);
+      runButton.textContent = "Result recorded";
+      runButton.disabled = true;
+      orbitScrub.disabled = true;
+      document.querySelectorAll("[data-lab-experiment]").forEach((button) => { button.disabled = runComplete; });
+    }
+
+    function startPlayback() {
+      if (experimentHasRun(labExperiment)) return;
+      if (reducedMotion) {
+        finishExperiment();
+        return;
+      }
+      showRunningResult();
+      orbitScrub.disabled = false;
+      runButton.disabled = true;
+      pauseButton.disabled = false;
+      document.querySelectorAll("[data-lab-experiment]").forEach((button) => { button.disabled = true; });
+      animationRunning = true;
+      animationStartedAt = performance.now() - animationProgress * 1500;
+      function animate(now) {
+        if (!animationRunning) return;
+        setPlaybackProgress(Math.min(1, (now - animationStartedAt) / 1500));
+        drawOrbit(animationProgress);
+        if (animationProgress < 1) animationFrame = requestAnimationFrame(animate);
+        else finishExperiment();
+      }
+      animationFrame = requestAnimationFrame(animate);
+    }
+
+    runButton.addEventListener("click", startPlayback);
+    pauseButton.addEventListener("click", () => {
+      if (!animationRunning) return;
+      stopPlayback();
+      runButton.disabled = false;
+      runButton.textContent = "Resume test";
+      document.querySelectorAll("[data-lab-experiment]").forEach((button) => { button.disabled = true; });
+    });
+    orbitScrub.addEventListener("input", () => {
+      if (orbitScrub.disabled || experimentHasRun(labExperiment)) return;
+      stopPlayback();
+      setPlaybackProgress(Number(orbitScrub.value) / 100);
+      drawOrbit(animationProgress);
+      showRunningResult();
+      if (animationProgress >= 1) finishExperiment();
+      else {
+        runButton.disabled = false;
+        runButton.textContent = "Resume test";
+      }
+    });
+
+    function revealResult(experiment, recordResult) {
+      const band = document.getElementById("result-band");
+      document.querySelector('[data-lab-experiment="circular"]').textContent = "Circular trap";
+      document.querySelector('[data-lab-experiment="eccentric"]').textContent = "Eccentric probe";
+      if (experiment === "circular") {
+        if (recordResult) circularRun = true;
+        band.className = "result-band nondiscriminating";
+        document.getElementById("result-status").textContent = "Non-discriminating";
+        document.getElementById("result-code").textContent = "Below threshold · r = r₀";
+        document.getElementById("result-headline").textContent = "The lines overlap. This test cannot tell the worlds apart.";
+        document.getElementById("result-detail").textContent =
+          "At the shared radius, the modified factor equals one. Agreement here is not support for either world.";
+        document.getElementById("result-metric").innerHTML =
+          "<strong>2.11e−7</strong>Position RMSE<br>≤ 0.050 · four periods<br>numerically credible";
+        document.getElementById("break-explanation").textContent =
+          "Result recorded. Explain for yourself why overlap under one setup may be nondiscriminating.";
+      } else {
+        if (recordResult) eccentricRun = true;
+        band.className = "result-band discriminating";
+        document.getElementById("result-status").textContent = "Discriminating";
+        document.getElementById("result-code").textContent = "Above threshold · many radii";
+        document.getElementById("result-headline").textContent = "Internally coherent. Does not agree with this named benchmark.";
+        document.getElementById("result-detail").textContent =
+          "The candidate precesses about 20.2° per orbit while its own invariants remain stable.";
+        document.getElementById("result-metric").innerHTML =
+          "<strong>0.934</strong>Position RMSE<br>> 0.050 · four periods<br>synthetic reference";
+        document.getElementById("break-explanation").textContent =
+          "Result recorded. Compare solver credibility with reference agreement before stating what failed.";
+      }
+      updateTextEquivalent("complete", experiment);
+      updateGate();
+    }
+
+    function updateTextEquivalent(state, experiment = labExperiment) {
+      const isCircular = experiment === "circular";
+      const initialState = isCircular ? "r=1.00 and tangential speed=1.00" : "r=0.60 and tangential speed=square root of seven thirds";
+      const status = state === "pending"
+        ? "No experiment run; no path or result revealed"
+        : state === "running"
+          ? "Run in progress; partial path visible; no classification yet"
+          : isCircular ? "NON_DISCRIMINATING" : "DISCRIMINATING";
+      const metric = state === "complete" ? (isCircular ? "Position RMSE 2.1101370199804377e-7" : "Position RMSE 0.9335933258372409") : "Position RMSE pending";
+      const comparator = state === "complete"
+        ? (isCircular ? "2.1101370199804377e-7 is less than or equal to 0.050" : "0.9335933258372409 is greater than 0.050")
+        : "Pending comparison with threshold 0.050 over four periods";
+      document.getElementById("text-equivalent").innerHTML =
+        "<tr><th>Experiment</th><td>" + (isCircular ? "Experiment A, " : "Experiment B, ") + initialState + "</td></tr>" +
+        "<tr><th>Candidate equation</th><td>a equals minus mu times position vector divided by radius cubed, multiplied by open parenthesis r zero divided by r close parenthesis to epsilon; mu=1, r zero=1, epsilon=0.11</td></tr>" +
+        "<tr><th>Relationship</th><td>Candidate and named reference share source scale; candidate changes radial falloff while reference uses epsilon=0</td></tr>" +
+        "<tr><th>Status</th><td>" + status + "</td></tr>" +
+        "<tr><th>Metric</th><td>" + metric + "</td></tr>" +
+        "<tr><th>Comparator</th><td>" + comparator + "</td></tr>" +
+        "<tr><th>Threshold</th><td>Position RMSE threshold 0.050 over four periods</td></tr>" +
+        "<tr><th>Solver credibility</th><td>Independent-solver position RMSE remains below 0.001</td></tr>" +
+        "<tr><th>Reference</th><td>Synthetic Kepler reference</td></tr>";
+    }
+
+    function resizeCanvas() {
       const bounds = canvas.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, bounds.width);
-      height = Math.max(1, bounds.height);
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
+      canvas.width = Math.round(bounds.width * ratio);
+      canvas.height = Math.round(bounds.height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      draw();
+      if (experimentHasRun(labExperiment)) drawOrbit(1);
+      else if (animationProgress > 0) drawOrbit(animationProgress);
+      else drawInitialConditions();
     }
 
-    function pointOnPlane(x, y, depth) {
-      const scale = Math.min(width * 0.31, height * 0.52);
-      const centerX = width * 0.53 + depth * Math.min(width * 0.035, 24);
-      const centerY = height * 0.58 - depth * Math.min(height * 0.18, 48);
-      return {
-        x: centerX + x * scale + y * -scale * 0.44,
-        y: centerY + x * -scale * 0.23 + y * scale * 0.45
-      };
-    }
-
-    function strokePath(points, color, lineWidth, dash = []) {
+    function trace(points, color, width, dash) {
       context.beginPath();
-      points.forEach((point, index) => index ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y));
+      points.forEach((point, index) => {
+        if (index === 0) context.moveTo(point.x, point.y);
+        else context.lineTo(point.x, point.y);
+      });
       context.strokeStyle = color;
-      context.lineWidth = lineWidth;
-      context.setLineDash(dash);
+      context.lineWidth = width;
+      context.setLineDash(dash || []);
       context.stroke();
       context.setLineDash([]);
     }
 
-    function drawPlane(depth, selected) {
-      const alpha = selected ? 1 : 0.42;
-      const gridColor = selected ? colors.cobalt : colors.muted;
-      context.globalAlpha = alpha;
-      const corners = [[-1.05,-0.78],[1.05,-0.78],[1.05,0.78],[-1.05,0.78],[-1.05,-0.78]].map(([x,y]) => pointOnPlane(x,y,depth));
-      strokePath(corners, colors.cobalt, selected ? 1.6 : 1, []);
-      [-0.5, 0, 0.5].forEach(value => {
-        strokePath([pointOnPlane(value,-0.78,depth), pointOnPlane(value,0.78,depth)], gridColor, 0.55, []);
-        strokePath([pointOnPlane(-1.05,value,depth), pointOnPlane(1.05,value,depth)], gridColor, 0.55, []);
-      });
-
-      const labelPoint = pointOnPlane(-1.03, -0.73, depth);
-      context.fillStyle = selected ? colors.acid : colors.muted;
-      context.font = "600 9px Cascadia Mono, Consolas, monospace";
-      context.fillText(`WORLD ${String.fromCharCode(65 + depth)}${selected ? " / ACTIVE" : ""}`, labelPoint.x + 7, labelPoint.y - 8);
-      context.globalAlpha = 1;
-    }
-
-    function orbitPoints(depth, candidate, completion = 1) {
-      const loops = candidate ? 3.15 : 1;
-      const count = Math.max(2, Math.floor(260 * completion));
-      const points = [];
-      for (let index = 0; index <= count; index += 1) {
-        const t = (index / 260) * Math.PI * 2 * loops;
-        const eccentricity = 0.4;
-        const phase = candidate ? 0.947 * t : t;
-        const radius = 0.54 * (1 - eccentricity * eccentricity) / (1 + eccentricity * Math.cos(phase));
-        points.push(pointOnPlane(radius * Math.cos(t) - 0.08, radius * Math.sin(t), depth));
-      }
-      return points;
-    }
-
-    function draw() {
+    function drawCanvasBase() {
+      const bounds = canvas.getBoundingClientRect();
+      const width = bounds.width;
+      const height = bounds.height;
+      if (!width || !height) return null;
       context.clearRect(0, 0, width, height);
       context.fillStyle = colors.ink;
       context.fillRect(0, 0, width, height);
-
-      [2, 1, 0].forEach(depth => drawPlane(depth, depth === activeWorld));
-
-      const reference = orbitPoints(activeWorld, false, 1);
-      strokePath(reference, colors.chalk, 2, []);
-
-      if (activeWorld === 0) {
-        const candidate = orbitPoints(activeWorld, true, progress);
-        strokePath(candidate, colors.acid, 2.4, [7, 5]);
-      } else if (activeWorld === 1) {
-        const candidate = orbitPoints(activeWorld, false, Math.min(progress, 0.74));
-        strokePath(candidate, colors.acid, 2.4, [7, 5]);
+      const cx = width * 0.56;
+      const cy = height * 0.56;
+      const scale = Math.min(width, height) * 0.31;
+      context.strokeStyle = colors.inkSoft;
+      context.lineWidth = 1;
+      for (let ring = 1; ring <= 3; ring += 1) {
+        context.beginPath();
+        context.arc(cx, cy, scale * ring / 3, 0, Math.PI * 2);
+        context.stroke();
       }
-
-      const focus = pointOnPlane(-0.08, 0, activeWorld);
-      context.fillStyle = colors.vermilion;
+      context.fillStyle = colors.chalk;
       context.beginPath();
-      context.arc(focus.x, focus.y, 4.5, 0, Math.PI * 2);
+      context.arc(cx, cy, 5, 0, Math.PI * 2);
       context.fill();
-      context.font = "600 9px Cascadia Mono, Consolas, monospace";
-      context.fillStyle = colors.vermilion;
-      context.fillText("SOURCE", focus.x + 10, focus.y + 4);
+      return { width, height, cx, cy, scale };
     }
 
-    function animate(time) {
-      if (playing && activeWorld !== 2) {
-        const delta = previousTime ? time - previousTime : 0;
-        progress += delta / 6500;
-        if (progress > 1) progress = 0.04;
-        draw();
+    function drawInitialConditions() {
+      const geometry = drawCanvasBase();
+      if (!geometry) return;
+      const { cx, cy, scale } = geometry;
+      const radius = labExperiment === "circular" ? scale * 0.68 : scale * 0.36;
+      const startX = cx + radius;
+      context.fillStyle = colors.acid;
+      context.beginPath();
+      context.arc(startX, cy, 6, 0, Math.PI * 2);
+      context.fill();
+      context.strokeStyle = colors.muted;
+      context.lineWidth = 2;
+      context.beginPath();
+      context.moveTo(startX, cy);
+      context.lineTo(startX, cy - 34);
+      context.stroke();
+      context.beginPath();
+      context.moveTo(startX, cy - 34);
+      context.lineTo(startX - 5, cy - 26);
+      context.moveTo(startX, cy - 34);
+      context.lineTo(startX + 5, cy - 26);
+      context.stroke();
+    }
+
+    function drawOrbit(progress) {
+      const geometry = drawCanvasBase();
+      if (!geometry) return;
+      const { cx, cy, scale } = geometry;
+
+      const reference = [];
+      const candidate = [];
+      const total = 360;
+      const visible = Math.max(2, Math.floor(total * progress));
+      for (let index = 0; index <= visible; index += 1) {
+        if (labExperiment === "circular") {
+          const angle = index / total * Math.PI * 2 * 3;
+          reference.push({ x: cx + Math.cos(angle) * scale * 0.68, y: cy + Math.sin(angle) * scale * 0.68 });
+          candidate.push({ x: cx + Math.cos(angle) * scale * 0.68, y: cy + Math.sin(angle) * scale * 0.68 });
+        } else {
+          const loops = 3;
+          const angle = index / total * Math.PI * 2 * loops;
+          const local = angle % (Math.PI * 2);
+          const radius = scale * 0.66 * (1 - 0.4 * 0.4) / (1 + 0.4 * Math.cos(local));
+          reference.push({ x: cx + Math.cos(local) * radius, y: cy + Math.sin(local) * radius });
+          const rotated = local + Math.floor(angle / (Math.PI * 2)) * 0.353;
+          candidate.push({ x: cx + Math.cos(rotated) * radius, y: cy + Math.sin(rotated) * radius });
+        }
       }
-      previousTime = time;
-      requestAnimationFrame(animate);
+      trace(reference, colors.chalk, 2.2);
+      trace(candidate, colors.acid, 2.4, [8, 6]);
     }
 
-    function selectWorld(index) {
-      activeWorld = index;
-      progress = reducedMotion.matches ? 1 : 0.06;
-      buttons.forEach((button, buttonIndex) => button.setAttribute("aria-pressed", String(buttonIndex === index)));
-      const world = worlds[index];
-      document.getElementById("world-name").textContent = world.name;
-      document.getElementById("chamber-title").lastChild.textContent = ` / ${world.className} / ${index === 0 ? "selected by learner" : "alternative meaning"}`;
-      document.getElementById("equation").innerHTML = world.equation;
-      document.getElementById("verdict-label").textContent = world.label;
-      document.getElementById("result-value").textContent = world.value;
-      document.getElementById("result-threshold").innerHTML = world.threshold;
-      document.getElementById("result-headline").textContent = world.headline;
-      document.getElementById("result-scope").textContent = world.scope;
-      document.getElementById("verdict").style.background = world.state === "fail" ? "var(--vermilion)" : world.state === "pending" ? "var(--acid)" : "var(--chalk)";
-      pauseButton.disabled = index === 2;
-      pauseButton.textContent = index === 2 ? "No trace" : playing ? "Pause trace" : "Play trace";
-      draw();
-    }
-
-    buttons.forEach(button => button.addEventListener("click", () => selectWorld(Number(button.dataset.world))));
-    pauseButton.addEventListener("click", () => {
-      playing = !playing;
-      pauseButton.textContent = playing ? "Pause trace" : "Play trace";
-    });
-    reducedMotion.addEventListener("change", event => {
-      playing = !event.matches;
-      progress = event.matches ? 1 : 0;
-      pauseButton.textContent = playing ? "Pause trace" : "Play trace";
-      draw();
-    });
-    window.addEventListener("resize", resize);
-    new ResizeObserver(resize).observe(canvas);
-    resize();
-    requestAnimationFrame(animate);
+    window.addEventListener("resize", resizeCanvas);
+    setAct(0, false);
   </script>
 </body>
 </html>

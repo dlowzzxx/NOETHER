@@ -1,6 +1,8 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **PLAN-4 verified 18/18 by Codex Luna; visual V1 rejected by OWNER; V2 awaits H7 approval before M0-2.**
+Status: **PLAN-6 CLOSED — M0 IMPLEMENTATION MAY BEGIN.** PLAN-4 remains verified 18/18 and PLAN-5R3
+closed all Education findings with zero new S0. H7 is the only visual-expression gate and blocks
+M0-2 styling, not M0-0/M0-1 engine and fixture work.
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
 `[x]` verified. `CORE-CODEX-01` is the designated majority-core implementation task.
 
@@ -8,7 +10,8 @@ Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent ve
 
 ```text
 PRE-0..4 ──→ PLAN-0 ──→ PLAN-1 ──→ PLAN-2 ──→ PLAN-3 ──→ PLAN-4
-                                                        PLAN-4 ──→ PLAN-5[LUNA] ──→ PLAN-6
+PLAN-4 ──→ PLAN-5[LUNA] ──→ PLAN-5E ──→ PLAN-5R ──→ PLAN-5F ──→ PLAN-5R2
+PLAN-5R2 ──→ PLAN-5F2 ──→ PLAN-5R3 ──→ PLAN-6
 PLAN-6 ──→ M0-0 ──→ M0-1 ──┬──→ M0-3 ──→ M0-4 ──→ M0-5[deploy]
           │                 └──→ M0-2 ─────┘
           └──→ H7 ─────────────→ M0-2
@@ -47,16 +50,20 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
   schema-valid response as `RECORDED LIVE GPT-5.6 RUN`; never record the key. Freeze the smallest
   reliable effort/cap and global-budget formula in DECISIONS. **Due:** within 2 hours of H3b.
   **Blocks:** M1-1.
-- [ ] **H5** `[H]` Capture three learner/educator reactions: current workaround, use moment, and
-  useful artifact. No invented quotes. **Due:** 2026-07-15 18:00 CEST. **Blocks:** final impact
-  claims only.
+- [ ] **H5** `[H]` Run three target-segment learner observations. Record current workaround, use
+  moment, confusion, and whether each learner: identifies two meanings; states changed vs fixed;
+  predicts before reveal; justifies a neutral experiment choice; explains nondiscrimination and
+  internal-consistency vs reference agreement; authors/defends a belief diff; and answers the unseen
+  transfer case with a mechanism. No invented quotes, percentages, mastery, or learning-gain claim.
+  **Due:** 2026-07-15 18:00 CEST. **Blocks:** final impact claims only.
 - [ ] **H6** `[H]` Keep the majority of M0–M3 work in designated Codex task `CORE-CODEX-01`, run
   `/feedback` there, and preserve its Session ID. Fable/Grok review and Luna verification do not
   implement core. **Due:** 2026-07-20 18:00 CEST. **Blocks:** M4-0.
-- [ ] **H7** `[H]` Approve V2 `design-reference.html` or name one concrete objection. V1 was
-  rejected by OWNER as too similar to the prior PINN, too dashboard-like, and visually generic.
-  After approval, run one narrow visual-only Codex verification of V2; do not repeat Luna’s PLAN-4
-  architecture audit. **Due:** before M0-2 product styling. **Blocks:** M0-2.
+- [ ] **H7** `[H]` Approve the V3 five-act Evidence Shutter reference or name one concrete objection.
+  OWNER called V2 “much better” but identified text fit and insufficient educational interaction;
+  V2 remains visual-language reference only. After V3 approval, run one narrow visual-only Codex
+  verification; do not repeat Luna’s PLAN-4 architecture audit. **Due:** before M0-2 styling.
+  **Blocks:** M0-2.
 - [ ] **H8** `[H]` Decide by 2026-07-30 whether to fund the capped live path after free credits
   expire July 31; if not, approve recorded-run/fixture fallback for Aug 1–5 judging. **Blocks:**
   claims about live judging-window availability, not the functioning product.
@@ -111,11 +118,63 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
     edges/schema/wording, and appends a DECISIONS entry. Zero unresolved S0 required for PLAN-6.
     **Evidence:** `reviews/011-plan4-luna-verification.md`; DECISIONS [011]; 18/18 PASS.
 
-- [ ] **PLAN-6 — Freeze and close planning** `[CORE-CODEX-01 ORCHESTRATOR]`
+- [R] **PLAN-5E — Integrate Education interaction contract** `[CORE-CODEX-01 ORCHESTRATOR]`
   - **Depends:** PLAN-5.
+  - **Goal:** translate the private discovery corpus into a concrete learner job and five-act
+    Intuition Loop without importing private material, changing the verified numerical model, or
+    adding another physics domain.
+  - **AC:** `EDUCATION.md`, BRIEF, SPEC, DESIGN, TASKS, and golden fixture agree on source-linked
+    thought review, semantic contrast, prediction before compile/reveal, neutral experiment choice,
+    circular/eccentric discrimination, learner-authored belief diff, transfer ordering, and the
+    three-semantic-operation/four-HTTP-attempt ceiling; exact-quote fixture checks pass; DECISIONS
+    records claim limits and scope.
+
+- [x] **PLAN-5R — Narrow Education close review** `[FRESH REVIEWER]`
+  - **Depends:** PLAN-5E.
+  - **Goal:** attack only the new Education/interaction delta; do not reopen idea selection or repeat
+    the verified 18-finding PLAN-4 audit.
+  - **AC:** reviewer verifies schema/state/DAG consistency, compile-prompt prediction exclusion,
+    operation/attempt arithmetic, neutral-label non-leakage, exact discrimination thresholds,
+    revision ownership/order, transfer non-leakage, H5 observability, and no new S0. **Evidence:**
+    `reviews/014-plan5r-education-close-review.md`; DECISIONS [014]; 0 S0, 7 S1, 5 S2; PLAN-6 not ready.
+
+- [x] **PLAN-5F — Integrate PLAN-5R findings** `[ORCHESTRATOR]`
+  - **Depends:** PLAN-5R.
+  - **Goal:** fix all seven S1s and disposition all five S2s without broadening scope or changing the
+    PLAN-4 numerical thresholds.
+  - **AC:** strict split v2 fixtures; request-anchored quotes; premise/edit linkage; two learner
+    evidence explanations; enforced diff→revision→decision/run→transfer order; V3 cannot run the
+    wrong world; insufficient/non-finite evidence is inconclusive; stale state removed; pending lab
+    hides paths; completed snapshots are immutable; mobile/accessibility laws are represented; all
+    relevant scripts and adversarial probes pass; DECISIONS maps every finding.
+
+- [x] **PLAN-5R2 — Focused findings recheck** `[FRESH REVIEWER]`
+  - **Depends:** PLAN-5F.
+  - **Goal:** recheck only PLAN-5R's 12 findings and the fixes they caused.
+  - **AC:** report gives PASS/FAIL for each S1/S2 with machine/source evidence, confirms zero new S0,
+    and edits only review/DECISIONS files. **Evidence:** `reviews/015-plan5r2-focused-recheck.md`;
+    DECISIONS [016]; 10/12 PASS, S1-4/S2-4 failed, zero S0.
+
+- [x] **PLAN-5F2 — Repair final PLAN-5R2 failures** `[CORE-CODEX-01 ORCHESTRATOR]`
+  - **Depends:** PLAN-5R2.
+  - **Goal:** repair only completion observability and the mobile one-act viewport shell.
+  - **AC:** completion invokes bounded full learner-state validation and rejects empty explanation
+    fields; a negative assertion proves `REFLECTION_INCOMPLETE`. At ≤760px the app owns a fixed
+    `100svh` four-row shell, stage/control regions scroll internally, the action has a reserved row
+    visible from the first frame, and expanded belief replay overlays instead of displacing it.
+
+- [x] **PLAN-5R3 — Two-finding recheck** `[FRESH REVIEWER]`
+  - **Depends:** PLAN-5F2.
+  - **Goal:** recheck only PLAN-5R2 S1-4 and S2-4.
+  - **AC:** both pass with source/machine evidence; no new S0; report and DECISIONS only; then PLAN-6
+    may proceed without reopening the ten passing findings. **Evidence:**
+    `reviews/016-plan5r3-two-finding-recheck.md`; DECISIONS [018]; 2/2 PASS, zero new S0.
+
+- [x] **PLAN-6 — Freeze and close planning** `[CORE-CODEX-01 ORCHESTRATOR]`
+  - **Depends:** PLAN-5R3.
   - **Goal:** integrate any verifier failures, set SPEC/DESIGN to FROZEN, and open M0 execution.
   - **AC:** OWNER-approved design or H7 remains the only styling gate; readiness checklist cites
-    Luna evidence; planning declared CLOSED in DECISIONS. The V2 visual branch may remain explicitly
+    Luna evidence; planning declared CLOSED in DECISIONS. The V3 visual branch may remain explicitly
     unfrozen behind H7 while numerical, schema, API-boundary, and DAG law closes.
 
 ## M0 — deployed walking skeleton
@@ -129,31 +188,44 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 
 - [ ] **M0-1 — Contracts, fixtures, validator** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** M0-0.
-  - **Goal:** encode SPEC interpretation/compilation/failure schemas and canonical fixture.
-  - **AC:** tests accept G1/G2/G10 and reject G3/G7/G8, including authority-language injection,
-    extra properties, NaN/Infinity, unsupported version/kind, model-supplied threshold, and
-    generated-code-shaped fields.
+  - **Goal:** encode SPEC interpretation v2, compilation v2, experiment, learner-state, failure,
+    revision, and belief-replay contracts plus the canonical fixture.
+  - **AC:** tests accept G1/G2/G10/G13 and enforce G11/G12/G14/G16; reject G3/G7/G8, authority-language
+    injection, returned-utterance mismatch, quote-outside-request, unresolved thought/premise links,
+    rejected selected premise, missing edited-meaning overlay, incomplete learner review/contrast/
+    evidence reflection/revision decision, extra properties, duplicate/missing experiment prediction,
+    NaN/Infinity, unsupported/mixed version or kind, model-supplied threshold, and code-shaped fields.
 
 - [ ] **M0-2 — Visual system and experiment shell** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M0-0, H7.
-  - **Goal:** self-host frozen fonts/tokens and reproduce approved reference responsively.
-  - **AC:** token-enforcement test passes; captured 1440×900 screenshot shows the complete orbit
-    instrument and dominant FAIL card above fold; 390×844 preserves story order; keyboard focus,
-    status labels, canvas text equivalent work; forbidden-list grep is empty.
+  - **Goal:** self-host frozen fonts/tokens and reproduce the approved V3 Evidence Shutter reference
+    responsively as five real states, not one dashboard mockup.
+  - **AC:** token-enforcement test passes; 1440×900 captures show COMMIT, circular result, eccentric
+    result, and REBUILD separately; 390×844 uses one act per screen; no clipped/wrapped-over text;
+    truthful provenance remains visible; ≥44px targets, AA small-text contrast, programmatic groups,
+    transition focus, pause/scrub, shutter gating, status labels, reduced motion, complete canvas text
+    equivalent, and expandable belief trail work; forbidden-list grep is empty.
 
 - [ ] **M0-3 — Deterministic orbit engine** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** M0-1.
-  - **Goal:** implement both force laws, Verlet, RK4, metrics, scoped statuses, immutable run data.
-  - **AC:** product tests reproduce SPEC G3–G6 within frozen tolerances and match the independent
-    planning evidence; engine API contains no OpenAI dependency.
+  - **Goal:** implement both force laws, circular/eccentric contracts, Verlet, RK4, metrics,
+    discrimination classifier, scoped statuses, and immutable run data.
+  - **AC:** product tests reproduce SPEC G3–G6/G15 within frozen tolerances; golden circular reports
+    `NON_DISCRIMINATING`, golden eccentric reports `DISCRIMINATING`, numerical failure reports
+    `INCONCLUSIVE`; exact 2,515-sample requirement rejects empty/one-point/short/mismatched/non-finite
+    arrays with the right reason; engine API contains no OpenAI dependency.
 
 - [ ] **M0-4 — Planning-fixture end-to-end flow** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M0-1, M0-2, M0-3.
-  - **Goal:** utterance → interpretations → selected AST → run → scoped report → semantic revision
-    using the visibly labeled `CANONICAL PLANNING FIXTURE`, including a basic orbit plot.
-  - **AC:** one browser session completes all states without network/API; lineage snapshots do not
-    mutate; prior failed run remains visible after revision; dominant result is reference failure;
-    absent periapsis is `NOT APPLICABLE`, never NaN; GPT prose is quarantined as proposal text.
+  - **Goal:** complete CAPTURE → FORK → COMMIT → BREAK → REBUILD with the visibly labeled
+    `CANONICAL PLANNING FIXTURE`, including a basic dual-experiment plot and belief replay.
+  - **AC:** one browser session completes all states without API; frozen request, returned utterance,
+    quotes, premise links, and learner overlays remain distinct; compile/GPT prediction/plot are
+    unavailable before commitment; both experiments use the selected immutable model and switching
+    consumes zero operations; pending lab reveals no trajectory; both learner evidence explanations
+    precede belief-diff commit; GPT revision appears afterward; accept requires reported linked run or
+    decline records null; transfer appears last; completed snapshots are inspect-only; absent
+    periapsis is typed N/A, never NaN; GPT prose stays proposal text.
 
 - [ ] **M0-5 — Day-one private deployment** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M0-4.
@@ -173,19 +245,25 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 
 - [ ] **M1-1 — Server-side Responses adapter** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** H4, M1-0, M0-1.
-  - **Goal:** strict interpret/compile/revise calls using H4-frozen token/latency/cost settings.
+  - **Goal:** exactly three semantic operations—interpret v2, compile v2, revise—with at most one
+    total transport retry/four HTTP attempts, using H4-frozen token/latency/cost settings.
   - **AC:** `gpt-5.6-sol` and API key are server-only; `responses.parse` + strict Zod formats;
-    maximum three normal calls; one transport/5xx retry; truncation/schema error is typed and
+    maximum three semantic operations/four attempts; every attempt atomically reserves quota; one
+    total transport/5xx retry; truncation/schema error is typed and
     selects recorded-run fallback; signed HttpOnly session gets 30 calls/day; OWNER secret bypasses
-    only that session cap; H4-derived global call cap is <=$60 worst-case exposure and atomic.
+    only that session cap; H4-derived global call cap is <=$60 worst-case exposure and atomic;
+    request-builder test proves learner prediction/experiment/reason/confidence never enter compile;
+    experiment toggles, reflection, and transfer reserve zero calls.
 
 - [ ] **M1-2 — Live compiler integration** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M1-1, M0-4.
-  - **Goal:** replace planning fixture at the authority boundary while preserving deterministic
-    verdicts and capture a replayable live run.
-  - **AC:** genuinely ambiguous input returns ≥2 semantic classes; unambiguous input may return 1;
-    selected AST compiles; only deterministic fields set statuses; provenance distinguishes
-    `LIVE GPT-5.6`, `RECORDED LIVE GPT-5.6 RUN`, and `CANONICAL PLANNING FIXTURE` truthfully.
+  - **Goal:** replace the interpretation/compile fixture at the authority boundary while preserving
+    learner ownership, deterministic verdicts, and a replayable live run.
+  - **AC:** genuinely ambiguous input returns byte-equal utterance, request-anchored source units,
+    premise ids, and ≥2 semantic classes; reviews/edited meaning are separate overlays; rejected
+    premises cannot compile; unambiguous input may return 1; compile v2 returns unique predictions
+    for both experiments only after commitment; only deterministic fields set statuses; provenance
+    distinguishes live, recorded-live, and fixture truthfully.
 
 - [ ] **M1-3 — Full numerical report** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** M0-4.
@@ -197,35 +275,44 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 
 - [ ] **M1-4 — Semantic revision rerun** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M1-2, M1-3.
-  - **Goal:** pass deterministic failure + clarification to GPT and show interpretation-level diff.
-  - **AC:** canonical fixture matches G6 exactly; live run changes semantic class/model kind without
-    requiring `mu=0.8`; rerun keeps second disagreement honest; no improvement claim before evidence.
+  - **Goal:** collect both evidence explanations and learner belief diff, then pass the committed diff
+    with deterministic failure to GPT and show the interpretation-level formal proposal.
+  - **AC:** learner evidence reflection/diff precede operation 3 and proposal reveal; fixture matches
+    G6; live proposal changes semantic class/model kind without requiring `mu=0.8`; accept creates
+    and reports the linked run, decline stores null run; transfer is unavailable until resolved;
+    post-response rewrite triggers no hidden semantic operation; no improvement claim before evidence.
 
 - [ ] **M1-5 — Demo draft and latency fallback** `[CORE-CODEX-01 ORCHESTRATOR]`
   - **Depends:** M1-4.
-  - **Goal:** draft the 60-second path before wow polish, with measured live-call budgets.
+  - **Goal:** draft the 60-second five-act path before wow polish, with measured live-call budgets.
   - **AC:** draft names per-call p50/p95 from H4 and a fixed fallback decision point; slow/truncated
     live calls switch to the labeled recorded live run; no claim that replay is happening live.
 
 ## M2 — engineered wow
 
-- [ ] **M2-0 — Physical orbit instrument** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [ ] **M2-0 — Discriminating experiment chamber** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M1-5.
-  - **Goal:** upgrade the basic M0 plot so reference closes while candidate periapsis rotates,
-    with accessible pause/scrub.
-  - **AC:** visual advance matches 0.35298 rad/orbit; text equivalent exact; reduced-motion static
-    comparison; 60 fps target on ordinary laptop without GPU; M1 demo draft path still runs.
+  - **Goal:** upgrade the basic plot into the Evidence Shutter plus neutral circular/eccentric choice,
+    overlap reversal, and radial-range transition with accessible pause/scrub.
+  - **AC:** no evidence leaks before commitment; circular traces visibly overlap and receive dominant
+    `NON_DISCRIMINATING`; pulling `OPEN THE RADIAL RANGE` changes only initial conditions; eccentric
+    advance matches 0.35298 rad/orbit and receives `DISCRIMINATING`; exact text equivalent and
+    reduced-motion states exist; 60 fps target on ordinary laptop without GPU.
 
-- [ ] **M2-1 — Interactive claim lineage** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [ ] **M2-1 — Interactive belief replay** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M2-0.
-  - **Goal:** selecting words/meaning/model/test/result highlights the exact linked artifact.
-  - **AC:** every stage traces to immutable snapshot; revision displays semantic delta; GPT prose
-    stays inside proposal styling; a judge can explain the authority boundary in 60 seconds.
+  - **Goal:** selecting words/map/meaning/human prediction/GPT prediction/test/result/revision
+    highlights the exact linked artifact and owner.
+  - **AC:** every stage traces to an immutable ordered snapshot; learner commitment precedes GPT
+    prediction reveal; both evidence explanations/diff precede revision; decision/accepted report
+    precedes transfer; completed controls are inspect-only; GPT prose stays proposal styling; a judge
+    can explain the symbiosis and authority boundary in 60 seconds.
 
 - [ ] **M2-2 — Freeze and rehearse DEMO.md** `[CORE-CODEX-01 ORCHESTRATOR + OWNER]`
   - **Depends:** M2-1.
   - **Goal:** freeze the real instrument/lineage path only after both exist.
-  - **AC:** `DEMO.md` names every click/input/value/provenance state and fallback decision; three
+  - **AC:** `DEMO.md` names every click/input/value/provenance/state, circular-to-eccentric reveal,
+    learner action, and fallback decision; three
     rehearsals finish in 55–60 seconds using OWNER bypass without exhausting anonymous quota;
     every later task includes `DEMO.md still runs`.
 
@@ -241,10 +328,13 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 
 - [ ] **M3-1 — Unrehearsed-input evaluation** `[FRESH CODEX LUNA / VERIFIER]`
   - **Depends:** M3-0.
-  - **Goal:** prove GPT loop is not a hard-coded form.
+  - **Goal:** prove GPT loop is not a hard-coded form and the learner loop is not staged playback.
   - **AC:** five withheld in-domain utterances include unambiguous and ambiguous classes; at least
     four yield schema-valid outputs; ambiguous ones yield ≥2 material classes; unambiguous ones may
-    yield one; evaluator uses OWNER bypass and failures are logged, not massaged.
+    yield one. One unrehearsed path must review/correct a thought unit, write a semantic contrast,
+    commit before reveal, choose either experiment, explain both evidence distinctions, preserve
+    diff→proposal→decision/run→transfer order, and answer transfer before feedback. Evaluator uses
+    OWNER bypass and failures are logged, not massaged.
 
 ## M4 — polish, evidence, and submission
 
@@ -278,12 +368,16 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 
 ## Frozen scope and cut order
 
-**CORE:** M0; live interpret/compile/revise; deterministic validator; two solvers; named reference;
-scoped evidence report; claim lineage; deployed complete experience; submission artifacts.
+**CORE:** M0; live interpret/compile/revise; source-linked thought review; semantic contrast; learner
+commitment; dual controlled experiments; deterministic discrimination; two solvers; named reference;
+scoped evidence report; learner-authored evidence reflection and belief diff; explicit revision
+decision/run; transfer probe; immutable belief replay; deployed complete experience; submission artifacts.
 
-**STRONG:** limiting-case display; parameter sensitivity; educator export. Add only after M2-1.
+**STRONG:** editable thought-map links; learner orbit sketch; limiting-case display; parameter
+sensitivity with a new prediction per forked run; educator export. Add only after M2-1.
 
-**LUXURY — cut in this order:** arbitrary user datasets; oscillator domain; voice input; FALSIFY
-game; SympNet training/distillation; accounts/auth; cloud persistence; multiplayer; mobile app.
+**LUXURY — cut in this order:** arbitrary user datasets; oscillator domain; voice input; cross-session
+Intuition Atlas; FALSIFY game; SympNet training/distillation; accounts/auth; cloud persistence;
+multiplayer; mobile app.
 
 No scope inside CORE is cut without an OWNER-approved append-only DECISIONS entry.

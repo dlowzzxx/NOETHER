@@ -7,12 +7,13 @@ system; this file instantiates it for NOETHER.
 
 1. `AGENTS.md`
 2. `BRIEF.md`
-3. `SPEC.md`
-4. `TASKS.md`
-5. `DESIGN.md` and `design-reference.html`
-6. `RULES.md`
-7. newest entries in `DECISIONS.md`
-8. only the files named by the claimed task
+3. `EDUCATION.md`
+4. `SPEC.md`
+5. `TASKS.md`
+6. `DESIGN.md` and `design-reference.html`
+7. `RULES.md`
+8. newest entries in `DECISIONS.md`
+9. only the files named by the claimed task
 
 Do not re-open broad idea selection. It closed in DECISIONS [007]. Reviews after planning close
 attach to a named diff or milestone gate.
@@ -59,6 +60,16 @@ attach to a named diff or milestone gate.
     happens in Codex tasks and is attributed truthfully. Fable/Grok may plan or review; a fresh
     Codex Luna task may verify; non-Codex sessions never implement core product code. Run
     `/feedback` from `CORE-CODEX-01` before submission and preserve its Session ID.
+16. **Learner agency is a build invariant.** GPT cannot author the learner's thought review,
+    semantic contrast, prediction, experiment choice, belief diff, or transfer response. Compile,
+    GPT-prediction reveal, and trajectory rendering remain locked until commitment is complete.
+17. A result may be `NON_DISCRIMINATING` even when traces overlap and reference agreement passes.
+    Never convert “the test cannot distinguish these worlds” into support for a hypothesis.
+18. Exact learner quotes are validated against an immutable request snapshot, never against a GPT-
+    returned copy. Learner edits are overlays; original learner and GPT snapshots are append-only.
+19. Reflection order is law: both experiment reports → learner evidence explanations → learner
+    belief diff → GPT revision proposal → learner accept/run or decline → transfer. Completed stages
+    are inspect-only.
 
 ## Ambiguity procedure
 
@@ -72,12 +83,13 @@ attach to a named diff or milestone gate.
 
 - **Planning close:** SPEC/DESIGN/DAG exist; every golden number is script-verified; one fresh
   adversarial plan review has no unresolved S0.
-- **M0 walking skeleton:** deployed interface runs fixture utterance → typed candidates → valid
-  AST → deterministic orbit → scoped report, with every layer touched once.
-- **M1 golden path:** real GPT-5.6 path works; both solvers, basic orbit comparison, dominant
-  reference disagreement, and a demo draft are visible.
-- **M2 wow:** physical orbit comparison and claim lineage create the intended first-60-second
-  moment; only then is `DEMO.md` frozen and rehearsed.
+- **M0 walking skeleton:** deployed fixture completes CAPTURE → FORK → COMMIT → BREAK → REBUILD,
+  including both experiment statuses, learner evidence reflection, ordered revision decision, and
+  immutable belief replay, with every layer touched once.
+- **M1 golden path:** real GPT-5.6 thought-map/compile/revise path works; both solvers, independent
+  learner/GPT predictions, scoped comparison, and a demo draft are visible.
+- **M2 wow:** the Evidence Shutter, circular nondiscrimination reversal, eccentric probe, and belief
+  replay create the intended first-60-second moment; only then is `DEMO.md` frozen and rehearsed.
 - **M3 depth:** malformed AST, prompt injection, out-of-domain input, API failure, solver
   disagreement, and an unrehearsed in-domain utterance are handled honestly.
 - **M4 submission:** public deployment, <3-minute YouTube video, README collaboration account,
