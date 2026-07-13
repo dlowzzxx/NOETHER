@@ -122,3 +122,32 @@ Deviations: Official Rules and tracks remain unavailable, so SPEC/DESIGN/DAG are
   `BRIEF.md` frozen matter changed under direct OWNER instruction to integrate the review.
 Next/Needs: P3 narrow cold review of this corrected diff; H1/H2 trigger full hour-zero. H0b
   affects prize eligibility, not permission to keep building. H5 runs alongside M0.
+
+## [006] 2026-07-13 — REVIEWER (Claude Fable 5, history-laden: authored [001]-[003]; bias disclosed and offset by L4 scripts) — P3 — Close-gate review of corrected diff: PASS
+Status: PASS
+What: Narrow P3 review of the [004]->[005] corrected diff only. (1) No new S0 found; live
+  Devpost re-fetch confirms the corrected eligibility wording (inclusion list, country of
+  residence, Albania in / Kosovo absent, "above legal age of majority in country of
+  residence"). (2) Demo parameters match the script: BRIEF ICs equal the JS constants; JS
+  output equals [005] digit-for-digit; an independent cross-check
+  (evidence/p3_epsilon_crosscheck.py — Python RK4 + quadratic-interpolated periapsis on
+  unwrapped angle, written from BRIEF's formula, not the JS) measures 0.352952 rad/orbit at
+  dt=5e-4 and dt=1e-4 (converged; 0.008% from the JS 0.3529808), circular-trap span 6.2e-14
+  (trap is analytically exact: at r=r0, |a|=mu/r^2 independent of eps), Kepler advance 2e-11,
+  and near-circular limit 0.339882 vs analytic 2*pi((1-eps)^-0.5 - 1)=0.339874. (3) GPT loop
+  materially necessary as specified: five-point contract + M3 open-input milestone make it
+  non-fakeable; two S2 SPEC obligations filed (one semantic-class revision golden example, not
+  just eps-shrink; one unrehearsed-utterance acceptance criterion). (4) v1 user job credible
+  enough to build; validation intensity honestly gated on H5, not claimed. Full report:
+  reviews/006-fable-p3-close-gate-review.md.
+Why: L4 — every checkable claim settled by execution or live fetch; reviewer's own prior close
+  was the thing under audit, so judgment alone was inadmissible.
+Files: reviews/006-fable-p3-close-gate-review.md, evidence/p3_epsilon_crosscheck.py,
+  TASKS.md (P3 tick), DECISIONS.md
+Tests: node evidence/epsilon_precession_test.js exit 0; python evidence/p3_epsilon_crosscheck.py
+  ALL CHECKS PASS (exit 0); WebFetch of live Devpost overview.
+Deviations: Reviewer is not cold (authored [001]-[003]) — disclosed in the report; OWNER
+  assigned P3 to this session knowingly. No product files touched.
+Next/Needs: Re-declaring IDEA SELECTION closed is a one-line PLANNER/OWNER decision ([007]) —
+  not performed here (reviewer reports, owner gates). S2-1/S2-2 land as SPEC golden examples at
+  hour-zero. H0b stays open as prize-eligibility only; H1/H2 still gate hour-zero.

@@ -9,9 +9,13 @@
       0.35298 rad/orbit; circular trap reproduced; DECISIONS [005].
 - [x] **P2** Correct the frozen demo, status taxonomy, full rubric, concrete user job, and
       GPT-5.6 load-bearing contract. Evidence: BRIEF.md; DECISIONS [005].
-- [ ] **P3** Narrow cold close-gate review of the corrected diff only. Verify: no new S0;
+- [x] **P3** Narrow cold close-gate review of the corrected diff only. Verify: no new S0;
       demo parameters match script; GPT compiler/revision loop is materially necessary;
       user job is credible enough to build. No new broad idea search.
+      Evidence: `reviews/006-fable-p3-close-gate-review.md`;
+      `python evidence/p3_epsilon_crosscheck.py` ALL CHECKS PASS (0.352952 rad/orbit converged,
+      0.008% from JS; circular trap exact); DECISIONS [006]. **Verdict: PASS** — no new S0; two
+      S2 SPEC obligations filed; re-close of IDEA SELECTION is a one-line OWNER/PLANNER action.
 
 ## Human/external blockers
 
