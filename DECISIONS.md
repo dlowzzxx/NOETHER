@@ -275,3 +275,46 @@ Deviations: none — no SPEC/DESIGN/TASKS/evidence/product file modified; recomp
 Next/Needs: PLAN-4 machine-checks each finding (script or explicit OWNER disposition), fixes
   S0-1 in AGENTS/TASKS before any EXEC session, re-freezes SPEC where S1s land, then closes
   planning per L9.
+
+## [010] 2026-07-13 — OWNER + ORCHESTRATOR (GPT-5.6 Sol / CORE-CODEX-01) — PLAN-4 — PLAN-3 integrated; ready for Luna verification
+Status: DONE — INTEGRATION READY FOR INDEPENDENT VERIFICATION; PLANNING NOT CLOSED
+What: OWNER directed this task not to duplicate Fable's verification and designated Codex as the
+  main implementation environment, with a separate Codex Luna task planned for verification.
+  Accepted all PLAN-3 findings conservatively. S0-1: AGENTS now makes Codex provenance a build
+  invariant; this task is `CORE-CODEX-01` and must contain the majority of M0–M3 implementation;
+  Fable/Grok remain planning/review only and Luna may verify. S1 dispositions: narrowed executable
+  `mu` from `(0,5]` to `[0.8,1.2]`; made insufficient periapsides typed `NOT APPLICABLE` rather
+  than NaN; scoped G6 digits to the canonical fixture; moved reasoning effort/output cap/cost/
+  latency behind H4 measurement; moved final DEMO freeze after the orbit instrument and lineage;
+  replaced shared-network limiting with a signed anonymous session, 30 calls/day, OWNER-only
+  per-session bypass, and an H4-derived global cap at <=$60 worst-case; added H8 for Jul-31 credit
+  expiry vs Aug-5 judging; allowed 1–4 interpretations with one valid for unambiguous input; and
+  added a dedicated production D1 schema/migration/atomic-reservation/deny-path task before the
+  Responses adapter. S2 dispositions: froze RMSE cadence; separated fixture-exact and live-
+  semantic revision ACs; made GPT predict a discriminator while deterministic code attaches the
+  test contract; froze 0.02 rad/orbit periapsis tolerance; expanded planning validator checks for
+  `referenceLength>10` and out-of-range `mu`; quarantined/escaped GPT prose and reject authority
+  language; repaired H7 in the authoritative DAG; added H9 residency-evidence readiness; tightened
+  1440x900 above-fold design AC and removed decorative FAIL color from “faster”; and added H4
+  latency measurement plus a fixed recorded-run fallback point before final rehearsals. Also
+  corrected an unfiled provenance defect: the hand-authored fixture is now `CANONICAL PLANNING
+  FIXTURE`; only a real captured H4 response may be labeled `RECORDED LIVE GPT-5.6 RUN`.
+Why: The S0 becomes irreversible once non-Codex implementation begins, so provenance was fixed
+  before M0. Narrowing the certified numerical box is safer and more teachable than adaptive
+  numerics across regimes that do not serve the one-week demo. Honest N/A is superior to a fake
+  number. Live model budgets cannot be frozen before access evidence exists. Signed-session
+  limiting protects judges behind shared NAT; a global cost fence still protects credits. The
+  deterministic engine must own test thresholds or the authority boundary becomes ceremonial.
+Files: AGENTS.md, BRIEF.md, SPEC.md, DESIGN.md, design-reference.html, TASKS.md,
+  evidence/hour_zero_golden.js, DECISIONS.md
+Tests: None run by this task, per explicit OWNER direction to conserve Sol quota and move
+  verification to a fresh Codex Luna task. PLAN-3's independent machine evidence is accepted as
+  the basis for the conservative dispositions; this entry makes no new PASS/ready claim.
+Deviations: PLAYBOOK L4 normally requires the integrating planner to rerun disputed scenarios.
+  OWNER explicitly assigned verification elsewhere; therefore PLAN-4 is `[R]`, SPEC/DESIGN stay
+  draft, and planning is not closed. This is a bounded role transition: the current task remains
+  ORCHESTRATOR through PLAN-6 and becomes core EXEC only after independent verification/close.
+Next/Needs: Push the full history to the OWNER's private GitHub repo. A fresh Codex Luna task reads
+  AGENTS plus diff `c37ab1b..HEAD`, checks every PLAN-3 finding against this integration,
+  and appends PASS/FAIL without fixing. Return that report here for PLAN-6 close; H7 design approval
+  is still required before M0-2 styling.

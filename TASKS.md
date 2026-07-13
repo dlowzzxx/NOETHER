@@ -1,22 +1,25 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **hour-zero draft awaiting PLAN-3 adversarial review.** Task states: `[ ]` unclaimed,
-`[C:ROLE]` claimed, `[R]` ready for independent verification, `[x]` verified.
+Status: **PLAN-3 findings integrated; awaiting independent Codex Luna verification before close.**
+Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
+`[x]` verified. `CORE-CODEX-01` is the designated majority-core implementation task.
 
 ## Authoritative dependency map
 
 ```text
-PRE-0..4 ──→ PLAN-0 ──→ PLAN-1 ──→ PLAN-2 ──→ PLAN-3[H] ──→ PLAN-4
-                                                        │
-PLAN-4 ──→ M0-0 ──→ M0-1 ──┬──→ M0-3 ──→ M0-4 ──→ M0-5[deploy]
+PRE-0..4 ──→ PLAN-0 ──→ PLAN-1 ──→ PLAN-2 ──→ PLAN-3 ──→ PLAN-4
+                                                        PLAN-4 ──→ PLAN-5[LUNA] ──→ PLAN-6
+PLAN-6 ──→ M0-0 ──→ M0-1 ──┬──→ M0-3 ──→ M0-4 ──→ M0-5[deploy]
           │                 └──→ M0-2 ─────┘
-          └────────────────────→ M0-2
+          └──→ H7 ─────────────→ M0-2
 
-H3b ──→ H4 ──→ M1-0 ──→ M1-1 ──┬──→ M1-3 ──→ M1-4
-M0-4 ─────────→ M1-2 ────────────┘
-M1-4 ──→ M2-0 ──→ M2-1
-M2-1 ──→ M3-0 ──→ M3-1
-M3-1 + H5 + H6 ──→ M4-0 ──→ M4-1 ──→ M4-2 ──→ M4-3
+M0-5 ──→ M1-0[D1] ──→ M1-1[API] ──→ M1-2[live]
+H3b ──→ H4 ────────────────────────┘
+M0-4 ──→ M1-3[numerics] ──┬──→ M1-4[revision] ──→ M1-5[demo draft]
+M1-2 ──────────────────────┘
+M1-5 ──→ M2-0 ──→ M2-1 ──→ M2-2[freeze DEMO]
+M2-2 ──→ M3-0 ──→ M3-1
+M3-1 + H5 + H6 + H8 ──→ M4-0 ──→ M4-1 ──→ M4-2 ──→ M4-3
 ```
 
 Every task consumes only artifacts produced by its listed dependencies. H0/H5 do not block code;
@@ -39,16 +42,25 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 - [x] **H3a** $100 challenge-credit request submitted 2026-07-13.
 - [ ] **H3b** `[H]` Confirm credit approval/receipt; record date only. Credits expire 2026-07-31.
   **Due:** on receipt. **Blocks:** H4 only.
-- [ ] **H4** `[H]` Make one trivial `gpt-5.6-sol` Responses API call; record access and response
-  metadata, never key. Official docs establish the id; this task proves the challenge account.
-  **Due:** within 2 hours of H3b. **Blocks:** M1-0.
+- [ ] **H4** `[H]` Benchmark `gpt-5.6-sol` interpret/compile/revise calls: access, schema success,
+  input/reasoning/output tokens, cost, and latency at candidate effort/cap settings. Capture one
+  schema-valid response as `RECORDED LIVE GPT-5.6 RUN`; never record the key. Freeze the smallest
+  reliable effort/cap and global-budget formula in DECISIONS. **Due:** within 2 hours of H3b.
+  **Blocks:** M1-1.
 - [ ] **H5** `[H]` Capture three learner/educator reactions: current workaround, use moment, and
   useful artifact. No invented quotes. **Due:** 2026-07-15 18:00 CEST. **Blocks:** final impact
   claims only.
-- [ ] **H6** `[H]` Run `/feedback` in the Codex task where most core functionality was built;
-  preserve Session ID. **Due:** 2026-07-20 18:00 CEST. **Blocks:** M4-0.
+- [ ] **H6** `[H]` Keep the majority of M0–M3 work in designated Codex task `CORE-CODEX-01`, run
+  `/feedback` there, and preserve its Session ID. Fable/Grok review and Luna verification do not
+  implement core. **Due:** 2026-07-20 18:00 CEST. **Blocks:** M4-0.
 - [ ] **H7** `[H]` Approve `design-reference.html` or name one concrete objection. **Due:** before
   M0-2 product styling. **Blocks:** M0-2.
+- [ ] **H8** `[H]` Decide by 2026-07-30 whether to fund the capped live path after free credits
+  expire July 31; if not, approve recorded-run/fixture fallback for Aug 1–5 judging. **Blocks:**
+  claims about live judging-window availability, not the functioning product.
+- [ ] **H9** `[H]` Keep valid Albanian residency evidence ready for possible Sponsor verification;
+  do not commit or upload it to the repo. Seek written support only if the actual documents make
+  residence ambiguous. **Due:** before submission. **Blocks:** none unless ambiguity appears.
 
 ## Hour-zero planning
 
@@ -72,54 +84,74 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
     every task dependency/observable AC, cut list, and open human gates without chat history;
     `git diff --check` passes.
 
-- [ ] **PLAN-3 — Fresh adversarial plan review** `[H:OWNER→REVIEWER]`
+- [x] **PLAN-3 — Fresh adversarial plan review** `[H:OWNER→REVIEWER]`
   - **Depends:** PLAN-2.
   - **Goal:** one fresh Fable/Grok session attacks only the new hour-zero plan per AGENTS REVIEWER
     prompt; it never implements.
   - **AC:** `reviews/008-hour-zero-plan-review.md` contains a failed-project pre-mortem; concrete
     S0–S2 scenarios; independent recomputation of numeric claims; DAG and rubric audit.
+    Evidence: `reviews/008-hour-zero-plan-review.md`; DECISIONS [009]. Verdict: 1 S0, 7 S1,
+    10 S2.
 
-- [ ] **PLAN-4 — Integrate and close planning** `[PLANNER]`
+- [R] **PLAN-4 — Integrate PLAN-3 findings** `[CORE-CODEX-01 ORCHESTRATOR]`
   - **Depends:** PLAN-3.
-  - **Goal:** machine-check findings, integrate survivors, freeze laws, close planning.
-  - **AC:** every reviewer finding has executed evidence or explicit OWNER disposition; zero open
-    S0; readiness checklist in DECISIONS; SPEC/DESIGN status `FROZEN`; planning declared CLOSED.
+  - **Goal:** integrate all findings conservatively without spending this task on duplicate
+    verification, per OWNER direction.
+  - **AC:** S0 binds core execution to Codex; all seven S1s and ten S2s have explicit dispositions;
+    no known S0 remains; git diff is ready for independent Luna verification. Planning is not yet
+    declared closed.
+
+- [ ] **PLAN-5 — Independent integration verification** `[H:OWNER→CODEX-LUNA]`
+  - **Depends:** PLAN-4.
+  - **Goal:** a fresh Codex Luna task checks the PLAN-4 diff against every PLAN-3 scenario; it does
+    not fix findings.
+  - **AC:** report contains PASS/FAIL per S0/S1/S2, runs relevant planning evidence, checks DAG
+    edges/schema/wording, and appends a DECISIONS entry. Zero unresolved S0 required for PLAN-6.
+
+- [ ] **PLAN-6 — Freeze and close planning** `[CORE-CODEX-01 ORCHESTRATOR]`
+  - **Depends:** PLAN-5.
+  - **Goal:** integrate any verifier failures, set SPEC/DESIGN to FROZEN, and open M0 execution.
+  - **AC:** OWNER-approved design or H7 remains the only styling gate; readiness checklist cites
+    Luna evidence; planning declared CLOSED in DECISIONS.
 
 ## M0 — deployed walking skeleton
 
-- [ ] **M0-0 — Site/runtime foundation** `[EXEC-PRODUCT]`
-  - **Depends:** PLAN-4.
+- [ ] **M0-0 — Site/runtime foundation** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** PLAN-6.
   - **Goal:** finish bundled Sites/vinext scaffold inside `app/`, remove starter identity, add
     test/build commands, environment example, and session-only state policy.
   - **AC:** clean dependency install; `npm run build` and starter test pass; no persistence/auth;
     no secret or starter/codex-preview metadata in shipped output.
 
-- [ ] **M0-1 — Contracts, fixtures, validator** `[EXEC-ENGINE]`
+- [ ] **M0-1 — Contracts, fixtures, validator** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** M0-0.
   - **Goal:** encode SPEC interpretation/compilation/failure schemas and canonical fixture.
-  - **AC:** tests accept G1/G2 and reject G3/G7, including extra properties, NaN/Infinity,
-    unsupported version/kind, changed threshold, and generated-code-shaped fields.
+  - **AC:** tests accept G1/G2/G10 and reject G3/G7/G8, including authority-language injection,
+    extra properties, NaN/Infinity, unsupported version/kind, model-supplied threshold, and
+    generated-code-shaped fields.
 
-- [ ] **M0-2 — Visual system and experiment shell** `[EXEC-PRODUCT]`
+- [ ] **M0-2 — Visual system and experiment shell** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M0-0, H7.
   - **Goal:** self-host frozen fonts/tokens and reproduce approved reference responsively.
-  - **AC:** token-enforcement test passes; 1440×900 and 390×844 layouts preserve hierarchy;
-    keyboard focus/status labels/canvas text equivalent work; forbidden-list grep is empty.
+  - **AC:** token-enforcement test passes; captured 1440×900 screenshot shows the complete orbit
+    instrument and dominant FAIL card above fold; 390×844 preserves story order; keyboard focus,
+    status labels, canvas text equivalent work; forbidden-list grep is empty.
 
-- [ ] **M0-3 — Deterministic orbit engine** `[EXEC-ENGINE]`
+- [ ] **M0-3 — Deterministic orbit engine** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** M0-1.
   - **Goal:** implement both force laws, Verlet, RK4, metrics, scoped statuses, immutable run data.
   - **AC:** product tests reproduce SPEC G3–G6 within frozen tolerances and match the independent
     planning evidence; engine API contains no OpenAI dependency.
 
-- [ ] **M0-4 — Fixture end-to-end flow** `[EXEC-PRODUCT]`
+- [ ] **M0-4 — Planning-fixture end-to-end flow** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M0-1, M0-2, M0-3.
   - **Goal:** utterance → interpretations → selected AST → run → scoped report → semantic revision
-    using the visibly labeled recorded fixture.
+    using the visibly labeled `CANONICAL PLANNING FIXTURE`, including a basic orbit plot.
   - **AC:** one browser session completes all states without network/API; lineage snapshots do not
-    mutate; prior failed run remains visible after revision; dominant result is reference failure.
+    mutate; prior failed run remains visible after revision; dominant result is reference failure;
+    absent periapsis is `NOT APPLICABLE`, never NaN; GPT prose is quarantined as proposal text.
 
-- [ ] **M0-5 — Day-one private deployment** `[EXEC-PRODUCT]`
+- [ ] **M0-5 — Day-one private deployment** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M0-4.
   - **Goal:** build, save, and deploy the exact green source through Sites.
   - **AC:** production URL loads fixture golden path on desktop/mobile; deployed commit equals
@@ -127,72 +159,93 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 
 ## M1 — real GPT-5.6 golden path
 
-- [ ] **M1-0 — Server-side Responses adapter and credit fence** `[EXEC-PRODUCT]`
-  - **Depends:** H4, M0-1.
-  - **Goal:** strict structured-output interpret/compile/revise calls plus D1 usage enforcement.
-  - **AC:** `gpt-5.6-sol` and API key come from server env; key never reaches client/log/git;
-    `responses.parse` + strict Zod formats; max 3 calls, 1,200 output tokens each, one transport
-    retry, schema rejection without retry; raw IP/prompt/output never stored; atomic HMAC-subject
-    9/day and global 450-call limits deny before OpenAI invocation.
+- [ ] **M1-0 — Production D1 usage ledger** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** M0-5.
+  - **Goal:** make the live-call deny path real before it becomes load-bearing.
+  - **AC:** `.openai/hosting.json` has logical `DB`; reviewed migration creates only anonymous
+    session/day and global-budget counters; one prepared conditional statement atomically reserves
+    each quota; no raw IP/prompt/output columns; production deployment passes increment/deny/read
+    round-trip; missing binding fails closed with explicit fixture fallback, not a generic 500.
 
-- [ ] **M1-1 — Live compiler integration** `[EXEC-PRODUCT]`
-  - **Depends:** M1-0, M0-4.
-  - **Goal:** replace fixture at the authority boundary while preserving deterministic verdicts.
-  - **AC:** live canonical utterance returns ≥2 semantic classes, compiles selected power law, and
-    only deterministic engine fields set statuses; provenance flag says `LIVE GPT-5.6`.
+- [ ] **M1-1 — Server-side Responses adapter** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** H4, M1-0, M0-1.
+  - **Goal:** strict interpret/compile/revise calls using H4-frozen token/latency/cost settings.
+  - **AC:** `gpt-5.6-sol` and API key are server-only; `responses.parse` + strict Zod formats;
+    maximum three normal calls; one transport/5xx retry; truncation/schema error is typed and
+    selects recorded-run fallback; signed HttpOnly session gets 30 calls/day; OWNER secret bypasses
+    only that session cap; H4-derived global call cap is <=$60 worst-case exposure and atomic.
 
-- [ ] **M1-2 — Full numerical report** `[EXEC-ENGINE]`
+- [ ] **M1-2 — Live compiler integration** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** M1-1, M0-4.
+  - **Goal:** replace planning fixture at the authority boundary while preserving deterministic
+    verdicts and capture a replayable live run.
+  - **AC:** genuinely ambiguous input returns ≥2 semantic classes; unambiguous input may return 1;
+    selected AST compiles; only deterministic fields set statuses; provenance distinguishes
+    `LIVE GPT-5.6`, `RECORDED LIVE GPT-5.6 RUN`, and `CANONICAL PLANNING FIXTURE` truthfully.
+
+- [ ] **M1-3 — Full numerical report** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** M0-4.
-  - **Goal:** eight-period periapsis result, invariant applicability/drifts, solver comparison,
-    reference RMSE, and typed failure packet.
-  - **AC:** G5 exact precession/drift values reproduced; all status cards show metric, comparator,
-    threshold, interval, and provenance; no overall validity score.
+  - **Goal:** periapsis result/N-A semantics, invariant drifts, solver comparison, reference RMSE,
+    and typed failure packet.
+  - **AC:** G5 exact precession/drift values reproduced at frozen sampling cadence; G6 four-period
+    periapsis is `NOT APPLICABLE / INSUFFICIENT_PERIAPSES`; all cards show metric, comparator,
+    tolerance, interval, provenance; no overall validity score and no NaN.
 
-- [ ] **M1-3 — Semantic revision rerun** `[EXEC-PRODUCT]`
-  - **Depends:** M1-1, M1-2.
+- [ ] **M1-4 — Semantic revision rerun** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** M1-2, M1-3.
   - **Goal:** pass deterministic failure + clarification to GPT and show interpretation-level diff.
-  - **AC:** G6 changes semantic class/model kind and reruns; second disagreement remains FAIL;
-    copy never describes revision as improvement before evidence.
+  - **AC:** canonical fixture matches G6 exactly; live run changes semantic class/model kind without
+    requiring `mu=0.8`; rerun keeps second disagreement honest; no improvement claim before evidence.
 
-- [ ] **M1-4 — Freeze DEMO.md** `[PLANNER/OWNER]`
-  - **Depends:** M1-3.
-  - **Goal:** time the exact under-60-second golden path and fallback fixture.
-  - **AC:** `DEMO.md` names every click/input/value/provenance line; three rehearsals finish in
-    55–60 seconds; every later task includes `DEMO.md still runs`.
+- [ ] **M1-5 — Demo draft and latency fallback** `[CORE-CODEX-01 ORCHESTRATOR]`
+  - **Depends:** M1-4.
+  - **Goal:** draft the 60-second path before wow polish, with measured live-call budgets.
+  - **AC:** draft names per-call p50/p95 from H4 and a fixed fallback decision point; slow/truncated
+    live calls switch to the labeled recorded live run; no claim that replay is happening live.
 
 ## M2 — engineered wow
 
-- [ ] **M2-0 — Physical orbit instrument** `[EXEC-PRODUCT]`
-  - **Depends:** M1-4.
-  - **Goal:** reference closes while candidate periapsis rotates, with accessible pause/scrub.
-  - **AC:** visual advance matches 0.35298 rad/orbit; text equivalent is exact; reduced-motion
-    state shows static comparison; 60 fps target on ordinary laptop without GPU requirement.
+- [ ] **M2-0 — Physical orbit instrument** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** M1-5.
+  - **Goal:** upgrade the basic M0 plot so reference closes while candidate periapsis rotates,
+    with accessible pause/scrub.
+  - **AC:** visual advance matches 0.35298 rad/orbit; text equivalent exact; reduced-motion static
+    comparison; 60 fps target on ordinary laptop without GPU; M1 demo draft path still runs.
 
-- [ ] **M2-1 — Interactive claim lineage** `[EXEC-PRODUCT]`
+- [ ] **M2-1 — Interactive claim lineage** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M2-0.
   - **Goal:** selecting words/meaning/model/test/result highlights the exact linked artifact.
-  - **AC:** every stage traces to immutable run snapshot; revision displays semantic delta; a judge
-    can explain the authority boundary after one 60-second walkthrough.
+  - **AC:** every stage traces to immutable snapshot; revision displays semantic delta; GPT prose
+    stays inside proposal styling; a judge can explain the authority boundary in 60 seconds.
+
+- [ ] **M2-2 — Freeze and rehearse DEMO.md** `[CORE-CODEX-01 ORCHESTRATOR + OWNER]`
+  - **Depends:** M2-1.
+  - **Goal:** freeze the real instrument/lineage path only after both exist.
+  - **AC:** `DEMO.md` names every click/input/value/provenance state and fallback decision; three
+    rehearsals finish in 55–60 seconds using OWNER bypass without exhausting anonymous quota;
+    every later task includes `DEMO.md still runs`.
 
 ## M3 — depth and edge honesty
 
-- [ ] **M3-0 — Failure modes** `[EXEC-ENGINE + EXEC-PRODUCT]`
-  - **Depends:** M2-1.
+- [ ] **M3-0 — Failure modes** `[CORE-CODEX-01 / EXEC-ENGINE + EXEC-PRODUCT]`
+  - **Depends:** M2-2.
   - **Goal:** distinguish malformed AST, out-of-domain, API outage, timeout, numerical disagreement,
     and non-executable interpretation.
-  - **AC:** SPEC G7/G8 plus simulated 401/429/5xx/timeout render honest recoverable states; no stale
-    result, executable code, secret, or fabricated model.
+  - **AC:** SPEC G7–G10 plus simulated 401/429/5xx/timeout render honest recoverable states;
+    authority-language injection rejects before rendering; no stale result, executable code,
+    secret, fabricated ambiguity/model, NaN, or false live provenance.
 
-- [ ] **M3-1 — Unrehearsed-input evaluation** `[VERIFIER]`
+- [ ] **M3-1 — Unrehearsed-input evaluation** `[FRESH CODEX LUNA / VERIFIER]`
   - **Depends:** M3-0.
   - **Goal:** prove GPT loop is not a hard-coded form.
-  - **AC:** five withheld in-domain utterances; at least four yield schema-valid outputs and every
-    genuinely ambiguous one yields ≥2 material semantic classes; failures logged, not massaged.
+  - **AC:** five withheld in-domain utterances include unambiguous and ambiguous classes; at least
+    four yield schema-valid outputs; ambiguous ones yield ≥2 material classes; unambiguous ones may
+    yield one; evaluator uses OWNER bypass and failures are logged, not massaged.
 
 ## M4 — polish, evidence, and submission
 
 - [ ] **M4-0 — Collaboration README and provenance audit** `[PLANNER/OWNER]`
-  - **Depends:** M3-1, H5, H6.
+  - **Depends:** M3-1, H5, H6, H8.
   - **Goal:** document Codex acceleration, OWNER decisions, GPT-5.6 role, prior-vs-new work,
     architecture, tests, limitations, and session id.
   - **AC:** RULES submission clauses all mapped; exact claims have evidence; no private chat/PINN
@@ -202,6 +255,7 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
   - **Depends:** M4-0.
   - **Goal:** final responsive/accessibility/performance/cost/secret pass and public deployment.
   - **AC:** build/tests/demo green on production; free unrestricted access through 2026-08-05;
+    live calls follow H8 funding decision and otherwise fall back truthfully to recorded run;
     request budget visible; secret scan and broken-link check pass.
 
 - [ ] **M4-2 — Pitch and <3-minute video** `[H:OWNER + PLANNER]`

@@ -23,8 +23,8 @@ attach to a named diff or milestone gate.
 |---|---|---|
 | OWNER | frozen-law approval, scope cuts, accounts, credentials, user evidence, pitch | invented facts or untruthful submission data |
 | PLANNER | SPEC/DESIGN/DAG and review integration | implementation or self-certification |
-| EXEC-ENGINE | schemas, validators, solvers, metrics, tests | UI styling or changing frozen thresholds |
-| EXEC-PRODUCT | API orchestration, interaction state, UI, deployment | generated executable code or moving verdict authority into GPT |
+| EXEC-ENGINE (Codex only) | schemas, validators, solvers, metrics, tests | UI styling or changing frozen thresholds |
+| EXEC-PRODUCT (Codex only) | API orchestration, interaction state, UI, deployment | generated executable code or moving verdict authority into GPT |
 | REVIEWER | concrete S0–S2 findings against a named plan/diff | implementation |
 | VERIFIER | independently run ACs and attack boundary cases | fixes or rubber stamps |
 
@@ -54,6 +54,11 @@ attach to a named diff or milestone gate.
 13. Work in light mode on `main` while one execution session is active; commit every green state
     within 20 minutes. Switch to claim/branch mode before parallel execution.
 14. A task is `[R]` after implementation evidence and `[x]` only after independent verification.
+15. **Codex provenance is a build invariant.** `CORE-CODEX-01` (this Codex task) is the designated
+    core implementation task and must contain the majority of M0–M3 functionality. All EXEC work
+    happens in Codex tasks and is attributed truthfully. Fable/Grok may plan or review; a fresh
+    Codex Luna task may verify; non-Codex sessions never implement core product code. Run
+    `/feedback` from `CORE-CODEX-01` before submission and preserve its Session ID.
 
 ## Ambiguity procedure
 
@@ -69,9 +74,10 @@ attach to a named diff or milestone gate.
   adversarial plan review has no unresolved S0.
 - **M0 walking skeleton:** deployed interface runs fixture utterance → typed candidates → valid
   AST → deterministic orbit → scoped report, with every layer touched once.
-- **M1 golden path:** real GPT-5.6 path works; frozen demo data and `DEMO.md`; both solvers and
-  dominant reference disagreement visible.
-- **M2 wow:** orbit comparison and claim lineage create the intended first-60-second moment.
+- **M1 golden path:** real GPT-5.6 path works; both solvers, basic orbit comparison, dominant
+  reference disagreement, and a demo draft are visible.
+- **M2 wow:** physical orbit comparison and claim lineage create the intended first-60-second
+  moment; only then is `DEMO.md` frozen and rehearsed.
 - **M3 depth:** malformed AST, prompt injection, out-of-domain input, API failure, solver
   disagreement, and an unrehearsed in-domain utterance are handled honestly.
 - **M4 submission:** public deployment, <3-minute YouTube video, README collaboration account,
@@ -98,8 +104,10 @@ Never commit `.env*`.
 ### EXEC
 
 > Read AGENTS.md in order. Claim exactly one highest-priority unblocked task in TASKS.md. Work in
-> the named lane, implement its AC with tests, run the full relevant suite, mark it [R], append a
-> DECISIONS entry, commit the green state, then stop. Do not alter frozen matter.
+> the named lane inside a Codex task, implement its AC with tests, run the full relevant suite,
+> mark it [R], append a DECISIONS entry, commit the green state, then stop. If this is core M0–M3
+> work, continue in designated task CORE-CODEX-01 unless its handoff explicitly says otherwise.
+> Do not alter frozen matter and do not transfer implementation to a non-Codex model.
 
 ### REVIEWER
 

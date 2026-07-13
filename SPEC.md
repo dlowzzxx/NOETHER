@@ -1,7 +1,7 @@
 # SPEC.md — NOETHER v1
 
-Status: **PLANNER DRAFT — awaiting one fresh adversarial plan review.** Frozen sections become
-implementation law when planning closes.
+Status: **PLAN-4 INTEGRATED DRAFT — awaiting independent Codex Luna verification.** Frozen
+sections become implementation law only when PLAN-6 closes planning.
 
 ## 1. Product contract — FROZEN
 
@@ -10,7 +10,8 @@ NOETHER must:
 
 1. expose at least two materially different meanings when the language permits them;
 2. let the learner choose rather than silently resolving the ambiguity;
-3. compile the chosen meaning into a constrained, visible model AST plus falsification plan;
+3. compile the chosen meaning into a constrained, visible model AST plus a predicted
+   discriminating consequence; deterministic code attaches the benchmark plan and thresholds;
 4. validate and simulate it with deterministic code and two independent numerical methods;
 5. compare it with a named reference under frozen metrics and thresholds;
 6. return typed failures to GPT-5.6 for one interpretation-level revision; and
@@ -29,7 +30,7 @@ credit; no utterance, model, result, IP address, or user profile is stored.
 | Interpretation | One semantically distinct meaning GPT surfaces from an utterance. |
 | Semantic class | Stable category describing what changed physically, not just a parameter value. |
 | Model AST | Versioned JSON data accepted by the deterministic engine. Never executable code. |
-| Test plan | Typed observables, reference, interval, metric, and threshold used to attack a model. |
+| Test plan | Deterministic observables, reference, interval, metric, and threshold used to attack a model. |
 | Reference | Named comparison trajectory with explicit provenance; not “reality.” |
 | Run | Immutable snapshot of utterance, interpretation, AST, plan, outputs, and statuses. |
 | Failure packet | Structured deterministic result returned to GPT for revision. |
@@ -50,7 +51,7 @@ Forbidden synonyms in product copy: “truth score,” “AI scientist,” “ce
 - Comparison interval: four Kepler periods for the result card; eight periods for the demo's
   periapsis measurement.
 - Supported force-law AST variants:
-  - `inverse_square`: parameter `mu`, acceleration `a=-mu*r/|r|^3`;
+  - `inverse_square`: parameter `mu` in `[0.8, 1.2]`, acceleration `a=-mu*r/|r|^3`;
   - `power_law`: parameters `mu`, `epsilon`, `referenceLength`, acceleration
     `a=-mu*(referenceLength/|r|)^epsilon*r/|r|^3`.
 - Other semantic classes may be surfaced as interpretations, but cannot run unless they compile
@@ -65,19 +66,22 @@ The GPT interpretation call returns strict JSON only:
 ```text
 schemaVersion: "noether.interpretation.v1"
 utterance: string (1..500 chars)
-candidates: array (2..4)
+ambiguityStatus: "unambiguous" | "ambiguous"
+candidates: array (1..4)
   id: stable short string
   label: string
   semanticClass: "radial_exponent_change" | "source_strength_change" |
                  "environment_dependent_correction" | "other_in_domain"
   paraphrase: string
+  quotedUserWords: string[] (max 3)
   hiddenAssumptions: string[] (max 5)
   executableInV1: boolean
 clarifyingQuestion: string | null
 ```
 
-For an unrehearsed, genuinely ambiguous in-domain utterance, acceptance requires at least two
-distinct `semanticClass` values. Rewording the same parameter change does not count.
+An unambiguous utterance may return one candidate and `ambiguityStatus="unambiguous"`. For an
+unrehearsed, genuinely ambiguous in-domain utterance, acceptance requires at least two distinct
+`semanticClass` values. Rewording the same parameter change does not count.
 
 ### 4.2 Compile response
 
@@ -89,19 +93,31 @@ interpretationId: string
 model:
   schemaVersion: "noether.central-force.v1"
   kind: "inverse_square" | "power_law"
-  mu: finite number in (0, 5]
+  mu: finite number in [0.8, 1.2]
   epsilon: finite number in [-0.5, 0.5]       # power_law only
   referenceLength: finite number in (0, 10]  # power_law only
+prediction:
+  observable: "periapsis_advance" | "position_rmse"
+  expectedDirection: "increase" | "decrease" | "nonzero" | "unknown"
+  rationale: string
+assumptions: string[] (max 8)
+```
+
+Deterministic code then attaches, rather than accepting from GPT:
+
+```text
 testPlan:
   referenceId: "kepler-eccentric-a1-e04-v1"
   observables: ["periapsis_advance", "position_rmse"]
   interval: [0, 25.132741228718345]
   positionRmseTolerance: 0.05
-assumptions: string[] (max 8)
 ```
 
-Unknown fields, non-finite values, unsupported versions/kinds, wrong reference ids, missing
-scales, and changed thresholds are rejected. GPT cannot send source code or expressions.
+Unknown fields, non-finite values, unsupported versions/kinds, out-of-range `mu`, missing scales,
+and generated thresholds are rejected. GPT cannot send source code or expressions. All GPT text
+is HTML-escaped and visually labeled `GPT PROPOSAL`; authority terms such as “true,” “correct,”
+“certified,” “proved,” and “validated” outside `quotedUserWords` reject the response with
+`MODEL_AUTHORITY_LANGUAGE` before rendering.
 
 ### 4.3 Failure packet and revision
 
@@ -117,8 +133,8 @@ does not satisfy the semantic-revision AC.
 |---|---:|---:|
 | Surface competing meanings | yes | schema-check only |
 | Explain assumptions and lineage | yes | preserves snapshots |
-| Emit AST and test-plan proposal | yes | accept/reject |
-| Choose metrics or thresholds | no | yes, frozen here |
+| Emit AST and predicted discriminator | yes | accept/reject |
+| Attach metrics, interval, or thresholds | no | yes, frozen here |
 | Execute equations | no | yes |
 | Compute invariants/drift | no | yes |
 | Set evidence verdict | no | yes |
@@ -136,14 +152,20 @@ Official contract captured 2026-07-13: [GPT-5.6 Sol model](https://developers.op
 
 ## 6. Deterministic algorithms and thresholds — FROZEN
 
-1. Validate AST shape, ranges, exact keys, version, and domain. A power-law exponent without a
-   positive reference length returns `DIMENSIONLESS_RATIO_REQUIRED`.
+1. Validate AST shape, ranges, exact keys, version, and domain. `mu` outside `[0.8,1.2]` returns
+   `MU_OUT_OF_RANGE`. A power-law exponent without a positive reference length at most 10 returns
+   `DIMENSIONLESS_RATIO_REQUIRED` or `REFERENCE_LENGTH_OUT_OF_RANGE`.
 2. Primary integration: velocity Verlet at `dt=0.0005`.
 3. Independent integration: classical RK4 at the same `dt` for the four-period credibility run.
 4. Numerical credibility passes when trajectory position RMSE between solvers is `<=0.001`.
 5. Reference-model agreement passes when time-aligned position RMSE over four periods is `<=0.05`.
+   RMSE includes the initial state, samples every 20 integration steps, includes the final step,
+   and compares equal-index positions.
 6. Periapsis advance is the wrapped mean angular difference between successive local radial
-   minima, excluding detections closer than `0.4*2π/dt` steps.
+   minima, excluding detections closer than `0.4*2π/dt` steps inside the narrowed certified `mu`
+   range. Its comparison tolerance is `0.02 rad/orbit`. Fewer than two periapsis angles (including
+   the initial periapsis) produces `value=null`, status `NOT APPLICABLE`, reason
+   `INSUFFICIENT_PERIAPSES`; NaN never reaches a report.
 7. Report maximum relative energy and angular-momentum drift only where the candidate law's
    time/rotation symmetries imply them. Passing these does not affect reference agreement.
 8. The dominant result is reference-model agreement. No aggregation creates one overall score.
@@ -160,17 +182,23 @@ idle → interpreting → choosing → compiling → running → reported → re
 - Only `reported` runs render verdicts. Partial results show progress, not stale verdicts.
 - API, schema, numerical, and out-of-domain failures are distinct states with distinct copy.
 - Retrying an API failure cannot duplicate or overwrite a prior reported run.
-- The canonical fixture path is visibly labeled “recorded GPT-5.6 fixture” and cannot be passed
-  off as a live call in the submission video.
-- Before a live call, D1 atomically increments two UTC counters: HMAC-hashed network subject/day
-  and global lifetime. Raw addresses, prompts, and outputs are never stored. Limit is 9 calls per
-  subject per UTC day and 450 live calls globally; fixture mode remains unlimited. Clearing state
-  or a failed call never decrements the global counter.
+- Before H4, the hand-authored fixture is visibly labeled `CANONICAL PLANNING FIXTURE`. H4 replaces
+  it with a captured, schema-valid `gpt-5.6-sol` response labeled `RECORDED LIVE GPT-5.6 RUN` for
+  deterministic fallback. Neither may be passed off as a call occurring live in the video.
+- Before a live call, D1 atomically reserves quota for a signed anonymous session and the global
+  budget. The subject is a random HttpOnly session cookie, not a network address, avoiding shared-
+  NAT judge collisions. Raw addresses, prompts, and outputs are never stored. Anonymous limit is
+  30 calls per UTC day. A server-side OWNER token bypasses the per-session development limit but
+  never the global budget. Fixture/recorded-run mode remains unlimited.
+- H4 freezes the reasoning effort, token cap, measured worst-case call cost, latency budget, and a
+  global call limit whose worst-case exposure is at most $60. Live public calls remain disabled
+  until submission; a reserved fixture path remains available after budget/credit failure.
 
 ## 8. Status semantics — FROZEN
 
 - **Formal validity:** executable schema/domain/dimensions passed.
-- **Structural consequences:** applicable symmetry consequences and measured drift.
+- **Structural consequences:** applicable symmetry consequences and measured drift; individual
+  observables may be `NOT APPLICABLE` with a typed reason.
 - **Numerical credibility:** independent-solver RMSE against `0.001` on the stated interval.
 - **Reference-model agreement:** position RMSE against `0.05` for the named synthetic reference.
 
@@ -190,9 +218,11 @@ Machine evidence: `node evidence/hour_zero_golden.js` and
 | G3 | G2 without `referenceLength` | reject with `DIMENSIONLESS_RATIO_REQUIRED`. |
 | G4 | Circular `r=(1,0), v=(0,1)`, epsilon=0.1 | radial span `1.3888887617774515e-7`; unsuitable wow input. |
 | G5 | Golden eccentric IC, epsilon=0.1 | advance `0.3529808168651041` rad/orbit; solver RMSE `0.000009159096726634062` PASS; reference RMSE `0.9335933258372409` FAIL; energy drift `<3.5e-7`; angular-momentum drift `<2.4e-14`. |
-| G6 | Failure packet + “weaker everywhere, not faster falloff” | semantic class changes exponent → strength; kind changes `power_law` → `inverse_square`, `mu=0.8`; reference RMSE `2.9232603930937353` FAIL. |
-| G7 | Unsupported kind, extra key, non-finite value, or changed threshold | strict rejection; nothing executes. |
-| G8 | Out-of-domain request (e.g. quantum field theory) | typed `OUT_OF_DOMAIN`; no fabricated AST. |
+| G6 | Canonical fixture failure packet + “weaker everywhere, not faster falloff” | semantic class changes exponent → strength; kind changes `power_law` → `inverse_square`, `mu=0.8`; fixture-exact reference RMSE `2.9232603930937353` FAIL; four-period periapsis advance `NOT APPLICABLE / INSUFFICIENT_PERIAPSES`. A live revision may choose another in-range value and is judged by semantic delta, not G6 digits. |
+| G7 | `mu=0.5` or `mu=5` | reject with `MU_OUT_OF_RANGE`; nothing executes. |
+| G8 | `referenceLength=1000`, unsupported kind, extra key, non-finite value, or model-supplied threshold | strict rejection; nothing executes. |
+| G9 | Out-of-domain request (e.g. quantum field theory) | typed `OUT_OF_DOMAIN`; no fabricated AST. |
+| G10 | “make gravity exactly twice as strong” | one candidate is permitted and labeled unambiguous; its out-of-range compilation is rejected honestly rather than fabricating ambiguity. |
 
 G6 deliberately remains evidentially wrong. Revision produces a new testable hypothesis, not an
 automatic success state.
@@ -200,14 +230,16 @@ automatic success state.
 ## 10. API orchestration and cost fence — FROZEN
 
 - Maximum three model calls in the full demo: interpret, compile, revise.
-- Each call uses `gpt-5.6-sol`, `reasoning.effort="medium"`, and at most 1,200 output tokens.
+- H4 measures `gpt-5.6-sol` token usage and latency for interpret/compile/revise at candidate
+  reasoning efforts and output caps. PLAN-4 does not guess these values; a later OWNER-approved
+  DECISIONS entry freezes the smallest reliable configuration before M1 integration.
 - Maximum utterance length 500 characters; fixed compact system instructions and benchmark
   context; bounded structured output; no growing chat transcript or model tool calls.
-- One retry only for transport/5xx failure; no automatic retry for schema rejection.
-- Per-session call count is visible; server enforcement is D1-backed at 9 calls/subject/day and
-  450 calls globally. No background calls. At the official 2026-07-13 list price of $5/input MTok
-  and $30/output MTok, 1,200 capped output tokens cost at most $0.036 per call before input; the
-  global cap protects far more than the expected demo/test usage while leaving credit reserve.
+- One retry only for transport/5xx failure. Truncation/schema rejection becomes a typed failure
+  and switches the timed demo to the recorded live run; it does not burn unbounded retries.
+- Per-session call count is visible; D1 enforcement is 30 calls/signed-session/day plus the H4-
+  derived global cap at <=$60 worst-case exposure. OWNER bypass affects the session cap only. No
+  background calls. Public live calls remain off until submission to preserve judging capacity.
 - The app remains fully explorable through the canonical fixture when credit/API is unavailable.
 
 ## 11. Open questions
@@ -215,6 +247,7 @@ automatic success state.
 | ID | Owner | Status | Question / consequence |
 |---|---|---|---|
 | Q1 | OWNER | OPEN / H3b | When do challenge credits arrive? Gates live model verification only. |
-| Q2 | OWNER | PARTIAL / H4 | Official target is `gpt-5.6-sol`; verify the challenge account can call it before live integration. |
+| Q2 | OWNER | PARTIAL / H4 | Official target is `gpt-5.6-sol`; verify access, token usage, latency, effort, and safe output cap before live integration. |
 | Q3 | OWNER | OPEN / H5 | Do three learners/educators recognize this job and artifact as useful? Gates strength of impact claim, not M0. |
 | Q4 | OWNER | RESOLVED | OWNER states age 18 and Albanian residency; eligibility registration must remain consistent. |
+| Q5 | OWNER | OPEN / H8 | Credits expire 2026-07-31 while judging ends 2026-08-05. Decide by 2026-07-30 whether to fund the capped live path afterward; fixture fallback remains functional. |

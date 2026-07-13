@@ -5,11 +5,12 @@ OpenAI Build Week · July 13–21, 2026 · participant count is volatile · $100
 Submissions close **2026-07-21 17:00 PT** = **2026-07-22 02:00 CEST**. The last 10% of the
 clock belongs to polish and pitch (PLAYBOOK §5.9).
 
-Current state: **IDEA SELECTION is closed and hour-zero planning is unblocked by DECISIONS
-[007].** P3 passed, the Official Rules are captured in `RULES.md`, Education is the selected
-track, and the $100 credit request has been submitted. The OWNER states Albanian residency, so
-the residence gate is resolved; credit approval, API access, and audience validation remain
-external/open facts. None requires restarting broad ideation.
+Current state: **IDEA SELECTION is closed; PLAN-3 findings are integrated and await independent
+Codex Luna verification before planning closes.** The Official Rules are captured in `RULES.md`,
+Education is selected, and the $100 credit request is submitted. `CORE-CODEX-01` is designated
+to build the majority of core functionality. The OWNER states Albanian residency, so the
+residence gate is resolved; credit approval, API benchmarking, design approval, and audience
+validation remain open facts. None requires restarting broad ideation.
 
 ---
 
@@ -18,8 +19,9 @@ external/open facts. None requires restarting broad ideation.
 NOETHER is a thought-to-experiment compiler for physical intuition. A learner speaks a messy,
 half-formed hypothesis about a supplied orbit or lab dataset. GPT-5.6 makes the thought
 executable: it separates bundled interpretations, exposes assumptions, emits a chosen
-interpretation in a constrained dynamical DSL, and proposes a discriminating test plan.
-Deterministic machinery then attacks that model with formal and dimensional checks, consequences
+interpretation in a constrained dynamical DSL, and states the consequence it predicts will
+discriminate that interpretation. Deterministic machinery attaches the fixed benchmark contract,
+then attacks that model with formal and dimensional checks, consequences
 derived from its own symmetries, independent numerical solvers, and comparison with a named
 dataset under a stated metric and tolerance. Typed failures return to GPT-5.6 for one semantic
 revision. NOETHER reports what survived, what failed, and the exact domain of that result.
@@ -84,8 +86,8 @@ GPT-5.6 is not decorative narration over a simulator. In the golden path it must
 1. turn one ambiguous utterance plus dataset context into **multiple materially different,
    typed candidate hypotheses**;
 2. identify the ambiguity that changes the experiment and ask the minimum useful question;
-3. compile the selected meaning into a schema-valid model AST **and** a falsification plan
-   naming observables, assumptions, and a discriminating dataset slice;
+3. compile the selected meaning into a schema-valid model AST, assumptions, and a predicted
+   discriminating consequence; the deterministic engine—not GPT—attaches metrics and thresholds;
 4. consume structured formal/numerical/data-fit failures and emit a semantically revised AST;
 5. explain the revision with claim lineage: user words → interpretation → equation → test →
    result, with no authority over the deterministic verdict.
@@ -100,7 +102,7 @@ so judges can see this is a non-trivial compiler-and-agent loop, not a thin chat
 
 - Messy text input. Voice is optional unless time remains.
 - One constrained domain: nondimensional 2D central-force mechanics.
-- GPT-5.6 ambiguity → candidate hypotheses → selected DSL AST → falsification-plan loop.
+- GPT-5.6 ambiguity → candidate hypotheses → selected DSL AST/prediction → deterministic-test loop.
 - Explicit assumptions ledger, including reference length when a force exponent changes.
 - Formal/schema and dimensional validation.
 - Applicable symmetry consequences/invariants derived from the candidate model, never assumed.
@@ -147,7 +149,7 @@ There is **no overall green “valid/correct” badge** and no undefined “Stab
 - **Reference-model agreement** — used instead of “dataset agreement” when the reference is
   synthetic output from a baseline model. It cannot be described as empirical validation.
 
-## The 60-second demo (corrected shape; DEMO.md at M1 freezes exact frames)
+## The 60-second demo (corrected shape; DEMO.md freezes after the M2 instrument/lineage exists)
 
 Controlled benchmark facts: nondimensional Kepler reference with μ=1, semi-major axis a=1,
 eccentricity e=0.4, periapsis initial state **r=(0.6, 0)** and
@@ -185,7 +187,7 @@ span only **1.39×10⁻⁷** and would not show the rosette.
 > A learner can feel that a physical explanation is incomplete long before they can turn that
 > intuition into equations, code, and a falsifiable test. NOETHER is a thought-to-experiment
 > compiler: GPT-5.6 separates the competing meanings inside a messy “what if?”, compiles the
-> chosen meaning and a test plan into a constrained physics DSL, then deterministic solvers
+> chosen meaning and its predicted consequence into a constrained physics DSL, then deterministic solvers
 > attack it against named evidence and return typed failures for revision. The result is a
 > complete, visual learning lab that never declares an idea true—it shows the exact chain from
 > intuition to model to evidence, what survived, and over which domain.

@@ -30,7 +30,7 @@ const canonicalCompilation = Object.freeze({
     epsilon: 0.1,
     referenceLength: 1,
   },
-  testPlan: {
+  deterministicTestPlan: {
     referenceId: "kepler-eccentric-a1-e04-v1",
     observables: ["periapsis_advance", "position_rmse"],
     interval: [0, 8 * TWO_PI],
@@ -57,13 +57,15 @@ const semanticRevision = Object.freeze({
 function validateModel(model) {
   const errors = [];
   if (model?.schemaVersion !== "noether.central-force.v1") errors.push("UNSUPPORTED_SCHEMA");
-  if (!Number.isFinite(model?.mu) || model.mu <= 0 || model.mu > 5) errors.push("MU_OUT_OF_RANGE");
+  if (!Number.isFinite(model?.mu) || model.mu < 0.8 || model.mu > 1.2) errors.push("MU_OUT_OF_RANGE");
   if (model?.kind === "power_law") {
     if (!Number.isFinite(model.epsilon) || Math.abs(model.epsilon) > 0.5) {
       errors.push("EPSILON_OUT_OF_RANGE");
     }
     if (!Number.isFinite(model.referenceLength) || model.referenceLength <= 0) {
       errors.push("DIMENSIONLESS_RATIO_REQUIRED");
+    } else if (model.referenceLength > 10) {
+      errors.push("REFERENCE_LENGTH_OUT_OF_RANGE");
     }
   } else if (model?.kind !== "inverse_square") {
     errors.push("UNSUPPORTED_FORCE_LAW");
@@ -148,6 +150,18 @@ const missingScaleErrors = validateModel({
   mu: 1,
   epsilon: 0.1,
 });
+const upperScaleErrors = validateModel({
+  schemaVersion: "noether.central-force.v1",
+  kind: "power_law",
+  mu: 1,
+  epsilon: 0.1,
+  referenceLength: 1000,
+});
+const muRangeErrors = validateModel({
+  schemaVersion: "noether.central-force.v1",
+  kind: "inverse_square",
+  mu: 0.5,
+});
 const semanticClasses = new Set(canonicalCompilation.candidates.map((candidate) => candidate.semanticClass));
 
 const reference = { schemaVersion: "noether.central-force.v1", kind: "inverse_square", mu: 1 };
@@ -165,7 +179,7 @@ const results = {
     candidateCount: canonicalCompilation.candidates.length,
     distinctSemanticClasses: semanticClasses.size,
   },
-  validation: { validErrors, missingScaleErrors },
+  validation: { validErrors, missingScaleErrors, upperScaleErrors, muRangeErrors },
   exponentCandidate: {
     solverPositionRmse: positionRmse(exponentVerlet.samples, exponentRk4.samples),
     referencePositionRmse: positionRmse(exponentVerlet.samples, referenceVerlet.samples),
@@ -186,6 +200,12 @@ if (semanticClasses.size < 2) throw new Error("Compiler fixture must expose comp
 if (validErrors.length !== 0) throw new Error(`Valid model rejected: ${validErrors.join(", ")}`);
 if (!missingScaleErrors.includes("DIMENSIONLESS_RATIO_REQUIRED")) {
   throw new Error("Exponent change without reference length must be rejected.");
+}
+if (!upperScaleErrors.includes("REFERENCE_LENGTH_OUT_OF_RANGE")) {
+  throw new Error("Reference length above the frozen upper bound must be rejected.");
+}
+if (!muRangeErrors.includes("MU_OUT_OF_RANGE")) {
+  throw new Error("Source strength outside the certified box must be rejected.");
 }
 if (results.exponentCandidate.solverPositionRmse > 1e-3) {
   throw new Error("Independent solvers disagree beyond the numerical-credibility threshold.");

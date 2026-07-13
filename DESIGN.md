@@ -1,6 +1,6 @@
 # DESIGN.md — NOETHER visual law
 
-Status: **PLANNER DRAFT — OWNER visual approval and adversarial plan review pending.**
+Status: **PLAN-4 INTEGRATED DRAFT — OWNER visual approval and Codex Luna verification pending.**
 
 ## 1. Point of view — FROZEN after approval
 
@@ -79,8 +79,8 @@ overall score, or decorative equations unrelated to the active model.
 6. **Claim lineage:** fixed-order trail from words to result. Clicking a stage highlights the
    exact source phrase, AST field, metric, or failure packet.
 
-Desktop target: a judge understands the input, physical difference, and dominant failure without
-scrolling. Mobile may scroll, but keeps input → orbit → evidence order.
+Desktop target: at 1440×900 a judge sees the complete orbit instrument and dominant failure card
+without scrolling. Mobile may scroll, but keeps input → orbit → evidence order.
 
 ## 5. Components
 
@@ -133,4 +133,6 @@ Example result:
   UI implementation.
 - A design-token test rejects raw hex/rgb/hsl, raw shadows/radii, and non-token font declarations
   outside the token file.
-- Product comparison is performed at 1440×900 and 390×844, plus keyboard-only walkthrough.
+- Product comparison is performed with captured screenshots at 1440×900 and 390×844, plus a
+  keyboard-only walkthrough. The desktop capture must prove the complete instrument and dominant
+  failure card are above the fold.
