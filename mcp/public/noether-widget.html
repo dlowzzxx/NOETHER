@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NOETHER hypothesis ledger</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --ink: #f2eee4;
+        --muted: #b9b5ac;
+        --line: #39464e;
+        --phosphor: #d7f542;
+        --cyan: #7192ff;
+        --learner: #f0c96a;
+        --paper: #f2eee4;
+        --paper-ink: #11171b;
+        --night: #0a0e11;
+        --night-lift: #192126;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { width: 100%; min-height: 100%; margin: 0; }
+      body {
+        color: var(--ink);
+        background: var(--night);
+        padding: clamp(12px, 3vw, 24px);
+      }
+
+      .instrument {
+        position: relative;
+        width: min(100%, 760px);
+        margin: 0 auto;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--night);
+      }
+
+      header {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 19px 20px 15px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .wordmark { display: flex; align-items: center; gap: 11px; }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--learner);
+        color: var(--learner);
+        font-family: Georgia, serif;
+        font-size: 19px;
+      }
+      h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 500; letter-spacing: .02em; }
+      .eyebrow { margin: 2px 0 0; color: var(--muted); font: 600 9px/1.3 ui-monospace, monospace; letter-spacing: .15em; text-transform: uppercase; }
+      .authority { max-width: 260px; color: var(--muted); font-size: 10px; line-height: 1.45; text-align: right; }
+
+      .rail {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 10px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .rail::after {
+        content: "";
+        position: absolute;
+        left: 14%; right: 14%; top: 20px;
+        height: 1px;
+        background: var(--line);
+      }
+      .act { position: relative; z-index: 1; color: var(--muted); opacity: .62; text-align: center; font: 600 8px/1.3 ui-monospace, monospace; letter-spacing: .11em; text-transform: uppercase; }
+      .act::before {
+        content: "";
+        display: block;
+        width: 7px; height: 7px;
+        margin: 6px auto 5px;
+        border: 1px solid var(--line);
+        border-radius: 0;
+        background: var(--night-lift);
+      }
+      .act.done { color: var(--muted); opacity: 1; }
+      .act.done::before { background: var(--cyan); border-color: var(--cyan); }
+      .act.current { color: var(--ink); opacity: 1; }
+      .act.current::before { background: var(--phosphor); border-color: var(--phosphor); }
+
+      .stage { position: relative; min-height: 316px; padding: 20px; }
+      .idle {
+        min-height: 270px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: var(--muted);
+      }
+      .idle-orbit {
+        position: relative;
+        width: 112px; height: 112px;
+        margin: 0 auto 17px;
+        border: 1px solid var(--cyan);
+        border-radius: 50%;
+        transform: rotate(-18deg) scaleY(.54);
+      }
+      .idle-orbit::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--phosphor); }
+      .idle-orbit::after { content: ""; position: absolute; right: -3px; top: 47%; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); }
+      .idle strong { display: block; color: var(--ink); font: 500 21px/1.15 Georgia, serif; }
+      .idle p { max-width: 420px; margin: 9px auto 0; font-size: 12px; line-height: 1.55; }
+
+      .section-label { color: var(--phosphor); font: 600 9px/1.4 ui-monospace, monospace; letter-spacing: .15em; text-transform: uppercase; }
+      .hypothesis { max-width: 650px; margin: 8px 0 16px; font: 500 clamp(18px, 4vw, 28px)/1.14 Georgia, serif; }
+      .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 9px; }
+      .card { min-width: 0; padding: 13px; border: 0; border-top: 2px solid var(--cyan); background: transparent; }
+      .card b { display: block; margin-bottom: 6px; color: var(--cyan); font: 600 9px/1.3 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+      .card h3 { margin: 0 0 7px; font: 500 16px/1.2 Georgia, serif; }
+      .card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.48; }
+      .quote { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); opacity: .76; font: 9px/1.45 ui-monospace, monospace; }
+
+      .ledger {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(190px, .7fr);
+        gap: 14px;
+      }
+      .paper { color: var(--paper-ink); padding: 17px; border-left: 3px solid var(--learner); background: var(--paper); }
+      .paper .section-label { color: var(--paper-ink); opacity: .68; }
+      .paper h2 { margin: 7px 0 9px; font: 500 24px/1.08 Georgia, serif; }
+      .paper p { margin: 6px 0; font-size: 11px; line-height: 1.5; }
+      .equation { padding: 13px; border: 1px solid var(--line); color: var(--phosphor); font: 15px/1.45 Georgia, serif; background: var(--night-lift); }
+      .equation small { display: block; color: var(--muted); font: 9px/1.4 ui-monospace, monospace; }
+
+      .evidence-grid { display: grid; grid-template-columns: minmax(240px, 1.2fr) minmax(170px, .8fr); gap: 12px; }
+      .scope { position: relative; min-height: 230px; overflow: hidden; border: 1px solid var(--line); background: var(--night); }
+      canvas { display: block; width: 100%; height: 230px; }
+      .legend { position: absolute; left: 11px; bottom: 9px; display: flex; gap: 11px; color: var(--muted); font: 8px/1.3 ui-monospace, monospace; text-transform: uppercase; }
+      .legend i { display: inline-block; width: 12px; height: 2px; margin-right: 4px; vertical-align: middle; background: var(--phosphor); }
+      .legend span:last-child i { background: var(--cyan); }
+      .metrics { display: grid; gap: 8px; }
+      .metric { padding: 11px; border-block: 1px solid var(--line); border-left: 2px solid var(--phosphor); }
+      .metric span { display: block; color: var(--muted); font: 8px/1.3 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+      .metric strong { display: block; margin-top: 5px; color: var(--phosphor); font: 500 15px/1.2 ui-monospace, monospace; overflow-wrap: anywhere; }
+
+      .revision { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 9px; }
+      .revision .card { background: transparent; }
+      .revision .card:last-child { border-color: var(--phosphor); }
+      .arrow { display: grid; place-items: center; color: var(--phosphor); font: 24px Georgia, serif; }
+
+      footer { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 11px 20px; border-top: 1px solid var(--line); color: var(--muted); font: 8px/1.4 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+      #status { color: var(--phosphor); }
+
+      @media (max-width: 560px) {
+        header { align-items: flex-start; }
+        .authority { max-width: 135px; font-size: 9px; }
+        .stage { padding: 15px; }
+        .ledger, .evidence-grid { grid-template-columns: 1fr; }
+        .revision { grid-template-columns: 1fr; }
+        .arrow { transform: rotate(90deg); min-height: 25px; }
+        footer { flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="instrument">
+      <header>
+        <div class="wordmark">
+          <div class="mark" aria-hidden="true">N</div>
+          <div><h1>NOETHER</h1><p class="eyebrow">Hypothesis ledger</p></div>
+        </div>
+        <div class="authority">You author the intuition. AI exposes forks. The engine measures. Nobody gets to skip the order.</div>
+      </header>
+      <nav class="rail" aria-label="NOETHER stages">
+        <div class="act current" data-act="interpretations_proposed">Meaning</div>
+        <div class="act" data-act="world_compiled">Commit</div>
+        <div class="act" data-act="evidence_measured">Evidence</div>
+        <div class="act" data-act="semantic_revision_proposed">Revise</div>
+      </nav>
+      <section class="stage" id="stage" aria-live="polite">
+        <div class="idle">
+          <div><div class="idle-orbit" aria-hidden="true"></div><strong>Intuition before evidence.</strong><p>Speak a messy physical hunch in ChatGPT. NOETHER will reveal its competing worlds without deciding which one you meant.</p></div>
+        </div>
+      </section>
+      <footer><span id="status">Waiting for a hypothesis</span><span>Proposals ≠ truth · fixed engine authority</span></footer>
+    </main>
+
+    <script type="module">
+      const stageEl = document.querySelector("#stage");
+      const statusEl = document.querySelector("#status");
+      const acts = [...document.querySelectorAll(".act")];
+      const order = ["interpretations_proposed", "world_compiled", "evidence_measured", "semantic_revision_proposed"];
+
+      const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+      const clear = () => stageEl.replaceChildren();
+      const setAct = (stage) => {
+        const index = order.indexOf(stage);
+        acts.forEach((act, actIndex) => {
+          act.classList.toggle("done", actIndex < index);
+          act.classList.toggle("current", actIndex === index);
+        });
+      };
+
+      const renderInterpretations = (data) => {
+        clear();
+        stageEl.append(el("div", "section-label", "Raw learner signal"));
+        stageEl.append(el("div", "hypothesis", `“${data.hypothesis}”`));
+        const cards = el("div", "cards");
+        for (const candidate of data.interpretation?.candidates ?? []) {
+          const card = el("article", "card");
+          card.append(el("b", "", candidate.semanticClass.replaceAll("_", " ")));
+          card.append(el("h3", "", candidate.label));
+          card.append(el("p", "", candidate.paraphrase));
+          card.append(el("div", "quote", `anchored to: “${candidate.quotedUserWords.join("” · “")}”`));
+          cards.append(card);
+        }
+        stageEl.append(cards);
+      };
+
+      const renderCompilation = (data) => {
+        clear();
+        const grid = el("div", "ledger");
+        const paper = el("article", "paper");
+        paper.append(el("div", "section-label", "Learner-authored commitment"));
+        paper.append(el("h2", "", `“${data.commitmentReceipt?.learnerConfirmationQuote ?? "Meaning committed"}”`));
+        paper.append(el("p", "", `Prediction: ${data.commitmentReceipt?.learnerPrediction?.expectedSignature ?? "—"}`));
+        paper.append(el("p", "", data.commitmentReceipt?.learnerPrediction?.reason ?? ""));
+        const model = data.compilation?.model ?? {};
+        const equation = el("article", "equation");
+        equation.append(el("small", "", "COMPILED WORLD · NOT A TRUTH CLAIM"));
+        const expression = model.kind === "power_law"
+          ? `a(r) = −${model.mu} · (r₀/r)^${model.epsilon} · r/r³`
+          : `a(r) = −${model.mu} · r/r³`;
+        equation.append(document.createTextNode(expression));
+        equation.append(el("small", "", `receipt ${String(data.committedWorldToken ?? "").slice(0, 18)}…`));
+        grid.append(paper, equation);
+        stageEl.append(grid);
+      };
+
+      const drawTrace = (canvas, trace) => {
+        const rect = canvas.getBoundingClientRect();
+        const ratio = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+        canvas.height = Math.max(1, Math.floor(rect.height * ratio));
+        const ctx = canvas.getContext("2d");
+        const theme = getComputedStyle(document.documentElement);
+        const color = (name) => theme.getPropertyValue(name).trim();
+        ctx.scale(ratio, ratio);
+        const width = rect.width, height = rect.height;
+        ctx.fillStyle = color("--night"); ctx.fillRect(0, 0, width, height);
+        ctx.globalAlpha = .22; ctx.strokeStyle = color("--line"); ctx.lineWidth = 1;
+        for (let x = 24; x < width; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke(); }
+        for (let y = 18; y < height; y += 18) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke(); }
+        ctx.globalAlpha = 1;
+        const points = [...(trace?.candidate ?? []), ...(trace?.namedReference ?? [])];
+        if (!points.length) return;
+        const max = Math.max(1, ...points.flatMap((point) => [Math.abs(point.x), Math.abs(point.y)]));
+        const scale = Math.min(width, height) * .39 / max;
+        const plot = (series, color, dash = []) => {
+          ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.setLineDash(dash);
+          series.forEach((point, index) => {
+            const x = width / 2 + point.x * scale, y = height / 2 - point.y * scale;
+            index ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+          });
+          ctx.stroke(); ctx.setLineDash([]);
+        };
+        plot(trace.namedReference ?? [], color("--cyan"), [4, 4]);
+        plot(trace.candidate ?? [], color("--phosphor"));
+        ctx.beginPath(); ctx.fillStyle = color("--paper"); ctx.arc(width / 2, height / 2, 3.5, 0, Math.PI * 2); ctx.fill();
+      };
+
+      const renderEvidence = (data) => {
+        clear();
+        const grid = el("div", "evidence-grid");
+        const scope = el("div", "scope");
+        const canvas = document.createElement("canvas");
+        const legend = el("div", "legend");
+        const candidate = el("span"); candidate.append(el("i"), document.createTextNode("candidate"));
+        const reference = el("span"); reference.append(el("i"), document.createTextNode("named reference"));
+        legend.append(candidate, reference); scope.append(canvas, legend);
+        const metrics = el("div", "metrics");
+        const rows = [
+          ["discrimination", data.discrimination?.status],
+          ["reference RMSE", data.metrics?.referencePositionRmse?.toExponential?.(3) ?? data.metrics?.referencePositionRmse],
+          ["solver RMSE", data.metrics?.solverPositionRmse?.toExponential?.(3) ?? data.metrics?.solverPositionRmse],
+          ["periapsis", data.metrics?.periapsisStatus],
+        ];
+        for (const [label, value] of rows) {
+          const metric = el("div", "metric"); metric.append(el("span", "", label), el("strong", "", String(value ?? "n/a"))); metrics.append(metric);
+        }
+        grid.append(scope, metrics); stageEl.append(grid);
+        requestAnimationFrame(() => drawTrace(canvas, data.trajectoryPreview));
+      };
+
+      const renderRevision = (data) => {
+        clear();
+        stageEl.append(el("div", "section-label", "Evidence-linked semantic fork · learner decides"));
+        const flow = el("div", "revision");
+        const before = el("article", "card");
+        before.append(el("b", "", "before"), el("h3", "", data.revision?.fromSemanticClass?.replaceAll("_", " ") ?? "prior meaning"), el("p", "", data.beliefDiff?.beforeMeaning ?? ""));
+        const arrow = el("div", "arrow", "→");
+        const after = el("article", "card");
+        after.append(el("b", "", "proposed alternative"), el("h3", "", data.revision?.toSemanticClass?.replaceAll("_", " ") ?? "new meaning"), el("p", "", data.revision?.semanticDelta ?? ""), el("div", "quote", `Still untested: ${data.beliefDiff?.remainsUntested ?? "—"}`));
+        flow.append(before, arrow, after); stageEl.append(flow);
+      };
+
+      const update = (response) => {
+        const data = response?.structuredContent ?? response;
+        if (!data?.stage) return;
+        setAct(data.stage);
+        statusEl.textContent = String(data.learnerActionRequired ?? data.stage).replaceAll("_", " ");
+        if (data.stage === "interpretations_proposed") renderInterpretations(data);
+        else if (data.stage === "world_compiled") renderCompilation(data);
+        else if (data.stage === "evidence_measured") renderEvidence(data);
+        else if (data.stage === "semantic_revision_proposed") renderRevision(data);
+      };
+
+      let rpcId = 0;
+      const pending = new Map();
+      const request = (method, params) => new Promise((resolve, reject) => {
+        const id = ++rpcId; pending.set(id, { resolve, reject });
+        window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+      });
+      window.addEventListener("message", (event) => {
+        if (event.source !== window.parent) return;
+        const message = event.data;
+        if (!message || message.jsonrpc !== "2.0") return;
+        if (typeof message.id === "number") {
+          const task = pending.get(message.id); if (!task) return; pending.delete(message.id);
+          message.error ? task.reject(message.error) : task.resolve(message.result); return;
+        }
+        if (message.method === "ui/notifications/tool-result") update(message.params);
+      }, { passive: true });
+      request("ui/initialize", {
+        appInfo: { name: "noether-hypothesis-ledger", version: "0.1.0" },
+        appCapabilities: {},
+        protocolVersion: "2026-01-26",
+      }).then(() => window.parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} }, "*"))
+        .catch((error) => { statusEl.textContent = "Bridge unavailable"; console.error(error); });
+    </script>
+  </body>
+</html>

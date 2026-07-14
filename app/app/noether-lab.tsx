@@ -438,7 +438,10 @@ export function NoetherLab() {
   return (
     <div className="noether-shell" data-act={actName.toLowerCase()} data-rebuild-step={rebuildStep}>
       <header className="instrument-header">
-        <div className="wordmark">NOETHER</div>
+        <div className="wordmark">
+          <span>NOETHER</span>
+          <a href="/cosmos" aria-label="Open the COSMOS compression landscape">COSMOS ↗</a>
+        </div>
         <div className="run-stamp"><span>RUN 001</span><span>Canonical planning fixture</span></div>
         <div className="act-status"><b>{String(actIndex + 1).padStart(2, "0")} / 05</b><span>{actName}</span></div>
         <div className="authority-key" aria-label="Authority key">

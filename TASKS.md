@@ -1,9 +1,8 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **M0 IMPLEMENTED AND GREEN — PRIVATE DEPLOYMENT IN PROGRESS; INDEPENDENT VERIFICATION
-PENDING.** PLAN-4 remains verified 18/18. The OWNER rejected both static design references and
-explicitly authorized CORE-CODEX-01 to implement the stronger living product before the next visual
-review; H7 now reviews the working product and does not block M0.
+Status: **M1A COMPANION + COSMOS IMPLEMENTED; PRODUCTION BUILD GREEN; LUNA VERIFICATION AND PRIVATE
+REDEPLOY PENDING.** M0 remains privately deployed as Sites version 1 and PLAN-4 remains verified
+18/18. H3c/H4a still gate the real GPT-5.6 hosted trace; no local build is counted as that evidence.
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
 `[x]` verified. `CORE-CODEX-01` is the designated majority-core implementation task.
 
@@ -17,8 +16,9 @@ PLAN-6 ──→ M0-0 ──→ M0-1 ──┬──→ M0-3 ──→ M0-4 ─�
                             └──→ M0-2 ─────┘
 M0-4 ──→ H7[OWNER working-product review]
 
-M0-5 ──→ M1-0[D1] ──→ M1-1[API] ──→ M1-2[live]
-H3b ──→ H4 ────────────────────────┘
+M0-5 ──→ M1-0[MCP] ──→ M1-1[host tools] ──→ M1-2[live ChatGPT trace]
+H3c ──→ H4a ────────────────────────────────────────────────┘
+H3c[blocked] OR support[API required] ──→ M1-F0[D1] ──→ M1-F1[Responses fallback]
 M0-4 ──→ M1-3[numerics] ──┬──→ M1-4[revision] ──→ M1-5[demo draft]
 M1-2 ──────────────────────┘
 M1-5 ──→ M2-0 ──→ M2-1 ──→ M2-2[freeze DEMO]
@@ -27,7 +27,8 @@ M3-1 + H5 + H6 + H8 ──→ M4-0 ──→ M4-1 ──→ M4-2 ──→ M4-3
 ```
 
 Every task consumes only artifacts produced by its listed dependencies. H0/H5 do not block code;
-H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN frozen matter.
+H3c/H4a block only the hosted-model trace, while H4b blocks only the optional Responses fallback.
+No task may silently change SPEC/DESIGN frozen matter.
 
 ## Completed pre-planning
 
@@ -44,13 +45,24 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 - [x] **H1** Official Rules captured in `RULES.md`.
 - [x] **H2** Education selected.
 - [x] **H3a** $100 challenge-credit request submitted 2026-07-13.
-- [ ] **H3b** `[H]` Confirm credit approval/receipt; record date only. Credits expire 2026-07-31.
-  **Due:** on receipt. **Blocks:** H4 only.
-- [ ] **H4** `[H]` Benchmark `gpt-5.6-sol` interpret/compile/revise calls: access, schema success,
-  input/reasoning/output tokens, cost, and latency at candidate effort/cap settings. Capture one
-  schema-valid response as `RECORDED LIVE GPT-5.6 RUN`; never record the key. Freeze the smallest
-  reliable effort/cap and global-budget formula in DECISIONS. **Due:** within 2 hours of H3b.
-  **Blocks:** M1-1.
+- [x] **H3b** `[H]` Credit receipt recorded 2026-07-14. OWNER reports the $100 grant is Codex-only,
+  not API credit. No API key, API balance, or API-spend authorization is implied.
+- [ ] **H3c** `[H]` Check whether the OWNER's ChatGPT account exposes Settings → Security and login
+  → Developer mode and Settings → Plugins. Record only available/unavailable and date; never record
+  cookies, session tokens, or credentials. If absent, do not bypass it. **Due:** immediately.
+  **Blocks:** H4a/M1-2 only.
+- [ ] **H4a** `[H]` In ChatGPT with GPT-5.6 Sol visibly selected, connect the official NOETHER
+  Apps SDK/MCP endpoint and capture one real interpret → compile → deterministic run → revise trace.
+  Record model selection, timestamp, typed tool arguments/results, latency, and commit SHA; redact
+  user-private text and all tokens. Label it `RECORDED LIVE GPT-5.6 HOSTED RUN`. **Blocks:** M1-2.
+- [ ] **H4b** `[H/CONDITIONAL]` Only if Developer Mode is unavailable or Devpost/OpenAI requires a
+  literal API call, create separately billed API access and benchmark `gpt-5.6-sol` schema success,
+  tokens, cost, and latency. Freeze the smallest reliable cap and global-budget formula; never
+  record the key. **Blocks:** M1-F1 only.
+- [ ] **H4c** `[H]` Ask `support@devpost.com`: “Does using GPT-5.6 as the ChatGPT host model through
+  an Apps SDK/MCP app satisfy the requirement to build with GPT-5.6, or must the project call
+  GPT-5.6 through the OpenAI API?” Preserve the written answer. **Blocks:** final qualification
+  claim, not implementation.
 - [ ] **H5** `[H]` Run three target-segment learner observations. Record current workaround, use
   moment, confusion, and whether each learner: identifies two meanings; states changed vs fixed;
   predicts before reveal; justifies a neutral experiment choice; explains nondiscrimination and
@@ -228,43 +240,68 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
     decline records null; transfer appears last; completed snapshots are inspect-only; absent
     periapsis is typed N/A, never NaN; GPT prose stays proposal text.
 
-- [C:CORE-CODEX-01] **M0-5 — Day-one private deployment** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **M0-5 — Day-one private deployment** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M0-4.
   - **Goal:** build, save, and deploy the exact green source through Sites.
   - **AC:** production URL loads fixture golden path on desktop/mobile; deployed commit equals
     tested commit; site is private until OWNER approves public access.
+  - **Evidence:** commit `5e6d6ade7bd59d890f9c4d14ec823750856464cf`, Sites version 1,
+    owner-only production deployment succeeded 2026-07-14. Desktop/mobile walkthrough remains for
+    Luna/OWNER, so the task is `[R]`, not `[x]`.
 
 ## M1 — real GPT-5.6 golden path
 
-- [ ] **M1-0 — Production D1 usage ledger** `[CORE-CODEX-01 / EXEC-PRODUCT]`
-  - **Depends:** M0-5.
-  - **Goal:** make the live-call deny path real before it becomes load-bearing.
-  - **AC:** `.openai/hosting.json` has logical `DB`; reviewed migration creates only anonymous
-    session/day and global-budget counters; one prepared conditional statement atomically reserves
-    each quota; no raw IP/prompt/output columns; production deployment passes increment/deny/read
-    round-trip; missing binding fails closed with explicit fixture fallback, not a generic 500.
+- [R] **M1-0 — Official ChatGPT App/MCP companion** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** M0-5, M0-1.
+  - **Goal:** expose a stateless HTTPS `/mcp` endpoint and compact iframe widget through the official
+    Apps SDK/MCP protocol. ChatGPT hosts the model; NOETHER supplies typed tools, validators, and
+    deterministic computation. No OpenAI API key or ChatGPT credential is accepted.
+  - **AC:** official MCP SDK and Apps helpers; tool/resource discovery succeeds; malformed tool
+    arguments fail as typed data; no generated code executes; no cookie/session relay exists; server
+    can run locally without an OpenAI key; README names the exact Developer Mode connection flow.
+  - **Evidence:** four ordered tools and one Apps iframe resource live under `mcp/`; Node and Web-
+    Standard transports share the same server factory; `app/worker/index.ts` routes `/mcp` inside the
+    existing Sites deployment; the production Vinext build completed and bundled the endpoint. The
+    earlier subagent run reported 8/8 before later semantic-compatibility and transport refactors, so
+    no post-refactor MCP test total is claimed; `reviews/018-*` assigns that verification to Luna.
 
-- [ ] **M1-1 — Server-side Responses adapter** `[CORE-CODEX-01 / EXEC-PRODUCT]`
-  - **Depends:** H4, M1-0, M0-1.
-  - **Goal:** exactly three semantic operations—interpret v2, compile v2, revise—with at most one
-    total transport retry/four HTTP attempts, using H4-frozen token/latency/cost settings.
-  - **AC:** `gpt-5.6-sol` and API key are server-only; `responses.parse` + strict Zod formats;
-    maximum three semantic operations/four attempts; every attempt atomically reserves quota; one
-    total transport/5xx retry; truncation/schema error is typed and
-    selects recorded-run fallback; signed HttpOnly session gets 30 calls/day; OWNER secret bypasses
-    only that session cap; H4-derived global call cap is <=$60 worst-case exposure and atomic;
-    request-builder test proves learner prediction/experiment/reason/confidence never enter compile;
-    experiment toggles, reflection, and transfer reserve zero calls.
+- [C:CORE-CODEX-01] **M1-1 — Host-model semantic tools** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** M1-0, M0-4.
+  - **Goal:** make the ChatGPT host model materially perform exactly three semantic operations:
+    interpret v2, compile v2, and revise, while NOETHER validates every argument and owns all
+    numerical verdicts.
+  - **AC:** tools require request-anchored thought units, materially different candidate meanings,
+    an explicit learner commitment before compilation, and learner evidence/belief diff before
+    revision; experiment execution calls only deterministic engine code; retries are idempotent;
+    tool descriptions forbid the model from authoring learner predictions or evidence verdicts.
+  - **Current boundary:** schemas, source-quote checks, semantic/model compatibility, deterministic
+    receipts, frozen engine authority, and the three semantic tool descriptions exist. A stateless
+    client can still submit learner-looking commitment/belief fields; content hashes prove mutation
+    integrity, not human authorship or chronology. M1-1 stays claimed until a trusted ChatGPT-hosted
+    trace and an independently accepted provenance disposition close laws 16/18.
 
-- [ ] **M1-2 — Live compiler integration** `[CORE-CODEX-01 / EXEC-PRODUCT]`
-  - **Depends:** M1-1, M0-4.
-  - **Goal:** replace the interpretation/compile fixture at the authority boundary while preserving
-    learner ownership, deterministic verdicts, and a replayable live run.
+- [ ] **M1-2 — Live GPT-5.6 hosted integration** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** M1-1, H3c, H4a, M0-4.
+  - **Goal:** connect the companion in ChatGPT with GPT-5.6 Sol visibly selected and preserve a
+    replayable hosted-model trace while the public Sites route remains independently explorable.
   - **AC:** genuinely ambiguous input returns byte-equal utterance, request-anchored source units,
     premise ids, and ≥2 semantic classes; reviews/edited meaning are separate overlays; rejected
     premises cannot compile; unambiguous input may return 1; compile v2 returns unique predictions
     for both experiments only after commitment; only deterministic fields set statuses; provenance
-    distinguishes live, recorded-live, and fixture truthfully.
+    distinguishes hosted-live, recorded-hosted-live, API-live, and fixture truthfully.
+
+- [ ] **M1-F0 — Conditional production D1 usage ledger** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** M0-5 and a recorded decision that the Responses fallback is required.
+  - **Goal:** make the optional API deny path real before any separately billed call is public.
+  - **AC:** logical `DB` binding; anonymous session/day and global-budget counters only; atomic quota
+    reservation; no raw IP/prompt/output columns; missing binding fails closed into fixture mode.
+
+- [ ] **M1-F1 — Conditional server-side Responses adapter** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** H4b, M1-F0, M0-1.
+  - **Goal:** last-resort `gpt-5.6-sol` transport for the same three schemas, not a second product.
+  - **AC:** key server-only; strict Structured Outputs; maximum three semantic operations and one
+    total transport retry; every attempt reserves quota; worst-case public exposure <=$60; typed
+    schema/truncation failure selects the recorded hosted/API run or canonical fixture honestly.
 
 - [ ] **M1-3 — Full numerical report** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** M0-4.
@@ -275,7 +312,8 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
     tolerance, interval, provenance; no overall validity score and no NaN.
 
 - [ ] **M1-4 — Semantic revision rerun** `[CORE-CODEX-01 / EXEC-PRODUCT]`
-  - **Depends:** M1-2, M1-3.
+  - **Depends:** M1-2, M1-3. M1-F1 may substitute for M1-2 transport only after an explicit
+    recorded fallback decision.
   - **Goal:** collect both evidence explanations and learner belief diff, then pass the committed diff
     with deterministic failure to GPT and show the interpretation-level formal proposal.
   - **AC:** learner evidence reflection/diff precede operation 3 and proposal reveal; fixture matches
@@ -286,8 +324,9 @@ H3b/H4 block only the real model path. No task may silently change SPEC/DESIGN f
 - [ ] **M1-5 — Demo draft and latency fallback** `[CORE-CODEX-01 ORCHESTRATOR]`
   - **Depends:** M1-4.
   - **Goal:** draft the 60-second five-act path before wow polish, with measured live-call budgets.
-  - **AC:** draft names per-call p50/p95 from H4 and a fixed fallback decision point; slow/truncated
-    live calls switch to the labeled recorded live run; no claim that replay is happening live.
+  - **AC:** draft names hosted-tool latency from H4a and, only when used, API p50/p95 from H4b; a
+    fixed fallback decision point switches slow/truncated calls to the correctly labeled recorded
+    hosted/API run; no claim that replay is happening live.
 
 ## M2 — engineered wow
 
@@ -377,8 +416,26 @@ decision/run; transfer probe; immutable belief replay; deployed complete experie
 **STRONG:** editable thought-map links; learner orbit sketch; limiting-case display; parameter
 sensitivity with a new prediction per forked run; educator export. Add only after M2-1.
 
-**LUXURY — cut in this order:** arbitrary user datasets; oscillator domain; voice input; cross-session
-Intuition Atlas; FALSIFY game; SympNet training/distillation; accounts/auth; cloud persistence;
-multiplayer; mobile app.
+**LUXURY — named and gated:**
+
+- [R] **LUX-COSMOS-01A — Compression Landscape hook.** One interactive route may
+  proceed in parallel after M0 because the OWNER explicitly ordered a memorable design execution;
+  it cannot delay M1. It visualizes alternative meanings, path dependence, hidden-correlation
+  deflection, and evidence intervention. Black-hole/11D language is labeled analogy/speculation,
+  never mathematical equivalence. **Evidence:** `/cosmos` implements causal ambiguity and hidden-
+  correlation controls, non-discriminating repetition/circular tests, an eccentric evidence
+  intervention, responsive/reduced-motion states, and a main-instrument entry link. No API, GPU, or
+  external asset is required. Visual/keyboard acceptance remains for Luna/OWNER, so this is `[R]`.
+- [ ] **LUX-COSMOS-01B — Hosted-model narration bridge.** Depends on M1-2. Curated public copy only;
+  no private transcripts enter git and GPT-generated framing is not attributed to the OWNER.
+- [ ] **LUX-PINN-01 — Conservation Landscape.** Depends on M1-2. Port measured traces and provenance
+  into a commit-before-reveal effective-potential/phase-space lesson; no retraining or GPU required.
+- [ ] **LUX-PINN-02 — Hamiltonian residual revival.** Depends on M2-1 and time remaining. Learn a
+  small scalar radial correction, integrate through Hamilton's equations with Störmer-Verlet, and
+  compare on held-out initial conditions. Do not call it SympNet unless that architecture exists.
+
+**Cut first after those named gates:** arbitrary user datasets; oscillator domain; voice input;
+cross-session Intuition Atlas; FALSIFY game; full SympNet reproduction; accounts/auth; cloud
+persistence; multiplayer; mobile app; Universe-Sandbox-scale simulation.
 
 No scope inside CORE is cut without an OWNER-approved append-only DECISIONS entry.

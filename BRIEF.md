@@ -7,7 +7,8 @@ clock belongs to polish and pitch (PLAYBOOK §5.9).
 
 Current state: **IDEA SELECTION is closed; PLAN-4 passed independent Codex Luna verification
 18/18 with zero unresolved S0.** The Official Rules are captured in `RULES.md`, Education is
-selected, and the $100 credit request is submitted. `CORE-CODEX-01` is designated to build the
+selected, and the $100 credit grant was received 2026-07-14 but is labeled Codex-only rather than
+API credit. `CORE-CODEX-01` is designated to build the
 majority of core functionality. The OWNER states Albanian residency, so the residence gate is
 resolved. Visual V1 was rejected as too close to the prior PINN; counterfactual-chamber V2 was a
 material improvement but exposed a deeper gap: it showed the pipeline without yet creating a new
@@ -18,8 +19,9 @@ five S2 defects. PLAN-5R2 passed ten and returned two bounded failures: empty le
 could complete, and the mobile action was not actually viewport-resident. PLAN-5F2 repaired both and
 PLAN-5R3 passed the focused recheck with zero new S0. **PLAN-6 is closed for implementation:** the
 Education interaction, contracts, evidence semantics, authority boundary, cost fence, provenance,
-and DAG are frozen. H7 keeps only final visual expression open; credit approval, API
-benchmarking, final interaction/design approval, and audience validation remain open.
+and DAG are frozen. M0 is pushed and privately deployed as Sites version 1. H7 keeps only final
+visual expression open; ChatGPT Developer Mode availability, the live GPT-5.6 hosted trace, final
+interaction/design approval, and audience validation remain open.
 
 ---
 
@@ -114,6 +116,12 @@ Without GPT-5.6, this product collapses from open-language interpretation to pre
 require the learner to select or encode the model. The demo and repository must expose the structured
 model/tool trace so judges can see this is a non-trivial compiler-and-agent loop, not a thin chat
 front door.
+
+Transport is not the intelligence role. The primary live surface is an official ChatGPT App: with
+GPT-5.6 Sol visibly selected, the host model creates the typed interpretation/compile/revise tool
+arguments and NOETHER validates and executes them through MCP. The standalone Sites app remains the
+unrestricted judge surface. A separately billed Responses adapter is a last-resort transport only;
+neither “Sign in with ChatGPT” nor a ChatGPT subscription is treated as API authorization.
 
 ## Scope fence (FROZEN; changes require an OWNER-approved DECISIONS entry)
 
@@ -234,8 +242,9 @@ span only **1.39×10⁻⁷** and would not show the rosette.
 
 - Official Rules: **CAPTURED** in `RULES.md`; required artifacts are now acceptance criteria.
 - Track/category: **EDUCATION SELECTED**.
-- $100 credit request: **SUBMITTED 2026-07-13; approval/receipt pending**. Credits expire
-  2026-07-31. Successful GPT-5.6 API call: **PENDING**.
+- $100 credit request: **RECEIVED 2026-07-14 AS CODEX-ONLY CREDIT**. No API balance or key inferred.
+  Successful GPT-5.6 hosted Apps SDK/MCP trace: **PENDING DEVELOPER MODE CHECK**. A separately
+  funded API trace is conditional, not the primary plan.
 - Eligibility: **RESOLVED on stated facts**. OWNER states age 18 and Albanian residency;
   Albania is listed as supported. Registration details must remain truthful and consistent.
 - Lightweight audience/problem evidence: **PENDING**.

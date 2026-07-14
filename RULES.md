@@ -50,9 +50,18 @@ substitute for the Sponsor's final eligibility determination.
   availability while supplies last.
 - The request deadline is 2026-07-17 12:00 PT.
 - Credits are not cash and expire **2026-07-31**.
-- The OWNER submitted the request on 2026-07-13. Approval and receipt remain pending.
-- Any usage beyond granted credits is the entrant's responsibility. Add a hard application
-  budget and monitor usage; never commit an API key.
+- The OWNER submitted the request on 2026-07-13 and reports receipt on **2026-07-14**. The grant
+  visible in the OWNER's account is labeled for **Codex**, not OpenAI API usage. This resolves
+  receipt tracking but does **not** establish an API balance, API billing authority, or a project
+  API key.
+- ChatGPT subscriptions, Codex credits, and API billing are separate product entitlements. NOETHER
+  must not borrow ChatGPT browser cookies, session tokens, or account credentials to obtain model
+  inference inside the standalone site.
+- The primary no-API-key experiment is an official ChatGPT App built with Apps SDK/MCP, where
+  ChatGPT hosts the selected model and NOETHER exposes typed tools. A server-side Responses API
+  adapter remains a last-resort fallback only if separately funded and hard-capped.
+- Any usage beyond granted credits is the entrant's responsibility. Add a hard application budget
+  before enabling an API fallback; never commit an API key.
 
 ## Submission definition of done
 

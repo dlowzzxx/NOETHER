@@ -674,3 +674,85 @@ Deviations: No browser screenshot/DOM QA is claimed in this EXEC task; the OWNER
   git as superseded history, not product precedent.
 Next/Needs: Commit and push the exact green source, save it as a Sites version, deploy it owner-only,
   then record the production result as M0-5 and hand the working product to the OWNER.
+
+## [022] 2026-07-14 — OWNER + ORCHESTRATOR (GPT-5.6 Sol / CORE-CODEX-01) — M0/M1 — Private deploy complete; live transport amended
+Status: M0 PRIVATELY DEPLOYED — M1 OFFICIAL CHATGPT APP/MCP PRIMARY; API CONDITIONAL
+What: Pushed the independently reviewed M0 commit
+  `5e6d6ade7bd59d890f9c4d14ec823750856464cf` to the OWNER's private GitHub `main`, pushed the exact
+  commit to the configured Sites source, saved Sites version 1 from the matching archive, and
+  deployed it owner-only successfully. M0-5 remains `[R]` because its desktop/mobile walkthrough
+  belongs to the OWNER/Luna verification lane. The OWNER then reported that the received $100 grant
+  is for Codex, not API usage. H3b is closed on that fact without inferring an API balance or key.
+  Replaced the API-only critical path with an official Apps SDK/MCP companion as M1 primary:
+  ChatGPT hosts the visibly selected model; NOETHER exposes typed semantic tools, validators,
+  deterministic computation, and a compact widget. A separately billed Responses adapter moved to
+  conditional M1-F0/F1 and may activate only after a recorded entitlement/rules fallback decision.
+  Explicitly prohibited ChatGPT-cookie/session relays and clarified that “Sign in with ChatGPT” is
+  identity rather than inference authorization.
+Why: ChatGPT subscriptions, Codex credits, and API billing are distinct entitlements. Borrowing a
+  browser session would be insecure, brittle, and contrary to the product boundary; the official
+  Apps SDK exists precisely to let ChatGPT host the model while an app supplies MCP tools. This also
+  makes the semantic compiler inspectable in the conversation. Because current official pages are
+  inconsistent about plan-level Developer Mode availability, H3c checks the OWNER account and H4c
+  requests written event clarification; the fixture and conditional API path prevent one account
+  toggle from killing the submission.
+Scope amendment: Added `M1-ARCHITECTURE.md`; amended RULES/BRIEF/SPEC/TASKS/AGENTS transport language.
+  Added a bounded `COSMOS.md` source-of-truth and allowed only `LUX-COSMOS-01A` to execute in parallel
+  after M0 under the OWNER's explicit demand for a memorable interactive hook. The corpus audit
+  distinguishes OWNER ideas (bandwidth loss, wrong-route persistence, unseen training correlations
+  as a dark-matter-style deflection question, human-AI symbiosis) from assistant language
+  (mountains/valleys and literal 11D-to-1D equivalence). Cosmic physics is labeled analogy or
+  speculation, never laundered into fact. Added `PINN-REVIVAL.md`: a no-GPU Conservation Landscape
+  after M1, then an optional scalar Hamiltonian-residual experiment after M2; no old UI reuse and no
+  claim that loss penalties are symplectic. The external Aetherion reference contributed only the
+  ambition for deterministic, inspectable, reproducible visualization; no source or design was
+  copied. The Demis Hassabis essay is thematic motivation for responsible human-AI collaboration,
+  not evidence that Transformers cannot discover or that NOETHER approaches AGI.
+Files: AGENTS.md, BRIEF.md, COSMOS.md, M1-ARCHITECTURE.md, PINN-REVIVAL.md, RULES.md, SPEC.md,
+  TASKS.md, DECISIONS.md; existing `reviews/017-grok-4.5-corpus-m0-track-review.md` preserved as the
+  independent secondary review supplied in the workspace.
+Tests: Not run in this decision step. The OWNER explicitly assigned independent verification to
+  Luna; implementation will receive one bounded build/syntax pass before handoff and no redundant
+  re-verification claim.
+Next/Needs: Implement M1-0/M1-1 companion skeleton and LUX-COSMOS-01A, then OWNER checks ChatGPT
+  Developer Mode. If present, expose `/mcp` over HTTPS and capture H4a. If absent, seek clarification
+  and decide whether M1-F0/F1 is necessary.
+
+## [023] 2026-07-14 — CORE-CODEX-01 (GPT-5.6 Sol) — M1A/COSMOS — Official companion and compression field implemented
+Status: IMPLEMENTED / PRODUCTION BUILD GREEN / INDEPENDENT VERIFICATION PENDING
+What: Implemented the first official NOETHER ChatGPT Apps SDK/MCP vertical slice as four ordered
+  tools: source-anchored interpretation proposals, learner-committed compilation, deterministic
+  experiment execution, and evidence-linked semantic revision. Added strict Zod inputs, shared
+  NOETHER contract/engine validation, content-derived integrity receipts, semantic-class/model-kind
+  compatibility, one dependency-free Apps iframe resource, a Node development transport, and a
+  Web-Standard transport routed at `/mcp` by the existing Vinext/Sites Worker. No OpenAI key,
+  ChatGPT cookie, session token, model-generated executable code, client-supplied tolerance, or
+  client-supplied verdict enters the server. Refactored the widget from generic gradient/card UI into
+  NOETHER's material authorship ledger. Implemented `/cosmos` as a continuous interactive semantic
+  field: five meanings leave one phrase, ambiguity and hidden-correlation controls bend them,
+  untested continuation reinforces one route, a circular test stays non-discriminating, and an
+  eccentric test fractures the route without declaring a winner. The main instrument links to it.
+Why: The OWNER's Codex-only grant cannot fund standalone API inference, while an official Apps
+  SDK/MCP companion lets ChatGPT host the selected model without borrowing credentials. Co-locating
+  MCP in the Sites Worker removes a second hosting dependency. COSMOS supplies the requested
+  first-minute cognitive hook while preserving the actual Education product: learner commitment and
+  discriminating evidence, not a disconnected black-hole simulator.
+Authority boundary: Tokens are deterministic SHA-256 mutation receipts, not authentication, HMACs,
+  trusted-speaker assertions, persistence, or proof of chronology. A dishonest stateless client can
+  still fabricate learner-looking fields. Therefore M1-0 is `[R]`, but M1-1 remains claimed and
+  H3c/H4a/M1-2 remain open until Luna accepts the boundary and a real ChatGPT trace visibly shows
+  GPT-5.6 Sol. Owner-only Sites access is also not reachable by ChatGPT; public access requires an
+  explicit OWNER decision.
+Files: AGENTS.md, BRIEF.md, COSMOS.md, DESIGN.md, M1-ARCHITECTURE.md, PINN-REVIVAL.md, RULES.md,
+  SPEC.md, TASKS.md, DECISIONS.md, app/app/{globals.css,noether-lab.tsx,cosmos/*}, app/worker/index.ts,
+  app/package*.json, app/README.md, mcp/*, reviews/017-grok-4.5-corpus-m0-track-review.md,
+  reviews/018-luna-m1a-cosmos-verification-handoff.md.
+Build: `app/npm.cmd run build` PASS after the final Worker integration; Vinext built `/` and
+  `/cosmos`, and the production server bundle contains the Web-Standard MCP transport and ordered
+  tool surface. This is a release-build fact, not independent verification. No post-refactor MCP
+  test, browser walkthrough, viewport QA, or hosted ChatGPT trace is claimed. The earlier isolated
+  subagent reported 8/8 before subsequent compatibility/transport changes; Luna must run the current
+  suite and adversarial matrix in review 018.
+Next/Needs: Commit and push this exact source, privately deploy the matching Sites archive, then the
+  OWNER checks Developer Mode. Public access, live GPT-5.6 trace H4a, and the support answer H4c are
+  the only transport gates; the Responses API remains conditional rather than assumed.

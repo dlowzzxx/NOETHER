@@ -9,11 +9,13 @@ system; this file instantiates it for NOETHER.
 2. `BRIEF.md`
 3. `EDUCATION.md`
 4. `SPEC.md`
-5. `TASKS.md`
-6. `DESIGN.md` and `design-reference.html`
-7. `RULES.md`
-8. newest entries in `DECISIONS.md`
-9. only the files named by the claimed task
+5. `M1-ARCHITECTURE.md` when the task touches GPT transport, Apps SDK, MCP, or API fallback
+6. `COSMOS.md` or `PINN-REVIVAL.md` only when the claimed task names that gated mode
+7. `TASKS.md`
+8. `DESIGN.md` and `design-reference.html`
+9. `RULES.md`
+10. newest entries in `DECISIONS.md`
+11. only the files named by the claimed task
 
 Do not re-open broad idea selection. It closed in DECISIONS [007]. Reviews after planning close
 attach to a named diff or milestone gate.
@@ -43,8 +45,9 @@ attach to a named diff or milestone gate.
    metric, tolerance, and fitted-vs-held-out status.
 6. The v1 domain is nondimensional 2D central-force mechanics only. Out-of-domain requests fail
    honestly; they do not trigger invented mathematics.
-7. API secrets stay server-side and outside git. The browser receives typed compiler output, not
-   credentials. Production uses a hard request/output limit and a visible retry path.
+7. Model transport is explicit. The primary ChatGPT App/MCP path accepts no OpenAI credential and
+   never borrows ChatGPT cookies or session tokens. Any optional Responses API secret stays
+   server-side and outside git, behind a hard request/output/global-budget fence.
 8. The deterministic golden path must work from a checked-in fixture when API access is absent.
    The submission demo must additionally prove a real GPT-5.6 call before recording.
 9. No overall “true,” “correct,” “validated,” or celebratory discovery badge exists.
@@ -86,8 +89,9 @@ attach to a named diff or milestone gate.
 - **M0 walking skeleton:** deployed fixture completes CAPTURE → FORK → COMMIT → BREAK → REBUILD,
   including both experiment statuses, learner evidence reflection, ordered revision decision, and
   immutable belief replay, with every layer touched once.
-- **M1 golden path:** real GPT-5.6 thought-map/compile/revise path works; both solvers, independent
-  learner/GPT predictions, scoped comparison, and a demo draft are visible.
+- **M1 golden path:** a real GPT-5.6 thought-map/compile/revise path works through the official
+  ChatGPT Apps SDK/MCP host or the explicitly activated Responses fallback; both solvers,
+  independent learner/GPT predictions, scoped comparison, provenance, and a demo draft are visible.
 - **M2 wow:** the Evidence Shutter, circular nondiscrimination reversal, eccentric probe, and belief
   replay create the intended first-60-second moment; only then is `DEMO.md` frozen and rehearsed.
 - **M3 depth:** malformed AST, prompt injection, out-of-domain input, API failure, solver

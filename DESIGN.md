@@ -71,6 +71,10 @@ rounded containers. No AI sparkle. No generic chat bubbles. No starfield wallpap
 testimonials/logos. No decorative equations. No overall traffic-light score. No scientific
 instrument copied from the earlier PINN. No “3D” orbit that changes or obscures the planar model.
 
+`/cosmos` is a bounded OWNER-approved exception for a causal lens/trajectory field, not for
+starfield wallpaper: its black-hole motif must bend the semantic routes and expose the analogy
+label. Decorative stars, generic space scenery, and unlabeled cosmic claims remain forbidden.
+
 Also forbidden: a title plus three interchangeable feature cards; a dashboard rail of equally
 weighted metrics; color used as the only status signal; animation without an explanatory job;
 and any copy implying that NOETHER proves, validates, or discovers physical truth.

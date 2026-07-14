@@ -318,11 +318,18 @@ Every referenced snapshot is deep-frozen; history views inspect copies and canno
 | Set evidence verdict | no | yes |
 | Revise interpretation from failure | yes | checks semantic delta and reruns |
 
-The API key and OpenAI call live server-side. Product development uses a checked-in canonical
-fixture until H4 is complete. The frozen target is the official model id `gpt-5.6-sol` (alias
-`gpt-5.6`), subject to H4 proving account access. The Node adapter uses the Responses API
-`responses.parse` path with `zodTextFormat`; generated output is strict JSON Schema with all
-properties required where applicable and `additionalProperties: false`.
+The primary live transport is an official ChatGPT App/MCP companion. ChatGPT hosts the model and
+supplies typed tool arguments; NOETHER exposes schemas, validators, learner-order gates, and the
+deterministic engine. This path accepts no OpenAI API key, ChatGPT cookie, browser session token, or
+account credential. In the recorded demo the OWNER selects GPT-5.6 Sol visibly in ChatGPT; the MCP
+server itself does not claim or choose the host model.
+
+Product development uses a checked-in canonical fixture until H4a captures a real hosted trace. If
+Developer Mode is unavailable or written event guidance requires a literal API call, an optional
+server-side Responses adapter may use the official `gpt-5.6-sol` model. That fallback uses
+`responses.parse` with strict Structured Outputs and a separately funded, hard-capped server-side
+key. Both transports must produce the same versioned application contracts; neither changes the
+authority table above.
 
 Official contract captured 2026-07-13: [GPT-5.6 Sol model](https://developers.openai.com/api/docs/models/gpt-5.6-sol),
 [model list/pricing](https://developers.openai.com/api/docs/models), and
@@ -379,17 +386,19 @@ idle → capturing → interpreting → reviewing → choosing → contrasting �
 - Only `reported` runs render verdicts. Partial results show progress, not stale verdicts.
 - API, schema, numerical, and out-of-domain failures are distinct states with distinct copy.
 - Retrying an API failure cannot duplicate or overwrite a prior reported run.
-- Before H4, the hand-authored fixture is visibly labeled `CANONICAL PLANNING FIXTURE`. H4 replaces
-  it with a captured, schema-valid `gpt-5.6-sol` response labeled `RECORDED LIVE GPT-5.6 RUN` for
-  deterministic fallback. Neither may be passed off as a call occurring live in the video.
-- Before a live call, D1 atomically reserves quota for a signed anonymous session and the global
-  budget. The subject is a random HttpOnly session cookie, not a network address, avoiding shared-
-  NAT judge collisions. Raw addresses, prompts, and outputs are never stored. Anonymous limit is
-  30 calls per UTC day. A server-side OWNER token bypasses the per-session development limit but
-  never the global budget. Fixture/recorded-run mode remains unlimited.
-- H4 freezes the reasoning effort, token cap, measured worst-case call cost, latency budget, and a
-  global call limit whose worst-case exposure is at most $60. Live public calls remain disabled
-  until submission; a reserved fixture path remains available after budget/credit failure.
+- Before H4a, the hand-authored fixture is visibly labeled `CANONICAL PLANNING FIXTURE`. H4a may add
+  a captured schema-valid trace labeled `RECORDED LIVE GPT-5.6 HOSTED RUN`. H4b may separately add
+  `RECORDED LIVE GPT-5.6 API RUN`. None may be passed off as a call occurring live in the video.
+- The Apps SDK/MCP path stores no ChatGPT credential and incurs no application-side model quota.
+  Tool handlers are stateless or use opaque signed capabilities; retries must be idempotent. The
+  standalone public site remains functional without ChatGPT access.
+- D1 quota reservation applies only to the optional Responses fallback. Its subject is a random
+  HttpOnly session cookie, not a network address; raw addresses, prompts, and outputs are never
+  stored. The anonymous limit is 30 calls per UTC day. An OWNER bypass may affect the session cap
+  only, never the global budget. Fixture/recorded-run mode remains unlimited.
+- H4b, if activated, freezes reasoning effort, output cap, measured worst-case cost, latency budget,
+  and a global call limit whose worst-case exposure is at most $60. The API path stays disabled
+  until those values exist; the hosted/fixture paths remain available after API failure.
 
 ## 8. Status semantics — FROZEN
 
@@ -434,31 +443,33 @@ Machine evidence: `node evidence/hour_zero_golden.js` and
 G6 deliberately remains evidentially wrong. Revision produces a new testable hypothesis, not an
 automatic success state.
 
-## 10. API orchestration and cost fence — FROZEN
+## 10. Model orchestration and cost fence — OWNER-AMENDED 2026-07-14
 
 - Maximum three semantic model operations in the full demo: interpret (including thought map),
-  compile, revise. Prediction capture, experiment choice, discrimination, belief diff, and transfer
-  submission are local/deterministic; required completion never adds another semantic operation.
-- H4 measures `gpt-5.6-sol` token usage and latency for interpret/compile/revise at candidate
-  reasoning efforts and output caps. PLAN-4 does not guess these values; a later OWNER-approved
-  DECISIONS entry freezes the smallest reliable configuration before M1 integration.
-- Maximum utterance length 500 characters; fixed compact system instructions and benchmark
-  context; bounded structured output; no growing chat transcript or model tool calls.
-- At most one transport/5xx retry across the entire three-operation flow, for a hard maximum of four
-  HTTP attempts. Every attempt atomically reserves both session and global quota. Truncation/schema
-  rejection becomes a typed failure and switches the timed demo to the recorded live run; it does
-  not burn unbounded retries.
-- Per-session call count is visible; D1 enforcement is 30 calls/signed-session/day plus the H4-
-  derived global cap at <=$60 worst-case exposure. OWNER bypass affects the session cap only. No
-  background calls. Public live calls remain off until submission to preserve judging capacity.
-- The app remains fully explorable through the canonical fixture when credit/API is unavailable.
+  compile, and revise. Prediction capture, experiment choice, discrimination, belief diff, and
+  transfer submission are learner-owned or deterministic; completion never adds another semantic
+  operation.
+- **Primary path — ChatGPT host + official Apps SDK/MCP:** the host model constructs typed tool
+  arguments against NOETHER's descriptors. Handlers validate source anchoring, semantic difference,
+  compilation, and revision order, then run deterministic code. No application API key is present.
+  A live trace is valid only when the video visibly shows GPT-5.6 Sol selected and the NOETHER app
+  enabled; the server log alone cannot prove the host model.
+- **Conditional path — Responses API:** activated only by a recorded fallback decision. Maximum
+  utterance length is 500 characters; prompts and outputs are bounded; at most one transport/5xx
+  retry is permitted across the three-operation flow. Every attempt reserves D1 session/global
+  quota. Schema/truncation failure is typed and selects a correctly labeled recording or fixture.
+- The public Sites app remains fully explorable through the canonical fixture without ChatGPT or
+  API access. The companion is additive, not the only judge surface.
+- “Sign in with ChatGPT” is identity only. NOETHER never treats identity OAuth, a ChatGPT
+  subscription, a browser cookie, or a session token as inference authorization.
 
 ## 11. Open questions
 
 | ID | Owner | Status | Question / consequence |
 |---|---|---|---|
-| Q1 | OWNER | OPEN / H3b | When do challenge credits arrive? Gates live model verification only. |
-| Q2 | OWNER | PARTIAL / H4 | Official target is `gpt-5.6-sol`; verify access, token usage, latency, effort, and safe output cap before live integration. |
+| Q1 | OWNER | RESOLVED / H3b | $100 received 2026-07-14 and reported as Codex-only; no API credit inferred. |
+| Q2 | OWNER | OPEN / H3c/H4a | Is Developer Mode available on the OWNER account, and can a visibly selected GPT-5.6 Sol complete the official MCP trace? |
 | Q3 | OWNER | OPEN / H5 | Can three learners explain why the circular test cannot distinguish the worlds, author an evidence-linked belief diff, and attempt the transfer probe? Also record current workaround and use moment. Gates strength of impact claim, not M0. |
 | Q4 | OWNER | RESOLVED | OWNER states age 18 and Albanian residency; eligibility registration must remain consistent. |
-| Q5 | OWNER | OPEN / H8 | Credits expire 2026-07-31 while judging ends 2026-08-05. Decide by 2026-07-30 whether to fund the capped live path afterward; fixture fallback remains functional. |
+| Q5 | OWNER | OPEN / H8 | If an API fallback is required, decide whether to fund it through judging; hosted/fixture surfaces remain functional. |
+| Q6 | OWNER | OPEN / H4c | Does Apps SDK/MCP-hosted GPT-5.6 satisfy the event's GPT-5.6 requirement, or is a literal API call required? Preserve written clarification. |

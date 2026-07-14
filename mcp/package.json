@@ -1,0 +1,19 @@
+{
+  "name": "noether-chatgpt-companion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stateless MCP Apps companion for NOETHER's learner-first hypothesis loop.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types node-server.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7.4",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.76"
+  }
+}

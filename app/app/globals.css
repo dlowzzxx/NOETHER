@@ -112,13 +112,33 @@ select:focus-visible,
 .wordmark {
   align-self: stretch;
   display: grid;
+  grid-template-columns: auto auto;
   place-items: center;
+  justify-content: center;
+  gap: 10px;
   border-right: 1px solid var(--night-rule);
   color: var(--paper);
   font-size: 22px;
   font-stretch: condensed;
   font-weight: 900;
   letter-spacing: .18em;
+}
+
+.wordmark a {
+  padding-left: 9px;
+  border-left: 1px solid var(--night-rule);
+  color: var(--gpt);
+  font-family: var(--mono);
+  font-size: 8px;
+  font-stretch: normal;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+
+.wordmark a:hover,
+.wordmark a:focus-visible {
+  color: var(--engine);
 }
 
 .run-stamp,
@@ -1537,6 +1557,12 @@ select:focus-visible,
   .wordmark {
     font-size: 17px;
     letter-spacing: .13em;
+    gap: 5px;
+  }
+
+  .wordmark a {
+    padding-left: 5px;
+    font-size: 7px;
   }
 
   .run-stamp {
