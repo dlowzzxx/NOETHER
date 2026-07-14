@@ -1,8 +1,8 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **M1A COMPANION + COSMOS IMPLEMENTED; PRODUCTION BUILD GREEN; LUNA VERIFICATION AND PRIVATE
-REDEPLOY PENDING.** M0 remains privately deployed as Sites version 1 and PLAN-4 remains verified
-18/18. H3c/H4a still gate the real GPT-5.6 hosted trace; no local build is counted as that evidence.
+Status: **M1A COMPANION + COSMOS PUSHED AND PRIVATELY DEPLOYED AS SITES VERSION 2; LUNA
+VERIFICATION PENDING.** PLAN-4 remains verified 18/18. H3c/H4a still gate the real GPT-5.6 hosted
+trace; neither the production build nor private deployment is counted as that evidence.
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
 `[x]` verified. `CORE-CODEX-01` is the designated majority-core implementation task.
 
@@ -261,7 +261,8 @@ No task may silently change SPEC/DESIGN frozen matter.
     can run locally without an OpenAI key; README names the exact Developer Mode connection flow.
   - **Evidence:** four ordered tools and one Apps iframe resource live under `mcp/`; Node and Web-
     Standard transports share the same server factory; `app/worker/index.ts` routes `/mcp` inside the
-    existing Sites deployment; the production Vinext build completed and bundled the endpoint. The
+    existing Sites deployment; production build and owner-only Sites version 2 succeeded from commit
+    `201cdbd8ef367b92eacf7faea8244f99b943fdfb`. The
     earlier subagent run reported 8/8 before later semantic-compatibility and transport refactors, so
     no post-refactor MCP test total is claimed; `reviews/018-*` assigns that verification to Luna.
 

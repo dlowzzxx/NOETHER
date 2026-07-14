@@ -756,3 +756,22 @@ Build: `app/npm.cmd run build` PASS after the final Worker integration; Vinext b
 Next/Needs: Commit and push this exact source, privately deploy the matching Sites archive, then the
   OWNER checks Developer Mode. Public access, live GPT-5.6 trace H4a, and the support answer H4c are
   the only transport gates; the Responses API remains conditional rather than assumed.
+
+## [024] 2026-07-14 — CORE-CODEX-01 (GPT-5.6 Sol) — M1A/COSMOS — Exact source privately deployed
+Status: PUSHED + OWNER-ONLY SITES VERSION 2 SUCCEEDED / LUNA AND LIVE HOST TRACE PENDING
+What: Committed the complete M1A/COSMOS/brain diff as
+  `201cdbd8ef367b92eacf7faea8244f99b943fdfb` (`Build NOETHER M1A companion and COSMOS field`),
+  pushed it to the OWNER's private GitHub `main`, pushed the identical commit to the configured Sites
+  source, packaged the already-green Vinext output with the official Sites helper, saved Sites
+  version 2, and deployed it successfully with owner-only access at
+  `https://noether-intuition-lab.aanisakrasniqi.chatgpt.site`. The deployment contains `/`,
+  `/cosmos`, and Worker-routed `/mcp` from the same source/build.
+Access boundary: Owner-only is intentional and does not make `/mcp` reachable from ChatGPT. No
+  public-access change was authorized. H3c/H4a remain open; after the OWNER confirms Developer Mode,
+  public access requires a separate explicit OWNER decision before the connector can be tested.
+Evidence: GitHub and Sites source pushes fast-forwarded `5e6d6ad..201cdbd`; Sites saved version 2
+  against the full SHA above and production deployment reported `succeeded`. No browser QA,
+  post-refactor MCP test total, or GPT-5.6 host trace is inferred from deployment.
+Next/Needs: Luna executes review 018. OWNER checks the two ChatGPT settings and sends H4c. If
+  Developer Mode exists and public access is approved, connect the exact `/mcp` URL and capture H4a;
+  otherwise preserve the companion and evaluate the conditional API path only after evidence.
