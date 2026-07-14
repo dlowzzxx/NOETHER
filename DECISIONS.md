@@ -797,3 +797,35 @@ Boundary: The README is correct that content-derived SHA-256 receipts do not pro
 Next/Needs: Repair and rerun the current app/MCP build gates, then repeat browser desktop/mobile
   keyboard and reduced-motion verification. Do not accept M1-0, M1-1, LUX-COSMOS-01A, or M1-2
   from this run.
+
+## [026] 2026-07-14 — REVIEWER (Claude Fable 5) — M1A/COSMOS — Exhaustive independent review: sustain NOT GREEN
+Status: LUNA VERDICT SUSTAINED — 3 S1 CONFIRMED; 4 NEW FABLE FINDINGS (2 S1, 2+ S2)
+What: Full-state review at 61d059e in reviews/020-fable-exhaustive-m1a-cosmos-review.md. Confirmed
+  Luna S1-2 (?raw import at mcp/worker-handler.ts:3 crosses the app Vite root; no ambient module
+  declaration) and S1-3 (schemas enforce distinct semantic classes but no material-contrast or
+  domain gate) by direct source inspection; accepted S1-1 on her command record with a severity
+  reconciliation: the DEPLOYED Worker hydrates (OWNER field report proves CSS loaded), the broken
+  paths are local dev boot and vinext start — still S1 because iteration is blocked. New findings:
+  F-S1-A cold-user legibility failure (OWNER's own confusion is the evidence; /cosmos starts
+  mid-narrative at reinforcement=2, mass=72; jargon un-defined on first use); F-S1-B structural
+  overlap cause (absolutely positioned HTML annotations over a slice-cropped SVG; route labels at
+  x~936 crop-adjacent); F-S1-C zero schedule slack (remaining DAG ~6.5-8 days vs 7; LUX-PINN and
+  COSMOS-01B effectively cut unless estimates beat; one protected video day required); F-S1-D H4c
+  conflict (OWNER refuses the Devpost email while the DAG blocks qualification claims on it — needs
+  an OWNER waiver entry re-pointing the gate at "H4a trace exists OR M1-F1 exercised", or the
+  email). S2: spectacle budget belongs to the video first, lens shader only with recorded slack;
+  npm audit 13 vulns (6 high) triage before public; public /mcp is unauthenticated compute with
+  CORS * (acceptable for the week, document it); periapsis initial-angle seed tripwire carried
+  forward. OWNER-asks scorecard: black hole PARTIAL, 11D/valleys PRESENT with honest labels, PINN
+  planned in PINN-REVIVAL.md + LUX-PINN-01/02, Hassabis/Aetherion recorded in [022], cookie-relay
+  correctly refused, Luna delegation operating. Ledger honesty audit PASS ([022]-[024] claim
+  discipline is exemplary); one comms gap: Sol's chat replies undersell what the ledger captured —
+  end OWNER-facing cycle replies with a "your asks -> where they live" map.
+Why: OWNER ordered an exhaustive independent review before any repair pass, with Grok to review
+  the same state independently. Fable did not re-run suites Luna already ran (OWNER quota economy;
+  L4 reserves scripts for disputes and none of her machine results are disputed).
+Files: reviews/020-fable-exhaustive-m1a-cosmos-review.md, DECISIONS.md. No product files touched.
+Next/Needs: P0 Luna's three S1 smallest repairs -> P1 legibility+overlap pass both routes -> P2
+  Luna re-verify + H3c + OWNER public-access decision + H4a trace with GPT-5.6 Sol visibly
+  selected -> P3 H5 after P1 -> P4 M1/M2 chain -> P5 protected video day. Synthesize with Grok's
+  independent review of the same state before Codex starts repairs.
