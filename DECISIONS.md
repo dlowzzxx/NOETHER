@@ -775,3 +775,25 @@ Evidence: GitHub and Sites source pushes fast-forwarded `5e6d6ad..201cdbd`; Site
 Next/Needs: Luna executes review 018. OWNER checks the two ChatGPT settings and sends H4c. If
   Developer Mode exists and public access is approved, connect the exact `/mcp` URL and capture H4a;
   otherwise preserve the companion and evaluate the conditional API path only after evidence.
+
+## [025] 2026-07-14 — VERIFIER (GPT-5.6 Luna) — M1A/COSMOS — Independent verification remains NOT GREEN
+Status: NOT GREEN / NO S0 / THREE S1 FINDINGS / FIVE S2 FINDINGS
+What: Reviewed current `5e6d6ad..5dc3b2a` against the M1A/COSMOS handoff. Clean app and MCP
+  installs succeeded; app tests passed 30/30 and MCP tests passed 9/9. MCP HTTP health, CORS
+  preflight, JSON-RPC initialize, deterministic idempotence, source anchoring, learner-order,
+  model compatibility, frozen thresholds, and periapsis `NOT_APPLICABLE` handling were verified.
+Findings: `npm run dev` exits on the Worker `noether-widget.html?raw` import; `vinext start`
+  returns 404 for its referenced client JS/CSS assets, leaving the browser unstyled and
+  unhydrated; interpretation validation accepts materially duplicate candidates and an openly
+  out-of-domain hypothesis; COSMOS violates the flat-token/no-gradient law in shell styling;
+  the widget lacks malformed-content guards; the COSMOS internal link fails lint; the MCP
+  package lacks local TypeScript/Node typings for the required check; and BRIEF contains a
+  literal private local transcript path. Full evidence and smallest repairs are in
+  `reviews/019-luna-m1a-cosmos-verification.md`.
+Boundary: The README is correct that content-derived SHA-256 receipts do not prove human
+  authorship, authentication, persistence, or chronology. H3c/H4a/H4c, public HTTPS, Developer
+  Mode, visible GPT-5.6 Sol selection, and a hosted trace remain open external gates; no local,
+  private, or fixture evidence closed them.
+Next/Needs: Repair and rerun the current app/MCP build gates, then repeat browser desktop/mobile
+  keyboard and reduced-motion verification. Do not accept M1-0, M1-1, LUX-COSMOS-01A, or M1-2
+  from this run.
