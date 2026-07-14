@@ -1,7 +1,10 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/cfworker";
 
-import widgetHtml from "./public/noether-widget.html?raw";
 import { createNoetherServer } from "./server.ts";
+
+export const MAX_MCP_BODY_BYTES = 64 * 1024;
+export const MAX_MCP_BATCH_ITEMS = 4;
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -20,12 +23,59 @@ function withCors(response: Response): Response {
   });
 }
 
-export async function handleNoetherMcpRequest(request: Request): Promise<Response> {
+function requestRejected(message: string, status: number): Response {
+  return withCors(new Response(JSON.stringify({
+    jsonrpc: "2.0",
+    id: null,
+    error: { code: -32600, message },
+  }), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  }));
+}
+
+async function validateTransportEnvelope(request: Request): Promise<Response | null> {
+  if (request.method !== "POST") return null;
+  const declaredLength = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_MCP_BODY_BYTES) {
+    return requestRejected("NOETHER MCP request exceeds the 64 KiB limit.", 413);
+  }
+
+  const body = await request.clone().arrayBuffer();
+  if (body.byteLength > MAX_MCP_BODY_BYTES) {
+    return requestRejected("NOETHER MCP request exceeds the 64 KiB limit.", 413);
+  }
+
+  try {
+    const payload: unknown = JSON.parse(new TextDecoder().decode(body));
+    if (Array.isArray(payload) && payload.length > MAX_MCP_BATCH_ITEMS) {
+      return requestRejected("NOETHER MCP batches are limited to four messages.", 413);
+    }
+  } catch {
+    // The MCP transport owns the protocol-shaped parse error. This guard only
+    // limits resource use before the request reaches it.
+  }
+  return null;
+}
+
+export async function handleNoetherMcpRequest(
+  request: Request,
+  widgetHtml: string,
+): Promise<Response> {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
   }
 
-  const server = createNoetherServer(widgetHtml);
+  const rejected = await validateTransportEnvelope(request);
+  if (rejected) return rejected;
+
+  const server = createNoetherServer(widgetHtml, {
+    jsonSchemaValidator: new CfWorkerJsonSchemaValidator(),
+  });
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,

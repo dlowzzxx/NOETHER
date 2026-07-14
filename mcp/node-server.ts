@@ -8,7 +8,7 @@ import { createNoetherServer } from "./server.ts";
 
 const MCP_PATH = "/mcp";
 const widgetHtml = readFileSync(
-  fileURLToPath(new URL("./public/noether-widget.html", import.meta.url)),
+  fileURLToPath(new URL("../app/worker/noether-widget.html", import.meta.url)),
   "utf8",
 );
 

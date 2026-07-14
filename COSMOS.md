@@ -1,8 +1,8 @@
 # COSMOS — Compression Landscape
 
-Status: `LUX-COSMOS-01A` implemented as the public `/cosmos` route; independent visual and
-interaction verification remains with Luna/OWNER. Model-generated narration remains gated on a
-real hosted trace.
+Status: `LUX-COSMOS-01A` repaired locally as the `/cosmos` prelude and ready for independent
+Luna/OWNER verification. The existing private deployment predates this repair and is not evidence
+for it. Model-generated narration remains gated on a real hosted trace.
 
 ## Why this belongs in NOETHER
 
@@ -44,21 +44,18 @@ or black-hole information dynamics.
 
 The route is a single living canvas, not a scrollytelling brochure or dashboard.
 
-1. **Parallel thought.** A messy phrase enters as a cloud of linked fragments. Several semantic
-   trajectories remain visible at once.
-2. **Compression aperture.** The learner perturbs one ambiguous phrase. Paths collapse into a token
-   sequence, and the interface shows which meanings were attenuated rather than pretending the
-   selected continuation was the only one.
-3. **Unseen mass.** A causal hidden-correlation control bends the continuation field. The motif
+1. **Unfinished language.** The saved phrase appears without an answer. “Different” has not yet
+   named what changes or what stays fixed.
+2. **Meanings kept apart.** Three materially different semantic routes appear. The learner perturbs
+   the ambiguous word and sees how a small linguistic change shifts the nearby physical world.
+3. **Learned landscape.** A causal hidden-correlation control bends the continuation field. The motif
    borrows gravitational lensing as `STRUCTURAL ANALOGY`; it visualizes the OWNER's distinctive
    “unseen training correlation” question.
-4. **Path dependence.** An early branch creates later locally plausible continuations. Re-prompting
-   without new evidence deepens the same route instead of magically resetting it.
-5. **Human intervention.** The learner injects a discriminating observation/experiment. The field
-   reconfigures; alternatives become separable because the information changed, not because the AI
-   was asked to be more confident.
-6. **Enter NOETHER.** The selected unfinished thought becomes the same persistent object used by
-   CAPTURE -> FORK -> COMMIT -> BREAK -> REBUILD.
+4. **Path dependence.** The learner continues exactly once without testing. The dominant route grows
+   louder while the on-page evidence counter stays at zero.
+5. **Bounded handoff.** COSMOS links to `/?demo=orbit-v1`, where NOETHER restarts the same allowlisted
+   saved phrase at CAPTURE. No arbitrary object, prediction, compiled model, or result is claimed to
+   persist across routes.
 
 ## Visual law
 
@@ -66,20 +63,20 @@ The route is a single living canvas, not a scrollytelling brochure or dashboard.
 - Motion expresses projection, attraction, branching, and intervention. It does not loop merely for
   atmosphere and honors reduced motion.
 - The black-hole/lens motif is an interaction surface, not a background starfield.
-- Controls are few and causal: ambiguity perturbation, hidden-correlation mass, untested
-  reinforcement, experiment choice, and evidence injection. The field has no autonomous timeline to
-  pause; every transition is learner-triggered and reduced motion is honored.
+- Controls are few and causal: one ambiguity perturbation, one hidden-correlation pull, and one
+  untested continuation, revealed in that order. The field has no autonomous timeline to pause;
+  every transition is learner-triggered and reduced motion is honored.
 - Each state has an accessible text equivalent and keyboard route.
 - No external image, unlicensed asset, raw private transcript, or fake scientific metric.
 
 ## First-minute hook
 
 ```text
-0–08s  “This thought has five meanings. A normal chat gives you one sentence.”
-08–20s perturb one word; watch alternatives collapse
-20–32s drag unseen mass; the fluent route bends and becomes self-reinforcing
-32–45s inject an experiment; the landscape changes because evidence changed
-45–60s open NOETHER; commit a prediction before the orbit evidence is revealed
+0–08s  “One unfinished word can contain several physical worlds.”
+08–20s reveal three meanings; perturb “different”
+20–32s move the labeled analogy lens; watch one fluent route dominate
+32–42s continue without testing; evidence remains visibly zero
+42–60s enter NOETHER; commit a prediction before any orbit evidence is revealed
 ```
 
 The memorable claim is narrow: **NOETHER does not ask AI to finish your thought. It keeps enough of
@@ -87,7 +84,7 @@ the thought alive for you to test it.**
 
 ## Acceptance criteria
 
-- A first-time viewer can identify lost alternatives, path dependence, and evidence intervention
+- A first-time viewer can identify competing meanings, path dependence, and the absence of evidence
   without reading a technical essay.
 - Changing each causal control produces a materially different visible trajectory.
 - Labels prevent a reasonable viewer from mistaking the cosmic motif for established Transformer

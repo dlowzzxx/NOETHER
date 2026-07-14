@@ -1,7 +1,8 @@
 # M1 live-model architecture
 
-Status: OWNER-amended 2026-07-14 after the $100 grant appeared as Codex-only credit. This document
-changes transport, not NOETHER's authority boundary or three-operation semantic contract.
+Status: OWNER-amended 2026-07-14 after the $100 grant appeared as Codex-only credit and Developer
+Mode surfaces were confirmed available. This document changes transport, not NOETHER's authority
+boundary or three-operation semantic contract.
 
 ## Decision
 
@@ -63,29 +64,28 @@ tolerance, interval, reference provenance, solver result, discrimination status,
   model.
 - Owner-only Sites access also blocks ChatGPT. The endpoint becomes connectable only after the OWNER
   explicitly approves public site access; implementation and private deployment do not close H4a.
+- The public MCP compute surface is intentionally unauthenticated and stateless. The Worker rejects
+  request bodies over 64 KiB and JSON-RPC batches over four items before transport dispatch. Platform
+  rate limits remain part of the deployment boundary; this is not an API-spend surface.
 
 ## Entitlement gate
 
-OpenAI's current documentation is not fully consistent about plan-level Developer Mode access. The
-OWNER checks Settings -> Security and login -> Developer mode and Settings -> Plugins.
+The OWNER confirmed the account-level Developer Mode toggle and Plugins Developer Mode surface are
+available on 2026-07-14. They stay off until Luna verifies the exact endpoint and the OWNER explicitly
+approves public access. Then the OWNER enables the official surface, connects `/mcp`, visibly selects
+GPT-5.6 Sol, and captures H4a. No credential, cookie, or account relay enters NOETHER.
 
-- Toggle present: connect the public HTTPS `/mcp` endpoint and capture H4a.
-- Toggle absent: do not bypass it. Preserve the working server, seek written clarification, and
-  evaluate the conditional Responses fallback.
-
-Exact clarification question for `support@devpost.com`:
-
-> Does using GPT-5.6 as the ChatGPT host model through an Apps SDK/MCP app satisfy the requirement
-> to build with GPT-5.6, or must the project call GPT-5.6 through the OpenAI API?
+The OWNER explicitly waived the proposed Devpost support email. No support clarification is claimed;
+qualification evidence must be the visible H4a hosted trace or an explicitly activated M1-F1 trace.
 
 ## Conditional Responses fallback
 
 The fallback is the same semantic compiler behind a different transport, not a second architecture.
-It activates only after an append-only decision records one of these facts:
+It activates only after OWNER approval and an append-only decision records one of these facts:
 
 - Developer Mode is unavailable on the OWNER account;
 - the official companion cannot be made reachable in time; or
-- written event guidance requires a literal API call.
+- event guidance actually obtained by the OWNER requires a literal API call.
 
 Before activation it requires separate API billing, H4b measurement, D1 atomic quota reservation,
 strict Structured Outputs, at most three semantic operations plus one total transport retry, and a

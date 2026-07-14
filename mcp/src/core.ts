@@ -5,6 +5,7 @@ import {
   REFERENCE_RMSE_THRESHOLD,
   SOLVER_RMSE_THRESHOLD,
   validateCompilation,
+  validateCentralForceHypothesis,
   validateInterpretation,
   validateRevision,
 } from "../../app/lib/noether/contracts.ts";
@@ -146,13 +147,14 @@ function trajectoryPreview(
 
 export function proposeInterpretations(rawInput: unknown) {
   const input: ProposeInterpretationsInput = proposeInterpretationsInputSchema.parse(rawInput);
+  assertContract("hypothesis domain", validateCentralForceHypothesis(input.hypothesis));
   const interpretation: Interpretation = {
     schemaVersion: INTERPRETATION_SCHEMA,
     utterance: input.hypothesis,
-    thoughtUnits: input.thoughtUnits,
-    thoughtLinks: input.thoughtLinks,
+    thoughtUnits: input.thoughtUnits as Interpretation["thoughtUnits"],
+    thoughtLinks: input.thoughtLinks as Interpretation["thoughtLinks"],
     ambiguityStatus: input.ambiguityStatus,
-    candidates: input.candidates,
+    candidates: input.candidates as Interpretation["candidates"],
     clarifyingQuestion: input.clarifyingQuestion,
   };
   assertContract(

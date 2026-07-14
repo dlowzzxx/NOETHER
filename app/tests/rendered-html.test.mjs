@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render() {
+async function render(pathname = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", { headers: { accept: "text/html" } }),
+    new Request(`http://localhost${pathname}`, { headers: { accept: "text/html" } }),
     { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
     { waitUntil() {}, passThroughOnException() {} },
   );
@@ -21,27 +21,39 @@ test("server-renders the NOETHER learning instrument", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>NOETHER[^<]*turn intuition into an experiment<\/title>/i);
-  assert.match(html, /Do not answer it yet\./);
+  assert.match(html, /AI can answer a different question than the one in your head\./);
   assert.match(html, /eccentric orbit dataset/);
-  assert.match(html, /Learner[^<]*frozen source/);
-  assert.match(html, /GPT proposal/);
-  assert.match(html, /Canonical planning fixture/);
-  assert.match(html, /Belief replay/);
+  assert.match(html, /Predict before reveal/);
+  assert.match(html, /no live model call/i);
+  assert.doesNotMatch(html, /Position RMSE|20\.2°|NON-DISCRIMINATING|DISCRIMINATING · ABOVE/);
   assert.doesNotMatch(html, /Your site is taking shape|Codex is working|react-loading-skeleton|codex-preview/i);
 });
 
+test("COSMOS is a bounded prelude and carries only the allowlisted example", async () => {
+  const response = await render("/cosmos");
+  const source = await readFile(new URL("../app/cosmos/cosmos-lab.tsx", import.meta.url), "utf8");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /WHY A FLUENT ANSWER CAN MISS YOUR THOUGHT/);
+  assert.match(html, /EVIDENCE ADDED ON THIS PAGE/);
+  assert.match(html, /SAVED EXAMPLE · NO LIVE MODEL CALL/);
+  assert.match(source, /href="\/\?demo=orbit-v1"/);
+  assert.doesNotMatch(html, /Position RMSE|20\.2°|CIRCULAR TRAP|DISCRIMINATING EXPERIMENT/);
+});
+
 test("removes the starter identity and preserves the M0 authority boundary", async () => {
-  const [page, lab, css, layout, packageJson, hosting, envExample] = await Promise.all([
+  const [page, lab, css, cosmosCss, layout, packageJson, hosting, envExample] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/noether-lab.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/cosmos/cosmos.module.css", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
     readFile(new URL("../.openai/hosting.json", import.meta.url), "utf8"),
     readFile(new URL("../.env.example", import.meta.url), "utf8"),
   ]);
 
-  assert.match(page, /<NoetherLab \/>/);
+  assert.match(page, /<NoetherLab entryContext=/);
   assert.match(lab, /createSession|transitionSession|runExperiment/);
   assert.match(lab, /Evidence absent/);
   assert.match(lab, /Open the radial range/);
@@ -67,6 +79,9 @@ test("removes the starter identity and preserves the M0 authority boundary", asy
   assert.doesNotMatch(declarationsOutsideTokens, /#[\da-f]{3,8}|rgba?\(|hsla?\(/i);
   assert.doesNotMatch(declarationsOutsideTokens, /border-radius:\s*(?:-?\d|[a-z-]+%)/i);
   assert.doesNotMatch(declarationsOutsideTokens, /font-family:\s*["']/i);
+  assert.doesNotMatch(cosmosCss, /(?:linear|radial|conic|repeating-linear|repeating-radial)-gradient\s*\(/i);
+  assert.doesNotMatch(cosmosCss, /box-shadow|text-shadow|backdrop-filter/i);
+  assert.doesNotMatch(cosmosCss, /#[\da-f]{3,8}|rgba?\(|hsla?\(/i);
 
   await assert.rejects(access(new URL("../app/_sites-preview/SkeletonPreview.tsx", import.meta.url)));
   await assert.rejects(access(new URL("../public/file.svg", import.meta.url)));

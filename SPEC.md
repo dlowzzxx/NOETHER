@@ -324,9 +324,11 @@ deterministic engine. This path accepts no OpenAI API key, ChatGPT cookie, brows
 account credential. In the recorded demo the OWNER selects GPT-5.6 Sol visibly in ChatGPT; the MCP
 server itself does not claim or choose the host model.
 
-Product development uses a checked-in canonical fixture until H4a captures a real hosted trace. If
-Developer Mode is unavailable or written event guidance requires a literal API call, an optional
-server-side Responses adapter may use the official `gpt-5.6-sol` model. That fallback uses
+Product development uses a checked-in canonical fixture until H4a captures a real hosted trace.
+Developer Mode surfaces were reported available on the OWNER account on 2026-07-14. If the official
+connector cannot be made reachable or event guidance actually obtained by the OWNER requires a
+literal API call, an optional server-side Responses adapter may use the official `gpt-5.6-sol`
+model only after explicit OWNER activation. That fallback uses
 `responses.parse` with strict Structured Outputs and a separately funded, hard-capped server-side
 key. Both transports must produce the same versioned application contracts; neither changes the
 authority table above.
@@ -468,8 +470,8 @@ automatic success state.
 | ID | Owner | Status | Question / consequence |
 |---|---|---|---|
 | Q1 | OWNER | RESOLVED / H3b | $100 received 2026-07-14 and reported as Codex-only; no API credit inferred. |
-| Q2 | OWNER | OPEN / H3c/H4a | Is Developer Mode available on the OWNER account, and can a visibly selected GPT-5.6 Sol complete the official MCP trace? |
+| Q2 | OWNER | PARTIAL / H3c RESOLVED, H4a OPEN | Developer Mode and Plugins surfaces are available; can a visibly selected GPT-5.6 Sol complete the official MCP trace after Luna green and OWNER public approval? |
 | Q3 | OWNER | OPEN / H5 | Can three learners explain why the circular test cannot distinguish the worlds, author an evidence-linked belief diff, and attempt the transfer probe? Also record current workaround and use moment. Gates strength of impact claim, not M0. |
 | Q4 | OWNER | RESOLVED | OWNER states age 18 and Albanian residency; eligibility registration must remain consistent. |
 | Q5 | OWNER | OPEN / H8 | If an API fallback is required, decide whether to fund it through judging; hosted/fixture surfaces remain functional. |
-| Q6 | OWNER | OPEN / H4c | Does Apps SDK/MCP-hosted GPT-5.6 satisfy the event's GPT-5.6 requirement, or is a literal API call required? Preserve written clarification. |
+| Q6 | OWNER | OWNER-WAIVED / H4c | No Devpost support email will be sent. Qualification evidence must be a visible H4a hosted trace or an explicitly approved and capped M1-F1 trace; no written clarification is claimed. |

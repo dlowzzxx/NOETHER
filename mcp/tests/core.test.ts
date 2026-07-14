@@ -79,12 +79,61 @@ test("accepts source-anchored competing interpretations without choosing one", (
 });
 
 test("rejects a quote that is not present in the learner's raw hypothesis", () => {
-  const input = structuredClone(interpretationInput());
+  const input = structuredClone(interpretationInput()) as any;
   input.thoughtUnits[0]!.quotedUserWords = "words the learner never said";
   assert.throws(
     () => proposeInterpretations(input),
     (error) => error instanceof CompanionValidationError
       && error.codes.includes("THOUGHT_QUOTE_NOT_IN_REQUEST"),
+  );
+});
+
+test("refuses out-of-domain hypotheses before minting an interpretation token", () => {
+  for (const hypothesis of [
+    "The weather is sunny today.",
+    "Could quantum fields explain consciousness?",
+  ]) {
+    const input = structuredClone(interpretationInput()) as any;
+    input.hypothesis = hypothesis;
+    input.thoughtUnits = [{
+      id: "outside-domain",
+      kind: "question",
+      paraphrase: "The learner asks about a topic outside the central-force lab.",
+      quotedUserWords: hypothesis,
+      loadBearing: true,
+    }];
+    input.thoughtLinks = [];
+    input.ambiguityStatus = "unambiguous";
+    input.candidates = [{
+      id: "fabricated-world",
+      label: "Fabricated source change",
+      semanticClass: "source_strength_change",
+      paraphrase: "Pretend this unrelated request changes gravitational source strength.",
+      quotedUserWords: [hypothesis],
+      premiseIds: ["outside-domain"],
+      hiddenAssumptions: ["This is intentionally an invalid domain relabeling."],
+      executableInV1: true,
+    }];
+    input.clarifyingQuestion = null;
+    assert.throws(
+      () => proposeInterpretations(input),
+      (error) => error instanceof CompanionValidationError
+        && error.codes.includes("OUT_OF_DOMAIN"),
+    );
+  }
+});
+
+test("rejects candidates that only change ids and semantic-class labels", () => {
+  const input = structuredClone(interpretationInput()) as any;
+  input.candidates[1] = {
+    ...structuredClone(input.candidates[0]!),
+    id: "copied-strength",
+    semanticClass: "source_strength_change",
+  };
+  assert.throws(
+    () => proposeInterpretations(input),
+    (error) => error instanceof CompanionValidationError
+      && error.codes.includes("DUPLICATE_CANDIDATE_MEANING"),
   );
 });
 
@@ -134,7 +183,7 @@ test("deterministic evidence uses frozen thresholds and rejects a tampered world
   assert.match(result.evidenceToken, /^evidence_[a-f0-9]{32}$/);
   assert.ok(result.trajectoryPreview.candidate.length <= 96);
 
-  const tampered = structuredClone(world);
+  const tampered = structuredClone(world) as any;
   tampered.compilation.model.epsilon = 0.2;
   assert.throws(
     () => runDeterministicExperiment({
@@ -192,8 +241,11 @@ test("semantic revision requires the exact server-derived evidence token", () =>
 });
 
 test("widget uses the MCP Apps bridge and contains no credential relay", async () => {
-  const html = await readFile(new URL("../public/noether-widget.html", import.meta.url), "utf8");
+  const html = await readFile(new URL("../../app/worker/noether-widget.html", import.meta.url), "utf8");
   assert.match(html, /ui\/initialize/);
   assert.match(html, /ui\/notifications\/tool-result/);
+  assert.match(html, /stagePayloadIsSafe/);
+  assert.match(html, /Malformed structured content refused/);
   assert.doesNotMatch(html, /OPENAI_API_KEY|session[_-]?cookie|chatgpt\.com\/backend-api/i);
+  assert.doesNotMatch(html, /innerHTML|outerHTML|insertAdjacentHTML|eval\s*\(|new Function/i);
 });

@@ -7,9 +7,13 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 
 import { CANONICAL_INTERPRETATION } from "../../app/lib/noether/fixtures.ts";
 import { createNoetherServer } from "../server.ts";
+import {
+  MAX_MCP_BODY_BYTES,
+  handleNoetherMcpRequest,
+} from "../worker-handler.ts";
 
 test("MCP server advertises the ordered learner-first tool surface and iframe resource", async () => {
-  const widgetHtml = readFileSync(new URL("../public/noether-widget.html", import.meta.url), "utf8");
+  const widgetHtml = readFileSync(new URL("../../app/worker/noether-widget.html", import.meta.url), "utf8");
   const server = createNoetherServer(widgetHtml);
   const client = new Client({ name: "noether-test-client", version: "0.1.0" });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
@@ -56,4 +60,38 @@ test("MCP server advertises the ordered learner-first tool surface and iframe re
     await client.close();
     await server.close();
   }
+});
+
+test("Web Standard Worker transport initializes and bounds request bodies", async () => {
+  const widgetHtml = readFileSync(new URL("../../app/worker/noether-widget.html", import.meta.url), "utf8");
+  const initialize = await handleNoetherMcpRequest(new Request("https://noether.test/mcp", {
+    method: "POST",
+    headers: {
+      "accept": "application/json, text/event-stream",
+      "content-type": "application/json",
+      "mcp-protocol-version": "2025-06-18",
+    },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-06-18",
+        capabilities: {},
+        clientInfo: { name: "worker-test", version: "0.1.0" },
+      },
+    }),
+  }), widgetHtml);
+  assert.equal(initialize.status, 200);
+  assert.equal(initialize.headers.get("access-control-allow-origin"), "*");
+  const initialized = await initialize.json() as { result?: { protocolVersion?: string } };
+  assert.equal(initialized.result?.protocolVersion, "2025-06-18");
+
+  const oversized = await handleNoetherMcpRequest(new Request("https://noether.test/mcp", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: "x".repeat(MAX_MCP_BODY_BYTES + 1),
+  }), widgetHtml);
+  assert.equal(oversized.status, 413);
+  assert.match(await oversized.text(), /64 KiB/);
 });

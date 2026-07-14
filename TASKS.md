@@ -1,8 +1,8 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **M1A COMPANION + COSMOS PUSHED AND PRIVATELY DEPLOYED AS SITES VERSION 2; LUNA
-VERIFICATION PENDING.** PLAN-4 remains verified 18/18. H3c/H4a still gate the real GPT-5.6 hosted
-trace; neither the production build nor private deployment is counted as that evidence.
+Status: **BOUNDED M1A + STRANGER-LEGIBILITY REPAIR IS LOCALLY GREEN AND READY FOR LUNA.**
+The existing private Sites version predates this repair and is not deployment evidence for it.
+H3c is available; OWNER public-access approval and H4a still gate the real GPT-5.6 hosted trace.
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
 `[x]` verified. `CORE-CODEX-01` is the designated majority-core implementation task.
 
@@ -18,7 +18,7 @@ M0-4 ──→ H7[OWNER working-product review]
 
 M0-5 ──→ M1-0[MCP] ──→ M1-1[host tools] ──→ M1-2[live ChatGPT trace]
 H3c ──→ H4a ────────────────────────────────────────────────┘
-H3c[blocked] OR support[API required] ──→ M1-F0[D1] ──→ M1-F1[Responses fallback]
+H4b[explicitly activated] ──→ M1-F0[D1] ──→ M1-F1[Responses fallback]
 M0-4 ──→ M1-3[numerics] ──┬──→ M1-4[revision] ──→ M1-5[demo draft]
 M1-2 ──────────────────────┘
 M1-5 ──→ M2-0 ──→ M2-1 ──→ M2-2[freeze DEMO]
@@ -47,10 +47,11 @@ No task may silently change SPEC/DESIGN frozen matter.
 - [x] **H3a** $100 challenge-credit request submitted 2026-07-13.
 - [x] **H3b** `[H]` Credit receipt recorded 2026-07-14. OWNER reports the $100 grant is Codex-only,
   not API credit. No API key, API balance, or API-spend authorization is implied.
-- [ ] **H3c** `[H]` Check whether the OWNER's ChatGPT account exposes Settings → Security and login
+- [x] **H3c** `[H]` Check whether the OWNER's ChatGPT account exposes Settings → Security and login
   → Developer mode and Settings → Plugins. Record only available/unavailable and date; never record
-  cookies, session tokens, or credentials. If absent, do not bypass it. **Due:** immediately.
-  **Blocks:** H4a/M1-2 only.
+  cookies, session tokens, or credentials. OWNER reported both the account-level Developer Mode
+  toggle and the Plugins Developer Mode surface available on 2026-07-14; both remain off until the
+  verified endpoint is ready. **Blocks:** H4a/M1-2 only.
 - [ ] **H4a** `[H]` In ChatGPT with GPT-5.6 Sol visibly selected, connect the official NOETHER
   Apps SDK/MCP endpoint and capture one real interpret → compile → deterministic run → revise trace.
   Record model selection, timestamp, typed tool arguments/results, latency, and commit SHA; redact
@@ -59,10 +60,11 @@ No task may silently change SPEC/DESIGN frozen matter.
   literal API call, create separately billed API access and benchmark `gpt-5.6-sol` schema success,
   tokens, cost, and latency. Freeze the smallest reliable cap and global-budget formula; never
   record the key. **Blocks:** M1-F1 only.
-- [ ] **H4c** `[H]` Ask `support@devpost.com`: “Does using GPT-5.6 as the ChatGPT host model through
-  an Apps SDK/MCP app satisfy the requirement to build with GPT-5.6, or must the project call
-  GPT-5.6 through the OpenAI API?” Preserve the written answer. **Blocks:** final qualification
-  claim, not implementation.
+- [x] **H4c** `[H/OWNER-WAIVED]` OWNER explicitly declined a Devpost support email on 2026-07-14.
+  NOETHER will make no claim that a support answer exists. Final qualification evidence must instead
+  be either H4a (GPT-5.6 Sol visibly selected while the official MCP app performs the semantic work)
+  or an explicitly activated and capped M1-F1 API trace. This waiver blocks no implementation and
+  does not authorize API spend.
 - [ ] **H5** `[H]` Run three target-segment learner observations. Record current workaround, use
   moment, confusion, and whether each learner: identifies two meanings; states changed vs fixed;
   predicts before reveal; justifies a neutral experiment choice; explains nondiscrimination and
@@ -83,6 +85,9 @@ No task may silently change SPEC/DESIGN frozen matter.
 - [ ] **H9** `[H]` Keep valid Albanian residency evidence ready for possible Sponsor verification;
   do not commit or upload it to the repo. Seek written support only if the actual documents make
   residence ambiguous. **Due:** before submission. **Blocks:** none unless ambiguity appears.
+- [ ] **H10** `[H:OWNER + PLANNER]` Protect **2026-07-20 18:00 through 2026-07-21 18:00 CEST**
+  as the video day. Feature code freezes at the start; only defects that prevent the recorded demo,
+  truthful claims, accessibility, or submission may be fixed. **Blocks:** M4-2 capture.
 
 ## Hour-zero planning
 
@@ -261,12 +266,12 @@ No task may silently change SPEC/DESIGN frozen matter.
     can run locally without an OpenAI key; README names the exact Developer Mode connection flow.
   - **Evidence:** four ordered tools and one Apps iframe resource live under `mcp/`; Node and Web-
     Standard transports share the same server factory; `app/worker/index.ts` routes `/mcp` inside the
-    existing Sites deployment; production build and owner-only Sites version 2 succeeded from commit
-    `201cdbd8ef367b92eacf7faea8244f99b943fdfb`. The
-    earlier subagent run reported 8/8 before later semantic-compatibility and transport refactors, so
-    no post-refactor MCP test total is claimed; `reviews/018-*` assigns that verification to Luna.
+    existing Sites deployment. The bounded repair colocates the widget inside the app Worker root,
+    adds an edge-safe schema validator and request/body bounds, and owns a pinned offline typecheck.
+    CORE-CODEX-01 observed 12/12 MCP tests, app/MCP typechecks, app lint, and 33/33 app tests locally;
+    these are implementation evidence only until Luna independently reruns `reviews/022-*`.
 
-- [C:CORE-CODEX-01] **M1-1 — Host-model semantic tools** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **M1-1 — Host-model semantic tools** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M1-0, M0-4.
   - **Goal:** make the ChatGPT host model materially perform exactly three semantic operations:
     interpret v2, compile v2, and revise, while NOETHER validates every argument and owns all
@@ -275,8 +280,10 @@ No task may silently change SPEC/DESIGN frozen matter.
     an explicit learner commitment before compilation, and learner evidence/belief diff before
     revision; experiment execution calls only deterministic engine code; retries are idempotent;
     tool descriptions forbid the model from authoring learner predictions or evidence verdicts.
-  - **Current boundary:** schemas, source-quote checks, semantic/model compatibility, deterministic
-    receipts, frozen engine authority, and the three semantic tool descriptions exist. A stateless
+  - **Current boundary:** schemas, source-quote checks, deterministic central-force domain refusal,
+    normalized material-duplicate rejection, executable-scope consistency, semantic/model
+    compatibility, deterministic receipts, frozen engine authority, and the three semantic tool
+    descriptions exist. A stateless
     client can still submit learner-looking commitment/belief fields; content hashes prove mutation
     integrity, not human authorship or chronology. M1-1 stays claimed until a trusted ChatGPT-hosted
     trace and an independently accepted provenance disposition close laws 16/18.
@@ -394,7 +401,7 @@ No task may silently change SPEC/DESIGN frozen matter.
     request budget visible; secret scan and broken-link check pass.
 
 - [ ] **M4-2 — Pitch and <3-minute video** `[H:OWNER + PLANNER]`
-  - **Depends:** M4-1.
+  - **Depends:** M4-1, H10.
   - **Goal:** problem → ambiguity → wow → evidence → architecture → impact, including Codex and
     GPT-5.6 use.
   - **AC:** public YouTube video with audio is <3:00; no unlicensed music/marks; cold tired-judge
@@ -417,16 +424,21 @@ decision/run; transfer probe; immutable belief replay; deployed complete experie
 **STRONG:** editable thought-map links; learner orbit sketch; limiting-case display; parameter
 sensitivity with a new prediction per forked run; educator export. Add only after M2-1.
 
+**ACTIVE FREEZE:** until Luna independently returns GREEN for `reviews/022-*` and H4a is captured
+after explicit OWNER public-access approval, do not begin another mode, PINN work, black-hole shader,
+hosted narration, or spectacle branch. Repairs to this bounded `/` + `/cosmos` + MCP path are the
+only feature work in scope.
+
 **LUXURY — named and gated:**
 
 - [R] **LUX-COSMOS-01A — Compression Landscape hook.** One interactive route may
   proceed in parallel after M0 because the OWNER explicitly ordered a memorable design execution;
   it cannot delay M1. It visualizes alternative meanings, path dependence, hidden-correlation
-  deflection, and evidence intervention. Black-hole/11D language is labeled analogy/speculation,
-  never mathematical equivalence. **Evidence:** `/cosmos` implements causal ambiguity and hidden-
-  correlation controls, non-discriminating repetition/circular tests, an eccentric evidence
-  intervention, responsive/reduced-motion states, and a main-instrument entry link. No API, GPU, or
-  external asset is required. Visual/keyboard acceptance remains for Luna/OWNER, so this is `[R]`.
+  deflection, and the difference between repetition and evidence. Black-hole/11D language is
+  labeled analogy/speculation, never mathematical equivalence. **Evidence:** `/cosmos` progressively
+  reveals one causal control at a time, keeps the evidence count at zero, then hands only the
+  allowlisted `orbit-v1` example to `/`; the main lab preserves commit-before-reveal. No API, GPU,
+  or external asset is required. Visual/keyboard acceptance remains for Luna/OWNER, so this is `[R]`.
 - [ ] **LUX-COSMOS-01B — Hosted-model narration bridge.** Depends on M1-2. Curated public copy only;
   no private transcripts enter git and GPT-generated framing is not attributed to the OWNER.
 - [ ] **LUX-PINN-01 — Conservation Landscape.** Depends on M1-2. Port measured traces and provenance

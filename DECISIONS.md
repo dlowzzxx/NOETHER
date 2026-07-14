@@ -829,3 +829,45 @@ Next/Needs: P0 Luna's three S1 smallest repairs -> P1 legibility+overlap pass bo
   Luna re-verify + H3c + OWNER public-access decision + H4a trace with GPT-5.6 Sol visibly
   selected -> P3 H5 after P1 -> P4 M1/M2 chain -> P5 protected video day. Synthesize with Grok's
   independent review of the same state before Codex starts repairs.
+
+## [027] 2026-07-14 — CORE-CODEX-01 (GPT-5.6 Sol) — M1A/LEGIBILITY — One bounded repair ready for Luna
+Status: LOCAL MECHANICAL GATES GREEN / INDEPENDENT VISUAL-RUNTIME VERIFICATION PENDING / H4A OPEN
+What: Synthesized Luna [019], Fable [020], and the OWNER-supplied Grok [021] into one P0+P1 repair
+  without starting M1-2, PINN, another mode, hosted narration, or a shader. Moved the canonical Apps
+  widget inside the app Worker boundary; added an ambient raw-HTML module, edge-safe schema
+  validation, a 64 KiB request limit, four-item JSON-RPC batch limit, and pinned MCP typecheck;
+  replaced the broken Windows `vinext start` script with the generated Wrangler Worker path while
+  documenting the upstream local-cache distinction. Interpretation now deterministically refuses
+  clearly out-of-domain hypotheses, normalized duplicate meanings, and dishonest v1 executability.
+  The widget validates every stage into a neutral failure surface.
+Product: `/` now starts with the learner problem and saved-fixture provenance, then reveals one
+  thought review, one fork decision, and one prediction input at a time. `/cosmos` was reduced from a
+  second evidence demo to a five-step conceptual prelude: three meanings, one ambiguity control,
+  one explicitly metaphorical hidden-correlation control, one untested continuation, zero evidence,
+  then the allowlisted `/?demo=orbit-v1` handoff. The receiving page explicitly says only the same
+  saved phrase restarts; no prediction/model/result or arbitrary object persistence is claimed.
+  Absolute HTML annotations and SVG `slice` cropping were removed; COSMOS shell/header/dock are flat
+  token surfaces and only the causal SVG retains the gradient/filter exception. Valid UTF-8 curly
+  punctuation was preserved because Grok's displayed mojibake was a PowerShell ANSI rendering
+  artifact, not corrupted source.
+Owner/external gates: OWNER reported the account-level Developer Mode and Plugins surfaces present,
+  so H3c is closed as available; they remain off until Luna is green. OWNER explicitly waived H4c's
+  support email. Qualification evidence must be H4a with GPT-5.6 Sol visibly selected or a separately
+  approved/capped M1-F1 trace; the waiver authorizes neither API spend nor public access. Public Sites
+  visibility, ChatGPT connection, and H4a remain separately OWNER-gated. Feature work is frozen to
+  this path until Luna green + H4a. Video day is protected from 2026-07-20 18:00 through
+  2026-07-21 18:00 CEST.
+Files: BRIEF.md, COSMOS.md, M1-ARCHITECTURE.md, TASKS.md, DECISIONS.md, app/app/{page.tsx,
+  noether-lab.tsx,globals.css,cosmos/*}, app/lib/noether/contracts.ts, app/tests/*,
+  app/worker/{index.ts,noether-widget.html,raw-html.d.ts}, app/package.json, mcp/*, and
+  reviews/022-luna-bounded-repair-verification-handoff.md. The untracked OWNER-supplied Grok review
+  was read but deliberately not added or edited.
+Implementation evidence: CORE-CODEX-01 observed app build/tests 33/33, app lint, app typecheck, MCP
+  tests 12/12, and MCP typecheck passing after the final functional repair. A targeted generated-
+  Worker smoke returned 200 for `/`, `/cosmos`, the HTML-referenced CSS and client JS with correct
+  content types, and 204 for `/mcp` preflight. This is not Luna evidence and no full browser/
+  viewport/accessibility or deployed runtime acceptance is claimed.
+Next/Needs: Commit this bounded repair and hand exact commit to Luna using review [022]. If Luna is
+  GREEN, OWNER decides whether to enable Developer Mode and make the exact verified Sites version
+  public; only then connect `/mcp` and capture H4a. If Luna is NOT GREEN, repair only its blocking
+  findings. Do not begin a new mode while either gate is open.

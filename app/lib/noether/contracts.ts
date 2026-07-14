@@ -363,6 +363,44 @@ function validateProposalText(value: unknown, maximum: number, errors: string[],
   if (CODE_SHAPED_TEXT.test(value)) errors.push("MODEL_CODE_SHAPED_TEXT");
 }
 
+function normalizeMeaningText(value: unknown): string {
+  return typeof value === "string"
+    ? value.toLocaleLowerCase("en-US").replace(/[^a-z0-9]+/g, " ").trim()
+    : "";
+}
+
+function candidateMeaningFingerprint(candidate: UnknownRecord): string {
+  const assumptions = Array.isArray(candidate.hiddenAssumptions)
+    ? candidate.hiddenAssumptions.map(normalizeMeaningText).sort()
+    : [];
+  const premises = Array.isArray(candidate.premiseIds)
+    ? candidate.premiseIds.map(normalizeMeaningText).sort()
+    : [];
+  return [
+    normalizeMeaningText(candidate.label),
+    normalizeMeaningText(candidate.paraphrase),
+    assumptions.join("|"),
+    premises.join("|"),
+  ].join("::");
+}
+
+const CENTRAL_FORCE_ANCHOR = /\b(?:gravity|gravitational|orbit|orbital|kepler|inverse square|central force|force law|periapsis|precession|radial|radius|trajectory|satellite|planet|falloff)\b/i;
+const CENTRAL_PULL = /\b(?:pull|attraction|force)\b/i;
+const DISTANCE_RELATION = /\b(?:distance|radius|near|far|farther|closer|away|stronger|weaker|falloff)\b/i;
+
+/**
+ * Conservative v1 domain gate. It deliberately asks vague inputs to clarify
+ * instead of letting a host model relabel arbitrary text as central-force
+ * mechanics. Passing this gate says only that NOETHER may offer a bounded
+ * interpretation; it does not make the hypothesis executable or physically valid.
+ */
+export function validateCentralForceHypothesis(value: unknown): string[] {
+  if (!isBoundedText(value, 500)) return ["HYPOTHESIS_OUT_OF_RANGE"];
+  if (CENTRAL_FORCE_ANCHOR.test(value)) return [];
+  if (CENTRAL_PULL.test(value) && DISTANCE_RELATION.test(value)) return [];
+  return ["OUT_OF_DOMAIN"];
+}
+
 function uniqueStrings(value: unknown, minimum: number, maximum: number): value is string[] {
   return Array.isArray(value)
     && value.length >= minimum
@@ -429,6 +467,8 @@ export function validateInterpretation(value: unknown, requestSnapshot: RequestS
   if (candidates.length < 1 || candidates.length > 4) errors.push("CANDIDATE_COUNT_OUT_OF_RANGE");
   const candidateIds = new Set<string>();
   const semanticClasses = new Set<string>();
+  const candidateParaphrases = new Set<string>();
+  const candidateFingerprints = new Set<string>();
   for (const candidate of candidates) {
     errors.push(...exactKeyErrors(candidate, [
       "id",
@@ -448,6 +488,14 @@ export function validateInterpretation(value: unknown, requestSnapshot: RequestS
     else semanticClasses.add(String(candidate.semanticClass));
     validateProposalText(candidate.label, 100, errors, "CANDIDATE_LABEL");
     validateProposalText(candidate.paraphrase, 280, errors, "CANDIDATE_PARAPHRASE");
+    const normalizedParaphrase = normalizeMeaningText(candidate.paraphrase);
+    const fingerprint = candidateMeaningFingerprint(candidate);
+    if (
+      normalizedParaphrase.length > 0
+      && (candidateParaphrases.has(normalizedParaphrase) || candidateFingerprints.has(fingerprint))
+    ) errors.push("DUPLICATE_CANDIDATE_MEANING");
+    candidateParaphrases.add(normalizedParaphrase);
+    candidateFingerprints.add(fingerprint);
     if (!Array.isArray(candidate.quotedUserWords) || candidate.quotedUserWords.length > 3) {
       errors.push("CANDIDATE_QUOTES_INVALID");
     } else {
@@ -473,7 +521,15 @@ export function validateInterpretation(value: unknown, requestSnapshot: RequestS
         validateProposalText(assumption, 280, errors, "HIDDEN_ASSUMPTION");
       }
     }
-    if (typeof candidate.executableInV1 !== "boolean") errors.push("EXECUTABLE_FLAG_REQUIRED");
+    if (typeof candidate.executableInV1 !== "boolean") {
+      errors.push("EXECUTABLE_FLAG_REQUIRED");
+    } else if (SEMANTIC_CLASSES.has(candidate.semanticClass)) {
+      const shouldBeExecutable = candidate.semanticClass === "radial_exponent_change"
+        || candidate.semanticClass === "source_strength_change";
+      if (candidate.executableInV1 !== shouldBeExecutable) {
+        errors.push("CANDIDATE_EXECUTABILITY_MISMATCH");
+      }
+    }
   }
   if (value.ambiguityStatus === "ambiguous" && semanticClasses.size < 2) {
     errors.push("MATERIAL_SEMANTIC_FORK_REQUIRED");

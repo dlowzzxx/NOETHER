@@ -9,9 +9,10 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
-    "start": "vinext start",
+    "start": "wrangler dev --config dist/server/wrangler.json --local --ip 127.0.0.1 --port 8787 --show-interactive-dev-session=false",
     "test": "npm run build && node --experimental-strip-types --test tests/rendered-html.test.mjs tests/session.test.mjs tests/noether-contracts.test.ts tests/noether-engine.test.ts",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@cfworker/json-schema": "^4.1.1",

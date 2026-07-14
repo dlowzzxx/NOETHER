@@ -17,6 +17,7 @@ import {
   buildCompileRequest,
   completionStatus,
   validateBeliefReplay,
+  validateCentralForceHypothesis,
   validateCompilation,
   validateDeterministicPlan,
   validateFailurePacket,
@@ -56,6 +57,13 @@ test("canonical v2 contracts and G10 unambiguous interpretation pass", () => {
   assert.deepEqual(validateRevision(CANONICAL_SEMANTIC_REVISION), []);
   assert.deepEqual(validateBeliefReplay(CANONICAL_BELIEF_REPLAY, CANONICAL_LEARNER_STATE), []);
   assert.equal(completionStatus(CANONICAL_LEARNER_STATE, CANONICAL_BELIEF_REPLAY, CANONICAL_INTERPRETATION), "COMPLETE");
+});
+
+test("v1 domain gate accepts central-force language and refuses unrelated topics", () => {
+  assert.deepEqual(validateCentralForceHypothesis(CANONICAL_INTERPRETATION.utterance), []);
+  assert.deepEqual(validateCentralForceHypothesis("What if the pull gets weaker farther away?"), []);
+  expectCode(validateCentralForceHypothesis("The weather is sunny today."), "OUT_OF_DOMAIN");
+  expectCode(validateCentralForceHypothesis("Could quantum fields explain consciousness?"), "OUT_OF_DOMAIN");
 });
 
 test("compile request is independent of the learner prediction and deeply immutable", () => {
@@ -100,6 +108,24 @@ test("source anchoring rejects rewritten utterances, outside quotes, and unresol
   const nonLoadBearingPremise = clone(CANONICAL_INTERPRETATION);
   nonLoadBearingPremise.thoughtUnits[0]!.loadBearing = false;
   expectCode(validateInterpretation(nonLoadBearingPremise, REQUEST_SNAPSHOT), "PREMISE_NOT_LOAD_BEARING");
+});
+
+test("interpretation candidates must differ in meaning and report executable scope honestly", () => {
+  const duplicate = clone(CANONICAL_INTERPRETATION);
+  duplicate.candidates[1] = {
+    ...clone(duplicate.candidates[0]!),
+    id: "copied-strength",
+    semanticClass: "source_strength_change",
+  };
+  expectCode(validateInterpretation(duplicate, REQUEST_SNAPSHOT), "DUPLICATE_CANDIDATE_MEANING");
+
+  const punctuationDuplicate = clone(CANONICAL_INTERPRETATION);
+  punctuationDuplicate.candidates[1]!.paraphrase = "KEEP the strength scale—but make radial falloff slightly steeper!!!";
+  expectCode(validateInterpretation(punctuationDuplicate, REQUEST_SNAPSHOT), "DUPLICATE_CANDIDATE_MEANING");
+
+  const dishonestExecutable = clone(CANONICAL_INTERPRETATION);
+  dishonestExecutable.candidates[2]!.executableInV1 = true;
+  expectCode(validateInterpretation(dishonestExecutable, REQUEST_SNAPSHOT), "CANDIDATE_EXECUTABILITY_MISMATCH");
 });
 
 test("strict GPT boundary rejects extra properties, authority language, and executable text", () => {

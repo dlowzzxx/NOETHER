@@ -199,6 +199,74 @@
         return node;
       };
       const clear = () => stageEl.replaceChildren();
+      const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+      const isText = (value, maximum = 1000) => typeof value === "string" && value.length <= maximum;
+      const isTextArray = (value) => Array.isArray(value) && value.every((item) => isText(item, 500));
+      const isFiniteOrNull = (value) => value === null || Number.isFinite(value);
+      const isPointArray = (value) => Array.isArray(value) && value.every((point) => (
+        isRecord(point) && Number.isFinite(point.x) && Number.isFinite(point.y)
+      ));
+      const stagePayloadIsSafe = (data) => {
+        if (!isRecord(data) || !order.includes(data.stage)) return false;
+        if (!isText(data.learnerActionRequired, 100)) return false;
+        if (data.stage === "interpretations_proposed") {
+          return isText(data.hypothesis, 500)
+            && isRecord(data.interpretation)
+            && Array.isArray(data.interpretation.candidates)
+            && data.interpretation.candidates.length >= 1
+            && data.interpretation.candidates.length <= 4
+            && data.interpretation.candidates.every((candidate) => (
+              isRecord(candidate)
+              && isText(candidate.semanticClass, 64)
+              && isText(candidate.label, 100)
+              && isText(candidate.paraphrase, 280)
+              && isTextArray(candidate.quotedUserWords)
+            ));
+        }
+        if (data.stage === "world_compiled") {
+          return isRecord(data.commitmentReceipt)
+            && isText(data.commitmentReceipt.learnerConfirmationQuote, 500)
+            && isRecord(data.commitmentReceipt.learnerPrediction)
+            && isText(data.commitmentReceipt.learnerPrediction.expectedSignature, 32)
+            && isText(data.commitmentReceipt.learnerPrediction.reason, 280)
+            && isRecord(data.compilation)
+            && isRecord(data.compilation.model)
+            && (data.compilation.model.kind === "power_law" || data.compilation.model.kind === "inverse_square")
+            && Number.isFinite(data.compilation.model.mu)
+            && (data.compilation.model.kind !== "power_law" || Number.isFinite(data.compilation.model.epsilon))
+            && isText(data.committedWorldToken, 128);
+        }
+        if (data.stage === "evidence_measured") {
+          return isRecord(data.discrimination)
+            && isText(data.discrimination.status, 64)
+            && isRecord(data.metrics)
+            && isFiniteOrNull(data.metrics.referencePositionRmse)
+            && isFiniteOrNull(data.metrics.solverPositionRmse)
+            && isText(data.metrics.periapsisStatus, 64)
+            && isRecord(data.trajectoryPreview)
+            && isPointArray(data.trajectoryPreview.candidate)
+            && isPointArray(data.trajectoryPreview.namedReference);
+        }
+        return isRecord(data.revision)
+          && isText(data.revision.fromSemanticClass, 64)
+          && isText(data.revision.toSemanticClass, 64)
+          && isText(data.revision.semanticDelta, 500)
+          && isRecord(data.beliefDiff)
+          && isText(data.beliefDiff.beforeMeaning, 500)
+          && isText(data.beliefDiff.remainsUntested, 500);
+      };
+      const renderSafeFallback = () => {
+        clear();
+        const fallback = el("div", "idle");
+        const copy = el("div");
+        copy.append(
+          el("strong", "", "Proposal unavailable."),
+          el("p", "", "NOETHER refused malformed display data. No learner statement or engine result was inferred."),
+        );
+        fallback.append(copy);
+        stageEl.append(fallback);
+        statusEl.textContent = "Malformed structured content refused";
+      };
       const setAct = (stage) => {
         const index = order.indexOf(stage);
         acts.forEach((act, actIndex) => {
@@ -312,13 +380,20 @@
 
       const update = (response) => {
         const data = response?.structuredContent ?? response;
-        if (!data?.stage) return;
-        setAct(data.stage);
-        statusEl.textContent = String(data.learnerActionRequired ?? data.stage).replaceAll("_", " ");
-        if (data.stage === "interpretations_proposed") renderInterpretations(data);
-        else if (data.stage === "world_compiled") renderCompilation(data);
-        else if (data.stage === "evidence_measured") renderEvidence(data);
-        else if (data.stage === "semantic_revision_proposed") renderRevision(data);
+        if (!stagePayloadIsSafe(data)) {
+          renderSafeFallback();
+          return;
+        }
+        try {
+          setAct(data.stage);
+          statusEl.textContent = String(data.learnerActionRequired ?? data.stage).replaceAll("_", " ");
+          if (data.stage === "interpretations_proposed") renderInterpretations(data);
+          else if (data.stage === "world_compiled") renderCompilation(data);
+          else if (data.stage === "evidence_measured") renderEvidence(data);
+          else if (data.stage === "semantic_revision_proposed") renderRevision(data);
+        } catch {
+          renderSafeFallback();
+        }
       };
 
       let rpcId = 0;

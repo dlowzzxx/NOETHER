@@ -2,6 +2,7 @@
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
 import { handleNoetherMcpRequest } from "../../mcp/worker-handler";
+import noetherWidgetHtml from "./noether-widget.html?raw";
 
 interface AssetFetcher {
   fetch(request: Request): Promise<Response>;
@@ -34,7 +35,7 @@ const worker = {
     const url = new URL(request.url);
 
     if (url.pathname === "/mcp" || url.pathname.startsWith("/mcp/")) {
-      return handleNoetherMcpRequest(request);
+      return handleNoetherMcpRequest(request, noetherWidgetHtml);
     }
 
     if (url.pathname === "/_vinext/image") {

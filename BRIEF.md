@@ -228,8 +228,8 @@ span only **1.39×10⁻⁷** and would not show the rosette.
 
 ## Hard constraints
 
-- `C:\dev\BuildWeek\chats\` and `C:\dev\BuildWeek\PINN\` never enter this repository
-  (PLAYBOOK F11). The PINN is reference-only.
+- Private transcript and legacy PINN directories never enter this repository (PLAYBOOK F11).
+  The PINN is reference-only.
 - Evidence honesty everywhere: measured, observational, analytic, and reconstructed inputs are
   always distinguished.
 - Submission identity/residence must remain truthful. OWNER states Albanian residency and

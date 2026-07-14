@@ -1,37 +1,48 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import styles from "./cosmos.module.css";
 
-type Experiment = "repeat" | "circular" | "eccentric";
-type TrialResult = "none" | "non_discriminating" | "discriminating";
-
 type Route = Readonly<{
-  id: string;
+  id: "source" | "falloff" | "environment";
   label: string;
-  shortLabel: string;
   targetY: number;
-  startOffset: number;
 }>;
 
 const ROUTES: readonly Route[] = [
-  { id: "source", label: "weaker source", shortLabel: "WEAKER SOURCE", targetY: 92, startOffset: -22 },
-  { id: "falloff", label: "steeper falloff", shortLabel: "STEEPER FALLOFF", targetY: 205, startOffset: -9 },
-  { id: "drag", label: "drag or dissipation", shortLabel: "DRAG", targetY: 326, startOffset: 2 },
-  { id: "initial", label: "initial-state artifact", shortLabel: "INITIAL STATE", targetY: 438, startOffset: 13 },
-  { id: "measurement", label: "measurement bias", shortLabel: "MEASUREMENT", targetY: 535, startOffset: 25 },
+  { id: "source", label: "SOURCE IS WEAKER", targetY: 150 },
+  { id: "falloff", label: "DISTANCE LAW CHANGES", targetY: 300 },
+  { id: "environment", label: "ENVIRONMENT INTERFERES", targetY: 450 },
 ] as const;
 
-const EXPERIMENTS: ReadonlyArray<{
-  id: Experiment;
-  number: string;
-  label: string;
-  note: string;
-}> = [
-  { id: "repeat", number: "01", label: "Ask again", note: "same conditions" },
-  { id: "circular", number: "02", label: "Circular orbit", note: "beautiful overlap" },
-  { id: "eccentric", number: "03", label: "Eccentric orbit", note: "changes the geometry" },
-];
+const STEP_COPY = [
+  {
+    kicker: "01 / UNFINISHED LANGUAGE",
+    title: "One word can contain several worlds.",
+    detail: "Before an equation exists, “different” has not said what changed or what stayed fixed.",
+  },
+  {
+    kicker: "02 / MEANINGS KEPT APART",
+    title: "A fluent answer must choose a route.",
+    detail: "Move the word. Notice how a small linguistic choice changes which physical world feels nearest.",
+  },
+  {
+    kicker: "03 / LEARNED LANDSCAPE",
+    title: "Prior patterns can bend the continuation.",
+    detail: "The lens is a structural metaphor for hidden correlations—not a claim that an AI literally obeys gravity.",
+  },
+  {
+    kicker: "04 / NO TEST ADDED",
+    title: "Repetition makes a route louder, not truer.",
+    detail: "Continue once without testing. The answer gains confidence while the evidence count remains zero.",
+  },
+  {
+    kicker: "05 / HANDOFF",
+    title: "Stop elaborating. Build an experiment.",
+    detail: "The lab will restart this saved phrase. No prediction, model, or result crosses the boundary.",
+  },
+] as const;
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -45,376 +56,174 @@ function useReducedMotion() {
   return reduced;
 }
 
-function ordinaryRoutePath(
-  route: Route,
-  index: number,
-  ambiguity: number,
-  mass: number,
-  lensY: number,
-) {
-  const startY = 294 + route.startOffset * (0.55 + ambiguity * 0.008);
-  const destinationBias = route.id === "source"
-    ? -ambiguity * 0.42
+function routePath(route: Route, index: number, ambiguity: number, mass: number) {
+  const startY = 300 + (index - 1) * 18;
+  const languageBias = route.id === "source"
+    ? -ambiguity * .55
     : route.id === "falloff"
-      ? ambiguity * 0.42
+      ? ambiguity * .55
       : 0;
-  const targetY = route.targetY + destinationBias;
-  const side = index < 2 ? -1 : 1;
-  const distance = 66 + Math.abs(index - 1.5) * 25;
-  const attraction = mass / 100;
-  const approachY = lensY + side * (distance - attraction * 23);
-  const exitY = lensY + side * (distance + 12 - attraction * 34);
+  const targetY = route.targetY + languageBias;
+  const lensPull = (mass / 100) * (route.id === "falloff" ? 78 : 22);
+  const approachY = 300 + (targetY - 300) * .28;
+  const exitY = route.id === "falloff"
+    ? approachY + lensPull
+    : approachY + Math.sign(300 - targetY) * lensPull;
 
   return [
-    `M 116 ${startY.toFixed(1)}`,
-    `C 246 ${(startY + route.startOffset * 0.8).toFixed(1)}, 340 ${approachY.toFixed(1)}, 455 ${approachY.toFixed(1)}`,
-    `C 535 ${approachY.toFixed(1)}, 565 ${exitY.toFixed(1)}, 640 ${exitY.toFixed(1)}`,
-    `C 754 ${exitY.toFixed(1)}, 794 ${(targetY - destinationBias * 0.15).toFixed(1)}, 925 ${targetY.toFixed(1)}`,
+    `M 72 ${startY.toFixed(1)}`,
+    `C 225 ${startY.toFixed(1)}, 300 ${approachY.toFixed(1)}, 430 ${approachY.toFixed(1)}`,
+    `C 535 ${approachY.toFixed(1)}, 555 ${exitY.toFixed(1)}, 650 ${exitY.toFixed(1)}`,
+    `C 770 ${exitY.toFixed(1)}, 822 ${targetY.toFixed(1)}, 930 ${targetY.toFixed(1)}`,
   ].join(" ");
-}
-
-function falloffRoutePath(ambiguity: number, mass: number, lensY: number) {
-  const startY = 286 - ambiguity * 0.09;
-  const pull = mass / 100;
-  const upper = lensY - 72 + pull * 18;
-  const lower = lensY + 82 - pull * 22;
-  const targetY = 205 + ambiguity * 0.42;
-
-  return [
-    `M 116 ${startY.toFixed(1)}`,
-    `C 270 ${(startY - 12).toFixed(1)}, 372 ${upper.toFixed(1)}, 472 ${upper.toFixed(1)}`,
-    `C 572 ${upper.toFixed(1)}, 604 ${lower.toFixed(1)}, 520 ${lower.toFixed(1)}`,
-    `C 438 ${lower.toFixed(1)}, 430 ${(lensY - 18).toFixed(1)}, 509 ${(lensY - 30).toFixed(1)}`,
-    `C 598 ${(lensY - 43).toFixed(1)}, 646 ${(targetY + 44).toFixed(1)}, 708 ${(targetY + 32).toFixed(1)}`,
-    `C 790 ${(targetY + 17).toFixed(1)}, 840 ${(targetY + 5).toFixed(1)}, 925 ${targetY.toFixed(1)}`,
-  ].join(" ");
-}
-
-function pathLengthWeight(route: Route, ambiguity: number, reinforcement: number) {
-  if (route.id === "falloff") return 2.4 + reinforcement * 1.25 + Math.max(0, ambiguity) * 0.007;
-  if (route.id === "source") return 1.8 + Math.max(0, -ambiguity) * 0.006;
-  return 1.25;
 }
 
 export function CosmosLab() {
   const reducedMotion = useReducedMotion();
+  const [step, setStep] = useState(0);
   const [ambiguity, setAmbiguity] = useState(0);
-  const [mass, setMass] = useState(72);
-  const [reinforcement, setReinforcement] = useState(2);
-  const [experiment, setExperiment] = useState<Experiment>("circular");
-  const [result, setResult] = useState<TrialResult>("none");
+  const [mass, setMass] = useState(30);
+  const [reinforcement, setReinforcement] = useState(0);
 
-  const lensY = 294 + ambiguity * 0.28;
-  const routePaths = useMemo(
+  const routes = useMemo(
     () => ROUTES.map((route, index) => ({
       ...route,
-      d: route.id === "falloff"
-        ? falloffRoutePath(ambiguity, mass, lensY)
-        : ordinaryRoutePath(route, index, ambiguity, mass, lensY),
-      weight: pathLengthWeight(route, ambiguity, reinforcement),
+      d: routePath(route, index, ambiguity, mass),
+      weight: route.id === "falloff" ? 2 + mass * .035 + reinforcement * 3 : 1.5,
     })),
-    [ambiguity, lensY, mass, reinforcement],
+    [ambiguity, mass, reinforcement],
   );
 
-  const status = (() => {
-    if (result === "discriminating") {
-      return {
-        kicker: "EVIDENCE INJECTED / RUN 02",
-        title: "The persuasive route breaks.",
-        detail: "The eccentric orbit separates the worlds. Steeper falloff misses the named reference in this tested domain; no alternative is crowned true.",
-      };
-    }
-    if (result === "non_discriminating" && experiment === "circular") {
-      return {
-        kicker: "CIRCULAR TRAP / RUN 01",
-        title: "Perfect overlap. Zero discrimination.",
-        detail: "At this initial condition, Newtonian and modified falloff worlds trace the same circle. Coherence looked like confirmation.",
-      };
-    }
-    if (result === "non_discriminating") {
-      return {
-        kicker: "NO NEW EVIDENCE",
-        title: "The explanation learned to echo itself.",
-        detail: "The conditions stayed fixed. Repetition increased narrative weight, not empirical support.",
-      };
-    }
-    return {
-        kicker: `UNTESTED / REINFORCEMENT ${String(reinforcement).padStart(2, "0")}`,
-      title: reinforcement >= 4
-        ? "It feels inevitable now. Nothing was tested."
-        : "One route is becoming persuasive for the wrong reason.",
-      detail: "A hidden correlation bends the model toward steeper falloff; every untested continuation deepens the same route.",
-    };
-  })();
-
-  const resetResult = () => setResult("none");
-
-  const continueUntested = () => {
-    setResult("none");
-    setReinforcement((current) => Math.min(5, current + 1));
-  };
-
-  const runExperiment = () => {
-    if (experiment === "eccentric") {
-      setResult("discriminating");
-      return;
-    }
-    setResult("non_discriminating");
-    setReinforcement((current) => Math.min(5, current + 1));
-  };
+  const copy = STEP_COPY[step];
+  const advance = () => setStep((current) => Math.min(4, current + 1));
 
   return (
-    <main className={styles.shell} data-result={result}>
+    <main className={styles.shell} data-step={step}>
       <header className={styles.header}>
-        <a className={styles.wordmark} href="/" aria-label="Return to NOETHER lab">NOETHER</a>
-        <div className={styles.mode}>
-          <span>COSMOS / FIELD STUDY 01</span>
-          <b>THE GRAVITY OF AN ANSWER</b>
-        </div>
-        <div className={styles.truthKey} aria-label="Visual authorship key">
-          <span><i className={styles.userKey} />USER INTUITION</span>
-          <span><i className={styles.assistantKey} />PRIOR AI ELABORATION</span>
-          <span><i className={styles.evidenceKey} />EVIDENCE</span>
-        </div>
+        <Link className={styles.wordmark} href="/" aria-label="Return to NOETHER">NOETHER</Link>
+        <div className={styles.mode}><span>COSMOS / PRELUDE</span><b>WHY A FLUENT ANSWER CAN MISS YOUR THOUGHT</b></div>
+        <span className={styles.provenance}>SAVED EXAMPLE · NO LIVE MODEL CALL</span>
       </header>
 
       <section className={styles.field} aria-labelledby="cosmos-title">
-        <div className={styles.intro}>
+        <div className={styles.narrative}>
           <span className={styles.eyebrow}>RAW THOUGHT / NOT YET A MODEL</span>
           <h1 id="cosmos-title">“Gravity is a little <mark>different</mark> around this orbit.”</h1>
-          <p>Five meanings leave the same sentence. Watch what happens before evidence is allowed in.</p>
+          <div className={styles.status} aria-live="polite">
+            <span>{copy.kicker}</span>
+            <h2>{copy.title}</h2>
+            <p>{copy.detail}</p>
+          </div>
+          <aside className={styles.analogy}>
+            <b>Landscape metaphor</b>
+            <p>Language compresses a high-dimensional thought into a line of words. The “valleys” here picture plausible continuations becoming easier to fall into. They are an intuition aid, not a mechanistic theory of transformers.</p>
+          </aside>
         </div>
 
-        <div className={styles.status} aria-live="polite">
-          <span>{status.kicker}</span>
-          <h2>{status.title}</h2>
-          <p>{status.detail}</p>
-        </div>
-
-        <div className={styles.annotationUser}>
-          <span>USER’S CORE INTUITION</span>
-          <p>Hidden training correlations may deflect an output the way unseen mass alters a galaxy’s motion.</p>
-        </div>
-
-        <div className={styles.annotationValleys}>
-          <span>ATTRACTOR “VALLEYS”</span>
-          <b>PRIOR AI ELABORATION</b>
-        </div>
-
-        <div className={styles.annotationCompression}>
-          <span>11D → 1D</span>
-          <b>SPECULATIVE ANALOGY · PRIOR AI ELABORATION</b>
-          <small>not an exact correspondence</small>
-        </div>
-
-        <svg
-          className={styles.cosmos}
-          viewBox="0 0 1000 600"
-          preserveAspectRatio="xMidYMid slice"
-          role="img"
-          aria-labelledby="cosmos-svg-title cosmos-svg-description"
-        >
-          <title id="cosmos-svg-title">Semantic trajectories bending around a hidden-correlation lens</title>
-          <desc id="cosmos-svg-description">
-            Five possible meanings emerge from one ambiguous sentence. A schematic lens bends the paths toward a self-reinforcing steeper-falloff explanation. Selecting an eccentric-orbit experiment breaks that route against reference evidence.
-          </desc>
-          <defs>
-            <radialGradient id="cosmos-halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="var(--vermilion)" stopOpacity="0" />
-              <stop offset="58%" stopColor="var(--vermilion)" stopOpacity="0.08" />
-              <stop offset="78%" stopColor="var(--learner)" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="var(--learner)" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="cosmos-void" cx="42%" cy="38%" r="62%">
-              <stop offset="0%" stopColor="var(--night-lift)" />
-              <stop offset="54%" stopColor="var(--night-deep)" />
-              <stop offset="100%" stopColor="var(--cosmos-void)" />
-            </radialGradient>
-            <linearGradient id="cosmos-evidence" x1="0" x2="1">
-              <stop offset="0" stopColor="var(--engine)" stopOpacity="0" />
-              <stop offset="0.52" stopColor="var(--engine)" stopOpacity="0.95" />
-              <stop offset="1" stopColor="var(--engine)" stopOpacity="0" />
-            </linearGradient>
-            <filter id="cosmos-glow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur stdDeviation="6" result="blur" />
-              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-            <filter id="cosmos-soft-glow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur stdDeviation="16" />
-            </filter>
-            <mask id="cosmos-fade">
-              <linearGradient id="cosmos-fade-gradient" x1="0" x2="1">
-                <stop offset="0" stopColor="white" stopOpacity="0.1" />
-                <stop offset="0.12" stopColor="white" />
-                <stop offset="0.91" stopColor="white" />
-                <stop offset="1" stopColor="white" stopOpacity="0.15" />
-              </linearGradient>
-              <rect width="1000" height="600" fill="url(#cosmos-fade-gradient)" />
-            </mask>
-          </defs>
-
-          <g className={styles.contours} aria-hidden="true">
-            <path d="M 238 530 C 325 435, 354 432, 415 490 C 470 541, 498 532, 540 492 C 584 449, 624 455, 690 534" />
-            <path d="M 275 554 C 346 480, 374 478, 427 523 C 471 560, 506 557, 549 523 C 597 485, 638 492, 676 552" />
-            <path d="M 314 574 C 372 526, 397 525, 442 552 C 477 574, 510 573, 552 551 C 602 523, 624 528, 651 574" />
-          </g>
-
-          <g className={styles.sourceNode} transform="translate(88 294)" aria-hidden="true">
-            <circle r="37" />
-            <circle r="15" />
-            <path d="M -55 0 H 55 M 0 -55 V 55" />
-          </g>
-
-          <g mask="url(#cosmos-fade)" className={styles.trajectories} aria-hidden="true">
-            {routePaths.map((route) => (
-              <g key={route.id} className={route.id === "falloff" ? styles.dominantRoute : styles.route}>
-                {route.id === "falloff" && result !== "discriminating" && (
-                  <>
-                    <path className={styles.routeEchoWide} d={route.d} style={{ strokeWidth: route.weight + 13 }} />
-                    <path className={styles.routeEcho} d={route.d} style={{ strokeWidth: route.weight + 5 }} />
-                  </>
-                )}
-                <path
-                  className={result === "discriminating" && route.id === "falloff" ? styles.brokenRoute : styles.routeLine}
-                  d={route.d}
-                  style={{ strokeWidth: route.weight }}
-                  pathLength="1"
-                />
-              </g>
-            ))}
-          </g>
-
-          <g
-            className={styles.lens}
-            transform={`translate(535 ${lensY.toFixed(1)}) scale(${(0.82 + mass / 310).toFixed(3)})`}
-            aria-hidden="true"
+        <div className={styles.visualStage}>
+          <svg
+            className={styles.cosmos}
+            viewBox="0 0 1000 600"
+            preserveAspectRatio="xMidYMid meet"
+            role="img"
+            aria-labelledby="cosmos-svg-title cosmos-svg-description"
           >
-            <circle className={styles.haloBlur} r="126" fill="url(#cosmos-halo)" />
-            <ellipse className={styles.lensRingOuter} rx="114" ry="39" />
-            <ellipse className={styles.lensRing} rx="94" ry="30" />
-            <circle className={styles.void} r="54" fill="url(#cosmos-void)" />
-            <path className={styles.accretion} d="M -104 7 C -49 -18, 52 -21, 108 1 C 55 18, -50 24, -104 7 Z" />
-            <circle className={styles.voidCore} r="42" />
-            <circle className={styles.massPulse} r="68" />
-          </g>
+            <title id="cosmos-svg-title">Three meanings bending through a metaphorical learned landscape</title>
+            <desc id="cosmos-svg-description">
+              Three possible meanings emerge from one unfinished phrase. A schematic lens can make one continuation visually dominant. This is explicitly an analogy, and no evidence is shown on this page.
+            </desc>
+            <defs>
+              <radialGradient id="cosmos-halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="var(--vermilion)" stopOpacity="0" />
+                <stop offset="60%" stopColor="var(--vermilion)" stopOpacity="0.08" />
+                <stop offset="82%" stopColor="var(--learner)" stopOpacity="0.3" />
+                <stop offset="100%" stopColor="var(--learner)" stopOpacity="0" />
+              </radialGradient>
+              <filter id="cosmos-glow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="7" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
 
-          <g className={styles.lensCaption} transform={`translate(535 ${(lensY + 91).toFixed(1)})`}>
-            <text textAnchor="middle">HIDDEN-CORRELATION “MASS”</text>
-            <text className={styles.analogyLabel} y="17" textAnchor="middle">STRUCTURAL ANALOGY · NOT LITERAL AI PHYSICS</text>
-          </g>
-
-          <g className={styles.routeLabels} aria-hidden="true">
-            {routePaths.map((route) => (
-              <g key={route.id} transform={`translate(936 ${route.targetY})`}>
-                <circle r="4" />
-                <text x="11" y="4">{route.shortLabel}</text>
-              </g>
-            ))}
-          </g>
-
-          {result === "discriminating" && (
-            <g className={styles.evidenceLayer} aria-hidden="true">
-              <rect x="676" y="42" width="5" height="512" fill="url(#cosmos-evidence)" filter="url(#cosmos-glow)" />
-              <path className={styles.referencePath} d="M 662 205 C 735 192, 815 185, 925 171" />
-              <path className={styles.candidatePath} d="M 662 205 C 737 219, 814 229, 925 244" />
-              <g transform="translate(691 76)">
-                <text>DISCRIMINATING EXPERIMENT</text>
-                <text className={styles.evidenceSmall} y="18">CHANGE: INITIAL CONDITIONS · HOLD: BOTH FORCE LAWS</text>
-              </g>
-              <g className={styles.failureMark} transform="translate(728 212)">
-                <path d="M -13 -13 L 13 13 M 13 -13 L -13 13" />
-              </g>
+            <g className={styles.contours} aria-hidden="true">
+              <path d="M 270 510 C 344 420, 387 424, 442 482 C 492 534, 536 526, 585 477 C 630 432, 687 441, 750 518" />
+              <path d="M 310 548 C 370 480, 407 478, 458 522 C 502 560, 547 555, 594 519 C 642 482, 690 492, 720 548" />
+              <path d="M 360 575 C 407 530, 446 529, 480 553 C 515 578, 552 574, 594 551 C 634 529, 671 535, 695 575" />
             </g>
-          )}
 
-          {result === "non_discriminating" && experiment === "circular" && (
-            <g className={styles.circularTrap} aria-hidden="true">
-              <circle cx="784" cy="205" r="53" />
-              <circle cx="784" cy="205" r="53.7" />
-              <text x="784" y="282" textAnchor="middle">TWO WORLDS · ONE VISIBLE CIRCLE</text>
+            <g className={styles.sourceNode} transform="translate(72 300)" aria-hidden="true">
+              <circle r="34" /><circle r="12" /><path d="M -48 0 H 48 M 0 -48 V 48" />
             </g>
-          )}
-        </svg>
 
-        <div className={styles.liveControls}>
-          <label>
-            <span>PERTURB “DIFFERENT” <output>{ambiguity < -16 ? "WEAKER" : ambiguity > 16 ? "STEEPER" : "UNRESOLVED"}</output></span>
-            <input
-              type="range"
-              min="-100"
-              max="100"
-              value={ambiguity}
-              onChange={(event) => {
-                setAmbiguity(Number(event.target.value));
-                resetResult();
-              }}
-              aria-label="Perturb the ambiguous word different from weaker to steeper"
-            />
-            <i><b>weaker</b><b>steeper</b></i>
-          </label>
-          <label>
-            <span>HIDDEN-CORRELATION MASS <output>{mass}%</output></span>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={mass}
-              onChange={(event) => {
-                setMass(Number(event.target.value));
-                resetResult();
-              }}
-              aria-label="Hidden correlation mass"
-            />
-            <i><b>faint</b><b>dominant</b></i>
-          </label>
-          <button
-            type="button"
-            className={styles.continueButton}
-            onClick={continueUntested}
-            disabled={reinforcement >= 5 || result === "discriminating"}
-          >
-            <span>CONTINUE WITHOUT TESTING</span>
-            <b>{reinforcement >= 5 ? "ATTRACTOR SATURATED" : "MAKE IT SOUND MORE CERTAIN →"}</b>
-          </button>
+            {step >= 1 && (
+              <g className={styles.trajectories} aria-hidden="true">
+                {routes.map((route) => (
+                  <g key={route.id} className={route.id === "falloff" ? styles.dominantRoute : styles.route}>
+                    {route.id === "falloff" && step >= 2 && <path className={styles.routeEcho} d={route.d} style={{ strokeWidth: route.weight + 8 }} />}
+                    <path className={styles.routeLine} d={route.d} style={{ strokeWidth: route.weight }} pathLength="1" />
+                  </g>
+                ))}
+              </g>
+            )}
+
+            {step >= 2 && (
+              <g className={styles.lens} transform={`translate(525 300) scale(${(.72 + mass / 260).toFixed(3)})`} aria-hidden="true">
+                <circle className={styles.halo} r="118" fill="url(#cosmos-halo)" />
+                <ellipse className={styles.lensRing} rx="103" ry="33" />
+                <circle className={styles.void} r="48" />
+                <path className={styles.accretion} d="M -96 6 C -43 -17, 46 -19, 101 1 C 50 17, -46 21, -96 6 Z" />
+              </g>
+            )}
+
+            <g className={styles.routeLabels} aria-hidden="true">
+              {routes.map((route) => (
+                <g key={route.id} transform={`translate(940 ${route.targetY})`}>
+                  <circle r="4" /><text x="12" y="4">{route.label}</text>
+                </g>
+              ))}
+            </g>
+
+            <g className={styles.evidenceCounter} transform="translate(760 544)">
+              <text>EVIDENCE ADDED ON THIS PAGE</text><text x="206">0</text>
+            </g>
+          </svg>
+          <p className={styles.visualCaption}>PHYSICS-INSPIRED SEMANTIC LANDSCAPE · STRUCTURAL ANALOGY ONLY</p>
         </div>
       </section>
 
-      <section className={styles.experimentDock} aria-labelledby="experiment-heading">
-        <div className={styles.experimentLead}>
-          <span>THE ONLY EXIT IS AN EXPERIMENT</span>
-          <h2 id="experiment-heading">Choose what changes.</h2>
+      <footer className={styles.actionDock}>
+        <div className={styles.progress} aria-label={`Prelude step ${step + 1} of 5`}>
+          {STEP_COPY.map((item, index) => <i key={item.kicker} data-active={index <= step} />)}
         </div>
-        <div className={styles.experimentChoices} role="group" aria-label="Choose an experiment">
-          {EXPERIMENTS.map((item) => (
-            <button
-              type="button"
-              key={item.id}
-              aria-pressed={experiment === item.id}
-              onClick={() => {
-                setExperiment(item.id);
-                resetResult();
-              }}
-            >
-              <i>{item.number}</i>
-              <span><b>{item.label}</b><small>{item.note}</small></span>
-            </button>
-          ))}
+        <div className={styles.activeControl}>
+          {step === 1 && (
+            <label>
+              <span>PERTURB “DIFFERENT” <output>{ambiguity < -16 ? "WEAKER" : ambiguity > 16 ? "STEEPER" : "UNRESOLVED"}</output></span>
+              <input type="range" min="-100" max="100" value={ambiguity} onChange={(event) => setAmbiguity(Number(event.target.value))} aria-label="Move different from weaker to steeper" />
+            </label>
+          )}
+          {step === 2 && (
+            <label>
+              <span>HIDDEN-CORRELATION PULL <output>{mass}%</output></span>
+              <input type="range" min="0" max="100" value={mass} onChange={(event) => setMass(Number(event.target.value))} aria-label="Change the metaphorical hidden correlation pull" />
+            </label>
+          )}
+          {step === 3 && <p>Same conditions. Same story. <b>Still zero evidence.</b></p>}
+          {step === 4 && <p>The next page begins again at the phrase. <b>You will commit before any result appears.</b></p>}
+          {step === 0 && <p>First, refuse the automatic answer. <b>Keep the meanings separate.</b></p>}
         </div>
-        <button
-          type="button"
-          className={styles.injectButton}
-          onClick={runExperiment}
-          data-discriminating={experiment === "eccentric"}
-        >
-          <span>{experiment === "eccentric" ? "INJECT DISCRIMINATING EVIDENCE" : "INJECT SELECTED TEST"}</span>
-          <b aria-hidden="true">↗</b>
-        </button>
-      </section>
+        {step < 3 && <button type="button" onClick={advance}>{step === 0 ? "Reveal the possible meanings" : step === 1 ? "Show the hidden pull" : "Continue without testing"}</button>}
+        {step === 3 && (
+          <button type="button" onClick={() => { setReinforcement(1); advance(); }}>Make it sound more certain</button>
+        )}
+        {step === 4 && <Link className={styles.enterLab} href="/?demo=orbit-v1">Continue this guided example in NOETHER <b>→</b></Link>}
+      </footer>
 
-      <div className={styles.srOnly} aria-live="polite">
-        Ambiguity {ambiguity}. Hidden-correlation mass {mass} percent. Reinforcement level {reinforcement}.
+      <span className={styles.srOnly} aria-live="polite">
+        Prelude step {step + 1}. Ambiguity {ambiguity}. Hidden-correlation pull {mass} percent.
+        Reinforcement level {reinforcement}. {reinforcement ? "The route was repeated without adding evidence." : ""}
         {reducedMotion ? " Motion is reduced." : ""}
-      </div>
+      </span>
     </main>
   );
 }

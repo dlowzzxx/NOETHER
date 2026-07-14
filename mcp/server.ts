@@ -86,7 +86,7 @@ export function createNoetherServer(
     {
       title: "Map competing meanings",
       description:
-        "First step only. For a learner's raw hypothesis (500 characters maximum), supply source-anchored thought units and materially competing interpretations. Copy every quote exactly from the hypothesis. Present candidates neutrally for learner review; do not choose, praise, compile, or imply that any candidate is true.",
+        "First step only. Accept only a central-force or orbit hypothesis; ask vague or out-of-domain requests to clarify instead of relabeling them. For a learner's raw hypothesis (500 characters maximum), supply source-anchored thought units and materially competing interpretations whose labels, paraphrases, assumptions, and semantic classes describe genuinely different mechanisms. Copy every quote exactly from the hypothesis. Mark radial-exponent and source-strength candidates executable; mark environmental and other candidates non-executable. Present candidates neutrally for learner review; do not choose, praise, compile, or imply that any candidate is true.",
       inputSchema: proposeInterpretationsShape,
       outputSchema: {
         ...stageOutput,

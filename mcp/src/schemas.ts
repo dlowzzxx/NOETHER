@@ -46,7 +46,9 @@ const interpretationCandidateSchema = z.object({
   hiddenAssumptions: z
     .array(boundedText(280, "A hidden assumption surfaced for learner inspection."))
     .max(5),
-  executableInV1: z.boolean(),
+  executableInV1: z.boolean().describe(
+    "True only for radial-exponent or source-strength candidates. Environmental and other candidates remain visible but non-executable; the server rejects mismatches.",
+  ),
 }).strict();
 
 export const proposeInterpretationsShape = {

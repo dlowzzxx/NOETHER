@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import Link from "next/link";
 import { OrbitCanvas } from "./orbit-canvas";
 import {
   CIRCULAR_EXPERIMENT_ID,
@@ -54,6 +55,80 @@ const EVENT_LABELS: Record<BeliefReplayEvent["type"], string> = {
   transfer_submitted: "Transfer",
   complete: "Complete",
 };
+
+const WORLD_COPY: Record<string, Readonly<{
+  title: string;
+  summary: string;
+  term: string;
+  availability: string;
+}>> = {
+  exponent: {
+    title: "Gravity changes with distance",
+    summary: "The pull has the same strength scale, but its shape changes as the orbit moves nearer or farther away.",
+    term: "Physics term · radial falloff",
+    availability: "Guided path · runnable now",
+  },
+  strength: {
+    title: "Gravity is weaker everywhere",
+    summary: "The shape stays inverse-square, but the source pulls less strongly at every distance.",
+    term: "Physics term · source strength",
+    availability: "Returns later as a new hypothesis",
+  },
+  environment: {
+    title: "Something around the orbit interferes",
+    summary: "The source and distance law stay fixed while an environmental effect adds another influence.",
+    term: "Physics term · environmental correction",
+    availability: "Visible boundary · outside this first lab",
+  },
+};
+
+function NoetherWelcome({
+  entryContext,
+  onStart,
+}: Readonly<{
+  entryContext: "direct" | "cosmos";
+  onStart(): void;
+}>) {
+  return (
+    <div className="welcome-shell">
+      <header className="welcome-header">
+        <span className="welcome-wordmark">NOETHER</span>
+        <span className="welcome-mode">Guided experiment · Education</span>
+        <span className="welcome-provenance">Fixture · no live model call</span>
+      </header>
+      <main className="welcome-main">
+        <div className="welcome-copy">
+          <span className="surface-kicker">The problem</span>
+          <h1>AI can answer a different question than the one in your head.</h1>
+          <p>
+            NOETHER slows the answer down. You decide what your words mean, make a prediction,
+            and only then let a deterministic physics engine try to break the idea.
+          </p>
+        </div>
+        <ol className="welcome-steps" aria-label="How the guided experiment works">
+          <li><b>01</b><span><strong>Keep meanings apart</strong>Check whether the AI preserved your unfinished thought.</span></li>
+          <li><b>02</b><span><strong>Predict before reveal</strong>Choose what you expect and which test should expose it.</span></li>
+          <li><b>03</b><span><strong>Let evidence decide</strong>Compare two worlds without calling either one true.</span></li>
+        </ol>
+        <blockquote>
+          “I have this eccentric orbit dataset. What if gravity is a little different around this orbit?”
+        </blockquote>
+        {entryContext === "cosmos" && (
+          <p className="welcome-handoff">
+            Same guided phrase, now entering the lab. COSMOS carried no prediction, model, or result across this boundary.
+          </p>
+        )}
+      </main>
+      <footer className="welcome-action-row">
+        <div>
+          <span>About six minutes</span>
+          {entryContext === "direct" && <Link href="/cosmos">First see why one phrase can collapse into one answer</Link>}
+        </div>
+        <button type="button" onClick={onStart}>Begin with the unfinished thought</button>
+      </footer>
+    </div>
+  );
+}
 
 function eventAuthority(event: BeliefReplayEvent) {
   return event.actor === "learner" ? "learner" : event.actor === "gpt" ? "gpt" : "engine";
@@ -112,7 +187,21 @@ function SignatureGlyph({ kind }: Readonly<{ kind: Signature }>) {
   return <span className={`signature-glyph signature-glyph--${kind}`} aria-hidden="true"><i /><i /></span>;
 }
 
-export function NoetherLab() {
+export function NoetherLab({
+  entryContext = "direct",
+}: Readonly<{
+  entryContext?: "direct" | "cosmos";
+}>) {
+  const [started, setStarted] = useState(false);
+
+  if (!started) {
+    return <NoetherWelcome entryContext={entryContext} onStart={() => setStarted(true)} />;
+  }
+
+  return <NoetherInstrument />;
+}
+
+function NoetherInstrument() {
   const reducedMotion = useReducedMotion();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const playbackRef = useRef(0);
@@ -120,13 +209,16 @@ export function NoetherLab() {
   const [actIndex, setActIndex] = useState(0);
   const [reviews, setReviews] = useState<Record<string, ReviewAction | undefined>>({});
   const [corrections, setCorrections] = useState<Record<string, string>>({});
+  const [reviewCursor, setReviewCursor] = useState(0);
   const [selectedWorld, setSelectedWorld] = useState("");
+  const [forkStep, setForkStep] = useState(0);
   const [changedQuantity, setChangedQuantity] = useState("");
   const [heldFixedQuantity, setHeldFixedQuantity] = useState("");
   const [signature, setSignature] = useState<Signature | "">("");
   const [chosenExperiment, setChosenExperiment] = useState<ExperimentKey | "">("");
   const [predictionReason, setPredictionReason] = useState("");
   const [confidence, setConfidence] = useState(3);
+  const [commitStep, setCommitStep] = useState(0);
   const [shutterOpening, setShutterOpening] = useState(false);
   const [currentExperiment, setCurrentExperiment] = useState<ExperimentKey>("circular");
   const [recordedExperiments, setRecordedExperiments] = useState<ReadonlySet<ExperimentKey>>(
@@ -176,7 +268,7 @@ export function NoetherLab() {
 
   useEffect(() => {
     headingRef.current?.focus();
-  }, [actIndex, rebuildStep]);
+  }, [actIndex, rebuildStep, reviewCursor, forkStep, commitStep]);
 
   const recordCurrentExperiment = useCallback(() => {
     if (recordedExperiments.has(currentExperiment)) return;
@@ -235,6 +327,10 @@ export function NoetherLab() {
   };
 
   const thoughtUnits = CANONICAL_INTERPRETATION.thoughtUnits;
+  const currentThoughtUnit = thoughtUnits[Math.min(reviewCursor, thoughtUnits.length - 1)];
+  const currentReview = currentThoughtUnit ? reviews[currentThoughtUnit.id] : undefined;
+  const currentReviewReady = currentReview === "approve"
+    || (currentReview === "correct" && Boolean(corrections[currentThoughtUnit.id]?.trim()));
   const allReviewsComplete = thoughtUnits.every((unit) => {
     const action = reviews[unit.id];
     return action === "approve" || (action === "correct" && corrections[unit.id]?.trim());
@@ -243,23 +339,39 @@ export function NoetherLab() {
 
   const primaryState = (() => {
     if (actIndex === 0) return {
-      label: "Separate the meanings",
-      disabled: !allReviewsComplete || hasRejectedReview,
-      hint: hasRejectedReview
-        ? "A rejected load-bearing premise cannot enter this run. Correct it or begin a new capture."
-        : "Review both source-linked proposals. The AI cannot approve itself.",
+      label: reviewCursor < thoughtUnits.length - 1 ? "Review the next piece" : "Freeze my review",
+      disabled: !currentReviewReady || hasRejectedReview,
+      hint: currentReview === "reject"
+        ? "This piece cannot enter the run. Change the review to a correction, or restart with different words."
+        : `Piece ${reviewCursor + 1} of ${thoughtUnits.length}. You—not the AI—decide whether it preserved your meaning.`,
     };
     if (actIndex === 1) return {
-      label: "Commit this meaning",
-      disabled: selectedWorld !== "exponent" || !changedQuantity.trim() || !heldFixedQuantity.trim(),
+      label: forkStep === 0 ? "Define the contrast" : "Commit this meaning",
+      disabled: selectedWorld !== "exponent"
+        || (forkStep === 1 && (!changedQuantity.trim() || !heldFixedQuantity.trim())),
       hint: selectedWorld && selectedWorld !== "exponent"
-        ? "Visible contrast only. The canonical planning fixture runs the falloff world."
-        : "Name one changed quantity and one condition held fixed.",
+        ? "That is a valid different hypothesis, but this guided example runs the distance-law world."
+        : forkStep === 0
+          ? "Choose which meaning you want this saved example to test."
+          : "Name what changes and what must stay fixed so the comparison is fair.",
     };
     if (actIndex === 2) return {
-      label: shutterOpening ? "Opening evidence…" : "Lock my prediction",
-      disabled: shutterOpening || !signature || !chosenExperiment || !predictionReason.trim(),
-      hint: "GPT’s prediction and every trajectory remain absent until this commitment is frozen.",
+      label: shutterOpening
+        ? "Opening evidence…"
+        : commitStep === 0
+          ? "Choose the test"
+          : commitStep === 1
+            ? "Explain the mechanism"
+            : commitStep === 2
+              ? "Set confidence"
+              : "Lock my prediction",
+      disabled: shutterOpening
+        || (commitStep === 0 && !signature)
+        || (commitStep === 1 && !chosenExperiment)
+        || (commitStep === 2 && !predictionReason.trim()),
+      hint: commitStep < 3
+        ? `Prediction step ${commitStep + 1} of 4. Evidence is still sealed.`
+        : "Check your prediction. GPT’s proposal and every trajectory remain absent until you freeze it.",
     };
     if (actIndex === 3) return {
       label: recordedExperiments.size === 2 ? "Explain what changed" : "Run both experiments",
@@ -306,6 +418,11 @@ export function NoetherLab() {
   const handlePrimary = () => {
     if (primaryState.disabled) return;
     if (actIndex === 0) {
+      if (reviewCursor < thoughtUnits.length - 1) {
+        setReviewCursor((current) => current + 1);
+        return;
+      }
+      if (!allReviewsComplete) return;
       updateSession({
         type: "commit_thought_review",
         review: thoughtUnits.map((unit) => ({
@@ -318,6 +435,10 @@ export function NoetherLab() {
       return;
     }
     if (actIndex === 1) {
+      if (forkStep === 0) {
+        setForkStep(1);
+        return;
+      }
       updateSession(
         { type: "select_meaning", selectedMeaning: asRecord(CANONICAL_LEARNER_STATE.selectedMeaning) },
         { type: "commit_contrast", contrast: {
@@ -329,7 +450,12 @@ export function NoetherLab() {
       setActIndex(2);
       return;
     }
-    if (actIndex === 2 && signature && chosenExperiment) {
+    if (actIndex === 2) {
+      if (commitStep < 3) {
+        setCommitStep((current) => current + 1);
+        return;
+      }
+      if (!signature || !chosenExperiment) return;
       updateSession(
         { type: "commit_prediction", prediction: {
           interpretationId: CANONICAL_LEARNER_STATE.selectedMeaning.id,
@@ -433,16 +559,16 @@ export function NoetherLab() {
 
   const actName = ACTS[actIndex];
   const sessionAct = getSessionAct(session);
-  const visibleEvents = session.replay.events.slice(-8);
+  const visibleEvents = session.replay.events.slice(-4);
 
   return (
     <div className="noether-shell" data-act={actName.toLowerCase()} data-rebuild-step={rebuildStep}>
       <header className="instrument-header">
         <div className="wordmark">
           <span>NOETHER</span>
-          <a href="/cosmos" aria-label="Open the COSMOS compression landscape">COSMOS ↗</a>
+          <Link href="/cosmos" aria-label="Open the COSMOS compression prelude">WHY WORDS SPLIT ↗</Link>
         </div>
-        <div className="run-stamp"><span>RUN 001</span><span>Canonical planning fixture</span></div>
+        <div className="run-stamp"><span>GUIDED RUN 001</span><span>Saved example · no live model call</span></div>
         <div className="act-status"><b>{String(actIndex + 1).padStart(2, "0")} / 05</b><span>{actName}</span></div>
         <div className="authority-key" aria-label="Authority key">
           <span className="authority authority--learner">Learner</span>
@@ -471,39 +597,39 @@ export function NoetherLab() {
               <p>First, make the AI prove that it preserved the unfinished thought.</p>
             </div>
             <div className="annotation-field">
-              {thoughtUnits.map((unit, index) => (
-                <article className="source-annotation" key={unit.id} data-index={index + 1}>
+              {currentThoughtUnit && (
+                <article className="source-annotation" key={currentThoughtUnit.id} data-index={reviewCursor + 1}>
                   <div className="annotation-bracket" aria-hidden="true" />
-                  <span className="proposal-owner">GPT proposal · {unit.kind}</span>
-                  <q>{unit.quotedUserWords}</q>
-                  <p>{unit.paraphrase}</p>
-                  <div className="inline-actions" role="group" aria-label={`Review ${unit.kind} proposal`}>
+                  <span className="proposal-owner">AI proposal · piece {reviewCursor + 1} of {thoughtUnits.length}</span>
+                  <q>{currentThoughtUnit.quotedUserWords}</q>
+                  <p>{currentThoughtUnit.paraphrase}</p>
+                  <div className="inline-actions" role="group" aria-label={`Review proposal ${reviewCursor + 1}`}>
                     {(["approve", "correct", "reject"] as const).map((action) => (
                       <button
                         type="button"
                         key={action}
-                        aria-pressed={reviews[unit.id] === action}
-                        onClick={() => setReviews((current) => ({ ...current, [unit.id]: action }))}
+                        aria-pressed={reviews[currentThoughtUnit.id] === action}
+                        onClick={() => setReviews((current) => ({ ...current, [currentThoughtUnit.id]: action }))}
                       >
-                        {action}
+                        {action === "approve" ? "That matches" : action === "correct" ? "Let me fix it" : "That changes it"}
                       </button>
                     ))}
                   </div>
-                  {reviews[unit.id] === "correct" && (
+                  {reviews[currentThoughtUnit.id] === "correct" && (
                     <label className="inline-correction">
                       <span>Your faithful paraphrase</span>
                       <input
-                        value={corrections[unit.id] ?? ""}
+                        value={corrections[currentThoughtUnit.id] ?? ""}
                         maxLength={280}
                         onChange={(event) => setCorrections((current) => ({
                           ...current,
-                          [unit.id]: event.target.value,
+                          [currentThoughtUnit.id]: event.target.value,
                         }))}
                       />
                     </label>
                   )}
                 </article>
-              ))}
+              )}
             </div>
           </section>
         )}
@@ -514,45 +640,58 @@ export function NoetherLab() {
               <span className="surface-kicker">The hidden decision</span>
               <h1 id="fork-heading" ref={headingRef} tabIndex={-1}>One sentence. Three physical worlds.</h1>
             </div>
-            <div className="branch-origin"><span>“different” could change…</span></div>
-            <div className="branch-lines" aria-hidden="true"><i /><i /><i /></div>
-            <div className="world-branches" role="group" aria-label="Competing interpretations">
-              {CANONICAL_INTERPRETATION.candidates.map((candidate, index) => (
-                <button
-                  type="button"
-                  className="world-branch"
-                  key={candidate.id}
-                  data-world={candidate.id}
-                  data-selected={selectedWorld === candidate.id}
-                  aria-pressed={selectedWorld === candidate.id}
-                  onClick={() => setSelectedWorld(candidate.id)}
-                >
-                  <span className="branch-index">0{index + 1}</span>
-                  <strong>{candidate.label}</strong>
-                  <span>{candidate.paraphrase}</span>
-                  <em>{candidate.id === "exponent" ? "Golden fixture · runnable" : candidate.executableInV1 ? "Returns as semantic revision" : "Visible boundary · outside v1"}</em>
-                </button>
-              ))}
-            </div>
-            <div className="contrast-sentence">
-              <span>This world changes</span>
-              <input
-                aria-label="What changes"
-                placeholder="one physical quantity"
-                value={changedQuantity}
-                maxLength={140}
-                onChange={(event) => setChangedQuantity(event.target.value)}
-              />
-              <span>while holding</span>
-              <input
-                aria-label="What stays fixed"
-                placeholder="one condition"
-                value={heldFixedQuantity}
-                maxLength={140}
-                onChange={(event) => setHeldFixedQuantity(event.target.value)}
-              />
-              <span>fixed.</span>
-            </div>
+            {forkStep === 0 ? (
+              <>
+                <div className="branch-origin"><span>“different” could change…</span></div>
+                <div className="branch-lines" aria-hidden="true"><i /><i /><i /></div>
+                <div className="world-branches" role="group" aria-label="Possible meanings">
+                  {CANONICAL_INTERPRETATION.candidates.map((candidate, index) => {
+                    const copy = WORLD_COPY[candidate.id];
+                    return (
+                      <button
+                        type="button"
+                        className="world-branch"
+                        key={candidate.id}
+                        data-world={candidate.id}
+                        data-selected={selectedWorld === candidate.id}
+                        aria-pressed={selectedWorld === candidate.id}
+                        onClick={() => setSelectedWorld(candidate.id)}
+                      >
+                        <span className="branch-index">0{index + 1}</span>
+                        <strong>{copy?.title ?? candidate.label}</strong>
+                        <span>{copy?.summary ?? candidate.paraphrase}</span>
+                        <em>{copy?.term} · {copy?.availability}</em>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <div className="contrast-stage">
+                <span className="surface-kicker">Your chosen meaning</span>
+                <h2>{WORLD_COPY[selectedWorld]?.title}</h2>
+                <p>{WORLD_COPY[selectedWorld]?.summary}</p>
+                <div className="contrast-sentence">
+                  <span>This world changes</span>
+                  <input
+                    aria-label="What changes"
+                    placeholder="one physical quantity"
+                    value={changedQuantity}
+                    maxLength={140}
+                    onChange={(event) => setChangedQuantity(event.target.value)}
+                  />
+                  <span>while holding</span>
+                  <input
+                    aria-label="What stays fixed"
+                    placeholder="one condition"
+                    value={heldFixedQuantity}
+                    maxLength={140}
+                    onChange={(event) => setHeldFixedQuantity(event.target.value)}
+                  />
+                  <span>fixed.</span>
+                </div>
+              </div>
+            )}
           </section>
         )}
 
@@ -563,41 +702,55 @@ export function NoetherLab() {
               <h1 id="commit-heading" ref={headingRef} tabIndex={-1}>Seal a prediction before the world speaks.</h1>
             </div>
             <div className="commit-track">
-              <fieldset className="signature-set">
-                <legend>Expected signature</legend>
-                <div className="signature-choices">
-                  {(["closes", "precesses", "escapes", "unsure"] as const).map((value) => (
-                    <button
-                      type="button"
-                      key={value}
-                      aria-pressed={signature === value}
-                      onClick={() => setSignature(value)}
-                    >
-                      <SignatureGlyph kind={value} />
-                      <span>{value}</span>
-                    </button>
-                  ))}
+              <span className="commit-progress">Prediction · {commitStep + 1} / 4</span>
+              {commitStep === 0 && (
+                <fieldset className="signature-set">
+                  <legend>What shape do you expect the orbit to make?</legend>
+                  <div className="signature-choices">
+                    {(["closes", "precesses", "escapes", "unsure"] as const).map((value) => (
+                      <button
+                        type="button"
+                        key={value}
+                        aria-pressed={signature === value}
+                        onClick={() => setSignature(value)}
+                      >
+                        <SignatureGlyph kind={value} />
+                        <span>{value}</span>
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+              {commitStep === 1 && (
+                <fieldset className="specimen-set">
+                  <legend>Which neutral test should expose the difference?</legend>
+                  <button type="button" aria-pressed={chosenExperiment === "circular"} onClick={() => setChosenExperiment("circular")}>
+                    <b>Nearly unchanging distance</b><span>Experiment A · start at r = 1.00</span>
+                  </button>
+                  <button type="button" aria-pressed={chosenExperiment === "eccentric"} onClick={() => setChosenExperiment("eccentric")}>
+                    <b>A wide range of distances</b><span>Experiment B · start at r = 0.60</span>
+                  </button>
+                </fieldset>
+              )}
+              {commitStep === 2 && (
+                <label className="reason-line">
+                  <span>Why should that test expose the difference?</span>
+                  <textarea value={predictionReason} maxLength={280} rows={4} placeholder="Explain the mechanism in your own words" onChange={(event) => setPredictionReason(event.target.value)} />
+                </label>
+              )}
+              {commitStep === 3 && (
+                <div className="commit-summary">
+                  <span className="surface-kicker">Your sealed claim</span>
+                  <p>I expect the orbit to <b>{signature}</b>.</p>
+                  <p>I chose <b>Experiment {chosenExperiment === "circular" ? "A" : "B"}</b> because {predictionReason}</p>
+                  <fieldset className="confidence-ticks">
+                    <legend>How confident are you?</legend>
+                    {[1, 2, 3, 4, 5].map((value) => (
+                      <button key={value} type="button" aria-pressed={confidence === value} onClick={() => setConfidence(value)}>{value}</button>
+                    ))}
+                  </fieldset>
                 </div>
-              </fieldset>
-              <fieldset className="specimen-set">
-                <legend>Which neutral test should expose the difference?</legend>
-                <button type="button" aria-pressed={chosenExperiment === "circular"} onClick={() => setChosenExperiment("circular")}>
-                  <b>Experiment A</b><span>r = 1.00 · tangential speed = 1.00</span>
-                </button>
-                <button type="button" aria-pressed={chosenExperiment === "eccentric"} onClick={() => setChosenExperiment("eccentric")}>
-                  <b>Experiment B</b><span>r = 0.60 · tangential speed = √(7/3)</span>
-                </button>
-              </fieldset>
-              <label className="reason-line">
-                <span>My reason</span>
-                <input value={predictionReason} maxLength={280} placeholder="Why should this setup reveal the difference?" onChange={(event) => setPredictionReason(event.target.value)} />
-              </label>
-              <fieldset className="confidence-ticks">
-                <legend>Confidence</legend>
-                {[1, 2, 3, 4, 5].map((value) => (
-                  <button key={value} type="button" aria-pressed={confidence === value} onClick={() => setConfidence(value)}>{value}</button>
-                ))}
-              </fieldset>
+              )}
             </div>
             <div className="evidence-wall" aria-hidden="true">
               <div className="wall-panel wall-panel--top" />
