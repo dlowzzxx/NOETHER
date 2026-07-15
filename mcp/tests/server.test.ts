@@ -8,6 +8,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { CANONICAL_INTERPRETATION } from "../../app/lib/noether/fixtures.ts";
 import { createNoetherServer } from "../server.ts";
 import {
+  MAX_MCP_BATCH_ITEMS,
   MAX_MCP_BODY_BYTES,
   handleNoetherMcpRequest,
 } from "../worker-handler.ts";
@@ -94,4 +95,16 @@ test("Web Standard Worker transport initializes and bounds request bodies", asyn
   }), widgetHtml);
   assert.equal(oversized.status, 413);
   assert.match(await oversized.text(), /64 KiB/);
+
+  const oversizedBatch = await handleNoetherMcpRequest(new Request("https://noether.test/mcp", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(Array.from({ length: MAX_MCP_BATCH_ITEMS + 1 }, (_, index) => ({
+      jsonrpc: "2.0",
+      id: index + 1,
+      method: "ping",
+    }))),
+  }), widgetHtml);
+  assert.equal(oversizedBatch.status, 413);
+  assert.match(await oversizedBatch.text(), /limited to four messages/);
 });

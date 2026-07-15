@@ -232,7 +232,7 @@
 .activeControl label { display: grid; gap: 10px; }
 .activeControl label > span { display: flex; justify-content: space-between; gap: 12px; color: var(--paper-muted); font-family: var(--mono); font-size: 9px; letter-spacing: .06em; }
 .activeControl output { color: var(--learner); }
-.activeControl input { width: 100%; accent-color: var(--learner); cursor: ew-resize; }
+.activeControl input { width: 100%; min-height: 44px; accent-color: var(--learner); cursor: ew-resize; }
 .activeControl p { margin: 0; color: var(--paper-muted); line-height: 1.4; }
 .activeControl p b { color: var(--paper); font-weight: 500; }
 
@@ -344,6 +344,59 @@
   .activeControl { min-height: 72px; }
   .actionDock > button,
   .enterLab { min-height: 66px; }
+}
+
+/* A short landscape window is the practical 200%-zoom failure mode. Keep the
+   narrative and instrument side by side so the SVG is not pushed below a
+   clipped single-column shell. The caption still carries the analogy caveat. */
+@media (max-height: 600px) and (min-width: 521px) {
+  .shell {
+    display: grid;
+    grid-template-rows: 44px minmax(0, 1fr) 82px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .header {
+    position: relative;
+    height: auto;
+  }
+
+  .field {
+    display: grid;
+    grid-template-columns: minmax(210px, .68fr) minmax(0, 1.32fr);
+    gap: 14px;
+    min-height: 0;
+    padding: 12px 16px 8px;
+    overflow: hidden;
+  }
+
+  .analogy { display: none; }
+  .eyebrow { font-size: 7px; }
+  .narrative > h1 { margin: 5px 0 10px; font-size: 25px; }
+  .status { padding-left: 10px; }
+  .status h2 { margin-block: 4px; font-size: 19px; }
+  .status p { font-size: 10px; line-height: 1.25; }
+
+  .visualStage {
+    height: auto;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .visualCaption { padding: 3px 6px; font-size: 7px; }
+
+  .actionDock {
+    position: relative;
+    grid-template-columns: 70px minmax(0, 1fr) minmax(220px, 300px);
+    min-height: 0;
+  }
+
+  .progress { padding-inline: 10px; }
+  .activeControl { padding: 8px 12px; }
+  .activeControl p { font-size: 11px; }
+  .actionDock > button,
+  .enterLab { padding: 8px 14px; font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

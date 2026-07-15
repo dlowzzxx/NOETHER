@@ -1,6 +1,6 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **BOUNDED M1A + STRANGER-LEGIBILITY REPAIR IS LOCALLY GREEN AND READY FOR LUNA.**
+Status: **LUNA [023] RETURNED NOT GREEN; ITS BOUNDED FINDINGS ARE REPAIRED AND READY FOR A FOCUSED RECHECK.**
 The existing private Sites version predates this repair and is not deployment evidence for it.
 H3c is available; OWNER public-access approval and H4a still gate the real GPT-5.6 hosted trace.
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
@@ -268,8 +268,14 @@ No task may silently change SPEC/DESIGN frozen matter.
     Standard transports share the same server factory; `app/worker/index.ts` routes `/mcp` inside the
     existing Sites deployment. The bounded repair colocates the widget inside the app Worker root,
     adds an edge-safe schema validator and request/body bounds, and owns a pinned offline typecheck.
-    CORE-CODEX-01 observed 12/12 MCP tests, app/MCP typechecks, app lint, and 33/33 app tests locally;
-    these are implementation evidence only until Luna independently reruns `reviews/022-*`.
+    Luna [023] independently closed the original raw-import/domain/widget findings but found transport,
+    progressive-reveal, compact-layout, precommit-copy, and target-size defects. The follow-up repair
+    owns project-local Wrangler config/persistence, adds exact dev-host and production-Worker smokes,
+    hides/insets COSMOS labels, removes result-bearing sealed copy, and restores 44px controls. Current
+    executor evidence is app/MCP typecheck, app lint, 30/30 non-render app tests, 12/12 MCP tests, exact
+    dev-host SSR smoke, and production Worker batch=413/page=200 smoke. A previous verifier-owned
+    Wrangler process still locks the obsolete generated `dist/server/.wrangler` cache, so a clean
+    33/33 app run remains for Luna after that owned process is stopped. See `reviews/024-*`.
 
 - [R] **M1-1 — Host-model semantic tools** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M1-0, M0-4.
@@ -424,7 +430,7 @@ decision/run; transfer probe; immutable belief replay; deployed complete experie
 **STRONG:** editable thought-map links; learner orbit sketch; limiting-case display; parameter
 sensitivity with a new prediction per forked run; educator export. Add only after M2-1.
 
-**ACTIVE FREEZE:** until Luna independently returns GREEN for `reviews/022-*` and H4a is captured
+**ACTIVE FREEZE:** until Luna independently returns GREEN for `reviews/024-*` and H4a is captured
 after explicit OWNER public-access approval, do not begin another mode, PINN work, black-hole shader,
 hosted narration, or spectacle branch. Repairs to this bounded `/` + `/cosmos` + MCP path are the
 only feature work in scope.
@@ -437,8 +443,11 @@ only feature work in scope.
   deflection, and the difference between repetition and evidence. Black-hole/11D language is
   labeled analogy/speculation, never mathematical equivalence. **Evidence:** `/cosmos` progressively
   reveals one causal control at a time, keeps the evidence count at zero, then hands only the
-  allowlisted `orbit-v1` example to `/`; the main lab preserves commit-before-reveal. No API, GPU,
-  or external asset is required. Visual/keyboard acceptance remains for Luna/OWNER, so this is `[R]`.
+  allowlisted `orbit-v1` example to `/`; the main lab preserves commit-before-reveal. Luna [023]
+  found early/escaped labels and a clipped short viewport; the repair gates labels to step 1, pulls
+  them inside the SVG, gates the evidence counter to step 3, and adds a short-landscape layout.
+  No API, GPU, or external asset is required. Focused visual/keyboard acceptance remains for
+  Luna/OWNER, so this is `[R]`.
 - [ ] **LUX-COSMOS-01B — Hosted-model narration bridge.** Depends on M1-2. Curated public copy only;
   no private transcripts enter git and GPT-generated framing is not attributed to the OWNER.
 - [ ] **LUX-PINN-01 — Conservation Landscape.** Depends on M1-2. Port measured traces and provenance

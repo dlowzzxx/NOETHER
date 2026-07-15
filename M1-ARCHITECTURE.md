@@ -67,6 +67,9 @@ tolerance, interval, reference provenance, solver result, discrimination status,
 - The public MCP compute surface is intentionally unauthenticated and stateless. The Worker rejects
   request bodies over 64 KiB and JSON-RPC batches over four items before transport dispatch. Platform
   rate limits remain part of the deployment boundary; this is not an API-spend surface.
+- The production-analogue launcher keeps Wrangler config, logs, and persistence under `app/.wrangler`,
+  outside the generated `dist/server` bundle. `npm run smoke:worker` owns its process lifetime and
+  proves a five-message batch returns 413 before confirming `/` remains healthy.
 
 ## Entitlement gate
 

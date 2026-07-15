@@ -1,0 +1,95 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const origin = process.env.NOETHER_SMOKE_ORIGIN ?? "http://127.0.0.1:8787";
+const isWindows = process.platform === "win32";
+const childEnvironment = Object.fromEntries(
+  Object.entries(process.env).filter(([name]) => name !== "Path"),
+);
+const child = process.env.NOETHER_SMOKE_ORIGIN
+  ? null
+  : spawn(
+      isWindows ? (childEnvironment.ComSpec ?? "cmd.exe") : "npm",
+      isWindows ? ["/d", "/s", "/c", "npm.cmd start"] : ["start"],
+      {
+        cwd: fileURLToPath(new URL("..", import.meta.url)),
+        env: childEnvironment,
+        stdio: ["ignore", "pipe", "pipe"],
+        windowsHide: true,
+      },
+    );
+
+let output = "";
+if (child) {
+  child.stdout.setEncoding("utf8");
+  child.stderr.setEncoding("utf8");
+  child.stdout.on("data", (chunk) => { output += chunk; });
+  child.stderr.on("data", (chunk) => { output += chunk; });
+}
+
+const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+
+async function stopChildTree() {
+  if (!child || child.exitCode !== null || child.signalCode !== null) return;
+  if (isWindows) {
+    try {
+      execFileSync("taskkill.exe", ["/PID", String(child.pid), "/T", "/F"], {
+        stdio: "ignore",
+        timeout: 5_000,
+        windowsHide: true,
+      });
+    } catch {
+      // The Worker may have exited between the status check and taskkill.
+    }
+  } else {
+    child.kill("SIGTERM");
+  }
+  child.stdout.destroy();
+  child.stderr.destroy();
+  child.unref();
+}
+
+const batch = Array.from({ length: 5 }, (_, index) => ({
+  jsonrpc: "2.0",
+  id: index + 1,
+  method: "ping",
+}));
+
+try {
+  if (child) {
+    let ready = false;
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      if (child.exitCode !== null) break;
+      try {
+        const response = await fetch(`${origin}/`, { signal: AbortSignal.timeout(500) });
+        ready = response.status === 200 && (await response.text()).includes("NOETHER");
+        if (ready) break;
+      } catch {
+        await delay(500);
+      }
+    }
+    assert.ok(ready, `Production Worker did not become ready.\n${output.slice(-4_000)}`);
+  }
+
+  const batchResponse = await fetch(`${origin}/mcp`, {
+    method: "POST",
+    headers: {
+      accept: "application/json, text/event-stream",
+      "content-type": "application/json",
+    },
+    body: JSON.stringify(batch),
+  });
+
+  const batchText = await batchResponse.text();
+  assert.equal(batchResponse.status, 413, batchText);
+  assert.match(batchText, /limited to four messages/);
+
+  const pageResponse = await fetch(`${origin}/`);
+  assert.equal(pageResponse.status, 200);
+  assert.match(pageResponse.headers.get("content-type") ?? "", /^text\/html\b/i);
+
+  console.log(`NOETHER production Worker smoke passed at ${origin}: batch=413, page=200.`);
+} finally {
+  await stopChildTree();
+}

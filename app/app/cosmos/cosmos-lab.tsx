@@ -175,17 +175,21 @@ export function CosmosLab() {
               </g>
             )}
 
-            <g className={styles.routeLabels} aria-hidden="true">
-              {routes.map((route) => (
-                <g key={route.id} transform={`translate(940 ${route.targetY})`}>
-                  <circle r="4" /><text x="12" y="4">{route.label}</text>
-                </g>
-              ))}
-            </g>
+            {step >= 1 && (
+              <g className={styles.routeLabels} aria-hidden="true">
+                {routes.map((route) => (
+                  <g key={route.id} transform={`translate(930 ${route.targetY})`}>
+                    <circle r="4" /><text x="-12" y="-9" textAnchor="end">{route.label}</text>
+                  </g>
+                ))}
+              </g>
+            )}
 
-            <g className={styles.evidenceCounter} transform="translate(760 544)">
-              <text>EVIDENCE ADDED ON THIS PAGE</text><text x="206">0</text>
-            </g>
+            {step >= 3 && (
+              <g className={styles.evidenceCounter} transform="translate(760 544)">
+                <text>EVIDENCE ADDED ON THIS PAGE</text><text x="206">0</text>
+              </g>
+            )}
           </svg>
           <p className={styles.visualCaption}>PHYSICS-INSPIRED SEMANTIC LANDSCAPE · STRUCTURAL ANALOGY ONLY</p>
         </div>

@@ -110,8 +110,8 @@ function NoetherWelcome({
           <li><b>02</b><span><strong>Predict before reveal</strong>Choose what you expect and which test should expose it.</span></li>
           <li><b>03</b><span><strong>Let evidence decide</strong>Compare two worlds without calling either one true.</span></li>
         </ol>
-        <blockquote>
-          “I have this eccentric orbit dataset. What if gravity is a little different around this orbit?”
+        <blockquote data-frozen-learner-source="">
+          “{REQUEST_SNAPSHOT.utterance}”
         </blockquote>
         {entryContext === "cosmos" && (
           <p className="welcome-handoff">
@@ -173,7 +173,7 @@ function SourceSentence({ compact }: Readonly<{ compact: boolean }>) {
   return (
     <div className={compact ? "source-sentence source-sentence--compact" : "source-sentence"}>
       <span className="source-owner">Learner · frozen source</span>
-      <p>
+      <p data-frozen-learner-source="">
         {utterance.slice(0, start)}
         <mark>{SOURCE_PHRASE}</mark>
         {utterance.slice(start + SOURCE_PHRASE.length)}
@@ -204,6 +204,8 @@ export function NoetherLab({
 function NoetherInstrument() {
   const reducedMotion = useReducedMotion();
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const inspectorCloseRef = useRef<HTMLButtonElement>(null);
+  const inspectorTriggerRef = useRef<HTMLButtonElement | null>(null);
   const playbackRef = useRef(0);
   const [session, setSession] = useState<NoetherSession>(createFixtureSession);
   const [actIndex, setActIndex] = useState(0);
@@ -269,6 +271,17 @@ function NoetherInstrument() {
   useEffect(() => {
     headingRef.current?.focus();
   }, [actIndex, rebuildStep, reviewCursor, forkStep, commitStep]);
+
+  useEffect(() => {
+    if (!inspectedEvent) return;
+    const frame = requestAnimationFrame(() => inspectorCloseRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [inspectedEvent]);
+
+  const closeInspector = useCallback(() => {
+    setInspectedEvent(null);
+    requestAnimationFrame(() => inspectorTriggerRef.current?.focus());
+  }, []);
 
   const recordCurrentExperiment = useCallback(() => {
     if (recordedExperiments.has(currentExperiment)) return;
@@ -371,7 +384,7 @@ function NoetherInstrument() {
         || (commitStep === 2 && !predictionReason.trim()),
       hint: commitStep < 3
         ? `Prediction step ${commitStep + 1} of 4. Evidence is still sealed.`
-        : "Check your prediction. GPT’s proposal and every trajectory remain absent until you freeze it.",
+        : "Check your claim. The sealed side stays empty until you freeze it.",
     };
     if (actIndex === 3) return {
       label: recordedExperiments.size === 2 ? "Explain what changed" : "Run both experiments",
@@ -559,14 +572,16 @@ function NoetherInstrument() {
 
   const actName = ACTS[actIndex];
   const sessionAct = getSessionAct(session);
-  const visibleEvents = session.replay.events.slice(-4);
+  const visibleEvents = session.replay.events
+    .filter((event) => !(actIndex === 0 && event.type === "interpretation_received"))
+    .slice(-4);
 
   return (
     <div className="noether-shell" data-act={actName.toLowerCase()} data-rebuild-step={rebuildStep}>
       <header className="instrument-header">
         <div className="wordmark">
           <span>NOETHER</span>
-          <Link href="/cosmos" aria-label="Open the COSMOS compression prelude">WHY WORDS SPLIT ↗</Link>
+          <Link href="/cosmos" aria-label="Open the COSMOS compression prelude">WHY ↗</Link>
         </div>
         <div className="run-stamp"><span>GUIDED RUN 001</span><span>Saved example · no live model call</span></div>
         <div className="act-status"><b>{String(actIndex + 1).padStart(2, "0")} / 05</b><span>{actName}</span></div>
@@ -755,14 +770,14 @@ function NoetherInstrument() {
             <div className="evidence-wall" aria-hidden="true">
               <div className="wall-panel wall-panel--top" />
               <div className="wall-panel wall-panel--bottom" />
-              <div className="wall-copy"><b>Evidence absent</b><span>GPT prediction · compiled model · trajectories</span></div>
+              <div className="wall-copy"><b>Evidence sealed</b><span>This side stays empty until you lock your claim</span></div>
             </div>
           </section>
         )}
 
         {actIndex === 3 && (
           <section className="act-surface break-surface" aria-labelledby="break-heading">
-            <h1 id="break-heading" ref={headingRef} tabIndex={-1} className="sr-only">Attack the model with two controlled experiments</h1>
+            <h1 id="break-heading" ref={headingRef} tabIndex={-1} className="break-focus-heading">BREAK / Attack the model</h1>
             <div className="equation-pin">
               <span>Held fixed</span>
               <code>a = −μr / r³ · (r₀/r)<sup>ε</sup> · μ=1 · r₀=1 · ε=0.1</code>
@@ -946,7 +961,10 @@ function NoetherInstrument() {
               type="button"
               className={`artifact-stub artifact-stub--${eventAuthority(event)}`}
               key={`${event.sequence}-${event.snapshotId}`}
-              onClick={() => setInspectedEvent(event)}
+              onClick={(clickEvent) => {
+                inspectorTriggerRef.current = clickEvent.currentTarget;
+                setInspectedEvent(event);
+              }}
             >
               <b>{String(event.sequence).padStart(2, "0")}</b>{EVENT_LABELS[event.type]}
             </button>
@@ -961,8 +979,14 @@ function NoetherInstrument() {
       <div className="session-integrity" aria-hidden="true">{sessionAct === actName ? "state aligned" : `state ${sessionAct.toLowerCase()}`}</div>
 
       {inspectedEvent && (
-        <aside className="artifact-inspector" aria-labelledby="artifact-title">
-          <button className="inspector-close" type="button" onClick={() => setInspectedEvent(null)}>Close</button>
+        <aside
+          className="artifact-inspector"
+          aria-labelledby="artifact-title"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") closeInspector();
+          }}
+        >
+          <button ref={inspectorCloseRef} className="inspector-close" type="button" onClick={closeInspector}>Close</button>
           <span className={`authority authority--${eventAuthority(inspectedEvent)}`}>{inspectedEvent.actor}</span>
           <h2 id="artifact-title">{EVENT_LABELS[inspectedEvent.type]}</h2>
           <p>Immutable snapshot <code>{inspectedEvent.snapshotId}</code> · event {inspectedEvent.sequence}</p>

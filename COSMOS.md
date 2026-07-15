@@ -1,8 +1,9 @@
 # COSMOS — Compression Landscape
 
-Status: `LUX-COSMOS-01A` repaired locally as the `/cosmos` prelude and ready for independent
-Luna/OWNER verification. The existing private deployment predates this repair and is not evidence
-for it. Model-generated narration remains gated on a real hosted trace.
+Status: Luna [023] found early/escaped labels and short-window clipping in the first `/cosmos`
+repair. Those exact failures are now repaired and ready for the focused `reviews/024-*` recheck.
+The existing private deployment predates this repair and is not evidence for it. Model-generated
+narration remains gated on a real hosted trace.
 
 ## Why this belongs in NOETHER
 

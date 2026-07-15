@@ -871,3 +871,47 @@ Next/Needs: Commit this bounded repair and hand exact commit to Luna using revie
   GREEN, OWNER decides whether to enable Developer Mode and make the exact verified Sites version
   public; only then connect `/mcp` and capture H4a. If Luna is NOT GREEN, repair only its blocking
   findings. Do not begin a new mode while either gate is open.
+
+## [028] 2026-07-15 — LUNA — Independent bounded-repair verification of 9e96943
+Status: NOT GREEN / NO S0 FOUND / H4A AND M1-2 OPEN
+What: Luna independently followed `reviews/022-luna-bounded-repair-verification-handoff.md` against
+  exact commit `9e96943`. The old duplicate/domain, raw-widget/typecheck, lint, token, widget-safety,
+  and private-path findings are closed or mechanically repaired. Clean app/MCP installs, app lint,
+  typechecks, app 33/33 tests, MCP 12/12 tests, production assets, MCP initialize/CORS, deterministic
+  discrimination, bounds, and N/A periapsis handling pass.
+Blocking findings: the production five-message MCP batch returns a Worker-restart 503 instead of
+  the required pre-dispatch 413; COSMOS route labels escape/clip at required breakpoints and appear
+  before the first meanings reveal; the literal precommit DOM contains forbidden evidence-wall
+  terms; mobile link/source-toggle targets are below 44 CSS pixels; exact online audits failed at
+  the environment endpoint; and real zoom, keyboard-only, and reduced-motion runtime gates could
+  not all be exercised. The exact dev `--host 127.0.0.1` endpoint also refused connections while
+  the process served localhost.
+Owner/external gates: no source or product files were edited, no deployment or visibility changed,
+  Developer Mode was not enabled, ChatGPT was not connected, and no API money was spent. Public
+  access, visible GPT-5.6 selection, H4a, and M1-2 remain open. Planning must not close on this
+  disposition; repair only these bounded blockers and reverify the resulting commit.
+
+## [029] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — Bounded repair of Luna [023]
+Status: REPAIR IMPLEMENTED / TARGETED LOCAL GATES PASS / INDEPENDENT GREEN PENDING
+What: Repaired only Luna [023]'s bounded failures. Vinext now owns the correct `--hostname`
+  127.0.0.1 bind even when the old handoff appends ignored `--host`. The production-analogue Worker
+  launches through a repository script with project-local Wrangler config/log/persistence outside
+  generated `dist`, and repeatable smokes own and tear down their process trees. A five-message batch
+  now returns 413 through the production Worker and `/` remains 200.
+Product/accessibility: COSMOS meanings do not exist in step-zero markup, labels point inward from
+  x=930, the evidence counter waits until step 3, and a short-landscape layout keeps the instrument
+  inside a 720x450-equivalent window. The main lab marks the exact frozen learner source as the sole
+  literal-scan exemption, removes result-bearing evidence-wall/hint copy, hides the full GPT-map
+  artifact until thought review is committed, restores 44px interactive targets, makes BREAK's
+  programmatic focus visible, and transfers/restores focus for the artifact inspector.
+Executor evidence: app typecheck and lint pass; 30/30 non-render app tests pass; MCP typecheck and
+  12/12 tests pass; the exact dev-host smoke reaches 127.0.0.1 and confirms both step-zero SSR gates;
+  the production Worker smoke returns batch=413 and page=200. A full app test attempt could not empty
+  the obsolete `dist/server/.wrangler` cache because a process left from the previous verification
+  still owns its SQLite handle. The new launcher cannot recreate that topology. This is recorded as
+  an external local-process obstruction, not a source pass and not a product failure; Luna must stop
+  the Worker process it created for [023], then run the clean 33/33 gate.
+External boundary: No deployment, visibility, Developer Mode, ChatGPT connection, API call, or API
+  spend occurred. H4a and M1-2 remain open; the feature freeze and protected video day remain intact.
+Next: Commit the bounded repair, then Luna follows `reviews/024-luna-023-focused-recheck.md`. Only an
+  independent GREEN plus explicit OWNER approval can unlock public access and H4a capture.

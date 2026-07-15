@@ -23,6 +23,7 @@ test("server-renders the NOETHER learning instrument", async () => {
   assert.match(html, /<title>NOETHER[^<]*turn intuition into an experiment<\/title>/i);
   assert.match(html, /AI can answer a different question than the one in your head\./);
   assert.match(html, /eccentric orbit dataset/);
+  assert.match(html, /data-frozen-learner-source=""/);
   assert.match(html, /Predict before reveal/);
   assert.match(html, /no live model call/i);
   assert.doesNotMatch(html, /Position RMSE|20\.2°|NON-DISCRIMINATING|DISCRIMINATING · ABOVE/);
@@ -35,27 +36,33 @@ test("COSMOS is a bounded prelude and carries only the allowlisted example", asy
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /WHY A FLUENT ANSWER CAN MISS YOUR THOUGHT/);
-  assert.match(html, /EVIDENCE ADDED ON THIS PAGE/);
   assert.match(html, /SAVED EXAMPLE · NO LIVE MODEL CALL/);
   assert.match(source, /href="\/\?demo=orbit-v1"/);
+  assert.match(source, /step >= 1[\s\S]*routeLabels/);
+  assert.match(source, /step >= 3[\s\S]*evidenceCounter/);
+  assert.doesNotMatch(html, /SOURCE IS WEAKER|DISTANCE LAW CHANGES|ENVIRONMENT INTERFERES|EVIDENCE ADDED ON THIS PAGE/);
   assert.doesNotMatch(html, /Position RMSE|20\.2°|CIRCULAR TRAP|DISCRIMINATING EXPERIMENT/);
 });
 
 test("removes the starter identity and preserves the M0 authority boundary", async () => {
-  const [page, lab, css, cosmosCss, layout, packageJson, hosting, envExample] = await Promise.all([
+  const [page, lab, css, cosmosCss, layout, packageJson, startWorker, hosting, envExample] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/noether-lab.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../app/cosmos/cosmos.module.css", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
+    readFile(new URL("../scripts/start-production-worker.mjs", import.meta.url), "utf8"),
     readFile(new URL("../.openai/hosting.json", import.meta.url), "utf8"),
     readFile(new URL("../.env.example", import.meta.url), "utf8"),
   ]);
 
   assert.match(page, /<NoetherLab entryContext=/);
   assert.match(lab, /createSession|transitionSession|runExperiment/);
-  assert.match(lab, /Evidence absent/);
+  assert.match(lab, /Evidence sealed/);
+  assert.doesNotMatch(lab, /GPT prediction · compiled model · trajectories/);
+  assert.match(lab, /data-frozen-learner-source/);
+  assert.match(lab, /actIndex === 0 && event\.type === "interpretation_received"/);
   assert.match(lab, /Open the radial range/);
   assert.match(lab, /Change the semantic class, not the tuning knob/);
   assert.match(layout, /applicationName:\s*"NOETHER"/);
@@ -63,6 +70,10 @@ test("removes the starter identity and preserves the M0 authority boundary", asy
   assert.match(layout, /@fontsource-variable\/ibm-plex-sans/);
   assert.match(layout, /@fontsource\/ibm-plex-mono/);
   assert.match(packageJson, /"name": "noether-learning-instrument"/);
+  assert.match(packageJson, /vinext dev --hostname 127\.0\.0\.1/);
+  assert.match(packageJson, /node scripts\/start-production-worker\.mjs/);
+  assert.match(startWorker, /"--persist-to", "\.wrangler\/production-state"/);
+  assert.doesNotMatch(startWorker, /"--persist-to",\s*"dist\//);
   assert.doesNotMatch(packageJson, /react-loading-skeleton|drizzle|starter/i);
   const hostingConfig = JSON.parse(hosting);
   assert.match(hostingConfig.project_id, /^appgprj_/);
@@ -73,6 +84,9 @@ test("removes the starter identity and preserves the M0 authority boundary", asy
   assert.match(css, /height:\s*100svh/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /@media \(max-width:\s*720px\)/);
+  assert.match(css, /\.mobile-source-toggle[\s\S]*?min-height:\s*44px/);
+  assert.match(css, /\.wordmark a[\s\S]*?min-width:\s*44px[\s\S]*?min-height:\s*44px/);
+  assert.match(cosmosCss, /@media \(max-height:\s*600px\) and \(min-width:\s*521px\)/);
   assert.doesNotMatch(css, /(?:linear|radial|conic|repeating-linear|repeating-radial)-gradient\s*\(/i);
   assert.doesNotMatch(css, /box-shadow|text-shadow/i);
   const declarationsOutsideTokens = css.replace(/:root\s*\{[\s\S]*?\}/, "");

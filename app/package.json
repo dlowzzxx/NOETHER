@@ -7,9 +7,11 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "vinext dev",
+    "dev": "vinext dev --hostname 127.0.0.1",
     "build": "vinext build",
-    "start": "wrangler dev --config dist/server/wrangler.json --local --ip 127.0.0.1 --port 8787 --show-interactive-dev-session=false",
+    "start": "node scripts/start-production-worker.mjs",
+    "smoke:dev-host": "node tests/dev-host-smoke.mjs",
+    "smoke:worker": "node tests/production-worker-smoke.mjs",
     "test": "npm run build && node --experimental-strip-types --test tests/rendered-html.test.mjs tests/session.test.mjs tests/noether-contracts.test.ts tests/noether-engine.test.ts",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "typecheck": "tsc --noEmit"
