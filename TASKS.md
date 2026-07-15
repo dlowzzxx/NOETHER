@@ -1,6 +1,6 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **LUNA [025] RETURNED NOT GREEN; THE THREE MECHANICAL BLOCKERS ARE REPAIRED, WHILE REAL-BROWSER ACCESSIBILITY GATES REMAIN FOR INDEPENDENT/OWNER EXECUTION.**
+Status: **LUNA [027] FOUND NO SOURCE FAILURE; ALL FOUR OFFICIAL AUDITS NOW PASS, AND ONLY THREE OWNER/REAL-BROWSER ACCESSIBILITY OBSERVATIONS REMAIN. DO NOT RERUN THEM IN LUNA'S INCAPABLE BACKEND.**
 The existing private Sites version predates this repair and is not deployment evidence for it.
 H3c is available; OWNER public-access approval and H4a still gate the real GPT-5.6 hosted trace.
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,

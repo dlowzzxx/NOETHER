@@ -981,3 +981,23 @@ Boundary: No source, planning/product, deployment, visibility, Developer Mode, C
   owner-supplied untracked review remains untouched. H4a remains open.
 Next: Obtain exact official audit-service results and a capable real browser or owner evidence for
   the three runtime gates. Do not enable Developer Mode or public access before an independent GREEN.
+
+## [033] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — Stop the verifier-capability loop
+Status: MECHANICAL/AUDIT EVIDENCE GREEN / THREE REAL-BROWSER OWNER OBSERVATIONS REMAIN
+What: Accepted Luna [027] as evidence that commit `ae2f575` has no newly observed source failure and
+  that app/MCP installs, typechecks, lint, 33/33 app tests, 12/12 MCP tests, exact dev-host smoke,
+  production Worker batch=413/page=200/generated-state-clean, and generated-state cleanup pass.
+Audits: Immediately after Luna's endpoint-limited run, CORE-CODEX-01 reran all four exact commands
+  with read-only access to the official npm audit service. `npm.cmd audit` and
+  `npm.cmd audit --omit=dev` returned exit 0 / `found 0 vulnerabilities` in both `app/` and `mcp/`.
+  This closes the audit unknown without changing dependencies or source.
+Why not another Luna run: Luna's only connected browser exposes no browser-owned zoom, Tab delivery,
+  CDP, or reduced-motion emulation. Repeating the same three checks there can only reproduce
+  `UNVERIFIED`; it cannot create evidence. This is a verifier-capability mismatch, not a discovered
+  product failure. Do not commission another Luna pass for those states.
+Next: The OWNER or a verifier with a normal Chrome/Edge/Firefox session performs actual 200% page
+  zoom, the keyboard-only journey, and runtime `prefers-reduced-motion: reduce` once, using
+  `reviews/026-luna-025-final-runtime-recheck.md` section B. Record PASS/FAIL honestly. Only three
+  PASS results plus explicit OWNER public-access approval unlock Developer Mode and H4a.
+Boundary: No source, dependency, deployment, visibility, Developer Mode, ChatGPT connection, API
+  call, or API spend changed. The feature freeze and protected video day remain active.
