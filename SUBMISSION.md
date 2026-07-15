@@ -72,7 +72,7 @@ strict cross-room state limits, responsive code-native graphics, and a filmable 
 
 - A real prediction-before-reveal state machine rather than a chat wrapper.
 - A typed GPT/MCP boundary where the model cannot supply tolerances, references, or verdicts.
-- Independent solver checks and 71 core app tests plus release audits and 12 MCP tests.
+- Independent solver checks, 72 core app tests, eight release/rehearsal audits, and 12 MCP tests.
 - A corrected evidence autopsy that chose quarantine over a more exciting but unsupported claim.
 - A pinned NASA/JSC reference with hashes, units, frame, interval, transformation, attribution, and
   no-endorsement language.

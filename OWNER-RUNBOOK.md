@@ -108,6 +108,9 @@ Record:
 
 ## F. Freeze and record the under-2:57 demo
 
+The checked-in `app/lib/demo/rehearsal.ts` contract already protects the 2:55 edit budget and maps
+each planned local shot to a real product control. It is not timing evidence and it cannot close H4a.
+
 Only after Luna/owner defects, H4a, H5, and public RC are resolved:
 
 1. Rehearse `DEMO.md` three times with a stopwatch. Record all three durations; target 2:50–2:57.

@@ -1,5 +1,10 @@
 # DEMO.md — protected 2:55 film path
 
+`app/lib/demo/rehearsal.ts` is the machine-checkable timing and real-state map for the shot table.
+Its audit proves continuity, source anchors, and a 175-second edit budget; it does **not** replace the
+OWNER stopwatch, recorded H4a trace, captions, or audio check. There is no product bypass or fake
+video route.
+
 Status: **DRAFT UNTIL OWNER STOPWATCH REHEARSAL.** Target runtime is 2:50–2:57. Every shot below is an
 actual product state; editorial cuts may remove typing and solver wait time, but may not fabricate a
 tool call, result, model selection, public URL, or learner observation.
@@ -51,4 +56,3 @@ tool call, result, model selection, public URL, or learner observation.
 - Do not call the tour receipt a score, assessment, or learning-gain result.
 - The final stopwatch, caption read, and audio intelligibility pass are OWNER evidence and remain blank
   until actually performed.
-

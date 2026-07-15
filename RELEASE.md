@@ -11,8 +11,9 @@ a request for repeated review loops.
 | Artemis engine + NASA reference | commit `6a3faef` | green checkpoint |
 | Corrected PINN evidence | commit `eee5947` | green checkpoint |
 | Four-room museum integration | commit `9c19ac4` | green checkpoint |
-| App build / full local suite | production build + 79/79 (72 core + 7 release audits) | green |
+| App build / full local suite | production build + 80/80 (72 core + 8 release/rehearsal audits) | green |
 | Release-surface audit | 7/7 asset, remote-resource, unsafe-HTML, credential, secret, analytics, keyboard, link, performance checks | green |
+| Demo rehearsal audit | 1/1 continuous 175-second timeline; every local shot anchored to a real product state; hosted shot remains H4a-gated | green contract; owner stopwatch/recording open |
 | MCP companion | 12/12 + typecheck | green |
 | TypeScript / ESLint | app typecheck + full lint | green |
 | Dev host | five routes; initial scientific results sealed | green |
@@ -65,12 +66,12 @@ complete guided tour; those rows remain open rather than being inferred from sou
 | Artemis port + pinned NASA reference | `6a3faef`, exact three hashes, deterministic mission tests, scoped EME2000 lane | locally green; real browser gate open |
 | Corrected PINN evidence autopsy | `eee5947`, deterministic regeneration, analytic Kepler authority, quarantine tests | locally green; real browser gate open |
 | Integrated guided tour | ordered route-state tests and non-scientific receipt | locally green; complete keyboard walkthrough open |
-| Full regression/provenance/security matrix | app 79/79, MCP 12/12, app/MCP typecheck, lint, dev/Worker smokes | mechanical matrix green; Luna one-pass matrix open |
+| Full regression/provenance/security matrix | app 80/80, MCP 12/12, app/MCP typecheck, lint, dev/Worker smokes | mechanical matrix green; Luna pass found no product blocker; owner capability rows open |
 | Genuine hosted GPT-5.6 MCP trace | public endpoint code and official four-tool companion | **missing; H4a owner/public-account gate** |
 | Three formative learner observations | blank, non-leading `OBSERVATIONS.md` protocol | **missing; H5 requires three real people** |
 | Codex `/feedback` evidence | majority core commits in this task; technical task id recorded in runbook | **missing; H6 owner UI action** |
 | Public unrestricted build | Sites project configured; local production Worker green | **missing; owner public-deployment approval** |
-| Under-2:57 public demo | exact 2:55 shot draft with truth checks | **not stopwatch/recording evidence; owner + H10 gate** |
+| Under-2:57 public demo | executable 2:55 real-state map + exact shot draft + truth checks | timeline contract green; **stopwatch/recording remain owner + H10 gates** |
 | Devpost package | English story/tags/tagline/prior-work/claim boundaries drafted | URLs, screenshots, video, Session ID, repo access and final submit remain owner gates |
 
 No row with missing or indirect evidence is counted complete. `OWNER-RUNBOOK.md` is the sole external

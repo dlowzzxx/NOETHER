@@ -1292,3 +1292,23 @@ Disposition: Actual 200% zoom, reduced-motion emulation, complete keyboard-only 
 storage-field injection/rejection, and direct production resource enumeration were unavailable in
 the browser backend and remain UNVERIFIED. No source defect was inferred from those gaps. The
 one-pass report is `reviews/032-luna-museum-rc-verification.md`; no repair loop is opened.
+
+## [044] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — The 2:55 film path became executable evidence
+Status: LOCAL DEMO CONTRACT GREEN / OWNER RECORDING AND HOSTED GATES OPEN
+Decision: Preserve the real room interactions and reject a hidden video-mode bypass. Added a typed
+  eleven-shot rehearsal map that is exactly continuous from 0:00 to 2:55 and machine-checks every
+  `DEMO.md` interval against the exact product controls it must show. The standalone shots use only
+  `/`, `/cosmos`, `/lab`, `/conservation`, and `/mission`; none preloads learner judgments or skips a
+  prediction gate.
+Hosted truth: The 0:43–1:10 segment names the four shipped MCP tools but is marked
+  `owner-hosted-trace / H4a`. A passing local audit cannot turn it into a recorded GPT-5.6 call.
+Evidence: `evidence/044-demo-rehearsal.md`; focused audit 1/1; production build and complete app suite
+  80/80 (72 core + 8 release/rehearsal audits); app lint and typecheck pass. `DEMO.md`,
+  `OWNER-RUNBOOK.md`, `RELEASE.md`, and `SUBMISSION.md` now share that boundary and current count.
+Luna disposition: DECISIONS [043] reported no S0/S1 product defect and only capability-unavailable
+  rows. Per project law 21, no browser/reviewer loop or speculative repair was opened from those
+  unavailable capabilities.
+Boundary: This does not claim stopwatch evidence, public hosting, H4a, H5, H6, H7, H10, captions,
+  audio, YouTube, or Devpost completion. No push, deployment, visibility change, Developer Mode
+  action, external login, API spend, `/feedback`, learner observation, upload, or submission mutation
+  occurred.
