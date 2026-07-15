@@ -1278,3 +1278,17 @@ External boundary: No deployment, visibility change, Developer Mode/plugin actio
 API spend, `/feedback`, learner observation, video upload, or Devpost mutation occurred. The sole
 next verifier action remains handoff 031 once; unavailable browser capability stays UNVERIFIED and
 does not trigger a rerun. The OWNER then follows `OWNER-RUNBOOK.md` rather than reopening planning.
+
+## [043] 2026-07-15 — Luna — Museum RC verification remains UNVERIFIED
+Status: NOT GREEN / MECHANICAL AND PROVENANCE GATES PASS
+Verification: Exact commit `597ce6a72c881cdf5b8e9e47ad278d6e7ec7b05d` passed app 79/79, lint,
+typecheck, dev-host smoke, Worker smoke, MCP 12/12, MCP typecheck, 413 batch overflow, pinned
+schemas, and static security/release audits. All seven PINN artifacts and the Artemis-derived
+artifact matched their adjacent manifest SHA-256 values. Rendered route checks at 1440×900,
+1280×720, and 390×844 found no horizontal overflow and no undersized applicable controls.
+Boundary: Luna did not edit source, deploy, change visibility, enable Developer Mode, connect
+ChatGPT, log in, or spend API money. The user-owned Grok review remained untouched.
+Disposition: Actual 200% zoom, reduced-motion emulation, complete keyboard-only guided tour,
+storage-field injection/rejection, and direct production resource enumeration were unavailable in
+the browser backend and remain UNVERIFIED. No source defect was inferred from those gaps. The
+one-pass report is `reviews/032-luna-museum-rc-verification.md`; no repair loop is opened.
