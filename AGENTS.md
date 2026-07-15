@@ -7,15 +7,16 @@ system; this file instantiates it for NOETHER.
 
 1. `AGENTS.md`
 2. `BRIEF.md`
-3. `EDUCATION.md`
-4. `SPEC.md`
-5. `M1-ARCHITECTURE.md` when the task touches GPT transport, Apps SDK, MCP, or API fallback
-6. `COSMOS.md` or `PINN-REVIVAL.md` only when the claimed task names that gated mode
-7. `TASKS.md`
-8. `DESIGN.md` and `design-reference.html`
-9. `RULES.md`
-10. newest entries in `DECISIONS.md`
-11. only the files named by the claimed task
+3. `MUSEUM.md`
+4. `EDUCATION.md`
+5. `SPEC.md`
+6. `M1-ARCHITECTURE.md` when the task touches GPT transport, Apps SDK, MCP, or API fallback
+7. `COSMOS.md`, `PINN-REVIVAL.md`, and `PROVENANCE.md` when the claimed task touches those rooms
+8. `TASKS.md`
+9. `DESIGN.md`; the two design-reference HTML files are rejected history, not source law
+10. `RULES.md`
+11. newest entries in `DECISIONS.md`
+12. only the files named by the claimed task
 
 Do not re-open broad idea selection. It closed in DECISIONS [007]. Reviews after planning close
 attach to a named diff or milestone gate.
@@ -43,17 +44,25 @@ attach to a named diff or milestone gate.
    is visually dominant over invariant drift.
 5. Every result names reference provenance, synthetic/observational status, domain, interval,
    metric, tolerance, and fitted-vs-held-out status.
-6. The v1 domain is nondimensional 2D central-force mechanics only. Out-of-domain requests fail
-   honestly; they do not trigger invented mathematics.
+6. The **GPT compiler/lab** domain is nondimensional 2D central-force mechanics only. Out-of-domain
+   language fails honestly; it never triggers invented mathematics. Separately versioned museum
+   rooms may execute only their fixed, tested engines and named datasets: Earth–Moon mission
+   mechanics in `/mission`, measured/recomputed PINN evidence in `/conservation`, and a labeled
+   semantic analogy in `/cosmos`. No room launders scope or verdicts into another.
 7. Model transport is explicit. The primary ChatGPT App/MCP path accepts no OpenAI credential and
    never borrows ChatGPT cookies or session tokens. Any optional Responses API secret stays
    server-side and outside git, behind a hard request/output/global-budget fence.
 8. The deterministic golden path must work from a checked-in fixture when API access is absent.
    The submission demo must additionally prove a real GPT-5.6 call before recording.
 9. No overall “true,” “correct,” “validated,” or celebratory discovery badge exists.
-10. The PINN and private chats outside this repo are references only and never enter git.
-11. Design tokens in `DESIGN.md` are law. Raw visual values outside the token definition fail
-    verification; the forbidden-list items are automatic failures.
+10. Private chats outside this repo never enter git. Selected prior Artemis/PINN code or data may
+    enter only through `PROVENANCE.md`: exact source, classification, hash, license/permission,
+    transformation, prior-vs-new disclosure, and honest public label are mandatory. Old pages,
+    unsafe claims, unclear assets, and unlicensed music do not enter.
+11. Design tokens in `DESIGN.md` are law for shared UI chrome. A code-native phenomenon layer may
+    use bounded shader/Canvas color, depth, glow, or lens distortion only when it encodes the room's
+    causal subject and has an accessible fallback. The forbidden-list items remain automatic
+    failures everywhere else.
 12. Every implementation task preserves the M1 demo path once `DEMO.md` exists.
 13. Work in light mode on `main` while one execution session is active; commit every green state
     within 20 minutes. Switch to claim/branch mode before parallel execution.
@@ -73,6 +82,13 @@ attach to a named diff or milestone gate.
 19. Reflection order is law: both experiment reports → learner evidence explanations → learner
     belief diff → GPT revision proposal → learner accept/run or decline → transfer. Completed stages
     are inspect-only.
+20. **Museum coherence is a build invariant.** Every room exposes `YOU / GPT-5.6 / MODEL / EVIDENCE`,
+    prediction before reveal, one scoped result, provenance, and a bridge to the next idea. The lobby
+    and Director make the current action and author legible. No route ships as a gallery, iframe,
+    `coming soon` card, or disconnected spectacle.
+21. Reviews are evidence, not a treadmill. One bounded independent check follows a merged milestone.
+    A capability-unavailable browser observation is routed once to the OWNER/real browser and is not
+    repeatedly relabeled as a source failure.
 
 ## Ambiguity procedure
 
@@ -92,10 +108,13 @@ attach to a named diff or milestone gate.
 - **M1 golden path:** a real GPT-5.6 thought-map/compile/revise path works through the official
   ChatGPT Apps SDK/MCP host or the explicitly activated Responses fallback; both solvers,
   independent learner/GPT predictions, scoped comparison, provenance, and a demo draft are visible.
-- **M2 wow:** the Evidence Shutter, circular nondiscrimination reversal, eccentric probe, and belief
-  replay create the intended first-60-second moment; only then is `DEMO.md` frozen and rehearsed.
+- **Museum shell:** `/` is a stranger-legible lobby, `/lab` preserves the frozen golden path, the
+  shared Director and authorship line work, and routes never imply cross-domain scientific state.
+- **M2 wow:** COSMOS terrain/lensing, the Evidence Shutter reversal, the Artemis burn ensemble, and
+  the Conservation evidence audit each have one causal interaction and accessible endpoint; only
+  then is the video path frozen and rehearsed.
 - **M3 depth:** malformed AST, prompt injection, out-of-domain input, API failure, solver
-  disagreement, and an unrehearsed in-domain utterance are handled honestly.
+  disagreement, bad reference evidence, and an unrehearsed in-domain utterance are handled honestly.
 - **M4 submission:** public deployment, <3-minute YouTube video, README collaboration account,
   `/feedback` Session ID, licenses, Devpost fields, and secret scan all complete.
 
@@ -121,9 +140,13 @@ Never commit `.env*`.
 
 > Read AGENTS.md in order. Claim exactly one highest-priority unblocked task in TASKS.md. Work in
 > the named lane inside a Codex task, implement its AC with tests, run the full relevant suite,
-> mark it [R], append a DECISIONS entry, commit the green state, then stop. If this is core M0–M3
+> mark it [R], append a DECISIONS entry, and commit the green state. In a normal task, hand off there;
+> while an active `/goal` names the museum end state, continue to the next highest-priority unblocked
+> reset task after the checkpoint instead of stopping. If this is core M0–M3
 > work, continue in designated task CORE-CODEX-01 unless its handoff explicitly says otherwise.
-> Do not alter frozen matter and do not transfer implementation to a non-Codex model.
+> After DECISIONS [035], follow the owner-reset DAG at the top of TASKS and `MUSEUM.md`; older scope
+> fences are historical. Do not alter the lab's frozen scientific contracts and do not transfer
+> implementation to a non-Codex model.
 
 ### REVIEWER
 

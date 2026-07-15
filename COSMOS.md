@@ -1,96 +1,106 @@
-# COSMOS — Compression Landscape
+# COSMOS — Hallucination Horizon
 
-Status: Luna [023] found early/escaped labels and short-window clipping in the first `/cosmos`
-repair. Those exact failures are now repaired and ready for the focused `reviews/024-*` recheck.
-The existing private deployment predates this repair and is not evidence for it. Model-generated
-narration remains gated on a real hosted trace.
+Status: **OWNER-RESET CORE ROOM.** The repaired v1 route remains useful code, but its polite SVG
+diagram is not the final experience. This contract replaces the former luxury/gated framing. It
+adds a visceral terrain and black-hole/lensing phenomenon without claiming a Transformer mechanism.
 
-## Why this belongs in NOETHER
+## 1. Learner job
 
-NOETHER's problem is not “students need another orbit calculator.” It is premature closure under
-fluent AI. Human thought can begin as a parallel, unfinished structure; language drops part of it,
-then a model selects one continuation and can make that path feel inevitable. A learner may sense
-the mismatch without yet having the vocabulary or mathematics to repair it.
+The learner has felt this: a response is fluent, keeps going, and somehow becomes harder to question
+even though no evidence arrived. Hallucination Horizon lets them manipulate that situation before
+the Intuition Lab gives it equations.
 
-COSMOS makes that invisible loss manipulable before the learner enters the orbit lab. It is the
-explanatory bridge between the OWNER's human-AI symbiosis intuition and NOETHER's commit-before-
-reveal machinery.
+The room teaches one narrow contrast:
 
-## Authorship ledger
+> **A continuation can become dominant without becoming evidenced.**
 
-The private corpus is never copied into git. Public narration preserves this distinction:
+This is not “learn how neural networks work” and not a claim that a model literally falls through a
+gravitational potential. It is a structural analogy for premature closure, path dependence, hidden
+correlations, and the intervention value of external evidence.
 
-- **OWNER-originated:** typing loses many simultaneous ideas; current AI can be knowledgeable yet
-  miss the learner's intended meaning; an early wrong route can become difficult to exit; hidden
-  training correlations may deflect a response like unseen mass changes an observed trajectory;
-  human intuition and machine-scale knowledge need an evidence-bearing collaboration.
-- **Assistant-originated framing:** “mountains and valleys,” “gravity traps,” “asymmetric attractor
-  dynamics,” and a literal 11D-to-1D equivalence. These may inspire visuals but are not attributed to
-  the OWNER and are not asserted as mechanisms without independent evidence.
+## 2. Authorship and epistemic labels
 
-## Epistemic labels
+The private corpus never enters git. Public copy distinguishes:
 
-Every cosmic statement carries exactly one visible label:
+- **OWNER-originated:** language loses simultaneous detail; current AI may miss intended meaning;
+  early wrong routes can feel difficult to escape; hidden training correlations may deflect an
+  answer; human intuition and machine-scale knowledge need evidence-bearing collaboration.
+- **Assistant-originated visual framing:** mountains/valleys, correlation mass, gravity trap,
+  black-hole horizon, and dimensional compression. These are not attributed to the OWNER as facts.
 
-- `OBSERVED BEHAVIOR` — a directly demonstrated interaction or measured model behavior.
-- `STRUCTURAL ANALOGY` — two systems share a useful visual/relational pattern; no physical identity.
-- `SPECULATIVE CONNECTION` — an open question, not an explanation.
-- `MATHEMATICAL EQUIVALENCE` — reserved for an explicit mapping and proof. COSMOS v1 uses none.
+Visible labels:
 
-Black-hole lensing, dark matter, dimensional reduction, and potential landscapes are visual
-languages here. They do not establish that Transformers literally implement gravity, string theory,
-or black-hole information dynamics.
+- `OBSERVED PRODUCT BEHAVIOR` — demonstrated in the interaction itself.
+- `STRUCTURAL ANALOGY` — shared visual/relational pattern, no physical identity.
+- `SPECULATIVE CONNECTION` — an open question.
+- `MATHEMATICAL EQUIVALENCE` — requires an explicit mapping/proof; this room uses none.
 
-## One continuous interaction
+OpenAI's hallucination research describes plausible false statements and incentives that can reward
+guessing over uncertainty. It does not establish NOETHER's literal landscape mechanism. Source:
+https://openai.com/index/why-language-models-hallucinate/
 
-The route is a single living canvas, not a scrollytelling brochure or dashboard.
+## 3. One continuous causal interaction
 
-1. **Unfinished language.** The saved phrase appears without an answer. “Different” has not yet
-   named what changes or what stays fixed.
-2. **Meanings kept apart.** Three materially different semantic routes appear. The learner perturbs
-   the ambiguous word and sees how a small linguistic change shifts the nearby physical world.
-3. **Learned landscape.** A causal hidden-correlation control bends the continuation field. The motif
-   borrows gravitational lensing as `STRUCTURAL ANALOGY`; it visualizes the OWNER's distinctive
-   “unseen training correlation” question.
-4. **Path dependence.** The learner continues exactly once without testing. The dominant route grows
-   louder while the on-page evidence counter stays at zero.
-5. **Bounded handoff.** COSMOS links to `/?demo=orbit-v1`, where NOETHER restarts the same allowlisted
-   saved phrase at CAPTURE. No arbitrary object, prediction, compiled model, or result is claimed to
-   persist across routes.
+The route is one code-native phenomenon field plus a minimal Director—not a scrollytelling brochure,
+dashboard, or autonomous movie.
 
-## Visual law
+1. **Release.** One ambiguous source phrase sits above an unformed landscape. The learner presses
+   `RELEASE THE MEANINGS`; three semantic seeds start from the same source.
+2. **Deflect.** A keyboard/touch-draggable `CORRELATION MASS` bends the paths. The learner sees a
+   small hidden bias create a large downstream choice. On-field label: `STRUCTURAL ANALOGY`.
+3. **Commit.** Before the paths resolve, the learner predicts which continuation will dominate and
+   writes one reason. This freezes the mass position and source state.
+4. **Descend.** The predicted and model-dominant routes move across a terrain. One descends into a
+   deep visual basin; alternatives become harder to see. The counter remains `NEW EVIDENCE: 0`.
+5. **Intervene.** `ASK AGAIN` produces another continuation but changes no evidence and does not
+   deepen a claimed internal basin. `ADD A TEST` introduces a named external constraint, visibly
+   reshapes the admissible field, and may release or reject the dominant route.
+6. **Cross the horizon.** The same field becomes a bounded black-hole/lensing interaction: route
+   lines bend around a shadow/horizon while an evidence ray follows a different constraint. This is
+   memorable visual language, not astrophysical proof about AI.
+7. **Enter the lab.** The exact allowlisted phrase continues to `/lab?demo=orbit-v1`, which restarts
+   at CAPTURE. No prediction, model, or verdict is claimed to persist across routes.
 
-- One dominant, responsive code-native canvas/SVG/WebGL field; no decorative card grid.
-- Motion expresses projection, attraction, branching, and intervention. It does not loop merely for
-  atmosphere and honors reduced motion.
-- The black-hole/lens motif is an interaction surface, not a background starfield.
-- Controls are few and causal: one ambiguity perturbation, one hidden-correlation pull, and one
-  untested continuation, revealed in that order. The field has no autonomous timeline to pause;
-  every transition is learner-triggered and reduced motion is honored.
-- Each state has an accessible text equivalent and keyboard route.
-- No external image, unlicensed asset, raw private transcript, or fake scientific metric.
+## 4. Phenomenon and rendering contract
 
-## First-minute hook
+- Primary target: a small WebGL2 fragment shader or particle/height-field renderer. A Canvas2D/SVG
+  fallback implements the same controls and conclusion.
+- The black-hole visual may use gravitational lensing, a horizon/shadow, photon-ring structure, and
+  distorted accretion flow as inspiration. NASA references:
+  https://science.nasa.gov/universe/black-holes/anatomy/
+  https://svs.gsfc.nasa.gov/14619/
+- No starfield wallpaper, stock space asset, fake 11D coordinate, or unexplained decorative equation.
+- The terrain is generated from explicit UI parameters, not described as a measured loss landscape.
+- Controls are limited to source release, mass position, prediction/reason, ask-again, and add-test.
+- Resolution/sample count adapts to device limits. Rendering stops when hidden. No network/GPU is
+  required for correctness; fallback is a first-class acceptance path.
+- Reduced motion replaces path animation with labeled start/end contours. Keyboard controls move
+  the mass and activate every state. A DOM list states source, alternatives, selected path, evidence
+  count, intervention, and conclusion.
+
+## 5. Copy spine
 
 ```text
-0–08s  “One unfinished word can contain several physical worlds.”
-08–20s reveal three meanings; perturb “different”
-20–32s move the labeled analogy lens; watch one fluent route dominate
-32–42s continue without testing; evidence remains visibly zero
-42–60s enter NOETHER; commit a prediction before any orbit evidence is revealed
+One unfinished word can contain several worlds.
+NOW: YOU — predict which world the continuation will choose.
+NOW: MODEL — one route becomes fluent.
+NEW EVIDENCE: 0
+Asking again adds language. Testing adds a constraint.
+STRUCTURAL ANALOGY — this horizon visualizes premature closure; it is not Transformer physics.
+Keep the worlds apart long enough to test them.
 ```
 
-The memorable claim is narrow: **NOETHER does not ask AI to finish your thought. It keeps enough of
-the thought alive for you to test it.**
+## 6. Acceptance criteria
 
-## Acceptance criteria
-
-- A first-time viewer can identify competing meanings, path dependence, and the absence of evidence
-  without reading a technical essay.
-- Changing each causal control produces a materially different visible trajectory.
-- Labels prevent a reasonable viewer from mistaking the cosmic motif for established Transformer
-  physics.
-- The route uses the same frozen source phrase as the M0 instrument and returns to it. Passing an
-  arbitrary learner-authored object into the live instrument is deliberately deferred to M1 rather
-  than faked in the fixture-only route.
-- The public route works without an API or GPU.
+- At first interaction, a stranger can identify the source, three meanings, and the one control.
+- Moving the correlation mass materially changes downstream routes; replay is deterministic for a
+  seed and stored only in local component state.
+- The learner prediction/reason exists before route dominance is revealed.
+- `ASK AGAIN` leaves evidence at zero; `ADD A TEST` changes the admissible field and explicitly names
+  the intervention. No copy claims an internal model basin deepened.
+- The black-hole/lensing moment is causal, interactive, labeled, and visually dominant—not a hero
+  background or unrelated animation.
+- WebGL, Canvas2D/SVG fallback, reduced motion, keyboard-only, 200% zoom, and 390×844 paths all reach
+  the same conclusion without clipping or horizontal page scroll.
+- The lab handoff passes only `demo=orbit-v1` and the public source phrase; lab state starts clean.
+- No API call, external image, private transcript, or invented scientific metric is required.

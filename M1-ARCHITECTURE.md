@@ -1,8 +1,9 @@
 # M1 live-model architecture
 
 Status: OWNER-amended 2026-07-14 after the $100 grant appeared as Codex-only credit and Developer
-Mode surfaces were confirmed available. This document changes transport, not NOETHER's authority
-boundary or three-operation semantic contract.
+Mode surfaces were confirmed available. DECISIONS [035] broadens the standalone museum, but this
+document still changes transport—not NOETHER's authority boundary or three-operation semantic
+contract. GPT-5.6 remains load-bearing in the Intuition Lab; other rooms do not add decorative calls.
 
 ## Decision
 
@@ -47,10 +48,14 @@ tolerance, interval, reference provenance, solver result, discrimination status,
 
 ### Public Sites instrument
 
-- Freely explorable fixture/recorded path for judges.
-- Owns the complete five-act state machine and deterministic orbit evidence.
+- Freely explorable fixture/recorded museum for judges: lobby, Intuition Lab, Hallucination Horizon,
+  Artemis Mission, and Conservation Landscape.
+- Owns the complete five-act lab state machine, fixed-room prediction gates, and deterministic
+  evidence. It does not require a visitor account or paid API call.
 - Never claims a recorded result is live.
 - Remains usable if ChatGPT Developer Mode or API billing is unavailable.
+- May show one redacted `RECORDED HOSTED LIVE` artifact in the lab/provenance drawer after H4a. That
+  replay proves the host path happened; it does not make the standalone page a live GPT surface.
 
 ### ChatGPT companion
 
@@ -74,9 +79,11 @@ tolerance, interval, reference provenance, solver result, discrimination status,
 ## Entitlement gate
 
 The OWNER confirmed the account-level Developer Mode toggle and Plugins Developer Mode surface are
-available on 2026-07-14. They stay off until Luna verifies the exact endpoint and the OWNER explicitly
-approves public access. Then the OWNER enables the official surface, connects `/mcp`, visibly selects
-GPT-5.6 Sol, and captures H4a. No credential, cookie, or account relay enters NOETHER.
+available on 2026-07-14. They stay off until the exact endpoint's mechanical tests pass and the OWNER
+explicitly approves public access. Then the OWNER enables the official surface, connects `/mcp`,
+visibly selects GPT-5.6 Sol, and captures H4a. A Luna/backend inability to exercise a real browser is
+not a reason to loop; source/runtime failures still block. No credential, cookie, or account relay
+enters NOETHER.
 
 The OWNER explicitly waived the proposed Devpost support email. No support clarification is claimed;
 qualification evidence must be the visible H4a hosted trace or an explicitly activated M1-F1 trace.

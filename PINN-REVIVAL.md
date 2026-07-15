@@ -1,46 +1,159 @@
 # PINN revival — Conservation Landscape
 
-Status: gated LUXURY transfer mode. The prior PINN is reference material and evidence only; it is
-not Build Week core work and its old UI is not reused.
+Status: **OWNER-RESET CORE STAGE 1; EVIDENCE MUST BE REGENERATED BEFORE UI.** The prior PINN supplies
+selected exported weights and measured outputs, not trustworthy conclusions. A read-only planning
+audit found a more valuable story than the old dashboard: attack the model, then attack the benchmark.
 
-## Honest audit
+## 1. Honest architecture audit
 
-The existing per-scenario models map time through Fourier features and a tanh network to one fixed
-orbit. Physics residual, energy, and angular momentum are soft loss penalties. That does not make
-the architecture Hamiltonian or symplectic, and a time-only periodic model is not a general learned
-dynamical law.
+The fixed per-scenario networks map time through Fourier features and a tanh network directly to one
+orbit `[x,y,vx,vy]`. ODE residual, initial conditions, energy, and angular momentum are soft loss
+terms. The architecture is not Hamiltonian or symplectic, and it cannot accept a changed initial
+condition. It approximates a trained trajectory; it is not a learned evolution law.
 
-The parametric surrogate embeds an exact Kepler solver and learns a bounded residual. Its accuracy
-on pure Kepler motion is therefore not evidence that a network discovered gravity. Its useful
-artifact is the explicit out-of-domain failure trace and the provenance-aware measured exports.
+The parametric hybrid embeds an analytic Kepler solver and learns a bounded residual. Good pure-
+Kepler performance is therefore not evidence that a network discovered gravity. Its residual and
+domain behavior can still be audited honestly.
 
-## Stage 1 — Conservation Landscape
+The old four “training stages” are synthetic diagnostic reconstructions, not separately measured
+ablation runs. They stay in provenance or are omitted from the main lesson. The old x-y plot called a
+“phase plane” is not a true phase portrait; the new room uses `(r,p_r)` and effective potential.
 
-After M1 is live, port only algorithms and evidence contracts into TypeScript:
+## 2. Planning audit — legacy headline quarantined
 
-- commit-before-reveal prediction of where a learned trajectory will fail;
-- orbit plus effective-potential/phase-space view;
-- measured high-e and out-of-domain traces with provenance;
-- error vectors and domain-boundary crossing;
-- belief diff separating “low physics loss” from “structure-preserving model.”
+The legacy `parametric_ood_extreme_e` case (`e=0.87`, `a=24.414 Mm`) has a nominal periapsis about
+3,197 km inside Earth. Its coarse fixed-step Verlet reference also accumulates severe phase error.
+At one nominal orbit:
 
-No retraining or GPU is required. Diagnostic reconstructions stay visibly distinct from measured
-model exports. The old page, CSS, boot flow, and replay labeled “Live Orbit” are not reused.
+| Trace | Position (km) |
+|---|---|
+| Analytic Kepler | `[3173.820, 0]` |
+| Exported hybrid | `[3173.726, -1.012]` |
+| Legacy coarse Verlet “truth” | `[2995.167, -1452.810]` |
 
-## Stage 2 — Hamiltonian residual
+The exported hybrid is about 1.02 km from analytic Kepler; the legacy reference is about 1,463.75 km
+away. The stored `1,462.74 km model error` is therefore **BENCHMARK/DOMAIN FAILURE**, not evidence of
+catastrophic model failure. It cannot produce a public `MODEL FAILURE` verdict.
 
-Only after M2 and if time remains, learn a small scalar radial correction
+The fixed-model evidence builder also copied stored summary metrics instead of recomputing the
+displayed samples. `CONS-0` must regenerate every shipped reference and metric from exact inputs.
+
+## 3. Canonical examples to regenerate
+
+These planning-audit values guide `CONS-0`; they are not frozen product numbers until a checked-in
+generator and tests reproduce them.
+
+| Example | Authority | Mean / max position error | Honest lesson |
+|---|---|---:|---|
+| fixed circular export | analytic Kepler | 0.327 / 1.010 km | prior weights approximate one trained orbit well |
+| fixed elliptical export | analytic Kepler | 0.374 / 1.156 km | same; still a time-to-trajectory approximator |
+| fixed high-e export | analytic Kepler | 7.080 / 18.159 km | real degradation near the fast periapsis return |
+| hybrid in-domain `e=.72, a=24.414 Mm` | embedded/independent analytic Kepler | 2.29 / 5.43 km | exact baseline dominates; residual adds modest error |
+| physical OOD `e=.85, a=45 Mm` | analytic Kepler | 5.06 / 11.80 km | bounded OOD degradation; periapsis altitude remains ~379 km |
+| legacy `e=.87, a=24.414 Mm` | analytic + converged KDK audit | old 173.01 / 1,462.74 km invalid | physical-domain and numerical-authority failure |
+
+Pinned prior weight hashes:
+
+```text
+highly_elliptical.json  73ccfbc5b053f6ad35a7fe6b8f931d138515a952af644233491e78de7d1cef2c
+parametric_kepler.json  a50785ad9044d3eb3a61031e7e59b35cdd6f6807a47c4d31ebb3ddfd5168c8b7
+```
+
+## 4. Stage 1 room — prediction-first evidence autopsy
+
+1. **Orient:** “A physics-aware model and its benchmark both make claims. Which one breaks?”
+2. **Model prediction:** reveal only the fixed high-e architecture and soft loss tethers. The learner
+   predicts where error will peak.
+3. **Model reveal:** compare the measured exported weights with analytic Kepler and show error
+   vectors. State the scope: one trained trajectory, not a general law.
+4. **Benchmark prediction:** show the sealed legacy `1,462.74 km` claim. The learner commits
+   `MODEL / REFERENCE / DOMAIN / MORE THAN ONE` plus a reason.
+5. **Benchmark reveal:** show analytic, hybrid, and coarse-Verlet endpoints plus the inside-Earth
+   periapsis. Stamp the legacy headline `QUARANTINED`.
+6. **What remains real:** compare the in-domain `.72` and physically valid OOD `.85, a=45 Mm` cases.
+   OOD is a domain relation, not a verdict.
+7. **Conservation landscape:** orbit, error vectors, true radial phase portrait `(r,p_r)`, effective
+   potential, energy, and angular momentum with scoped caveats.
+8. **Belief diff:** learner explains what changed about low loss, structure preservation, valid
+   domains, and benchmark trust.
+9. **Sandbox:** `e/a` exploration unlocks after the guided result; every new case needs a lightweight
+   prediction before reveal.
+
+No retraining, Python, PyTorch, GPU, API, or network is required. Selected weights lazy-load after
+commitment and inference runs in a Worker; checked-in canonical traces are the instant fallback.
+
+## 5. File and evidence map
+
+```text
+app/app/conservation/
+  page.tsx
+  conservation-lab.tsx
+  conservation-figure.tsx
+  conservation.module.css
+app/lib/conservation/
+  contracts.ts
+  analytic-kepler.ts
+  fixed-pinn.ts
+  parametric-pinn.ts
+  reference-audit.ts
+  conservation-session.ts
+  conservation-worker.ts
+  evidence-loader.ts
+app/public/data/pinn/
+  models/highly_elliptical.v1.json
+  models/parametric_kepler.v1.json
+  evidence/manifest.v1.json
+  evidence/fixed-high-e-analytic.v1.json
+  evidence/hybrid-in-domain-analytic.v1.json
+  evidence/hybrid-ood-e085-a45m-analytic.v1.json
+  evidence/quarantined-legacy-ood-e087-a24m.v1.json
+app/scripts/
+  import-conservation-artifacts.mjs
+  recompute-conservation-evidence.mjs
+  check-conservation-evidence.mjs
+```
+
+The manifest records source path/hash, prior-vs-new classification, architecture/input contract,
+training domain, available command/seed status, scenario physical validity, fitted/held-out/OOD
+status, reference authority, interval, samples, recomputed metrics, generator/hash, limitations, and
+quarantine reasons.
+
+Required tests prove anchor inference, analytic closure/invariants, KDK convergence, physical
+periapsis gates, metric regeneration, measured/reconstruction separation, quarantine enforcement,
+prediction-before-reveal, new sandbox prediction, SSR/static assets, and real-browser accessibility.
+
+## 6. Allowed and forbidden claims
+
+Allowed:
+
+- `physics-informed direct trajectory surrogate`
+- `soft ODE and invariant penalties`
+- `analytic Kepler reference`
+- `fixed-step Velocity Verlet is a symplectic integrator`
+- `measured exported model` and `diagnostic reconstruction` when correctly classified
+
+Forbidden until separately earned:
+
+- Hamiltonian neural network; symplectic PINN; learned dynamical law
+- discovered gravity; exact conservation; validated truth
+- live training/retraining; measured ablation for reconstructed stages
+- catastrophic OOD failure from the quarantined `.87` case
+
+## 7. Stage 2 — Hamiltonian residual depth
+
+Only after Stage 1, the hosted GPT trace, and the integrated tour are green, learn a small scalar
+radial correction for an explicitly synthetic altered force:
 
 \[
-H_\theta(q,p)=\frac12\lVert p\rVert^2-\frac1r+\Delta V_\theta(r),
+H_\theta(q,p)=\frac12\lVert p\rVert^2-\frac1r+\Delta V_\theta(r).
 \]
 
-derive dynamics through Hamilton's equations, integrate with kick-drift-kick Störmer-Verlet, and
-compare against a same-data unstructured baseline on held-out initial conditions/eccentricities.
-Report long-horizon position RMSE, bounded energy-error envelope, angular-momentum drift, and the
-recovered potential. Symplectic integration does not imply exact energy conservation, and the mode
-is not called SympNet unless that compositional architecture is actually implemented.
+Derive dynamics through Hamilton's equations, integrate with fixed-step kick-drift-kick
+Störmer-Verlet, and compare against a same-data unstructured baseline across held-out initial
+conditions and multiple seeds. Report long-horizon RMSE, energy-error envelope, angular-momentum
+drift, and recovered potential. Symplectic integration does not imply exact energy conservation, and
+the mode is not called SympNet unless that compositional architecture actually exists.
 
-Full Universe Sandbox scope, live browser training, general N-body/relativity, reproduction of all
-three reference papers, and claims linking Hamiltonian learning to AGI are cut before submission.
+Stage 2 is the first depth cut. Full paper reproduction, live browser training, general N-body/
+relativity, and claims linking Hamiltonian learning to AGI are outside Build Week.
 

@@ -1,26 +1,36 @@
 # DESIGN.md — NOETHER visual law
 
-Status: **M0 VISUAL IMPLEMENTATION AUTHORIZED; FINAL OWNER VISUAL REVIEW DEFERRED UNTIL THE WORKING
-PRODUCT.** The OWNER rejected both static references as generic, insufficiently interactive, and
-visibly AI-generated. The OWNER explicitly directed CORE-CODEX-01 to synthesize a stronger product
-without another preview gate and to continue through M0 before showing it. H7 therefore no longer
-blocks M0 implementation; approval of the resulting product remains an OWNER judgment at handoff.
+Status: **OWNER-RESET MUSEUM DIRECTION AUTHORIZED; LAB VISUAL CONTRACT PRESERVED WHERE SCOPED.** The
+OWNER rejected both static references and later rejected the working product's stranger legibility.
+Reviews 028/029 supply the Director grammar; 030 restores the broader room ambition. `MUSEUM.md`
+governs the shell and rooms. H7 remains an OWNER judgment on the working integrated product, not a
+request for a third static reference.
 
-## 1. Point of view — M0 implementation amendment
+## 1. Point of view — museum amendment
 
-> **One living hypothesis thread: the learner's exact phrase branches into competing worlds, becomes
-> a sealed prediction, enters a deterministic experiment, and ends as an inspectable belief diff.**
+> **A museum where your prediction, GPT's proposal, the model, and the evidence can never impersonate
+> one another.**
 
-NOETHER is not a physics dashboard and not a prettier version of the prior PINN. Its first job is
-to make the learner’s invisible problem visible: ordinary AI collapses an ambiguous intuition into
-one confident equation; NOETHER preserves the alternatives and makes the learner do the decisive
-cognitive work. The product should feel like an editorial science exhibit crossed with a precision
-instrument—direct, physical, and legible from across a room. It is not a dashboard, a static wizard,
-or a sequence of cards. The same semantic object visibly survives all five acts.
+NOETHER is not a physics dashboard and not a prettier version of the prior PINN. It is an editorial
+science museum crossed with a live instrument: direct, physical, strange, and legible from across a
+room. The shared visual identity is authorship, not identical page layouts. Learner language is warm;
+GPT proposals are cool; deterministic models are instrument-bright; named evidence has its own hard
+edge. The Director spotlights one action and one author at a time.
 
-The solver remains honest 2D central-force mechanics. The visual wow moment comes from causal
-interaction—the circular trap becoming an eccentric probe while the equation stays fixed—not false
-3D depth, decorative camera spectacle, or scroll animation.
+Inside `/lab`, one living hypothesis thread still branches into competing worlds, becomes a sealed
+prediction, enters the frozen 2D experiment, and ends as an inspectable belief diff. Other rooms have
+their own honest phenomena: a semantic path bends without evidence, a lunar trajectory diverges
+after a small burn, and an evidence audit separates a learned trace from a broken reference. Depth
+is permitted when it expresses those relationships; fake scientific depth is not.
+
+### 1.1 Museum composition
+
+- `/` is one living spatial map with a dominant guided-tour threshold, not a feature-card landing page.
+- Each room inherits the 54 px museum header, ownership line, Director, provenance drawer, focus law,
+  and type system. The scientific/semantic phenomenon fills the remaining field.
+- Rooms differ through causal motion and spatial composition, not random palettes or component kits.
+- One dominant phenomenon, one learner action, one result sentence, one next threshold.
+- Navigation never competes with the current action. The full room map opens on demand.
 
 ## 2. Design tokens — implemented in M0
 
@@ -42,7 +52,9 @@ Only the token-definition file may contain raw visual values. Product CSS uses v
 | `vermilion` | `#ff715b` | reference disagreement only |
 | `mint` | `#6ed5b0` | quiet numerical credibility only |
 
-The palette is flat. No gradients, glows, translucency, or tinted status-card families.
+Shared chrome is flat. No gradients, glows, translucency, or tinted status-card families in DOM UI.
+Inside a bounded `phenomenon-layer`, interpolated color, emitted light, depth, and lens distortion are
+allowed when they encode the room's subject. They must stop at the phenomenon boundary.
 
 ### Typography
 
@@ -71,15 +83,17 @@ rounded containers. No AI sparkle. No generic chat bubbles. No starfield wallpap
 testimonials/logos. No decorative equations. No overall traffic-light score. No scientific
 instrument copied from the earlier PINN. No “3D” orbit that changes or obscures the planar model.
 
-`/cosmos` is a bounded OWNER-approved exception for a causal lens/trajectory field, not for
-starfield wallpaper: its black-hole motif must bend the semantic routes and expose the analogy
-label. Decorative stars, generic space scenery, and unlabeled cosmic claims remain forbidden.
+`/cosmos` is a bounded OWNER-approved phenomenon layer, not starfield wallpaper: its terrain and
+black-hole motif must respond to learner controls, bend semantic routes, keep `NEW EVIDENCE: 0`
+visible, and expose the analogy label. `/mission` may use code-native Earth/Moon/trajectory depth;
+`/conservation` may use phase-space/effective-potential depth. Decorative stars, generic space
+scenery, and unlabeled cosmic claims remain forbidden.
 
 Also forbidden: a title plus three interchangeable feature cards; a dashboard rail of equally
 weighted metrics; color used as the only status signal; animation without an explanatory job;
 and any copy implying that NOETHER proves, validates, or discovers physical truth.
 
-## 4. Persistent frame and act hierarchy — FROZEN after approval
+## 4. Intuition Lab frame and act hierarchy — FROZEN inside `/lab`
 
 At 1440×900 the app is one continuous five-act instrument, not a page containing every module at
 once: **CAPTURE → FORK → COMMIT → BREAK → REBUILD**. Four regions persist:
@@ -119,7 +133,10 @@ result, and eccentric-result frames rather than one overloaded dashboard shot.
 - **Provenance stamp:** explicit `LIVE GPT-5.6`, `RECORDED LIVE RUN`, or `PLANNING FIXTURE` in a
   rectangular mono label.
 - **Act status:** the header names the current act and position without five equal navigation tabs;
-  progression comes from the growing immutable replay, not a generic stepper.
+  progression comes from the growing immutable replay, not a generic stepper. Plain-language pips
+  `SAY IT / SPLIT IT / CALL IT / TEST IT / OWN IT` lead; technical act names are secondary.
+- **Director:** one <=18-word prompt and `NOW: YOU/GPT-5.6/MODEL/EVIDENCE`; it never pre-authors a
+  learner field and never competes with the current action.
 - **Source ribbon:** exact learner language with a visible edit affordance before commitment; no chat
   chrome. Source phrases remain visible beside GPT paraphrases.
 - **Thought review:** compact units labeled observation/question/analogy/claim/uncertainty, each with
@@ -129,8 +146,8 @@ result, and eccentric-result frames rather than one overloaded dashboard shot.
   language. Selection requires a short changed-vs-held-fixed contrast. The selected state uses
   position, label, border, and acid fill.
 - **Hypothesis thread:** a persistent DOM/SVG/CSS line links exact language, competing meanings,
-  commitment, evidence, and revision. Canvas is reserved for deterministic trajectories; WebGL is
-  unnecessary.
+  commitment, evidence, and revision. Canvas is reserved for deterministic trajectories in the lab;
+  WebGL is allowed only in the bounded COSMOS phenomenon layer with a 2D fallback.
 - **Evidence Shutter:** opaque accessible form that blocks GPT prediction, trajectory, and evidence
   until signature, neutral experiment choice, reason, and confidence are complete. It opens through
   state, not merely animation; keyboard and reduced-motion paths are equivalent.
@@ -156,6 +173,10 @@ result, and eccentric-result frames rather than one overloaded dashboard shot.
   disappears and never receives invented mathematics.
 
 ## 6. Motion and the educational wow moment
+
+Museum motion law: motion must either reveal causality, preserve object identity across a state
+change, or direct attention. Scroll position alone never advances scientific state. Every transition
+is learner-triggered or has pause/scrub; reduced motion reaches the same endpoint immediately.
 
 - World planes fan out only to represent semantic alternatives. The chosen plane then rotates flat
   into the 2D experiment; no camera orbit or false 3D dynamics.
@@ -207,6 +228,8 @@ Supporting result copy remains exact:
 - Status never relies on hue. Plot lines differ by label and solid/dashed weight.
 - Canvas has an adjacent text/table equivalent with equation, provenance, metric, threshold, and
   interval. Nothing needed for the conclusion exists only inside Canvas.
+- WebGL feature detection is mandatory. Low-power/unsupported devices receive the Canvas2D/SVG or
+  stable-frame fallback; no room becomes blank or blocks the guided tour.
 - Touch targets are at least 44 px. Orbit motion has pause and respects reduced motion.
 - At ≤760 px, the app shows one act per screen with a sticky act header, collapsible source ribbon,
   expandable belief trail, and sticky primary action. It is not the desktop workbench squeezed into
@@ -226,10 +249,12 @@ Supporting result copy remains exact:
 
 - `design-reference.html` and `design-reference-2.html` are superseded comparison artifacts. The
   OWNER rejected both as final precedent; neither may be mechanically ported into product code.
-- The M0 product under `app/` is now the H7 evaluation artifact. A fresh independent verifier checks
-  it for physics honesty, source anchoring, learner-action gating, immutable state order,
-  prediction/transfer non-leakage, responsiveness, accessibility, and forbidden-list compliance.
-  Luna’s 18/18 PLAN-4 architecture verification remains valid and is not repeated.
+- The integrated museum under `app/` is the H7 artifact. A bounded verifier checks the merged
+  milestone for scientific honesty, source anchoring, prediction/evidence non-leakage, provenance,
+  responsiveness, accessibility, and forbidden-list compliance. Luna’s 18/18 PLAN-4 architecture
+  verification and later mechanical/audit passes remain valid and are not repeated.
+- Real 200% zoom, keyboard traversal, reduced motion, and visual-overlap acceptance happen once in a
+  capable browser/OWNER pass. An incapable backend does not create another repair loop.
 - Product screenshots are captured at 1440×900 and 390×844 plus a keyboard-only walkthrough.
 - At 1440×900, each act's current task, source, act status, and provenance seam fit without page
   scrolling. Separate golden captures prove COMMIT, circular `NON-DISCRIMINATING`, eccentric

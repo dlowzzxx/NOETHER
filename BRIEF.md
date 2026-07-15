@@ -5,41 +5,43 @@ OpenAI Build Week · July 13–21, 2026 · participant count is volatile · $100
 Submissions close **2026-07-21 17:00 PT** = **2026-07-22 02:00 CEST**. The last 10% of the
 clock belongs to polish and pitch (PLAYBOOK §5.9).
 
-Current state: **IDEA SELECTION is closed; PLAN-4 passed independent Codex Luna verification
-18/18 with zero unresolved S0.** The Official Rules are captured in `RULES.md`, Education is
-selected, and the $100 credit grant was received 2026-07-14 but is labeled Codex-only rather than
-API credit. `CORE-CODEX-01` is designated to build the
-majority of core functionality. The OWNER states Albanian residency, so the residence gate is
-resolved. Visual V1 was rejected as too close to the prior PINN; counterfactual-chamber V2 was a
-material improvement but exposed a deeper gap: it showed the pipeline without yet creating a new
-way to learn. `EDUCATION.md` and the V3 interactive Evidence Shutter reference now encode an OWNER-
-directed expansion—source-linked thought review, prediction before reveal, circular-vs-eccentric
-experiment discrimination, belief revision, and transfer. PLAN-5R found zero S0 but seven S1 and
-five S2 defects. PLAN-5R2 passed ten and returned two bounded failures: empty learner explanations
-could complete, and the mobile action was not actually viewport-resident. PLAN-5F2 repaired both and
-PLAN-5R3 passed the focused recheck with zero new S0. **PLAN-6 is closed for implementation:** the
-Education interaction, contracts, evidence semantics, authority boundary, cost fence, provenance,
-and DAG are frozen. M0 is pushed and privately deployed as Sites version 1. H7 keeps only final
-visual expression open; ChatGPT Developer Mode availability, the live GPT-5.6 hosted trace, final
-interaction/design approval, and audience validation remain open.
+Current state: **the OWNER reopened product scope in review 030 without reopening NOETHER's idea or
+scientific constitution.** Reviews 028/029 correctly diagnosed missing direction and stranger
+legibility, but their recommendation to cut Artemis, PINN, and the black-hole experience is
+superseded. `MUSEUM.md` is the new product map: a guided NOETHER museum with an Intuition Lab,
+Hallucination Horizon, Artemis Mission Room, and Conservation Landscape. The existing central-force
+contracts, evidence semantics, model authority boundary, cost fence, and passing tests remain
+frozen inside `/lab`; the broader fixed exhibits get their own engines, provenance, and claim limits.
+The $100 grant is Codex-only, so the standalone museum remains fixture/recorded-first and the official
+ChatGPT App/MCP path remains the no-API-key route for one real GPT-5.6 hosted trace. `CORE-CODEX-01`
+still owns the majority of implementation. Public access, H4a, final OWNER browser observations,
+three learner observations on the reset product, the protected video day, and submission remain open.
 
 ---
 
-## Product definition (selected direction; frozen for implementation)
+## Product definition (OWNER-reset direction; lab contracts remain frozen)
 
-NOETHER is an interactive apprenticeship in scientific thinking. A learner enters a messy,
-half-formed physical intuition before they know the equation. GPT-5.6 preserves the thought as an
-inspectable map, separates bundled meanings, and proposes explicit assumptions and a constrained
-model—but it does not finish the thought for the learner. The learner chooses the meaning, commits
-to a prediction, and decides which experiment should distinguish the competing worlds before any
-result is revealed. Deterministic machinery then attacks the model with validation, independent
-solvers, derived invariants, experiment-discrimination checks, and a named reference comparison.
-The learner, not GPT, closes the loop by explaining what changed.
+NOETHER — **The Museum of Testable Answers** — is an interactive museum of scientific intuition.
+Across several physical exhibits, the
+learner repeatedly makes a prediction before a fluent AI, simulation, or learned model can persuade
+them. The product keeps four authors visible—**YOU, GPT-5.6, MODEL, EVIDENCE**—so a learner can tell
+an interpretation from an equation, a deterministic result from a reference comparison, and a
+beautiful trajectory from a justified conclusion. One shared Director teaches the interaction;
+every room ends with a scoped result and a bridge to the next idea.
 
-The bounded v1 laboratory is nondimensional central-force mechanics. Inside it, learners practice
-and make visible six model-building moves: **separate meanings, name assumptions, predict, select
-and justify a test, read scoped evidence, and revise.** One session does not establish general
-scientific literacy or cross-domain transfer.
+The Intuition Lab remains the core apprenticeship. A learner enters a messy, half-formed physical
+intuition before they know the equation. GPT-5.6 preserves the thought as an inspectable map,
+separates bundled meanings, and proposes explicit assumptions and a constrained model—but it does
+not finish the thought for the learner. The learner chooses the meaning, commits to a prediction,
+and decides which experiment should distinguish the competing worlds before any result is revealed.
+Deterministic machinery attacks the model; the learner, not GPT, closes the loop.
+
+The GPT compiler remains bounded to nondimensional central-force mechanics. Other museum rooms are
+fixed, tested exhibits—not arbitrary GPT-generated domains: a semantic landscape, an Earth–Moon
+mission simulator with named Artemis II ephemeris, and a re-audit of measured prior-PINN evidence.
+Across them, learners practice six moves: **separate meanings, name assumptions, predict, select and
+justify a test, read scoped evidence, and revise.** One museum visit does not establish general
+scientific literacy or measured cross-domain transfer.
 
 ## Constitution (FROZEN)
 
@@ -123,12 +125,27 @@ arguments and NOETHER validates and executes them through MCP. The standalone Si
 unrestricted judge surface. A separately billed Responses adapter is a last-resort transport only;
 neither “Sign in with ChatGPT” nor a ChatGPT subscription is treated as API authorization.
 
-## Scope fence (FROZEN; changes require an OWNER-approved DECISIONS entry)
+## Scope fence (OWNER reset in DECISIONS [035])
 
-**CORE (lose without it):**
+**SHARED CORE (lose without it):**
+
+- One coherent museum shell and Director with a dominant guided tour plus free room exploration.
+- Persistent, explicit `YOU / GPT-5.6 / MODEL / EVIDENCE` ownership.
+- Prediction before reveal, a scoped result, provenance, and one bridge in every room.
+- `/cosmos`: causal semantic terrain plus an interactive black-hole/lensing phenomenon layer,
+  visibly labeled structural analogy and accessible without GPU.
+- `/mission`: substantially re-engineered prior Artemis simulator, one burn-sensitivity lesson,
+  and a named NASA Artemis II flight-ephemeris replay with coordinate-invariant range/speed
+  descriptors; no naive 2D-versus-3D accuracy score.
+- `/conservation`: selected prior measured PINN exports re-audited against regenerated high-quality
+  references; misleading legacy metrics are not imported.
+- Complete runnable guided path; public deployment; public YouTube demo under three minutes;
+  licensed repository access; Codex-collaboration README; and preserved `/feedback` Session ID.
+
+**INTUITION LAB CORE:**
 
 - Messy text input. Voice is optional unless time remains.
-- One constrained domain: nondimensional 2D central-force mechanics.
+- One constrained **GPT compiler** domain: nondimensional 2D central-force mechanics.
 - Bounded Thought Buffer → GPT-5.6 thought map/ambiguity → candidate hypotheses → learner prediction
   → selected DSL AST/GPT prediction → deterministic-test loop.
 - Learner chooses between neutrally labeled near-circular and eccentric setups before reveal; only
@@ -147,23 +164,21 @@ neither “Sign in with ChatGPT” nor a ChatGPT subscription is treated as API 
 - Complete runnable golden path; public deployment; a public YouTube demo under three minutes;
   licensed repository access; Codex-collaboration README; and preserved `/feedback` Session ID.
 
-**STRONG (clearly helps placing):**
+**DEPTH (after every room's minimum contract works):**
 
-- Beautiful claim-lineage visualization.
-- Limiting-case tests.
-- Parameter sensitivity around ε.
-- Educator export/report.
+- PINN Hamiltonian-residual experiment on held-out initial conditions.
+- Artemis mission variants beyond the single golden burn lesson.
+- Free-camera/high-sample COSMOS controls beyond the bounded causal interaction.
+- Beautiful claim-lineage replay, limiting-case tests, parameter sensitivity, and educator export.
 
-**LUXURY (cut first):**
+**CUT FIRST:**
 
-- Oscillator family as a second domain.
-- FALSIFY game mode.
-- SympNet training or distillation.
-- Arbitrary audience-generated systems or research datasets.
-- Accounts/auth, multiple challenge modes, broad dissipative/control support.
+- Hosted narration, voice, accounts/auth, cloud persistence, arbitrary equations or datasets.
+- Full SympNet reproduction, live browser training, general N-body or relativistic mission dynamics.
+- Extra modes, games, dashboards, and parameter panels not named in `MUSEUM.md`.
 
-**NOT building:** research-grade claims, certification language, arbitrary generated code,
-physics domains beyond the fence, mobile apps.
+**NOT building:** research-grade or mastery claims, certification/endorsement language, arbitrary
+generated code, physics domains beyond the four fixed rooms, a Universe-Sandbox clone, or a mobile app.
 
 ## Status semantics (names frozen; thresholds wait for SPEC golden examples)
 
@@ -181,7 +196,11 @@ There is **no overall green “valid/correct” badge** and no undefined “Stab
 - **Reference-model agreement** — used instead of “dataset agreement” when the reference is
   synthetic output from a baseline model. It cannot be described as empirical validation.
 
-## The 60-second demo (corrected shape; DEMO.md freezes after the M2 instrument/lineage exists)
+## The Intuition Lab's 60-second proof (one segment of the museum video)
+
+This remains the intellectual center of the under-three-minute submission video. `MUSEUM.md` and
+VIDEO-1 own the full COSMOS → LAB → CONSERVATION → MISSION spine; `DEMO.md` freezes only after the
+integrated tour exists.
 
 Controlled benchmark facts: nondimensional Kepler reference with μ=1, semi-major axis a=1,
 eccentricity e=0.4, periapsis initial state **r=(0.6, 0)** and
@@ -228,8 +247,9 @@ span only **1.39×10⁻⁷** and would not show the rosette.
 
 ## Hard constraints
 
-- Private transcript and legacy PINN directories never enter this repository (PLAYBOOK F11).
-  The PINN is reference-only.
+- Private transcripts never enter this repository (PLAYBOOK F11). Selected prior Artemis/PINN
+  algorithms and data may enter only through `PROVENANCE.md` with hashes, classifications, rights,
+  transformations, and accurate prior-vs-new disclosure; old sites are not copied wholesale.
 - Evidence honesty everywhere: measured, observational, analytic, and reconstructed inputs are
   always distinguished.
 - Submission identity/residence must remain truthful. OWNER states Albanian residency and
@@ -243,8 +263,9 @@ span only **1.39×10⁻⁷** and would not show the rosette.
 - Official Rules: **CAPTURED** in `RULES.md`; required artifacts are now acceptance criteria.
 - Track/category: **EDUCATION SELECTED**.
 - $100 credit request: **RECEIVED 2026-07-14 AS CODEX-ONLY CREDIT**. No API balance or key inferred.
-  Successful GPT-5.6 hosted Apps SDK/MCP trace: **PENDING DEVELOPER MODE CHECK**. A separately
-  funded API trace is conditional, not the primary plan.
+  Developer Mode surfaces: **AVAILABLE BUT OFF**. Successful GPT-5.6 hosted Apps SDK/MCP trace:
+  **PENDING EXACT ENDPOINT + OWNER PUBLIC-ACCESS APPROVAL + H4a CAPTURE**. A separately funded API
+  trace is conditional, not the primary plan.
 - Eligibility: **RESOLVED on stated facts**. OWNER states age 18 and Albanian residency;
   Albania is listed as supported. Registration details must remain truthful and consistent.
 - Lightweight audience/problem evidence: **PENDING**.

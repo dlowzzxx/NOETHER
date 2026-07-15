@@ -1,12 +1,157 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **LUNA [027] FOUND NO SOURCE FAILURE; ALL FOUR OFFICIAL AUDITS NOW PASS, AND ONLY THREE OWNER/REAL-BROWSER ACCESSIBILITY OBSERVATIONS REMAIN. DO NOT RERUN THEM IN LUNA'S INCAPABLE BACKEND.**
-The existing private Sites version predates this repair and is not deployment evidence for it.
-H3c is available; OWNER public-access approval and H4a still gate the real GPT-5.6 hosted trace.
+Status: **OWNER PRODUCT RESET READY FOR EXECUTION AFTER `/goal`.** Review 030 restores Artemis, PINN,
+COSMOS, and black-hole spectacle inside one coherent museum; reviews 028/029 supply the Director and
+legibility grammar. The prior Luna loop established mechanical/audit health but did not disprove the
+OWNER-observed overlap or stranger confusion. Do not rerun incapable-browser checks. The current
+private Sites version predates this reset and is not release evidence. H3c is available; OWNER public-
+access approval and H4a still gate the real GPT-5.6 hosted trace, but not museum implementation.
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
 `[x]` verified. `CORE-CODEX-01` is the designated majority-core implementation task.
 
-## Authoritative dependency map
+## Owner-reset execution map — authoritative after DECISIONS [035]
+
+```text
+RESET-0[brain] ──→ MUSEUM-0[shell/routes/provenance] ──→ LAB-RESET[Director + reflow]
+                             ├──→ COSMOS-RESET[terrain + lens + fallback] ──┐
+                             ├──→ MISSION-0[engine + NASA data] ──→ MISSION-1[room] ──┤
+                             └──→ CONS-0[evidence audit] ──→ CONS-1[room] ────────────┤
+LAB-RESET + existing MCP ──→ H4a[OWNER public gate + hosted trace]                       │
+LAB-RESET + COSMOS-RESET + MISSION-1 + CONS-1 ──→ TOUR-1[integrated museum] ────────────┘
+TOUR-1 ──→ H5[three formative observations] ──→ RC-1[release candidate]
+H4a + RC-1 ──→ VIDEO-1[protected video day] ──→ SUBMIT-1
+```
+
+Rooms may be implemented as separate bounded branches only after `MUSEUM-0` freezes the shared
+shell, label, provenance, and no-cross-room-state contracts. `CORE-CODEX-01` remains the majority
+executor and integrates every branch. H4a is an external lane: if OWNER approval/toggle timing blocks
+it, continue every non-host task and report the exact authority gate rather than stopping the goal.
+
+### Reset planning
+
+- [R] **RESET-0 — Integrate reviews 028/029/030 and repair the repo brain** `[CORE-CODEX-01 / PLANNER]`
+  - **Depends:** OWNER review 030 read first; 028/029 read second.
+  - **Goal:** choose the product, research claim/data boundaries, and remove the conflicting feature
+    freeze before implementation.
+  - **AC:** `MUSEUM.md` owns route/tour/Director/room contracts; `PROVENANCE.md` owns prior work;
+    BRIEF, AGENTS, EDUCATION, SPEC, DESIGN, COSMOS, PINN-REVIVAL, M1 architecture, TASKS, and
+    DECISIONS agree; review files 029/030 are preserved; review 021 remains untouched unless OWNER
+    separately asks to add it.
+
+### Shared shell and central exhibit
+
+- [ ] **MUSEUM-0 — Foyer, routes, shared shell, and provenance primitives** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** RESET-0 accepted through `/goal`.
+  - **Goal:** make `/` the museum foyer; move the current product to `/lab`; create one shared shell,
+    deterministic Director, ownership line, room map, provenance drawer, and non-scientific tour state.
+  - **AC:** all five routes SSR/build; `/lab` preserves exact canonical fixture behavior; foyer has
+    one dominant `START THE GUIDED TOUR`; guided/free states use the same components; only `tourStep`
+    and completed-room ids cross routes; tests reject AST/prediction/verdict leakage; no `coming soon`
+    room, iframe, remote font, analytics, or added API call.
+
+- [ ] **LAB-RESET — Stranger-legible Director and real-browser reflow repair** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** MUSEUM-0.
+  - **Goal:** preserve the verified lab while making its purpose, current action, current author, and
+    result understandable to a first-time learner.
+  - **AC:** `SAY IT / SPLIT IT / CALL IT / TEST IT / OWN IT` leads; Director copy is <=18 words per
+    beat; one action is spotlighted; replay is a drawer; a dominant result sentence precedes metrics;
+    no evidence exists in precommit markup; the frozen 33 app tests and 12 MCP tests still pass;
+    OWNER/real browser records pass/fail once at 1440×900, 390×844, 200% zoom, keyboard-only, and
+    reduced motion; reported text/menu overlap is fixed, not relabeled “unverified.”
+
+### Hallucination Horizon
+
+- [ ] **COSMOS-RESET — Causal valley and black-hole/lensing phenomenon** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** MUSEUM-0.
+  - **Goal:** replace the polite schematic with the memorable, labeled interaction in `COSMOS.md`.
+  - **AC:** release → deflect → learner commit → descend → ask-again/add-test → horizon → lab works;
+    moving correlation mass materially changes routes; `ASK AGAIN` leaves evidence at zero while
+    `ADD A TEST` changes constraints; prediction precedes reveal; on-field label says structural
+    analogy/not literal Transformer physics; WebGL2 phenomenon has Canvas2D/SVG and static reduced-
+    motion endpoints; keyboard/390×844/200%-zoom paths reach the same conclusion; no starfield,
+    external asset, fake internal metric, or API call.
+
+### Artemis Mission Room
+
+- [ ] **MISSION-0 — Freeze prior engine and pin the NASA reference** `[CORE-CODEX-01 / EXEC-ENGINE]`
+  - **Depends:** MUSEUM-0 and `PROVENANCE.md`.
+  - **Goal:** extract the prior planar restricted Earth–Moon engine into typed pure modules, freeze
+    regression goldens, and generate a compact reference from the official Artemis II OEM archive.
+  - **AC:** remove audio/analytics/remote fonts/unsafe assets from the import surface; tests cover
+    deterministic trajectories, LEO speed/period, radial and energy drift, collision boundaries,
+    adaptive timestep, and the prior golden profile; importer pins outer SHA-256
+    `93DA0CBEBEA35A40D233CFB48F24ABBF096C0E5C3DDA4FD07B36293E964497F1` and selected OEM SHA-256
+    `9DEF718E2AEFE3205E0FF4E2546DB0E06763C07A8FCCCAD8DC01929B9D9C5859`; manifest records CCSDS
+    OEM 2.0, EME2000, UTC, km, km/s, span, transformation, attribution, and no-endorsement notice;
+    build has no runtime NASA fetch.
+
+- [ ] **MISSION-1 — Prediction-first lunar mission room** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** MISSION-0.
+  - **Goal:** port one strong guided mission lesson to React/Canvas and meaningfully extend it with a
+    NASA-published reference replay.
+  - **AC:** learner predicts arrive/miss/impact/return before nominal/±5 m/s reveal; deterministic
+    engine owns classification; NASA reveal shows coordinate-invariant Earth range/speed and a
+    clearly named EME2000 projection/reference timeline; no naive 2D-vs-3D RMSE or “exactly what NASA
+    did” claim; fixed educational-model limitations and prior/new label stay visible; semantic
+    controls, pause/step, resize/DPR lifecycle, reduced motion, keyboard, touch, and one-column 200%
+    reflow work; code-native Earth/Moon/vehicle replaces assets whose ownership is unproven.
+
+### Conservation Landscape
+
+- [ ] **CONS-0 — Re-audit and regenerate PINN evidence** `[CORE-CODEX-01 / EXEC-ENGINE]`
+  - **Depends:** MUSEUM-0 and `PROVENANCE.md`.
+  - **Goal:** determine what the prior exported models actually show before any old headline reaches
+    the museum.
+  - **AC:** runtime manifest classifies every selected item as measured export, diagnostic
+    reconstruction, regenerated reference, or synthetic; stored metrics are recomputed; exact
+    Kepler/high-accuracy reference replaces the coarse trace where applicable; the legacy
+    `parametric_ood_extreme_e` claim is quarantined because its nominal periapsis lies inside Earth
+    and its reported error is dominated by a coarse reference phase error; remaining examples have
+    independently reproduced numbers, domain checks, hashes, and honest limitations.
+
+- [ ] **CONS-1 — Prediction-first evidence autopsy** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** CONS-0.
+  - **Goal:** turn the corrected audit into the room defined in `PINN-REVIVAL.md`, not a revived
+    dashboard.
+  - **AC:** learner predicts whether the model, integrator/reference, or domain definition fails;
+    reveal separates measured model trace from regenerated reference and diagnostic reconstruction;
+    error vectors, energy/angular momentum, and domain crossing are scoped; belief diff distinguishes
+    low loss, structure preservation, and benchmark quality; no “live training,” fake OOD failure,
+    mastery score, GPU, old UI, or API call.
+
+### Integration, live model, and release
+
+- [ ] **TOUR-1 — Canonical guided museum and result artifact** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** LAB-RESET, COSMOS-RESET, MISSION-1, CONS-1.
+  - **Goal:** make the rooms one educational product and one filmable story.
+  - **AC:** canonical order is COSMOS → LAB → CONSERVATION → MISSION → result; every bridge is
+    semantically precise; the result names learner commitments and room contrasts without a mastery
+    score; direct room entry works; scientific state never crosses; a cold viewer identifies the
+    product, next action, current author, and learning purpose in <=20 seconds per room.
+
+- [ ] **RC-1 — Integrated release candidate** `[CORE-CODEX-01 / ORCHESTRATOR]`
+  - **Depends:** TOUR-1 and H5; H4a may finish in parallel but must finish before VIDEO-1.
+  - **Goal:** converge rather than add features.
+  - **AC:** full app/MCP/mission/conservation suites pass; production Worker serves every route and
+    data asset; asset/license/remote-resource/secret scan passes; provenance labels are distinct;
+    no-overlap, 200% reflow, keyboard, reduced motion, canvas fallback, mobile, performance, and
+    truthful-copy matrices are recorded once; the under-three-minute path rehearses under 2:57.
+
+- [ ] **VIDEO-1 — Protected public demo** `[OWNER + CORE-CODEX-01]`
+  - **Depends:** RC-1, H4a, H10.
+  - **Goal:** record the actual integrated product and explain Codex plus GPT-5.6.
+  - **AC:** 2:50–2:57 public YouTube video with audio/captions; hook by 0:12; Lab and hosted typed
+    trace remain the intellectual/technical center; Conservation audit and Artemis consequence are
+    visible; prior/new work, limits, URL, repo, and `/feedback` evidence are truthful; no unlicensed
+    music or protected mark.
+
+- [ ] **SUBMIT-1 — Devpost close** `[OWNER + VERIFIER]`
+  - **Depends:** VIDEO-1.
+  - **Goal:** submit a complete Education entry by the defended internal deadline.
+  - **AC:** README/story/tags/live URL/repo/video/screenshots/Session ID/prior-work disclosure/rules
+    matrix complete by **2026-07-21 20:00 CEST**; official deadline remains Jul 22 02:00 CEST.
+
+## Pre-reset dependency map — historical; superseded where it conflicts with the map above
 
 ```text
 PRE-0..4 ──→ PLAN-0 ──→ PLAN-1 ──→ PLAN-2 ──→ PLAN-3 ──→ PLAN-4
@@ -70,15 +215,19 @@ No task may silently change SPEC/DESIGN frozen matter.
   predicts before reveal; justifies a neutral experiment choice; explains nondiscrimination and
   internal-consistency vs reference agreement; authors/defends a belief diff; and answers the unseen
   transfer case with a mechanism. No invented quotes, percentages, mastery, or learning-gain claim.
-  **Due:** 2026-07-15 18:00 CEST. **Blocks:** final impact claims only.
+  Add one unfamiliar museum room and record whether the learner can identify the current author,
+  predict before reveal, and state the room contrast without a technical lecture. This is formative
+  legibility evidence, not durable-transfer evidence. **Due:** 2026-07-19 12:00 CEST, after TOUR-1
+  exists. **Blocks:** final impact claims and RC-1 only.
 - [ ] **H6** `[H]` Keep the majority of M0–M3 work in designated Codex task `CORE-CODEX-01`, run
   `/feedback` there, and preserve its Session ID. Fable/Grok review and Luna verification do not
   implement core. **Due:** 2026-07-20 18:00 CEST. **Blocks:** M4-0.
 - [ ] **H7** `[H]` Review the working M0 product. The OWNER rejected both V3 Evidence Shutter and
   Midnight Ledger as generic/static, preferred elements of V3, and explicitly ordered a stronger
-  interactive synthesis followed immediately by M0 with no intermediate preview. Both references
-  are superseded comparison artifacts. **Due:** at M0 handoff. **Blocks:** final visual freeze and
-  submission capture only; does not block implementation.
+  interactive synthesis followed immediately by M0 with no intermediate preview. The later OWNER
+  review also found real text/menu overlap and stranger confusion; those are accepted product
+  findings. Both references are superseded comparison artifacts. **Due:** once at LAB-RESET and once
+  at RC-1. **Blocks:** final visual freeze and submission capture only; does not block implementation.
 - [ ] **H8** `[H]` Decide by 2026-07-30 whether to fund the capped live path after free credits
   expire July 31; if not, approve recorded-run/fixture fallback for Aug 1–5 judging. **Blocks:**
   claims about live judging-window availability, not the functioning product.
@@ -420,45 +569,25 @@ No task may silently change SPEC/DESIGN frozen matter.
     `/feedback` Session ID, truthful identity, and all RULES items checked before
     **2026-07-21 20:00 CEST** (six-hour safety margin).
 
-## Frozen scope and cut order
+## Owner-reset scope and cut law
 
-**CORE:** M0; live interpret/compile/revise; source-linked thought review; semantic contrast; learner
-commitment; dual controlled experiments; deterministic discrimination; two solvers; named reference;
-scoped evidence report; learner-authored evidence reflection and belief diff; explicit revision
-decision/run; transfer probe; immutable belief replay; deployed complete experience; submission artifacts.
+**CORE:** shared foyer/Director/authorship/provenance; frozen Intuition Lab and live
+interpret/compile/revise trace; causal COSMOS valley/lensing room; substantially extended Artemis
+mission room with pinned NASA reference; corrected Conservation evidence-autopsy room; canonical
+tour; formative observation; public release, video, and submission evidence.
 
-**STRONG:** editable thought-map links; learner orbit sketch; limiting-case display; parameter
-sensitivity with a new prediction per forked run; educator export. Add only after M2-1.
+**DEPTH AFTER CORE ROOMS WORK:** editable thought links, limiting cases, richer Artemis mission
+phases, free-camera/high-sample COSMOS controls, parameter sensitivity, educator export, and the
+PINN Hamiltonian residual experiment.
 
-**ACTIVE FREEZE:** until Luna independently returns GREEN for `reviews/024-*` and H4a is captured
-after explicit OWNER public-access approval, do not begin another mode, PINN work, black-hole shader,
-hosted narration, or spectacle branch. Repairs to this bounded `/` + `/cosmos` + MCP path are the
-only feature work in scope.
+**THE OLD ACTIVE FREEZE IS SUPERSEDED BY OWNER REVIEW 030 AND DECISIONS [035].** H4a blocks only the
+hosted trace and video proof. It does not block museum rooms. Real-browser observations happen in a
+capable browser once per named gate; missing verifier capability is not a feature freeze.
 
-**LUXURY — named and gated:**
+**Cut depth before rooms:** hosted narration; voice; free camera; extra mission variants; PINN Stage
+2; arbitrary data/equations; oscillator domain; games; cross-session atlas; accounts; persistence;
+multiplayer; mobile app; full SympNet; N-body/relativity; Universe-Sandbox scope. Every core room may
+be narrow, but it must still contain prediction-before-reveal, deterministic/evidence result,
+provenance, and bridge. No façade or `coming soon` substitute counts.
 
-- [R] **LUX-COSMOS-01A — Compression Landscape hook.** One interactive route may
-  proceed in parallel after M0 because the OWNER explicitly ordered a memorable design execution;
-  it cannot delay M1. It visualizes alternative meanings, path dependence, hidden-correlation
-  deflection, and the difference between repetition and evidence. Black-hole/11D language is
-  labeled analogy/speculation, never mathematical equivalence. **Evidence:** `/cosmos` progressively
-  reveals one causal control at a time, keeps the evidence count at zero, then hands only the
-  allowlisted `orbit-v1` example to `/`; the main lab preserves commit-before-reveal. Luna [023]
-  found early/escaped labels and a clipped short viewport; the repair gates labels to step 1, pulls
-  them inside the SVG, gates the evidence counter to step 3, and adds a short-landscape layout.
-  No API, GPU, or external asset is required. Luna [025] passed step-zero/reveal geometry, compact
-  720x450 layout, and mobile targets; actual 200% zoom, full keyboard traversal, and runtime reduced-
-  motion acceptance remain for a capable real-browser verifier/OWNER, so this is `[R]`.
-- [ ] **LUX-COSMOS-01B — Hosted-model narration bridge.** Depends on M1-2. Curated public copy only;
-  no private transcripts enter git and GPT-generated framing is not attributed to the OWNER.
-- [ ] **LUX-PINN-01 — Conservation Landscape.** Depends on M1-2. Port measured traces and provenance
-  into a commit-before-reveal effective-potential/phase-space lesson; no retraining or GPU required.
-- [ ] **LUX-PINN-02 — Hamiltonian residual revival.** Depends on M2-1 and time remaining. Learn a
-  small scalar radial correction, integrate through Hamilton's equations with Störmer-Verlet, and
-  compare on held-out initial conditions. Do not call it SympNet unless that architecture exists.
-
-**Cut first after those named gates:** arbitrary user datasets; oscillator domain; voice input;
-cross-session Intuition Atlas; FALSIFY game; full SympNet reproduction; accounts/auth; cloud
-persistence; multiplayer; mobile app; Universe-Sandbox-scale simulation.
-
-No scope inside CORE is cut without an OWNER-approved append-only DECISIONS entry.
+No core room or protected video day is cut without an OWNER-approved append-only DECISIONS entry.

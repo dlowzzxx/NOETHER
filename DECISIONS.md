@@ -1034,3 +1034,55 @@ Files: reviews/028-fable-product-reset-review.md, DECISIONS.md. No product files
 Next/Needs: Grok cross-review -> Sol synthesizes 028 + Grok into ONE bounded presentation-layer
   pass (Jul-15/16) -> OWNER cold-walk test -> H3c/public-access/H4a Jul-17 -> H5 on the NEW
   journey -> DEMO freeze Jul-18 -> video Jul-19 -> submit Jul-21 with six-hour margin.
+
+## [035] 2026-07-15 — OWNER + PLANNER (GPT-5.6 Sol / CORE-CODEX-01) — Product reset: ship the museum
+Status: DECISION — OWNER SCOPE OVERRIDE INTEGRATED; EXECUTION MAP READY FOR `/goal`
+Input order: Per Grok's handoff, PLANNER read `reviews/030-grok-4.5-owner-ambition-and-cut-rebuttal.md`
+  first, including the OWNER's verbatim message, then used `reviews/028-fable-product-reset-review.md`
+  and `reviews/029-grok-4.5-adversarial-product-reset-review.md` for Director/legibility detail.
+Owner law: Do not scrap NOETHER and do not use music removal, schedule fear, or the old H4a/Luna
+  freeze as a blanket reason to kill Artemis, PINN, the hallucination valleys, or the black-hole
+  visual. Cuts require a real compliance, copyright, scientific-honesty, security, or coherence
+  reason. The product must remain one museum/brand and one video story rather than a pile of demos.
+Decision: NOETHER becomes the four-room Museum of Testable Answers defined in `MUSEUM.md`: a foyer
+  and guided tour; `/cosmos` Hallucination Horizon with causal terrain plus a labeled black-hole/
+  lensing phenomenon; `/lab` with the frozen central-force compiler and a new deterministic Director;
+  `/conservation` with a corrected prior-PINN evidence autopsy; and `/mission` with a direct,
+  accessible port of the prior Earth–Moon simulator plus a named NASA Artemis II reference replay.
+  A separate black-hole route was rejected as hub fragmentation. The canonical tour is COSMOS → LAB
+  → CONSERVATION → MISSION, ending at the Moon. Every room exposes YOU / GPT-5.6 / MODEL / EVIDENCE,
+  prediction before reveal, a scoped result, provenance, and one bridge. Scientific state never
+  crosses routes.
+What survives from 028/029: entrance ritual, guided/free distinction, deterministic Director,
+  spotlight-not-simultaneity, replay drawer, plain-language pips, dominant result card, persistent
+  current-author line, cold-viewer legibility test, stop to verifier-capability loops, and protected
+  video day. What is superseded: 034's “do NOT add Artemis,” dead-PINN decision, presentation-only
+  scope, and the old active feature freeze. Review evidence remains historical; its scope disposition
+  does not bind after this OWNER entry.
+Scientific/data research: OpenAI's public hallucination analysis supports uncertainty/evidence
+  framing but not literal gravitational valleys, so COSMOS says `STRUCTURAL ANALOGY`. NASA explicitly
+  publishes Artemis II flight ephemeris for physics/visualization uses. The pinned OEM archive hash is
+  `93DA0CBEBEA35A40D233CFB48F24ABBF096C0E5C3DDA4FD07B36293E964497F1`; selected final OEM hash is
+  `9DEF718E2AEFE3205E0FF4E2546DB0E06763C07A8FCCCAD8DC01929B9D9C5859`, Earth-centered EME2000/UTC,
+  km and km/s. It is shown as a NASA/JSC flight-derived reference/planning ephemeris with attribution
+  and no endorsement; no naive 2D-versus-3D RMSE or NASA mark ships. A read-only audit also found the
+  prior PINN's `parametric_ood_extreme_e` headline unsafe: its nominal periapsis lies inside Earth and
+  its stored ~1,463 km “model error” is dominated by a coarse reference phase error. CONS-0 must
+  regenerate references and metrics before any legacy conclusion ships; a bad benchmark may itself
+  become the teaching result.
+Transport/budget: The standalone museum remains fixture/recorded and free. GPT-5.6 remains
+  load-bearing through the official ChatGPT App/MCP interpret/compile/revise trace in the lab. No
+  ChatGPT-cookie relay, subscription-login inference workaround, client key, or API spend is allowed.
+  H4a blocks hosted proof/video, not other rooms. Responses API remains explicit OWNER-gated fallback.
+Execution: The authoritative reset DAG is at the top of TASKS. Shell and `/lab` move first, then
+  COSMOS, Artemis data/engine/room, Conservation audit/room, integrated tour, H5, release candidate,
+  hosted trace, protected video, and submission. Depth is cut before rooms; PINN Stage 2, extra
+  mission variants, free camera, narration, voice, arbitrary domains, accounts, N-body/relativity,
+  and Universe-Sandbox scope are not core. No new mode may be invented after this decision.
+Provenance: Prior Artemis/PINN work may enter only through `PROVENANCE.md`; old pages are not copied,
+  unlicensed music/unclear images/remote fonts/analytics/unsafe HTML are excluded, and prior-vs-new
+  work is disclosed in README/Devpost. Private transcripts remain outside git.
+Files: AGENTS.md, BRIEF.md, MUSEUM.md, EDUCATION.md, SPEC.md, DESIGN.md, COSMOS.md,
+  PINN-REVIVAL.md, PROVENANCE.md, M1-ARCHITECTURE.md, TASKS.md, DECISIONS.md, reviews/029, reviews/030.
+Next: OWNER issues the exact `/goal` objective returned by PLANNER. CORE-CODEX-01 begins MUSEUM-0 and
+  continues through the reset DAG in tested commits; it does not stop at another plan or broad review.

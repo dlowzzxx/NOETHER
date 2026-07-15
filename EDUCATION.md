@@ -1,6 +1,8 @@
 # EDUCATION.md — NOETHER learning contract
 
-Status: **EDUCATION-1 FROZEN FOR IMPLEMENTATION — PLAN-5R3 passed all Education findings; H5 still gates impact claims.**
+Status: **LAB LEARNING CONTRACT FROZEN; MUSEUM TRANSFER DESIGN OWNER-AUTHORIZED.** PLAN-5R3's
+commit-before-reveal and learner-agency findings remain law. `MUSEUM.md` broadens the fixed exhibits,
+not the impact claims. H5 must observe the reset product before any learning claim is made.
 
 This document translates the private discovery corpus into product law without copying any private
 chat or PINN material into the repository. It changes the learning experience, not the verified
@@ -54,7 +56,27 @@ The completion artifact is therefore not an “AI answer.” It is a **belief re
 words, reviewed thought units, candidate/edited meaning, learner prediction, GPT predictions, both
 experiment results, learner evidence explanations, belief diff, revision decision/run, and transfer.
 
-## 3. The Intuition Loop
+## 3. Museum learning architecture
+
+The museum does not claim that visiting several simulations automatically creates transfer. It uses
+several fixed systems to repeat one visible epistemic habit while changing the object under study:
+
+| Room | Learner commits | Reveal | Educational contrast |
+|---|---|---|---|
+| Hallucination Horizon | which continuation will dominate and why | semantic paths bend while evidence stays zero | fluency/repetition versus evidence |
+| Intuition Lab | meaning, signature, experiment, reason, confidence | candidate/reference trajectories and scoped verdict | coherent model versus discriminating evidence |
+| Artemis Mission | burn-direction outcome | nominal and ±Δv trajectories plus named flight reference | initial conditions versus governing law/model fidelity |
+| Conservation Landscape | where the learned/reference pipeline will fail | recomputed trace and evidence audit | low loss/pretty path versus trustworthy structure and benchmark |
+
+The shared Director never supplies the commitment. It shows one action and one author at a time,
+then asks the learner for a short explanation before the bridge appears. The repeated visual grammar
+is `YOU / GPT-5.6 / MODEL / EVIDENCE`, not a score, badge, or narrated tour.
+
+The canonical guided path begins with the visceral COSMOS hook, spends most of its cognitive time in
+the Intuition Lab, then uses Artemis and Conservation as near/far transfer experiences. A direct room
+visit remains possible and starts with that room's prediction gate.
+
+## 4. The Intuition Loop
 
 The complete v1 experience has five learner-visible acts. The learner must do cognitive work in
 every act; NOETHER never becomes a lecture with animation beside it.
@@ -143,7 +165,7 @@ run is reported. A final unfamiliar qualitative probe presents unseen initial co
 orbit better distinguishes radial dependence and why. The learner answers before feedback appears.
 The product reports the response; it does not manufacture a mastery badge from one trial.
 
-## 4. Human–AI symbiosis as an implementable division of labor
+## 5. Human–AI symbiosis as an implementable division of labor
 
 | Participant | Owns |
 |---|---|
@@ -157,7 +179,7 @@ learner retains semantic authorship; deterministic evidence retains verdict auth
 commits first; GPT then generates an independent prediction without receiving that commitment; both
 precede computation, and evidence may contradict either one.
 
-## 5. Interaction laws
+## 6. Interaction laws
 
 1. **No answer before commitment.** The first result screen cannot render until the learner records
    a qualitative prediction and experiment choice.
@@ -170,31 +192,34 @@ precede computation, and evidence may contradict either one.
    error or empty state.
 6. **The learner closes the loop.** GPT can propose the revision; only the learner can author the
    final belief diff.
-7. **One domain, deep interaction.** Build Week v1 does not add consciousness, quantum gravity,
-   Higgs physics, or arbitrary equations. Those topics informed the learning method, not the scope.
+7. **Fixed rooms, no arbitrary-domain theater.** The GPT compiler remains central-force-only.
+   COSMOS is a labeled analogy; Mission runs a fixed Earth–Moon engine; Conservation audits selected
+   measured/recomputed evidence. Consciousness, quantum gravity, string theory, and arbitrary
+   equations may inspire questions but are not asserted as implemented science.
 8. **Three-operation ceiling.** Thought mapping and semantic forks share interpret; compile and one
    semantic revision are operations two and three. One transport/5xx retry permits at most four HTTP
    attempts, each budgeted. Experiment switches, reflection, and transfer are local/deterministic.
 9. **Snapshots, not mutable theater.** Source, reviewed meaning, predictions, experiment reports,
    reflection, decision, and transfer become inspect-only after their lifecycle transition.
 
-## 6. What judges should understand in sixty seconds
+## 7. What judges should understand in sixty seconds
 
-1. Ordinary AI completes a learner’s thought; NOETHER first shows the different worlds hidden in it.
-2. The learner and GPT both make inspectable predictions before evidence.
-3. The learner chooses the neutrally labeled near-circular experiment; both lines overlap, but
-   NOETHER refuses to call that support and explains that the experiment cannot distinguish the
-   models.
-4. The learner switches to the eccentric probe; the candidate precesses while remaining numerically
-   and internally coherent, then disagrees with the named synthetic reference.
-5. The learner changes the meaning—not merely ε—and the complete reasoning trail remains visible.
+1. A learner releases several plausible continuations into a visible “valley”; the fluent winner
+   gains no evidence, and the visual says `STRUCTURAL ANALOGY`.
+2. Ordinary AI would complete the thought. NOETHER preserves the worlds and makes the learner and
+   GPT produce inspectable predictions before the deterministic lab reveals anything.
+3. A circular experiment overlaps perfectly and NOETHER refuses to call it support; the eccentric
+   probe distinguishes the models while showing why internal coherence is not reference agreement.
+4. The same habit controls a lunar burn in Artemis and catches a broken evidence/reference pipeline
+   in the prior PINN room.
+5. Throughout, a viewer can point to `YOU`, `GPT-5.6`, `MODEL`, and `EVIDENCE` without guessing.
 
 The plain-language lesson is:
 
 > **Changing how strong a law is is not the same as changing its shape—and an experiment can decide
 > between alternatives only when they predict different things.**
 
-## 7. Measurable Education acceptance criteria
+## 8. Measurable Education acceptance criteria
 
 The product may claim a complete educational interaction only when the artifact records these overt
 learner actions rather than inferring learning from clicks:
@@ -213,7 +238,12 @@ H5 asks three target-segment learners to complete those seven tasks and records 
 result plus the current workaround, use moment, and confusion points. This is formative usability
 evidence only: no impact percentage, mastery, or learning-gain claim is inferred from three people.
 
-## 8. Research basis and claim limits
+For the museum shell, each observed learner also attempts one unfamiliar room and must, without a
+technical lecture, identify the current author, make the required prediction before reveal, and
+state the room's contrast in their own words. This is evidence that the interaction is legible, not
+evidence of durable transfer.
+
+## 9. Research basis and claim limits
 
 - Bastani et al., “Generative AI without guardrails can harm learning,” PNAS, found in a field
   experiment with nearly 1,000 high-school mathematics students that an unguarded GPT interface
@@ -237,16 +267,17 @@ evidence only: no impact percentage, mastery, or learning-gain claim is inferred
 These sources justify the problem and interaction principles. They do not prove NOETHER improves
 learning. That requires H5 observation now and controlled evaluation after Build Week.
 
-## 9. Cut order
+## 10. Cut order
 
-**Core educational loop:** bounded Thought Buffer; interpretation fork; learner prediction;
-circular/eccentric experiment choice; deterministic comparison; belief diff; one transfer probe.
+**Core educational loop:** shared authorship/Director; prediction before reveal and learner
+explanation in every room; bounded Thought Buffer; interpretation fork; circular/eccentric
+experiment choice; deterministic comparison; belief diff; one transfer probe.
 
-**Strong:** editable thought-map links; learner sketch overlaid on the orbit; educator export;
-parameter sensitivity with predicted-before-reveal checkpoints.
+**Strong:** Artemis flight-reference comparison; corrected PINN evidence audit; editable thought-map
+links; learner sketch; educator export; parameter sensitivity with predicted-before-reveal checkpoints.
 
-**Luxury:** microphone input; cross-session Intuition Atlas; arbitrary domains; multiplayer
-classroom; adaptive curriculum; scores, streaks, badges, or leaderboards.
+**Depth/cut first:** PINN Hamiltonian residual; extra Artemis variants; free-camera COSMOS; microphone
+input; cross-session atlas; arbitrary domains; multiplayer; adaptive curriculum; scores or badges.
 
 If time compresses, visual complexity and voice are cut before any learner commitment in the core
 loop. A polished animation without prediction and revision is not the Education product.

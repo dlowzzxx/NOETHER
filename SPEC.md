@@ -1,11 +1,69 @@
 # SPEC.md — NOETHER v1
 
-Status: **FROZEN FOR IMPLEMENTATION — PLAN-4 verified 18/18; PLAN-5R3 closed all Education findings with zero new S0.**
-The Luna-verified physics, authority, provenance, and cost boundaries remain unchanged. New learner-
-interaction contracts become implementation law only after every PLAN-5R finding is rechecked and
-PLAN-6 closes.
+Status: **INTUITION-LAB SCIENCE/SCHEMAS FROZEN; MUSEUM SHELL OWNER-AUTHORIZED.** PLAN-4 and
+PLAN-5R3 remain valid for the central-force compiler. The route, Director, Artemis, COSMOS, and
+Conservation contracts below are additive and cannot weaken Sections 3–10.
 
-## 1. Product contract — EDUCATION-1 draft; narrow review required
+## 0. Museum shell contract — owner reset
+
+### 0.1 Routes and scope
+
+| Route | Contract id | Executable scope |
+|---|---|---|
+| `/` | `noether.museum.v1` | lobby, Director, non-scientific tour progress |
+| `/lab` | `noether.central-force.v1` | the existing frozen GPT compiler and deterministic engine |
+| `/cosmos` | `noether.cosmos.v2` | labeled semantic analogy; no generated physics or model verdict |
+| `/mission` | `noether.mission.v1` | fixed Earth–Moon simulator and named Artemis II reference adapter |
+| `/conservation` | `noether.conservation.v1` | whitelisted measured/recomputed prior-PINN evidence only |
+
+`sessionStorage` may persist `tourStep` and completed room ids. It may not move a model AST,
+prediction, evidence verdict, confidence, or learner explanation across rooms. An allowlisted fixture
+id in a URL selects initial copy only and never proves scientific state continuity.
+
+### 0.2 Shared room state
+
+Every room implements this minimum state machine with room-specific typed payloads:
+
+```text
+ORIENTED -> PREDICTION_DRAFT -> PREDICTION_COMMITTED -> REVEALED
+         -> LEARNER_EXPLANATION_COMMITTED -> ROOM_COMPLETE
+```
+
+- `REVEALED` is impossible before an immutable learner prediction exists.
+- The Director may prompt but may not author or prefill the prediction/explanation.
+- Each state exposes exactly one current owner: `LEARNER`, `GPT_5_6`, `MODEL`, or `EVIDENCE`.
+- A room result includes `scope`, `provenance`, `interval`, `limitations`, and a plain-language
+  contrast. It is not an overall truth/correctness score.
+- `ROOM_COMPLETE` unlocks a bridge but does not assert mastery or transfer.
+
+### 0.3 Director and provenance invariants
+
+- One current action and one <=18-word Director sentence are visible without opening help.
+- Future-stage controls do not leak evidence into markup before commitment.
+- Guided tour and free explore use the same room components and scientific code.
+- Fixture, recorded-hosted-live, hosted-live, synthetic, measured, and reconstructed labels are
+  distinct and machine-testable.
+- Prior Artemis/PINN imports require an entry in `PROVENANCE.md` and a versioned runtime manifest.
+- Canvas/WebGL has a DOM text/table equivalent; reduced motion and keyboard inputs reach the same
+  scientific endpoint.
+
+### 0.4 Fixed-room authority boundaries
+
+- **COSMOS:** visualizes a structural analogy. It may display the observed UI fact `NEW EVIDENCE: 0`;
+  it may not expose invented internal Transformer energy, gravity, dimensionality, or certainty.
+- **MISSION:** deterministic code owns trajectories and outcome classification. NASA ephemeris is a
+  named external reference, not a training target, certification, or endorsement. Frames, units,
+  epoch, alignment, and simplifications are explicit.
+- **CONSERVATION:** a checked-in manifest distinguishes measured model exports, diagnostic
+  reconstructions, regenerated references, and synthetic examples. Stored legacy metrics are never
+  trusted without recomputation. A failed/coarse reference may be the finding; the UI may not
+  misattribute it to the learned model.
+The Luna-verified physics, authority, provenance, and cost boundaries remain unchanged. PLAN-5R3 and
+PLAN-6 already closed the Intuition Lab interaction. DECISIONS [035] authorizes the additive museum
+shell/fixed-room contracts above; implementation evidence, not another broad planning review, closes
+their named TASKS gates.
+
+## 1. Intuition Lab product contract — EDUCATION-1 FROZEN
 
 Given a learner's ambiguous physical “what if?” and the supplied central-force benchmark,
 NOETHER must:
@@ -29,7 +87,7 @@ saved cloud projects, arbitrary uploaded datasets, GPU jobs, or research-grade c
 durable production state is privacy-preserving API usage counters needed to protect the project
 credit; no utterance, model, result, IP address, or user profile is stored.
 
-## 2. Glossary — EDUCATION-1 additions under narrow review
+## 2. Glossary — EDUCATION-1 FROZEN
 
 | Name | Meaning |
 |---|---|
@@ -53,7 +111,7 @@ credit; no utterance, model, result, IP address, or user profile is stored.
 Forbidden synonyms in product copy: “truth score,” “AI scientist,” “certified physics,” “proved,”
 “correct model,” and “validated against reality.”
 
-## 3. Supported domain and benchmark — PHYSICS FROZEN; experiment choice added in EDUCATION-1
+## 3. Supported lab domain and benchmark — PHYSICS/EDUCATION FROZEN
 
 - Coordinates: nondimensional 2D Cartesian state `(x, y, vx, vy)`.
 - Experiment A, circular trap: `r=(1, 0)`, `v=(0, 1)`, id `kepler-circular-r1-v1`.
@@ -73,7 +131,7 @@ Forbidden synonyms in product copy: “truth score,” “AI scientist,” “ce
 - Other semantic classes may be surfaced as interpretations, but cannot run unless they compile
   to a supported variant. The UI labels them “not executable in this lab,” not “invalid physics.”
 
-## 4. Typed contracts — EDUCATION-1 additions under narrow review
+## 4. Typed Intuition Lab contracts — EDUCATION-1 FROZEN
 
 ### 4.1 Thought-map and interpretation response
 
@@ -357,7 +415,7 @@ Official contract captured 2026-07-13: [GPT-5.6 Sol model](https://developers.op
    time/rotation symmetries imply them. Passing these does not affect reference agreement.
 8. The dominant result is reference-model agreement. No aggregation creates one overall score.
 
-## 7. Run lifecycle and invariants — EDUCATION-1 state additions under narrow review
+## 7. Intuition Lab lifecycle and invariants — EDUCATION-1 FROZEN
 
 ```text
 idle → capturing → interpreting → reviewing → choosing → contrasting → predicting → compiling

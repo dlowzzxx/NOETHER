@@ -39,8 +39,12 @@ substitute for the Sponsor's final eligibility determination.
   impact case are a physics learner learning to turn intuition into falsifiable experiments.
 - The project must function consistently with the submission description and demo.
 - It must be new during the submission period or meaningfully extended with Codex/GPT-5.6 after
-  the start. NOETHER is a new project. The older PINN is reference material only and must not be
-  represented as Build Week work.
+  the start. NOETHER is a new museum/product built during the event and meaningfully extends selected
+  artifacts from two older OWNER projects: Artemis-Sim and the PINN orbit study. Only the Build Week
+  additions are eligible to be judged as new work. The original simulator, original training,
+  weights, traces, and old results must be identified as prior work; the new React integration,
+  Director/pedagogy, corrected evidence audit, NASA reference lane, tests, accessibility, and unified
+  tour must be identified separately. `PROVENANCE.md` is the source of truth.
 - Third-party code, SDKs, APIs, data, media, and marks require authorization and license
   compliance. Do not use copyrighted music or unlicensed third-party branding in the video.
 
