@@ -1,6 +1,6 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **LUNA [023] RETURNED NOT GREEN; ITS BOUNDED FINDINGS ARE REPAIRED AND READY FOR A FOCUSED RECHECK.**
+Status: **LUNA [025] RETURNED NOT GREEN; THE THREE MECHANICAL BLOCKERS ARE REPAIRED, WHILE REAL-BROWSER ACCESSIBILITY GATES REMAIN FOR INDEPENDENT/OWNER EXECUTION.**
 The existing private Sites version predates this repair and is not deployment evidence for it.
 H3c is available; OWNER public-access approval and H4a still gate the real GPT-5.6 hosted trace.
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
@@ -268,14 +268,14 @@ No task may silently change SPEC/DESIGN frozen matter.
     Standard transports share the same server factory; `app/worker/index.ts` routes `/mcp` inside the
     existing Sites deployment. The bounded repair colocates the widget inside the app Worker root,
     adds an edge-safe schema validator and request/body bounds, and owns a pinned offline typecheck.
-    Luna [023] independently closed the original raw-import/domain/widget findings but found transport,
-    progressive-reveal, compact-layout, precommit-copy, and target-size defects. The follow-up repair
-    owns project-local Wrangler config/persistence, adds exact dev-host and production-Worker smokes,
-    hides/insets COSMOS labels, removes result-bearing sealed copy, and restores 44px controls. Current
-    executor evidence is app/MCP typecheck, app lint, 30/30 non-render app tests, 12/12 MCP tests, exact
-    dev-host SSR smoke, and production Worker batch=413/page=200 smoke. A previous verifier-owned
-    Wrangler process still locks the obsolete generated `dist/server/.wrangler` cache, so a clean
-    33/33 app run remains for Luna after that owned process is stopped. See `reviews/024-*`.
+    Luna [025] independently closed the original raw-import/domain/widget, transport, progressive-
+    reveal, compact-layout, precommit-copy, target-size, and clean 33/33 findings. Its remaining
+    mechanical findings are repaired: local dev disables Miniflare's optional `Request.cf` fetch;
+    the production launcher roots Wrangler's runtime config at `app/` so generated `dist/server`
+    cannot recreate `.wrangler`; and the pinned app/MCP dependency graphs return zero advisories from
+    the official npm audit endpoint. Executor reruns pass 33/33, the exact dev-host smoke, and the
+    production Worker batch=413/page=200/generated-state-clean smoke. Actual 200% zoom, complete Tab
+    traversal, and reduced-motion emulation remain independent real-browser gates. See `reviews/026-*`.
 
 - [R] **M1-1 — Host-model semantic tools** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** M1-0, M0-4.
@@ -446,8 +446,9 @@ only feature work in scope.
   allowlisted `orbit-v1` example to `/`; the main lab preserves commit-before-reveal. Luna [023]
   found early/escaped labels and a clipped short viewport; the repair gates labels to step 1, pulls
   them inside the SVG, gates the evidence counter to step 3, and adds a short-landscape layout.
-  No API, GPU, or external asset is required. Focused visual/keyboard acceptance remains for
-  Luna/OWNER, so this is `[R]`.
+  No API, GPU, or external asset is required. Luna [025] passed step-zero/reveal geometry, compact
+  720x450 layout, and mobile targets; actual 200% zoom, full keyboard traversal, and runtime reduced-
+  motion acceptance remain for a capable real-browser verifier/OWNER, so this is `[R]`.
 - [ ] **LUX-COSMOS-01B — Hosted-model narration bridge.** Depends on M1-2. Curated public copy only;
   no private transcripts enter git and GPT-generated framing is not attributed to the OWNER.
 - [ ] **LUX-PINN-01 — Conservation Landscape.** Depends on M1-2. Port measured traces and provenance

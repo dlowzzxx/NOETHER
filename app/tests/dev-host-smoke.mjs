@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const childEnvironment = Object.fromEntries(
   Object.entries(process.env).filter(([name]) => name !== "Path"),
 );
+childEnvironment.CLOUDFLARE_CF_FETCH_ENABLED = "false";
 
 const isWindows = process.platform === "win32";
 const child = spawn(
@@ -55,19 +56,29 @@ async function stopChildTree() {
 
 try {
   let response;
-  for (let attempt = 0; attempt < 30; attempt += 1) {
+  let lastFetchError = "";
+  const deadline = Date.now() + 75_000;
+  while (Date.now() < deadline) {
     if (child.exitCode !== null) break;
     try {
-      response = await fetch("http://127.0.0.1:3000/", {
-        signal: AbortSignal.timeout(500),
+      const candidate = await fetch("http://127.0.0.1:3000/", {
+        signal: AbortSignal.timeout(3_000),
       });
-      break;
-    } catch {
-      await delay(500);
+      if (candidate.status === 200) {
+        response = candidate;
+        break;
+      }
+      lastFetchError = `HTTP ${candidate.status}`;
+    } catch (error) {
+      lastFetchError = error instanceof Error ? error.message : String(error);
     }
+    await delay(250);
   }
 
-  assert.ok(response, `Vinext did not bind 127.0.0.1:3000.\n${output.slice(-4_000)}`);
+  assert.ok(
+    response,
+    `Vinext did not serve 127.0.0.1:3000 (${lastFetchError || "no response"}).\n${output.slice(-4_000)}`,
+  );
   assert.equal(response.status, 200, output.slice(-4_000));
   const homeHtml = await response.text();
   assert.match(homeHtml, /data-frozen-learner-source=""/);

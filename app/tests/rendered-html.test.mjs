@@ -45,7 +45,7 @@ test("COSMOS is a bounded prelude and carries only the allowlisted example", asy
 });
 
 test("removes the starter identity and preserves the M0 authority boundary", async () => {
-  const [page, lab, css, cosmosCss, layout, packageJson, startWorker, hosting, envExample] = await Promise.all([
+  const [page, lab, css, cosmosCss, layout, packageJson, startWorker, hosting, envExample, gitignore] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/noether-lab.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
@@ -55,6 +55,7 @@ test("removes the starter identity and preserves the M0 authority boundary", asy
     readFile(new URL("../scripts/start-production-worker.mjs", import.meta.url), "utf8"),
     readFile(new URL("../.openai/hosting.json", import.meta.url), "utf8"),
     readFile(new URL("../.env.example", import.meta.url), "utf8"),
+    readFile(new URL("../.gitignore", import.meta.url), "utf8"),
   ]);
 
   assert.match(page, /<NoetherLab entryContext=/);
@@ -72,8 +73,21 @@ test("removes the starter identity and preserves the M0 authority boundary", asy
   assert.match(packageJson, /"name": "noether-learning-instrument"/);
   assert.match(packageJson, /vinext dev --hostname 127\.0\.0\.1/);
   assert.match(packageJson, /node scripts\/start-production-worker\.mjs/);
+  const packageContract = JSON.parse(packageJson);
+  assert.equal(packageContract.devDependencies["@cloudflare/vite-plugin"], "1.45.0");
+  assert.equal(packageContract.devDependencies.vite, "8.1.4");
+  assert.equal(packageContract.devDependencies.wrangler, "4.111.0");
+  assert.match(packageContract.overrides["@babel/core"], /^\^7\.29\.7$/);
+  assert.match(packageContract.overrides["js-yaml"], /^\^4\.3\.0$/);
+  assert.match(packageContract.overrides.postcss, /^\^8\.5\.10$/);
   assert.match(startWorker, /"--persist-to", "\.wrangler\/production-state"/);
+  assert.match(startWorker, /CLOUDFLARE_CF_FETCH_ENABLED:\s*"false"/);
+  assert.match(startWorker, /WRANGLER_CACHE_DIR:/);
+  assert.match(startWorker, /runtimeConfigPath = path\.join\(root, "wrangler\.runtime\.json"\)/);
+  assert.match(startWorker, /"--config", "wrangler\.runtime\.json"/);
+  assert.doesNotMatch(startWorker, /"--config",\s*path\.join\(root, "dist"/);
   assert.doesNotMatch(startWorker, /"--persist-to",\s*"dist\//);
+  assert.match(gitignore, /^\/wrangler\.runtime\.json$/m);
   assert.doesNotMatch(packageJson, /react-loading-skeleton|drizzle|starter/i);
   const hostingConfig = JSON.parse(hosting);
   assert.match(hostingConfig.project_id, /^appgprj_/);

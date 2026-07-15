@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
+import { existsSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const origin = process.env.NOETHER_SMOKE_ORIGIN ?? "http://127.0.0.1:8787";
+const appRoot = fileURLToPath(new URL("..", import.meta.url));
+const obsoleteGeneratedState = fileURLToPath(new URL("../dist/server/.wrangler", import.meta.url));
+const runtimeConfigPath = fileURLToPath(new URL("../wrangler.runtime.json", import.meta.url));
 const isWindows = process.platform === "win32";
 const childEnvironment = Object.fromEntries(
   Object.entries(process.env).filter(([name]) => name !== "Path"),
@@ -13,7 +17,7 @@ const child = process.env.NOETHER_SMOKE_ORIGIN
       isWindows ? (childEnvironment.ComSpec ?? "cmd.exe") : "npm",
       isWindows ? ["/d", "/s", "/c", "npm.cmd start"] : ["start"],
       {
-        cwd: fileURLToPath(new URL("..", import.meta.url)),
+        cwd: appRoot,
         env: childEnvironment,
         stdio: ["ignore", "pipe", "pipe"],
         windowsHide: true,
@@ -88,8 +92,14 @@ try {
   const pageResponse = await fetch(`${origin}/`);
   assert.equal(pageResponse.status, 200);
   assert.match(pageResponse.headers.get("content-type") ?? "", /^text\/html\b/i);
+  assert.equal(
+    existsSync(obsoleteGeneratedState),
+    false,
+    "Production Worker recreated state below dist/server/.wrangler.",
+  );
 
-  console.log(`NOETHER production Worker smoke passed at ${origin}: batch=413, page=200.`);
+  console.log(`NOETHER production Worker smoke passed at ${origin}: batch=413, page=200, generated-state=clean.`);
 } finally {
   await stopChildTree();
+  rmSync(runtimeConfigPath, { force: true });
 }

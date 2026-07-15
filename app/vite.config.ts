@@ -39,6 +39,10 @@ export default defineConfig(async () => {
   process.env.WRANGLER_WRITE_LOGS ??= "false";
   process.env.WRANGLER_LOG_PATH ??= ".wrangler/logs";
   process.env.MINIFLARE_REGISTRY_PATH ??= ".wrangler/registry";
+  // Local development must not depend on Miniflare reaching Cloudflare's
+  // optional Request.cf sample endpoint. Its documented placeholder is enough
+  // for this app and removes a sandbox/network race from cold starts.
+  process.env.CLOUDFLARE_CF_FETCH_ENABLED ??= "false";
 
   // Wrangler snapshots its log path while the Cloudflare plugin is imported.
   const { cloudflare } = await import("@cloudflare/vite-plugin");

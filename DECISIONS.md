@@ -935,3 +935,31 @@ Boundary: No source, planning/product, deployment, visibility, Developer Mode, C
   intended tracked changes.
 Next: Do not return GREEN or unlock planning. Repair only the remaining bounded blockers and hand the
   resulting exact commit to Luna for another focused recheck.
+
+## [031] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — Final bounded repair after Luna [025]
+Status: THREE MECHANICAL BLOCKERS REPAIRED / EXECUTOR GATES PASS / REAL-BROWSER GATES UNVERIFIED
+What: Disabled Miniflare's optional remote `Request.cf` metadata fetch for local Vinext development
+  and hardened the exact dev-host smoke with a bounded readiness deadline. Re-rooted the generated
+  Wrangler runtime config at `app/wrangler.runtime.json`, rewriting its entry/assets/watch paths so
+  Wrangler no longer creates temporary state beside `dist/server/wrangler.json`; the production
+  smoke now asserts `dist/server/.wrangler` remains absent and removes its generated runtime config.
+Dependencies: Updated the mutually compatible Cloudflare/Vite toolchain to
+  `@cloudflare/vite-plugin@1.45.0`, `vite@8.1.4`, and `wrangler@4.111.0`; pinned patched transitive
+  Babel, js-yaml, and PostCSS releases through package overrides. Against the official npm registry,
+  executor runs of both app audit commands and both unchanged MCP audit commands returned zero
+  vulnerabilities. The first app audit had reproduced 13 advisories before this bounded update.
+Executor evidence: clean exact app dependency install returned zero vulnerabilities; app typecheck
+  and lint passed; the final app build/tests passed 33/33; the exact legacy dev-host smoke reached
+  127.0.0.1:3000; the production Worker smoke returned batch=413/page=200/generated-state=clean;
+  and `dist/server/.wrangler` was absent afterward. Regression tests pin the runtime topology,
+  environment fence, compatible dependency versions, and patched overrides.
+Browser boundary: The Codex in-app Browser loaded the current production analogue and confirmed
+  step-zero SSR, but exposed neither CDP/reduced-motion emulation nor a browser zoom state and did
+  not deliver Tab shortcuts to the page. Actual 200% browser zoom, complete keyboard-only traversal,
+  and runtime reduced-motion therefore remain explicitly UNVERIFIED rather than being inferred from
+  source or compact viewport evidence.
+Boundary: No deployment, visibility, Developer Mode, ChatGPT connection, API call, or API spend
+  occurred. H4a and M1-2 remain open; no new mode or spectacle work began.
+Next: Hand the exact commit to Luna using `reviews/026-luna-025-final-runtime-recheck.md`. A verifier
+  with a capable real browser or the OWNER must execute the three runtime accessibility gates. Only
+  independent GREEN plus explicit OWNER approval can unlock public access and H4a capture.
