@@ -1109,3 +1109,26 @@ Why claimed, not ready: `/mission` and `/conservation` do not exist yet; COSMOS 
   contracts.
 Next: Implement COSMOS-RESET, MISSION-0, and CONS-0 in isolated bounded lanes; CORE-CODEX-01 then
   integrates MISSION-1, CONS-1, the complete route set, and the guided tour.
+
+## [037] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — MISSION-0 engine and NASA reference green
+Status: READY FOR INDEPENDENT VERIFICATION / MISSION-1 OPEN
+What: Extracted the prior OWNER-built Artemis simulator's planar Earth–Moon velocity-Verlet core into
+  typed pure modules with immutable inputs, explicit collision boundaries, adaptive timesteps,
+  impulses, LEO utilities, and a frozen `29° / 450 m/s` regression profile. None of the prior page,
+  audio, images, analytics, remote fonts, or unsafe HTML entered the import surface.
+Reference: Parsed the actual NASA/JSC CCSDS OEM 2.0 artifact at build time and checked in 206
+  unmodified source records selected from 3,262 vectors without interpolation. The reference is
+  Earth-centered EME2000, UTC, km/km/s, spanning 2026-04-02T01:57:37.084Z through
+  2026-04-10T23:53:16.723Z. Outer archive SHA-256 is
+  `93DA0CBEBEA35A40D233CFB48F24ABBF096C0E5C3DDA4FD07B36293E964497F1`; selected OEM SHA-256 is
+  `9DEF718E2AEFE3205E0FF4E2546DB0E06763C07A8FCCCAD8DC01929B9D9C5859`; compact reference SHA-256 is
+  `C112F8DEF7DAA84E022C848FC2527802FF3776D6EECF4C26F88F0BA49D2DA120`.
+Claim boundary: The manifest calls this a flight-derived planning/reference ephemeris, notes that
+  later samples are prediction informed by the flight solution rather than raw telemetry at every
+  timestamp, forbids naive planar-vs-3D position RMSE, and states no NASA endorsement, certification,
+  or flight-software claim. Production performs no NASA fetch.
+Evidence: The delegated bounded engine lane reports 8/8 focused tests green: deterministic
+  propagation, LEO speed/period, radial and Earth-relative energy drift, collision boundaries,
+  10/60/300-second adaptive steps, prior golden profile, data/source hashes and extrema, and forbidden
+  import-surface scan. No API, deployment, visibility, or external-account state changed.
+Next: MISSION-1 may consume only these modules and pinned artifacts for the prediction-first room.

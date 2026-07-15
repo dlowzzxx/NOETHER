@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "noether.artemis-ii.manifest.v1",
+  "runtimePath": "/data/artemis-ii/artemis-ii-eme2000.v1.json",
+  "classification": "flight-derived-reference",
+  "source": {
+    "landingPage": "https://www.nasa.gov/missions/artemis/artemis-2/track-nasas-artemis-ii-mission-in-real-time/",
+    "archiveUrl": "https://www.nasa.gov/wp-content/uploads/2026/03/all-artemis-ii-oem-files.zip",
+    "retrievedOn": "2026-07-15",
+    "outerArchive": {
+      "filename": "all-artemis-ii-oem-files.zip",
+      "sha256": "93DA0CBEBEA35A40D233CFB48F24ABBF096C0E5C3DDA4FD07B36293E964497F1"
+    },
+    "nestedArchiveFilename": "Artemis_II_OEM_2026_04_10_Post-ICPS-Sep-to-EI.zip",
+    "selectedOem": {
+      "filename": "Artemis_II_OEM_2026_04_10_Post-ICPS-Sep-to-EI.asc",
+      "sha256": "9DEF718E2AEFE3205E0FF4E2546DB0E06763C07A8FCCCAD8DC01929B9D9C5859"
+    }
+  },
+  "format": {
+    "standard": "CCSDS OEM 2.0",
+    "originator": "NASA/JSC/FOD/FDO",
+    "objectName": "EM2",
+    "centerName": "EARTH",
+    "referenceFrame": "EME2000",
+    "timeSystem": "UTC",
+    "positionUnit": "km",
+    "velocityUnit": "km/s",
+    "span": {
+      "start": "2026-04-02T01:57:37.084Z",
+      "stop": "2026-04-10T23:53:16.723Z"
+    }
+  },
+  "transformation": {
+    "tool": "node --experimental-strip-types lib/mission/build-reference.ts <outer-archive.zip> <selected-oem.asc> <output-directory>",
+    "method": "Parsed the selected CCSDS OEM without interpolation; retained every 16th source record plus the final, maximum Earth-center-range, and maximum-speed records; converted timestamps to elapsed UTC seconds; preserved km and km/s values.",
+    "sourceRecordCount": 3262,
+    "derivedRecordCount": 206,
+    "derivedSha256": "C112F8DEF7DAA84E022C848FC2527802FF3776D6EECF4C26F88F0BA49D2DA120"
+  },
+  "attribution": "Artemis II flight-derived reference ephemeris: NASA/JSC/FOD/FDO, published by NASA.",
+  "noEndorsement": "NASA does not endorse NOETHER. This educational comparison is not NASA flight software, telemetry, certification, or approval.",
+  "limitations": [
+    "The selected file is a flight-derived planning/reference ephemeris; later samples include prediction informed by the flight solution and are not raw telemetry at every timestamp.",
+    "The reference is Earth-centered EME2000 in three dimensions. It must not be scored as naive position error against NOETHER's planar educational model.",
+    "The compact file contains unmodified selected source records only; no positions or velocities were interpolated or invented."
+  ]
+}

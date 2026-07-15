@@ -73,7 +73,7 @@ it, continue every non-host task and report the exact authority gate rather than
 
 ### Artemis Mission Room
 
-- [ ] **MISSION-0 — Freeze prior engine and pin the NASA reference** `[CORE-CODEX-01 / EXEC-ENGINE]`
+- [R] **MISSION-0 — Freeze prior engine and pin the NASA reference** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** MUSEUM-0 and `PROVENANCE.md`.
   - **Goal:** extract the prior planar restricted Earth–Moon engine into typed pure modules, freeze
     regression goldens, and generate a compact reference from the official Artemis II OEM archive.
