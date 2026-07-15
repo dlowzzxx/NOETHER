@@ -1,8 +1,8 @@
 # PROVENANCE.md — prior work, data, media, and claim ledger
 
-Status: **REQUIRED BEFORE PORTING ARTEMIS OR PINN MATERIAL.** This is a planning ledger, not a claim
-that every candidate asset is cleared. An item enters the shipped product only after its source,
-license/permission, transformation, and public label are recorded here.
+Status: **ACTIVE SHIPPED-ARTIFACT LEDGER.** Artemis MISSION-0 entered at commit `6a3faef`; corrected
+PINN CONS-0 entered at `eee5947`; both museum rooms entered at `9c19ac4`. Candidate material not
+listed as shipped remains excluded.
 
 ## 1. Project-level disclosure
 
@@ -139,3 +139,89 @@ The final README/Devpost provenance paragraph should use this shape, updated wit
 > those artifacts were re-engineered into typed, tested museum rooms with new prediction-before-
 > reveal pedagogy, named evidence comparisons, shared provenance, accessible interaction, and a
 > unified guided tour. Prior code/data and new work are identified in `PROVENANCE.md`.
+
+## 7. Shipped runtime manifest
+
+The following is the complete non-code artifact inventory for the release candidate. The JSON
+manifests beside the data remain the machine-readable authority when this summary and a hash differ.
+
+### Project-authored interface asset
+
+```text
+runtime path: app/public/favicon.svg
+original path or URL: n/a; authored for NOETHER during Build Week
+owner/author: OWNER + Codex implementation task
+license or permission: OWNER-authored project asset
+created: 2026-07-15
+classification: decorative
+public attribution: none required
+limitations: project mark only; not a NASA, OpenAI, or third-party logo
+```
+
+No raster image, audio, video, remote font, analytics script, NASA logo/insignia, or asset from either
+prior project's interface ships in `app/public`.
+
+### Artemis II reference
+
+```text
+runtime paths:
+  app/public/data/artemis-ii/manifest.json
+  app/public/data/artemis-ii/artemis-ii-eme2000.v1.json
+original URL: https://www.nasa.gov/wp-content/uploads/2026/03/all-artemis-ii-oem-files.zip
+owner/author: NASA/JSC/FOD/FDO; published by NASA
+use basis: NASA-published data; factual attribution and no-endorsement language preserved
+retrieved: 2026-07-15
+outer archive sha256: 93DA0CBEBEA35A40D233CFB48F24ABBF096C0E5C3DDA4FD07B36293E964497F1
+selected OEM sha256: 9DEF718E2AEFE3205E0FF4E2546DB0E06763C07A8FCCCAD8DC01929B9D9C5859
+derived JSON sha256: C112F8DEF7DAA84E022C848FC2527802FF3776D6EECF4C26F88F0BA49D2DA120
+transformation: parsed CCSDS OEM 2.0; retained every 16th source record plus final,
+  maximum-range, and maximum-speed records; no interpolation; UTC, km, and km/s preserved
+classification: flight-derived reference
+public attribution: Artemis II flight-derived reference ephemeris, NASA/JSC/FOD/FDO
+limitations: later samples include prediction informed by the flight solution; this is not raw
+  telemetry at every timestamp. The three-dimensional Earth-centered EME2000 reference is not a
+  naive trajectory-error target for NOETHER's planar educational model. NASA does not endorse,
+  certify, or approve NOETHER.
+```
+
+### Prior frozen PINN exports
+
+```text
+runtime path: app/public/data/pinn/models/highly_elliptical.v1.json
+original path: C:\dev\BuildWeek\PINN\models\highly_elliptical.json
+owner/author: OWNER
+license or permission: OWNER-authorized reuse with prior-work disclosure
+original and runtime sha256: 73CCFBC5B053F6AD35A7FE6B8F931D138515A952AF644233491E78DE7D1CEF2C
+transformation: byte-for-byte copy; no weights or values changed
+classification: measured export / prior frozen weights
+limitations: browser inference only; not trained or retrained during Build Week
+
+runtime path: app/public/data/pinn/models/parametric_kepler.v1.json
+original path: C:\dev\BuildWeek\PINN\models\parametric_kepler.json
+owner/author: OWNER
+license or permission: OWNER-authorized reuse with prior-work disclosure
+original and runtime sha256: A50785AD9044D3EB3A61031E7E59B35CDD6F6807A47C4D31EBB3DDFD5168C8B7
+transformation: byte-for-byte copy; no weights or values changed
+classification: measured export / prior frozen hybrid weights
+limitations: browser inference only; not trained or retrained during Build Week
+```
+
+### Build Week conservation evidence
+
+The evidence files below were generated deterministically from the two pinned prior exports and the
+Build Week analytic-Kepler authority. They are synthetic scenario audits, not observational data or
+new training runs:
+
+| Runtime artifact | SHA-256 | Classification |
+|---|---|---|
+| `fixed-high-e-analytic.v1.json` | `2ab5c95afb93c7041a0ea0ced2462c75bd00c523271e80fff293efba698db710` | measured export + regenerated reference + synthetic |
+| `hybrid-in-domain-analytic.v1.json` | `d67713263cccb50919d360a55cd5e7cf97be0b9a2f5392acc60309d0b0aa2435` | measured export + regenerated reference + synthetic |
+| `hybrid-ood-e085-a45m-analytic.v1.json` | `722b0a565398a228b493a56e20b81eb38b599d4df17936dc9f8eaf0840a65806` | measured export + regenerated reference + synthetic |
+| `quarantined-legacy-ood-e087-a24m.v1.json` | `a796f8b86668835f8e3f1a87859adf5f2ef8dc27b85d7aacfd787618b9ec44aa` | measured export + regenerated reference + synthetic |
+| `legacy-diagnostic-reconstructions.v1.json` | `9866538ad5caad30de9701579d0804338a3404479824aea8602e94341bf443df` | diagnostic reconstruction + synthetic |
+
+The authoritative manifest is
+`app/public/data/pinn/evidence/manifest.v1.json`. Its generator is
+`app/lib/conservation/generate-evidence.node.ts`. Analytic Kepler, rather than a numerical
+integrator, is the pure two-body reference; Velocity Verlet is a convergence cross-check only. The
+legacy e=0.87 case crosses inside Earth and is quarantined from any `MODEL_FAILURE` verdict.

@@ -1198,3 +1198,28 @@ Evidence: production build is green; typecheck and full lint are green; the inte
 Next: Independent verifier runs the remaining real-browser matrix once. In parallel, CORE-CODEX-01
   proceeds to H5 cold-view observations, release-copy/provenance convergence, and the OWNER-gated
   hosted GPT-5.6 trace; no new room or mode is opened.
+
+## [040] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — Release evidence converged without owner-gate fiction
+Status: LOCAL RELEASE PACKAGE GREEN / ONE-PASS LUNA HANDOFF READY / OWNER GATES OPEN
+What: Added the public museum README, protected 2:55 demo draft, blank three-person observation
+  protocol, Devpost copy/tag/link package, release evidence matrix, and a human-readable shipped-
+  artifact ledger. Updated the app README and moved TOUR-1 from claimed to ready for independent
+  verification. The submission draft explicitly forbids live-GPT, NASA, PINN, Transformer-internal,
+  mastery, and learning-gain claims that current evidence cannot support.
+Provenance: Ledgered the project-authored favicon, pinned Artemis archive/OEM/derived hashes and
+  transformation, both OWNER-authorized prior model exports with byte-for-byte hashes, and every
+  regenerated/quarantined conservation artifact. Confirmed that no prior UI, raster image, audio,
+  video, remote font, analytics, NASA mark, or commercial soundtrack ships in `app/public`.
+Security/release audit: Added four executable release-surface attacks covering legacy/executable
+  media, remote runtime resources, analytics, unsafe HTML, credential/cookie relay, plausible secret
+  material, and analytics dependencies. The full app invocation builds and passes 75/75 (71 core +
+  4 release audits); app lint/typecheck pass; MCP passes 12/12 plus typecheck.
+Verifier boundary: `reviews/031-luna-museum-rc-verification-handoff.md` defines one read-only Luna
+  pass over the exact mechanical, 390×844, 200% zoom, keyboard-only, reduced-motion, sealed-evidence,
+  network, and provenance gates. It forbids repairs, deployment, account actions, and recursive
+  review. An unavailable browser capability remains `UNVERIFIED` and does not trigger another loop.
+Still open: H4a public GPT-5.6 Developer Mode trace, H5 three genuine observations, H6 `/feedback`,
+  H7 owner visual acceptance, public deployment, stopwatch/video evidence, and Devpost mutation were
+  not performed or fabricated while the OWNER was away. RC-1 therefore remains unclaimed.
+Next: OWNER may give handoff 031 to Luna once. CORE-CODEX-01 waits only on the named owner/real-human
+  gates; it does not add another room, review cycle, or speculative feature.

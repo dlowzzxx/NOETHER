@@ -1,0 +1,112 @@
+# NOETHER — The Museum of Testable Answers
+
+> An interactive science museum where learners predict before AI persuades—and every fluent answer
+> must survive a model, a benchmark, and named evidence.
+
+NOETHER is an Education project built during OpenAI Build Week. It addresses a specific failure mode
+of AI-assisted learning: a language model can turn an unfinished intuition into one polished answer
+before the learner has compared meanings, made a prediction, or asked what evidence could separate
+them.
+
+The museum makes the machine wait. Every room keeps four authors visibly distinct:
+
+| Author | Owns |
+|---|---|
+| **YOU** | The interpretation, prediction, reason, and belief update |
+| **GPT-5.6** | Typed semantic proposals—never the numerical verdict |
+| **MODEL** | Deterministic trajectories and classifications |
+| **EVIDENCE** | Only the scoped comparison supported by a named reference |
+
+## The four rooms
+
+1. **Hallucination Horizon** — move an explicit “correlation mass,” watch one fluent route gain pull
+   without gaining evidence, then add a test instead of asking again.
+2. **Intuition Lab** — separate one messy physics sentence into competing worlds, lock a prediction,
+   and run a circular trap plus an eccentric discriminating experiment.
+3. **Conservation Landscape** — predict whether a model, reference, or physical domain failed, then
+   autopsy a dramatic PINN headline that was mostly a broken benchmark.
+4. **Artemis Mission Room** — commit to ARRIVE / MISS / IMPACT / RETURN before revealing three
+   nearby trans-lunar burns under one fixed Earth–Moon model and a separately scoped NASA reference.
+
+The guided order is COSMOS → LAB → CONSERVATION → MISSION. Only route progress crosses rooms;
+scientific state never does. The final receipt records contrasts practiced, not a mastery score.
+
+## Why GPT is load-bearing—but not authoritative
+
+The standalone museum uses an openly labeled planning fixture, so it works without an account,
+secret, GPU, or paid inference. The companion at `/mcp` implements the official Apps SDK flow for a
+real ChatGPT-hosted GPT-5.6 session:
+
+```text
+raw intuition
+  → GPT proposes source-anchored competing interpretations
+  → learner commits one meaning and a prediction
+  → deterministic code compiles and runs the experiment
+  → learner writes the belief diff
+  → GPT may propose a semantic revision as a new hypothesis
+```
+
+Strict schemas reject fabricated quote anchors, authority language, model-supplied tolerances, and
+model-supplied verdicts. NOETHER never relays ChatGPT cookies and requires no OpenAI API key. The
+public hosted GPT-5.6 trace remains an explicit owner-operated Developer Mode release gate.
+
+## Run locally
+
+Requirements: Node.js 22.13 or newer.
+
+```powershell
+cd app
+npm.cmd install
+npm.cmd run dev
+```
+
+The app routes are `/`, `/cosmos`, `/lab`, `/conservation`, and `/mission`.
+
+To run the isolated MCP companion:
+
+```powershell
+cd mcp
+npm.cmd install --ignore-scripts
+npm.cmd test
+npm.cmd start
+```
+
+## Verify
+
+```powershell
+cd app
+npm.cmd test
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run smoke:dev-host
+npm.cmd run smoke:worker
+
+cd ..\mcp
+npm.cmd test
+npm.cmd run typecheck
+```
+
+The suite checks commit-before-reveal gates, strict typed contracts, two independent orbit solvers,
+mission regression profiles, pinned data hashes, corrected PINN evidence, server-rendered sealing,
+Worker asset serving, MCP request bounds, and release-surface scans.
+
+## Evidence and provenance
+
+NOETHER itself began during Build Week. It meaningfully extends two earlier owner-built experiments:
+an Earth–Moon browser simulator and a PINN orbit study. During the week, those artifacts were
+re-engineered into typed, tested museum rooms with new prediction-before-reveal pedagogy, corrected
+references, accessible interaction, and a unified tour. Prior code/data and new work are identified
+in [PROVENANCE.md](PROVENANCE.md).
+
+The Artemis lane uses a pinned NASA/JSC flight-derived planning/reference ephemeris in Earth-centered
+EME2000, UTC, km and km/s. It is not raw telemetry at every timestamp, flight software, NASA-
+certified, or endorsed by NASA. The Conservation room uses prior frozen model exports but regenerates
+the displayed metrics and analytic Kepler references during Build Week; diagnostic reconstructions
+are never presented as measured runs.
+
+## Claim boundary
+
+NOETHER does not declare an intuition true, infer learning gain, award mastery, simulate arbitrary
+physics, or claim that its visual “valleys” are literal Transformer internals. It shows what was
+proposed, what was tested, what failed, and over which named domain.
+

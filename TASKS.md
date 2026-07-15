@@ -121,7 +121,7 @@ it, continue every non-host task and report the exact authority gate rather than
 
 ### Integration, live model, and release
 
-- [C:CORE-CODEX-01] **TOUR-1 — Canonical guided museum and result artifact** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **TOUR-1 — Canonical guided museum and result artifact** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** LAB-RESET, COSMOS-RESET, MISSION-1, CONS-1.
   - **Goal:** make the rooms one educational product and one filmable story.
   - **AC:** canonical order is COSMOS → LAB → CONSERVATION → MISSION → result; every bridge is
