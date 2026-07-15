@@ -1001,3 +1001,36 @@ Next: The OWNER or a verifier with a normal Chrome/Edge/Firefox session performs
   PASS results plus explicit OWNER public-access approval unlock Developer Mode and H4a.
 Boundary: No source, dependency, deployment, visibility, Developer Mode, ChatGPT connection, API
   call, or API spend changed. The feature freeze and protected video day remain active.
+
+## [034] 2026-07-15 — REVIEWER (Claude Fable 5) — Product-reset review: adopt Artemis grammar, keep NOETHER constitution
+Status: REVIEW FILED — reviews/028-fable-product-reset-review.md; AWAITS GROK CROSS-REVIEW + OWNER/SOL SYNTHESIS
+What: Inspected Artemis-Sim directly (velocity-Verlet two-body with integrated Moon, adaptive
+  timestep, +/-5 m/s butterfly forks, 10-phase directed narration, 4-step camera tutorial, result
+  card). Verdict: do NOT add Artemis as a mode (no GPT, copyrighted Interstellar audio is
+  disqualification-grade, external fonts/analytics blocked by CSP, unvalidated physics); DO adopt
+  its five product devices as a presentation-layer rebuild of the ONE journey: entrance ritual,
+  mode cards (guided/sandbox), a Director narration panel driven by a beats array keyed to existing
+  session states, spotlight-not-simultaneity (inactive acts dim, replay strip becomes drawer,
+  authority legend becomes material + first-use tooltips), plain-word pips (SAY IT / SPLIT IT /
+  CALL IT / TEST IT / OWN IT) + result card. Hallucination valleys become the first mission beat:
+  2D-canvas terrain cross-section, marble labeled THE MODEL'S ANSWER settles into deepest valley,
+  "ask again" visibly digs it deeper with EVIDENCE: 0 counter, only a discriminating experiment
+  reshapes terrain; STRUCTURAL ANALOGY label pinned. Frozen boundary: engine, contracts, session
+  machine, MCP, tests untouched — presentation layer of noether-lab.tsx + /cosmos entrance only.
+  Key reframe for OWNER: Artemis's butterfly planner IS commit-before-reveal — the OWNER already
+  invented NOETHER's core interaction; the fusion restores their own drama. Artemis enters the
+  Devpost story/video first-10-seconds as origin narrative at zero engineering cost; prior-work
+  disclosure in M4-0 if anything is ported. Also ruled: Luna capability-recheck loop ends
+  (sustains [033]) — reviews 023-027 NOT GREENs are verifier-environment limits, not source
+  defects; OWNER closes the three human gates (200% zoom, keyboard-only, OS reduced-motion) at a
+  real browser in ten minutes and records results; npm audit reruns when the registry endpoint
+  recovers. LUX-PINN declared dead for Build Week. Day-by-day schedule Jul-15..21 in the review;
+  redesign REPLACES M2-0/M2-1, adds nothing; displacement rule stands; video day Jul-19 protected.
+Why: OWNER reports (third consecutive cycle) not understanding their own product; Sol's fusion
+  proposal is correct and needed an independent boundary, size (~2 Codex days), cut list, and
+  one-minute journey script. Grok will cross-review this file; three named attack surfaces are in
+  its §7.
+Files: reviews/028-fable-product-reset-review.md, DECISIONS.md. No product files touched.
+Next/Needs: Grok cross-review -> Sol synthesizes 028 + Grok into ONE bounded presentation-layer
+  pass (Jul-15/16) -> OWNER cold-walk test -> H3c/public-access/H4a Jul-17 -> H5 on the NEW
+  journey -> DEMO freeze Jul-18 -> video Jul-19 -> submit Jul-21 with six-hour margin.
