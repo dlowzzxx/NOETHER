@@ -1,3 +1,5 @@
+import type { Ref } from "react";
+
 export type ProvenanceItem = Readonly<{
   label: string;
   detail: string;
@@ -8,17 +10,25 @@ export function ProvenanceDrawer({
   onClose,
   roomName,
   items,
+  closeButtonRef,
 }: Readonly<{
   open: boolean;
   onClose(): void;
   roomName: string;
   items: readonly ProvenanceItem[];
+  closeButtonRef?: Ref<HTMLButtonElement>;
 }>) {
   if (!open) return null;
 
   return (
-    <aside className="museum-drawer museum-drawer--provenance" aria-labelledby="provenance-title">
-      <button type="button" className="museum-drawer-close" onClick={onClose}>Close</button>
+    <aside
+      id="museum-provenance-drawer"
+      className="museum-drawer museum-drawer--provenance"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="provenance-title"
+    >
+      <button ref={closeButtonRef} type="button" className="museum-drawer-close" onClick={onClose}>Close</button>
       <span className="museum-drawer-kicker">PROVENANCE / {roomName}</span>
       <h2 id="provenance-title">What existed before this result?</h2>
       <dl>

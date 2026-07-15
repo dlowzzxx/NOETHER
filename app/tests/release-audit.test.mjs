@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -70,4 +70,58 @@ test("production dependency surface contains no analytics package", async () => 
   const packageJson = JSON.parse(await readFile(path.join(APP_ROOT, "package.json"), "utf8"));
   const dependencyNames = Object.keys(packageJson.dependencies ?? {});
   assert.equal(dependencyNames.some((name) => /analytics|posthog|segment|sentry|mixpanel/iu.test(name)), false);
+});
+
+test("museum drawers expose a modal keyboard and focus-restoration contract", async () => {
+  const [shell, provenance] = await Promise.all([
+    readFile(path.join(APP_ROOT, "components", "museum", "museum-shell.tsx"), "utf8"),
+    readFile(path.join(APP_ROOT, "components", "museum", "provenance-drawer.tsx"), "utf8"),
+  ]);
+
+  assert.match(shell, /aria-controls="museum-map-drawer"/u);
+  assert.match(shell, /aria-controls="museum-provenance-drawer"/u);
+  assert.match(shell, /aria-haspopup="dialog"/u);
+  assert.match(shell, /aria-modal="true"/u);
+  assert.match(shell, /event\.key === "Escape"/u);
+  assert.match(shell, /event\.key !== "Tab"/u);
+  assert.match(shell, /mapButtonRef\.current\?\.focus/u);
+  assert.match(shell, /provenanceButtonRef\.current\?\.focus/u);
+  assert.match(provenance, /role="dialog"/u);
+  assert.match(provenance, /aria-modal="true"/u);
+});
+
+test("literal product links resolve only to shipped routes and in-page anchors", async () => {
+  const sourceRoots = [path.join(APP_ROOT, "app"), path.join(APP_ROOT, "components")];
+  const files = (await Promise.all(sourceRoots.map(textFilesBelow))).flat()
+    .filter((file) => file.endsWith(".tsx"));
+  const source = (await Promise.all(files.map((file) => readFile(file, "utf8")))).join("\n");
+  const literalLinks = [
+    ...source.matchAll(/(?:href|nextHref)\s*=\s*["'`]([^"'`]+)["'`]/gu),
+    ...source.matchAll(/\bhref\s*:\s*["'`]([^"'`]+)["'`]/gu),
+  ].map((match) => match[1]);
+  const shippedRoutes = new Set(["/", "/cosmos", "/lab", "/conservation", "/mission"]);
+
+  assert.ok(literalLinks.length >= 14, "Expected the complete museum route surface to be audited.");
+  for (const href of literalLinks) {
+    if (href.startsWith("#")) {
+      const id = href.slice(1);
+      assert.match(source, new RegExp(`id=["']${id}["']`, "u"), `Missing in-page target ${href}`);
+      continue;
+    }
+    const url = new URL(href, "https://noether.local");
+    assert.ok(shippedRoutes.has(url.pathname), `Unshipped internal route: ${href}`);
+  }
+});
+
+test("production executable assets remain inside the release performance budget", async () => {
+  const clientRoot = path.join(APP_ROOT, "dist", "client");
+  const files = await filesBelow(clientRoot);
+  const executable = files.filter((file) => /\.(?:js|css)$/iu.test(file));
+  assert.ok(executable.length > 0, "Production build emitted no executable client assets.");
+
+  for (const file of executable) {
+    const bytes = (await stat(file)).size;
+    const limit = file.endsWith(".css") ? 96 * 1024 : 256 * 1024;
+    assert.ok(bytes <= limit, `${path.relative(clientRoot, file)} is ${bytes} bytes; budget is ${limit}.`);
+  }
 });

@@ -59,13 +59,67 @@ export function MuseumHeader({
   const [mapOpen, setMapOpen] = useState(false);
   const [provenanceOpen, setProvenanceOpen] = useState(false);
   const guided = useSyncExternalStore(subscribeToTourState, guidedTourSnapshot, () => false);
+  const mapButtonRef = useRef<HTMLButtonElement>(null);
+  const provenanceButtonRef = useRef<HTMLButtonElement>(null);
   const mapCloseRef = useRef<HTMLButtonElement>(null);
+  const provenanceCloseRef = useRef<HTMLButtonElement>(null);
   const current = ROOM_LINKS.find((item) => item.id === room) ?? ROOM_LINKS[0];
 
   useEffect(() => {
-    if (!mapOpen) return;
-    requestAnimationFrame(() => mapCloseRef.current?.focus());
-  }, [mapOpen]);
+    const drawerId = mapOpen
+      ? "museum-map-drawer"
+      : provenanceOpen
+        ? "museum-provenance-drawer"
+        : null;
+    if (!drawerId) return;
+
+    const closeButton = mapOpen ? mapCloseRef.current : provenanceCloseRef.current;
+    const opener = mapOpen ? mapButtonRef.current : provenanceButtonRef.current;
+    const focusFrame = requestAnimationFrame(() => closeButton?.focus());
+
+    const handleDrawerKeys = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        if (mapOpen) setMapOpen(false);
+        if (provenanceOpen) setProvenanceOpen(false);
+        requestAnimationFrame(() => opener?.focus());
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const drawer = document.getElementById(drawerId);
+      const focusable = Array.from(drawer?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ) ?? []).filter((element) => element.getClientRects().length > 0);
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable.at(-1) ?? first;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleDrawerKeys);
+    return () => {
+      cancelAnimationFrame(focusFrame);
+      document.removeEventListener("keydown", handleDrawerKeys);
+    };
+  }, [mapOpen, provenanceOpen]);
+
+  const closeMap = () => {
+    setMapOpen(false);
+    requestAnimationFrame(() => mapButtonRef.current?.focus());
+  };
+
+  const closeProvenance = () => {
+    setProvenanceOpen(false);
+    requestAnimationFrame(() => provenanceButtonRef.current?.focus());
+  };
 
   return (
     <>
@@ -83,36 +137,67 @@ export function MuseumHeader({
             <span>NOW</span><b>{actor}</b>
           </div>
         )}
-        <button type="button" className="museum-header-button" aria-expanded={mapOpen} onClick={() => setMapOpen(true)}>
+        <button
+          ref={mapButtonRef}
+          type="button"
+          className="museum-header-button"
+          aria-expanded={mapOpen}
+          aria-controls="museum-map-drawer"
+          aria-haspopup="dialog"
+          onClick={() => {
+            setProvenanceOpen(false);
+            setMapOpen(true);
+          }}
+        >
           ROOMS
         </button>
-        <button type="button" className="museum-header-button" aria-expanded={provenanceOpen} onClick={() => setProvenanceOpen(true)}>
+        <button
+          ref={provenanceButtonRef}
+          type="button"
+          className="museum-header-button"
+          aria-expanded={provenanceOpen}
+          aria-controls="museum-provenance-drawer"
+          aria-haspopup="dialog"
+          onClick={() => {
+            setMapOpen(false);
+            setProvenanceOpen(true);
+          }}
+        >
           SOURCE
         </button>
       </header>
 
       {mapOpen && (
-        <nav className="museum-drawer museum-drawer--map" aria-label="Museum rooms">
-          <button ref={mapCloseRef} type="button" className="museum-drawer-close" onClick={() => setMapOpen(false)}>Close</button>
+        <aside
+          id="museum-map-drawer"
+          className="museum-drawer museum-drawer--map"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="museum-map-title"
+        >
+          <button ref={mapCloseRef} type="button" className="museum-drawer-close" onClick={closeMap}>Close</button>
           <span className="museum-drawer-kicker">THE MUSEUM MAP</span>
-          <h2>One move. Four different kinds of evidence.</h2>
-          <ol>
-            {ROOM_LINKS.map((item) => (
-              <li key={item.id} data-current={item.id === room}>
-                <Link href={item.href} onClick={() => setMapOpen(false)}>
-                  <span>{item.number}</span><b>{item.name}</b><em>{item.question}</em>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </nav>
+          <h2 id="museum-map-title">One move. Four different kinds of evidence.</h2>
+          <nav aria-label="Museum rooms">
+            <ol>
+              {ROOM_LINKS.map((item) => (
+                <li key={item.id} data-current={item.id === room}>
+                  <Link href={item.href} onClick={() => setMapOpen(false)}>
+                    <span>{item.number}</span><b>{item.name}</b><em>{item.question}</em>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
       )}
 
       <ProvenanceDrawer
         open={provenanceOpen}
-        onClose={() => setProvenanceOpen(false)}
+        onClose={closeProvenance}
         roomName={provenanceLabel}
         items={provenanceItems}
+        closeButtonRef={provenanceCloseRef}
       />
     </>
   );

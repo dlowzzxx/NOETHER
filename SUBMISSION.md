@@ -39,11 +39,14 @@ predicted, what the deterministic machinery measured, what failed, and over whic
 
 ### How we built it
 
-Codex was the primary implementation environment. The product uses TypeScript, React, Next-compatible
-Vinext, Cloudflare Workers/Sites, Canvas, SVG, and self-hosted fonts. The official Apps SDK/MCP
-companion exposes four typed tools for interpretation, committed-world compilation, deterministic
-experiment execution, and semantic revision. ChatGPT hosts GPT-5.6; the server accepts no OpenAI key
-or ChatGPT credential.
+Codex was the primary implementation environment and `CORE-CODEX-01` contains the majority of the
+core build. The OWNER chose the learning problem, museum direction, scientific scope, evidence
+boundaries, prior-work imports, and final product cuts; Codex converted those decisions into typed
+state machines, independent solvers, room interactions, evidence importers, manifests, and tests.
+The product uses TypeScript, React, Next-compatible Vinext, Cloudflare Workers/Sites, Canvas, SVG,
+and self-hosted fonts. The official Apps SDK/MCP companion exposes four typed tools for
+interpretation, committed-world compilation, deterministic experiment execution, and semantic
+revision. ChatGPT hosts GPT-5.6; the server accepts no OpenAI key or ChatGPT credential.
 
 Numerical authority stays outside the language model. The Lab uses frozen Velocity Verlet and RK4
 solvers with explicit dimensional and domain gates. Conservation regenerates pure-Kepler references

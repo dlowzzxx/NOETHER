@@ -1222,4 +1222,34 @@ Still open: H4a public GPT-5.6 Developer Mode trace, H5 three genuine observatio
   H7 owner visual acceptance, public deployment, stopwatch/video evidence, and Devpost mutation were
   not performed or fabricated while the OWNER was away. RC-1 therefore remains unclaimed.
 Next: OWNER may give handoff 031 to Luna once. CORE-CODEX-01 waits only on the named owner/real-human
-  gates; it does not add another room, review cycle, or speculative feature.
+gates; it does not add another room, review cycle, or speculative feature.
+
+## [041] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — Autonomous release-readiness gaps closed once
+Status: LOCAL MECHANICAL MATRIX GREEN / OWNER AND INDEPENDENT GATES STILL OPEN
+Authority audit: Re-read the reset authority chain and reconciled the goal against the shipped
+surface. `MUSEUM-0` and `LAB-RESET` now move from claimed to ready for independent verification;
+`RELEASE.md` maps every goal requirement to its strongest evidence and keeps H4a, H5, H6, H7,
+public deployment, video, and Devpost explicitly incomplete. No fifth room, speculative graphics
+rewrite, or new review cycle was opened.
+Accessibility repair: Both museum drawers are now labeled modal dialogs. Opening moves focus to the
+close control; Escape closes; Tab and Shift+Tab wrap inside the active drawer; explicit close returns
+focus to the correct opener. The room and provenance triggers expose dialog and control relations.
+Release controls: Added `OWNER-RUNBOOK.md` as the single ordered path from this local candidate to
+submission. It records the current official ChatGPT Developer Mode/plugin flow for a public HTTPS
+`/mcp`, the genuine hosted GPT-5.6 trace contract, the `/feedback` action, three real observations,
+owner deployment approval phrase, feature/video freeze, and Devpost close. The technical Codex task
+id is recovery metadata only and is not represented as the required `/feedback` Session ID.
+Collaboration truth: README and submission copy now distinguish the OWNER's original problem,
+private corpus, prior experiments, product decisions, and claim boundaries from Codex's core
+implementation, reviewer-only model roles, Luna's one-pass verifier role, and GPT-5.6's bounded
+hosted semantic role.
+Executable evidence: Added release attacks for broken literal routes/anchors, modal keyboard/focus
+contracts, and per-asset production budgets (96 KiB CSS, 256 KiB JavaScript). The production build
+and full app suite pass 78/78 (71 core + 7 release audits); app lint and typecheck pass; MCP passes
+12/12 plus typecheck; dev-host smoke serves all five routes with results sealed; production Worker
+smoke passes MCP bounds, routes, pinned-data schemas, and generated-state topology. Largest emitted
+client files are 189,805-byte JavaScript and 64,574-byte CSS, inside the frozen budgets.
+External boundary: No deployment, visibility change, Developer Mode/plugin action, ChatGPT login,
+API spend, `/feedback`, learner observation, video upload, or Devpost mutation occurred. The sole
+next verifier action remains handoff 031 once; unavailable browser capability stays UNVERIFIED and
+does not trigger a rerun. The OWNER then follows `OWNER-RUNBOOK.md` rather than reopening planning.

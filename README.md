@@ -50,6 +50,31 @@ Strict schemas reject fabricated quote anchors, authority language, model-suppli
 model-supplied verdicts. NOETHER never relays ChatGPT cookies and requires no OpenAI API key. The
 public hosted GPT-5.6 trace remains an explicit owner-operated Developer Mode release gate.
 
+## How the OWNER, Codex, and GPT-5.6 collaborated
+
+This was not a one-prompt site generation. The OWNER supplied the original learning problem, the
+private intuition corpus, two earlier science experiments, and the decisive product judgments: keep
+learner agency load-bearing; reject the first generic visual directions; preserve Artemis, the PINN
+audit, and the hallucination-horizon idea inside one museum; choose Education; and refuse cookie
+relay, unsupported scientific claims, and unlicensed media.
+
+`CORE-CODEX-01` is the primary Codex implementation task. Codex translated those judgments into the
+repository constitution and then built the product: strict schemas and immutable learner-state
+transitions, independent orbit solvers, the Apps SDK/MCP companion, the shared museum Director,
+responsive React/SVG/Canvas rooms, the Artemis engine and NASA ephemeris importer, the corrected PINN
+evidence generator, provenance manifests, security boundaries, and the regression/release suites.
+Fable and Grok were used as non-implementing reviewers; a fresh Codex Luna task is reserved for the
+single independent release verification pass. The append-only rationale is in `DECISIONS.md` and the
+execution evidence is in `TASKS.md` and `RELEASE.md`.
+
+GPT-5.6 has a different product role from Codex. In the hosted ChatGPT trace, GPT-5.6 must turn an
+unrehearsed learner utterance into source-anchored competing meanings, compile only the learner-
+selected meaning into the bounded AST, and propose one semantic revision after deterministic failure
+and a learner-authored belief diff. GPT-5.6 cannot choose the learner's prediction or set a solver,
+reference, tolerance, metric, or verdict. Until the owner-operated trace is captured, the standalone
+museum labels its checked-in semantic material as a planning fixture rather than pretending it is
+live.
+
 ## Run locally
 
 Requirements: Node.js 22.13 or newer.
@@ -90,6 +115,10 @@ The suite checks commit-before-reveal gates, strict typed contracts, two indepen
 mission regression profiles, pinned data hashes, corrected PINN evidence, server-rendered sealing,
 Worker asset serving, MCP request bounds, and release-surface scans.
 
+The exact remaining external release sequence is in [OWNER-RUNBOOK.md](OWNER-RUNBOOK.md). It keeps
+public deployment, ChatGPT Developer Mode, real learner observations, `/feedback`, and submission
+facts outside automated claims until the OWNER actually performs them.
+
 ## Evidence and provenance
 
 NOETHER itself began during Build Week. It meaningfully extends two earlier owner-built experiments:
@@ -109,4 +138,3 @@ are never presented as measured runs.
 NOETHER does not declare an intuition true, infer learning gain, award mastery, simulate arbitrary
 physics, or claim that its visual “valleys” are literal Transformer internals. It shows what was
 proposed, what was tested, what failed, and over which named domain.
-

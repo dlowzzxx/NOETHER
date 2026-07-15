@@ -41,7 +41,7 @@ npm.cmd test
 npm.cmd run typecheck
 ```
 
-Expected local baseline: app 75/75, MCP 12/12, five production routes, request batch overflow 413,
+Expected local baseline: app 78/78 (71 core + 7 release audits), MCP 12/12, five production routes, request batch overflow 413,
 both pinned-data schemas, and no secret/credential/remote-asset/analytics finding. Recompute rather
 than copying the expected counts.
 
