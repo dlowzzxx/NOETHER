@@ -1132,3 +1132,33 @@ Evidence: The delegated bounded engine lane reports 8/8 focused tests green: det
   10/60/300-second adaptive steps, prior golden profile, data/source hashes and extrema, and forbidden
   import-surface scan. No API, deployment, visibility, or external-account state changed.
 Next: MISSION-1 may consume only these modules and pinned artifacts for the prediction-first room.
+
+## [038] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — CONS-0 corrected evidence audit green
+Status: READY FOR INDEPENDENT VERIFICATION / CONS-1 OPEN
+What: Imported the two prior OWNER-built PINN weight exports byte-for-byte, implemented their frozen
+  browser inference paths, and regenerated every selected comparison against analytic Kepler over
+  1,441 one-orbit samples. Each runtime artifact is typed and hashed as measured export, regenerated
+  reference, synthetic scenario, or diagnostic reconstruction. No training, GPU, API, network fetch,
+  Hamiltonian-network claim, or old dashboard entered the runtime.
+Corrected evidence: the fixed high-e export measures 7.076270 km mean and 18.159267 km maximum
+  position error, with 0.683449% maximum energy drift and 0.121207% maximum angular-momentum drift.
+  The hybrid export measures 2.268273 / 5.391093 km mean/max in-domain at e=0.72, and
+  4.956589 / 11.630155 km in the physically valid OOD case at e=0.85 and a=45 Mm. Analytic
+  `M = E - e sin(E)` is authoritative; Velocity Verlet appears only as a converging cross-check.
+Quarantine: the prior e=0.87, a=24.414 Mm headline cannot yield `MODEL_FAILURE`. Its Earth-labeled
+  periapsis lies 3,197.18 km below the surface, its 4,320-step reference misses the analytic endpoint
+  by 1,463.753015 km, while the corrected exported model misses it by 1.012489 km. The prior browser
+  port also omitted the condition encoder's final `tanh`; both semantics survive only as an audit.
+  The prior fixed trace's stored 5.927 / 42.9521 km summary is separately rejected because its
+  displayed series recomputes to 8.3474804167 / 66.81 km.
+Provenance: pinned model SHA-256 values are
+  `73ccfbc5b053f6ad35a7fe6b8f931d138515a952af644233491e78de7d1cef2c` and
+  `a50785ad9044d3eb3a61031e7e59b35cdd6f6807a47c4d31ebb3ddfd5168c8b7`.
+  Diagnostic reconstructions are provenance-only and cannot be labeled measured exports.
+Evidence: the delegated bounded audit reports 12/12 focused tests green, plus typecheck, scoped lint,
+  and production build. Tests regenerate checked-in artifacts exactly, attack hashes and quarantine
+  guards, independently close analytic orbits, verify Verlet convergence, and scan pure modules for
+  network, AI SDK, training, and GPU dependencies. The known full-suite failures belong to concurrent
+  superseded COSMOS rendered-source expectations and are reserved for the integration checkpoint.
+Next: CONS-1 may turn this corrected audit into a prediction-first room; no quarantined legacy
+  headline may re-enter as a model verdict.

@@ -98,7 +98,7 @@ it, continue every non-host task and report the exact authority gate rather than
 
 ### Conservation Landscape
 
-- [ ] **CONS-0 — Re-audit and regenerate PINN evidence** `[CORE-CODEX-01 / EXEC-ENGINE]`
+- [R] **CONS-0 — Re-audit and regenerate PINN evidence** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** MUSEUM-0 and `PROVENANCE.md`.
   - **Goal:** determine what the prior exported models actually show before any old headline reaches
     the museum.
