@@ -40,7 +40,7 @@ it, continue every non-host task and report the exact authority gate rather than
 
 ### Shared shell and central exhibit
 
-- [ ] **MUSEUM-0 — Foyer, routes, shared shell, and provenance primitives** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [C:CORE-CODEX-01] **MUSEUM-0 — Foyer, routes, shared shell, and provenance primitives** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** RESET-0 accepted through `/goal`.
   - **Goal:** make `/` the museum foyer; move the current product to `/lab`; create one shared shell,
     deterministic Director, ownership line, room map, provenance drawer, and non-scientific tour state.
@@ -49,7 +49,7 @@ it, continue every non-host task and report the exact authority gate rather than
     and completed-room ids cross routes; tests reject AST/prediction/verdict leakage; no `coming soon`
     room, iframe, remote font, analytics, or added API call.
 
-- [ ] **LAB-RESET — Stranger-legible Director and real-browser reflow repair** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [C:CORE-CODEX-01] **LAB-RESET — Stranger-legible Director and real-browser reflow repair** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** MUSEUM-0.
   - **Goal:** preserve the verified lab while making its purpose, current action, current author, and
     result understandable to a first-time learner.

@@ -1086,3 +1086,26 @@ Files: AGENTS.md, BRIEF.md, MUSEUM.md, EDUCATION.md, SPEC.md, DESIGN.md, COSMOS.
   PINN-REVIVAL.md, PROVENANCE.md, M1-ARCHITECTURE.md, TASKS.md, DECISIONS.md, reviews/029, reviews/030.
 Next: OWNER issues the exact `/goal` objective returned by PLANNER. CORE-CODEX-01 begins MUSEUM-0 and
   continues through the reset DAG in tested commits; it does not stop at another plan or broad review.
+
+## [036] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — Museum shell and Lab reset foundation
+Status: GREEN IMPLEMENTATION CHECKPOINT / MUSEUM-0 AND LAB-RESET REMAIN CLAIMED
+What: Replaced `/` with the interactive Museum of Testable Answers foyer and moved the unchanged
+  canonical Lab entry to `/lab`. Added one shared museum header, room map, truthful provenance
+  drawer, deterministic Director, persistent current-author line, plain-language Lab pips, and an
+  actual belief-replay drawer. The Lab's result sentence now precedes the eccentric metric. COSMOS
+  uses the shared museum header and hands off to `/lab`; no scientific state crosses that route.
+Tour boundary: Added a strict session-only serializer that accepts only `tourStep` and completed room
+  ids in the fixed COSMOS → LAB → CONSERVATION → MISSION order. Unknown/scientific fields invalidate
+  the entire payload; prediction, AST, model, experiment, and verdict data cannot persist between
+  rooms.
+Truth boundary: The saved Lab artifact says `GPT PROPOSAL` plus `CANONICAL PLANNING FIXTURE · NO LIVE
+  MODEL CALL`; it does not claim the fixture is a live GPT-5.6 response. H4a remains untouched.
+Evidence: `app/` build and all 36 app tests pass, including new foyer/Lab SSR and tour-state leakage
+  attacks; typecheck and lint pass. No API call, API spend, deployment, visibility, Developer Mode,
+  ChatGPT connection, remote asset, analytics, or public action occurred.
+Why claimed, not ready: `/mission` and `/conservation` do not exist yet; COSMOS still awaits the full
+  causal terrain/lensing reset; Lab still needs the one capable-browser overlap/reflow pass. The
+  shared shell is now frozen enough for the three bounded room lanes to begin without reopening its
+  contracts.
+Next: Implement COSMOS-RESET, MISSION-0, and CONS-0 in isolated bounded lanes; CORE-CODEX-01 then
+  integrates MISSION-1, CONS-1, the complete route set, and the guided tour.

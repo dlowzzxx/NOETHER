@@ -14,20 +14,33 @@ async function render(pathname = "/") {
   );
 }
 
-test("server-renders the NOETHER learning instrument", async () => {
+test("server-renders the NOETHER museum foyer without scientific leakage", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>NOETHER[^<]*turn intuition into an experiment<\/title>/i);
+  assert.match(html, /<title>NOETHER[^<]*Museum of Testable Answers<\/title>/i);
+  assert.match(html, /Make a prediction before the machine gets to persuade you\./);
+  assert.match(html, /START THE GUIDED TOUR/);
+  assert.match(html, /HALLUCINATION HORIZON/);
+  assert.match(html, /ARTEMIS MISSION ROOM/);
+  assert.doesNotMatch(html, /data-frozen-learner-source=""/);
+  assert.doesNotMatch(html, /Position RMSE|20\.2°|NON-DISCRIMINATING|DISCRIMINATING · ABOVE/);
+  assert.doesNotMatch(html, /Your site is taking shape|Codex is working|react-loading-skeleton|codex-preview/i);
+});
+
+test("server-renders the moved Intuition Lab with evidence sealed", async () => {
+  const response = await render("/lab");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>Intuition Lab[^<]*NOETHER<\/title>/i);
   assert.match(html, /AI can answer a different question than the one in your head\./);
   assert.match(html, /eccentric orbit dataset/);
   assert.match(html, /data-frozen-learner-source=""/);
   assert.match(html, /Predict before reveal/);
   assert.match(html, /no live model call/i);
   assert.doesNotMatch(html, /Position RMSE|20\.2°|NON-DISCRIMINATING|DISCRIMINATING · ABOVE/);
-  assert.doesNotMatch(html, /Your site is taking shape|Codex is working|react-loading-skeleton|codex-preview/i);
 });
 
 test("COSMOS is a bounded prelude and carries only the allowlisted example", async () => {
@@ -35,9 +48,9 @@ test("COSMOS is a bounded prelude and carries only the allowlisted example", asy
   const source = await readFile(new URL("../app/cosmos/cosmos-lab.tsx", import.meta.url), "utf8");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /WHY A FLUENT ANSWER CAN MISS YOUR THOUGHT/);
-  assert.match(html, /SAVED EXAMPLE · NO LIVE MODEL CALL/);
-  assert.match(source, /href="\/\?demo=orbit-v1"/);
+  assert.match(html, /Hallucination Horizon/i);
+  assert.match(html, /saved example · no live model call/i);
+  assert.match(source, /href="\/lab\?demo=orbit-v1"/);
   assert.match(source, /step >= 1[\s\S]*routeLabels/);
   assert.match(source, /step >= 3[\s\S]*evidenceCounter/);
   assert.doesNotMatch(html, /SOURCE IS WEAKER|DISTANCE LAW CHANGES|ENVIRONMENT INTERFERES|EVIDENCE ADDED ON THIS PAGE/);
@@ -45,8 +58,9 @@ test("COSMOS is a bounded prelude and carries only the allowlisted example", asy
 });
 
 test("removes the starter identity and preserves the M0 authority boundary", async () => {
-  const [page, lab, css, cosmosCss, layout, packageJson, startWorker, hosting, envExample, gitignore] = await Promise.all([
+  const [page, labPage, lab, css, cosmosCss, layout, packageJson, startWorker, hosting, envExample, gitignore] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/lab/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/noether-lab.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../app/cosmos/cosmos.module.css", import.meta.url), "utf8"),
@@ -58,7 +72,9 @@ test("removes the starter identity and preserves the M0 authority boundary", asy
     readFile(new URL("../.gitignore", import.meta.url), "utf8"),
   ]);
 
-  assert.match(page, /<NoetherLab entryContext=/);
+  assert.match(page, /<RoomThresholds \/>/);
+  assert.match(page, /room="lobby"/);
+  assert.match(labPage, /<NoetherLab entryContext=/);
   assert.match(lab, /createSession|transitionSession|runExperiment/);
   assert.match(lab, /Evidence sealed/);
   assert.doesNotMatch(lab, /GPT prediction · compiled model · trajectories/);
@@ -66,6 +82,8 @@ test("removes the starter identity and preserves the M0 authority boundary", asy
   assert.match(lab, /actIndex === 0 && event\.type === "interpretation_received"/);
   assert.match(lab, /Open the radial range/);
   assert.match(lab, /Change the semantic class, not the tuning knob/);
+  assert.match(lab, /LAB_DIRECTOR_PIPS/);
+  assert.match(lab, /belief-replay-drawer/);
   assert.match(layout, /applicationName:\s*"NOETHER"/);
   assert.match(layout, /@fontsource-variable\/newsreader/);
   assert.match(layout, /@fontsource-variable\/ibm-plex-sans/);

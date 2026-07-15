@@ -9,6 +9,8 @@ import {
 } from "react";
 import Link from "next/link";
 import { OrbitCanvas } from "./orbit-canvas";
+import { Director, LAB_DIRECTOR_PIPS, type MuseumActor } from "@/components/museum/director";
+import { MuseumHeader } from "@/components/museum/museum-shell";
 import {
   CIRCULAR_EXPERIMENT_ID,
   ECCENTRIC_EXPERIMENT_ID,
@@ -91,11 +93,11 @@ function NoetherWelcome({
 }>) {
   return (
     <div className="welcome-shell">
-      <header className="welcome-header">
-        <span className="welcome-wordmark">NOETHER</span>
-        <span className="welcome-mode">Guided experiment · Education</span>
-        <span className="welcome-provenance">Fixture · no live model call</span>
-      </header>
+      <MuseumHeader
+        room="lab"
+        actor="YOU"
+        provenanceLabel="Canonical planning fixture · no live model call"
+      />
       <main className="welcome-main">
         <div className="welcome-copy">
           <span className="surface-kicker">The problem</span>
@@ -240,6 +242,7 @@ function NoetherInstrument() {
   const [transferChoice, setTransferChoice] = useState<TransferChoice>("");
   const [transferReason, setTransferReason] = useState("");
   const [inspectedEvent, setInspectedEvent] = useState<BeliefReplayEvent | null>(null);
+  const [replayOpen, setReplayOpen] = useState(false);
   const [sourceExpanded, setSourceExpanded] = useState(true);
 
   const circularRun = useMemo(
@@ -573,24 +576,79 @@ function NoetherInstrument() {
   const actName = ACTS[actIndex];
   const sessionAct = getSessionAct(session);
   const visibleEvents = session.replay.events
-    .filter((event) => !(actIndex === 0 && event.type === "interpretation_received"))
-    .slice(-4);
+    .filter((event) => !(actIndex === 0 && event.type === "interpretation_received"));
+  const latestEvent = visibleEvents.at(-1);
+  const directorState: Readonly<{ actor: MuseumActor; prompt: string; why: string }> = (() => {
+    if (actIndex === 0) return {
+      actor: "GPT PROPOSAL",
+      prompt: "Decide whether GPT preserved this piece of your unfinished thought.",
+      why: "A fluent paraphrase can quietly replace the question you meant to ask.",
+    };
+    if (actIndex === 1 && forkStep === 0) return {
+      actor: "GPT PROPOSAL",
+      prompt: "Compare the proposed meanings, then choose the world you intend.",
+      why: "Each meaning changes a different physical quantity, so each compiles into a different model.",
+    };
+    if (actIndex === 1) return {
+      actor: "YOU",
+      prompt: "Name exactly what changes and what the comparison must hold fixed.",
+      why: "A fair test needs a controlled contrast, not only a preferred sentence.",
+    };
+    if (actIndex === 2) return {
+      actor: "YOU",
+      prompt: "Commit your expected outcome before any trajectory or verdict exists.",
+      why: "Prediction-before-reveal prevents the result from rewriting what you remember believing.",
+    };
+    if (actIndex === 3 && !activeRecorded) return {
+      actor: "MODEL",
+      prompt: "Run the selected initial conditions without changing the candidate law.",
+      why: "Only the experiment changes here. The compiled model remains immutable across both runs.",
+    };
+    if (actIndex === 3) return {
+      actor: "EVIDENCE",
+      prompt: recordedExperiments.size === 1
+        ? "Read the scoped result, then change only the radial range."
+        : "Compare both results before explaining what the experiment could distinguish.",
+      why: "One test can hide a difference that another initial condition exposes.",
+    };
+    if (rebuildStep <= 2) return {
+      actor: "YOU",
+      prompt: "Explain the evidence and record what changed in your own belief.",
+      why: "GPT's revision remains sealed until your interpretation of the evidence is committed.",
+    };
+    if (rebuildStep === 3) return {
+      actor: "GPT PROPOSAL",
+      prompt: "Inspect the semantic revision, then accept or decline it as a new hypothesis.",
+      why: "The proposal changes the interpretation class; it does not inherit the previous result.",
+    };
+    if (rebuildStep === 4) return {
+      actor: "MODEL",
+      prompt: "Run the revised hypothesis against the same deterministic experiment contract.",
+      why: "A revision earns a fresh run, not a reward for sounding more plausible.",
+    };
+    return {
+      actor: "YOU",
+      prompt: rebuildStep === 5
+        ? "Transfer the mechanism to an unfamiliar orbit before seeing feedback."
+        : "Inspect the belief replay and keep the remaining uncertainty visible.",
+      why: "The final artifact records authorship and uncertainty; it does not assign mastery.",
+    };
+  })();
 
   return (
     <div className="noether-shell" data-act={actName.toLowerCase()} data-rebuild-step={rebuildStep}>
-      <header className="instrument-header">
-        <div className="wordmark">
-          <span>NOETHER</span>
-          <Link href="/cosmos" aria-label="Open the COSMOS compression prelude">WHY ↗</Link>
-        </div>
-        <div className="run-stamp"><span>GUIDED RUN 001</span><span>Saved example · no live model call</span></div>
-        <div className="act-status"><b>{String(actIndex + 1).padStart(2, "0")} / 05</b><span>{actName}</span></div>
-        <div className="authority-key" aria-label="Authority key">
-          <span className="authority authority--learner">Learner</span>
-          <span className="authority authority--gpt">GPT proposal</span>
-          <span className="authority authority--engine">Engine</span>
-        </div>
-      </header>
+      <MuseumHeader
+        room="lab"
+        actor={directorState.actor}
+        provenanceLabel="Canonical planning fixture · no live model call"
+      />
+      <Director
+        actor={directorState.actor}
+        prompt={directorState.prompt}
+        why={directorState.why}
+        pips={LAB_DIRECTOR_PIPS}
+        activePip={actIndex}
+      />
 
       <main className="living-field">
         <button
@@ -815,8 +873,8 @@ function NoetherInstrument() {
               {activeRecorded && currentExperiment === "eccentric" && (
                 <div className="attached-verdict attached-verdict--fail" aria-live="polite">
                   <span>DISCRIMINATING · ABOVE THRESHOLD</span>
-                  <strong>20.2° <small>/ orbit</small></strong>
                   <h2>Internally coherent. Does not agree with this named benchmark.</h2>
+                  <strong>20.2° <small>/ orbit</small></strong>
                   <p>Position RMSE 0.934 &gt; 0.050 · independent-solver RMSE 9.16e−6.</p>
                 </div>
               )}
@@ -955,20 +1013,12 @@ function NoetherInstrument() {
 
       <footer className="provenance-seam">
         <div className="artifact-stream" aria-label="Immutable belief replay artifacts">
-          <span className="seam-label">Belief replay</span>
-          {visibleEvents.map((event) => (
-            <button
-              type="button"
-              className={`artifact-stub artifact-stub--${eventAuthority(event)}`}
-              key={`${event.sequence}-${event.snapshotId}`}
-              onClick={(clickEvent) => {
-                inspectorTriggerRef.current = clickEvent.currentTarget;
-                setInspectedEvent(event);
-              }}
-            >
-              <b>{String(event.sequence).padStart(2, "0")}</b>{EVENT_LABELS[event.type]}
-            </button>
-          ))}
+          <button type="button" className="seam-label replay-toggle" aria-expanded={replayOpen} onClick={() => setReplayOpen(true)}>
+            Belief replay <b>{String(visibleEvents.length).padStart(2, "0")}</b>
+          </button>
+          <span className="replay-latest">
+            {latestEvent ? <><b>Latest · {latestEvent.actor}</b>{EVENT_LABELS[latestEvent.type]}</> : "No committed artifact yet"}
+          </span>
         </div>
         <div className="primary-zone">
           <span className="primary-hint">{primaryState.hint}</span>
@@ -977,6 +1027,34 @@ function NoetherInstrument() {
       </footer>
 
       <div className="session-integrity" aria-hidden="true">{sessionAct === actName ? "state aligned" : `state ${sessionAct.toLowerCase()}`}</div>
+
+      {replayOpen && (
+        <aside className="belief-replay-drawer" aria-labelledby="replay-title">
+          <button type="button" className="inspector-close" onClick={() => setReplayOpen(false)}>Close</button>
+          <span className="surface-kicker">Immutable session history</span>
+          <h2 id="replay-title">Belief replay</h2>
+          <p>Inspecting a snapshot never changes the current experiment.</p>
+          <ol>
+            {visibleEvents.map((event) => (
+              <li key={`${event.sequence}-${event.snapshotId}`}>
+                <button
+                  type="button"
+                  className={`replay-event replay-event--${eventAuthority(event)}`}
+                  onClick={(clickEvent) => {
+                    inspectorTriggerRef.current = clickEvent.currentTarget;
+                    setReplayOpen(false);
+                    setInspectedEvent(event);
+                  }}
+                >
+                  <b>{String(event.sequence).padStart(2, "0")}</b>
+                  <span>{EVENT_LABELS[event.type]}</span>
+                  <em>{event.actor}</em>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )}
 
       {inspectedEvent && (
         <aside

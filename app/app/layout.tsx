@@ -6,21 +6,21 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NOETHER — turn intuition into an experiment",
+  title: "NOETHER — The Museum of Testable Answers",
   description:
-    "A scientific-thinking instrument where learners preserve an intuition, predict before reveal, and revise only after deterministic evidence.",
+    "An interactive science museum where learners predict before reveal and keep GPT proposals, models, and evidence visibly separate.",
   applicationName: "NOETHER",
   openGraph: {
-    title: "NOETHER — turn intuition into an experiment",
+    title: "NOETHER — The Museum of Testable Answers",
     description:
-      "Your words contain more than one universe. Separate them, predict, test, and revise.",
+      "Predict first. Reveal the model. Keep the difference.",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "NOETHER — turn intuition into an experiment",
+    title: "NOETHER — The Museum of Testable Answers",
     description:
-      "Your words contain more than one universe. Separate them, predict, test, and revise.",
+      "Predict first. Reveal the model. Keep the difference.",
   },
 };
 

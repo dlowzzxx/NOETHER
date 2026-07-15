@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { MuseumHeader } from "@/components/museum/museum-shell";
 import styles from "./cosmos.module.css";
 
 type Route = Readonly<{
@@ -99,11 +100,11 @@ export function CosmosLab() {
 
   return (
     <main className={styles.shell} data-step={step}>
-      <header className={styles.header}>
-        <Link className={styles.wordmark} href="/" aria-label="Return to NOETHER">NOETHER</Link>
-        <div className={styles.mode}><span>COSMOS / PRELUDE</span><b>WHY A FLUENT ANSWER CAN MISS YOUR THOUGHT</b></div>
-        <span className={styles.provenance}>SAVED EXAMPLE · NO LIVE MODEL CALL</span>
-      </header>
+      <MuseumHeader
+        room="cosmos"
+        actor={step < 3 ? "MODEL" : "EVIDENCE"}
+        provenanceLabel="Structural analogy · saved example · no live model call"
+      />
 
       <section className={styles.field} aria-labelledby="cosmos-title">
         <div className={styles.narrative}>
@@ -220,7 +221,7 @@ export function CosmosLab() {
         {step === 3 && (
           <button type="button" onClick={() => { setReinforcement(1); advance(); }}>Make it sound more certain</button>
         )}
-        {step === 4 && <Link className={styles.enterLab} href="/?demo=orbit-v1">Continue this guided example in NOETHER <b>→</b></Link>}
+        {step === 4 && <Link className={styles.enterLab} href="/lab?demo=orbit-v1">Continue this guided example in NOETHER <b>→</b></Link>}
       </footer>
 
       <span className={styles.srOnly} aria-live="polite">
