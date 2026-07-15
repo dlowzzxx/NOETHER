@@ -125,6 +125,9 @@ test("room sources contain no legacy media, remote assets, analytics, or nondete
 
 test("module CSS supplies flat reduced-motion and one-column reflow paths", async () => {
   const css = await readFile(cssUrl, "utf8");
+  const narrowStart = css.indexOf("@media (max-width: 960px)");
+  const narrowEnd = css.indexOf("@media (max-width: 620px)");
+  const narrowLayout = css.slice(narrowStart, narrowEnd);
 
   assert.match(css, /height:\s*100svh/);
   assert.match(css, /overflow-y:\s*auto/);
@@ -132,6 +135,11 @@ test("module CSS supplies flat reduced-motion and one-column reflow paths", asyn
   assert.match(css, /max-width:\s*620px/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /grid-template-columns:\s*1fr/);
+  assert.match(
+    narrowLayout,
+    /\.shell\[data-phase="predict"\]\s+\.decisionPanel\s*\{[^}]*order:\s*-1;/,
+    "narrow prediction controls must precede the sealed model instrument",
+  );
   assert.doesNotMatch(css, /(?:linear|radial|conic|repeating-linear|repeating-radial)-gradient\s*\(/iu);
   assert.doesNotMatch(css, /box-shadow|text-shadow|backdrop-filter|filter\s*:/iu);
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/iu);

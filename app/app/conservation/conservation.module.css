@@ -108,6 +108,8 @@
 .actorRail span[data-actor="model"] b { color: var(--engine); }
 .actorRail span[data-actor="evidence"] b { color: var(--vermilion); }
 
+.mobilePrediction { display: none; }
+
 .sealedPipeline {
   align-self: center;
   display: grid;
@@ -600,6 +602,30 @@
   }
 
   .caseCopy h1 { font-size: clamp(40px, 11vw, 56px); }
+
+  .mobilePrediction {
+    display: grid;
+    gap: 11px;
+    margin-top: 22px;
+    padding: 12px;
+    border: 1px solid var(--night-rule);
+    background: var(--night-deep);
+  }
+
+  .mobileStepLabel {
+    display: flex;
+    justify-content: space-between;
+    color: var(--learner);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: .07em;
+  }
+
+  .mobileStepLabel b { font-weight: 500; }
+  .mobilePrediction .predictionControls { grid-column: auto; padding: 0; }
+  .mobilePrediction .primaryAction { grid-column: auto; width: 100%; }
+  .shell[data-phase="0"] .actionDock { display: none; }
+
   .actorRail { grid-template-columns: 1fr; }
   .actorRail span:nth-child(even) { padding-left: 0; border-left: 0; }
 
@@ -660,6 +686,7 @@
   .figure { height: 340px; margin-inline: -8px; }
   .diagnosticStrip { grid-template-columns: 1fr; }
   .culpritChoices { grid-template-columns: 1fr; }
+  .mobilePrediction .culpritChoices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .beliefGrid label { grid-template-columns: 28px minmax(0, 1fr); padding-inline: 10px; }
 }
 

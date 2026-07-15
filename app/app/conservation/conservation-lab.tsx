@@ -119,6 +119,39 @@ function metric(value: number | undefined) {
   return value === undefined ? "—" : value.toFixed(3);
 }
 
+function PredictionFields({
+  culprit,
+  reason,
+  onCulprit,
+  onReason,
+}: Readonly<{
+  culprit: Culprit;
+  reason: string;
+  onCulprit: (value: Exclude<Culprit, "">) => void;
+  onReason: (value: string) => void;
+}>) {
+  return (
+    <div className={styles.predictionControls}>
+      <div className={styles.culpritChoices} role="group" aria-label="Predicted failing link">
+        {CULPRITS.map((item) => (
+          <button key={item.id} type="button" aria-pressed={culprit === item.id} onClick={() => onCulprit(item.id)}>
+            <b>{item.label}</b><span>{item.detail}</span>
+          </button>
+        ))}
+      </div>
+      <label>
+        <span>WHY?</span>
+        <input
+          value={reason}
+          maxLength={240}
+          onChange={(event) => onReason(event.target.value)}
+          placeholder="Commit a reason before reveal"
+        />
+      </label>
+    </div>
+  );
+}
+
 export function ConservationLab() {
   const [phase, setPhase] = useState<Phase>(0);
   const [culprit, setCulprit] = useState<Culprit>("");
@@ -154,6 +187,23 @@ export function ConservationLab() {
                 A legacy report blamed an exported PINN for a dramatic out-of-domain failure.
                 The model trace, reference, domain check, and numerical audit remain sealed until you commit.
               </p>
+              <div className={styles.mobilePrediction} data-mobile-prediction>
+                <div className={styles.mobileStepLabel}><span>01 / 05</span><b>SUSPECT / PREDICT</b></div>
+                <PredictionFields
+                  culprit={culprit}
+                  reason={predictionReason}
+                  onCulprit={(value) => setCulprit(value)}
+                  onReason={(value) => setPredictionReason(value)}
+                />
+                <button
+                  className={styles.primaryAction}
+                  type="button"
+                  disabled={!culprit || !predictionReason.trim()}
+                  onClick={() => setPhase(1)}
+                >
+                  LOCK SUSPICION / REVEAL TRACE
+                </button>
+              </div>
               <div className={styles.actorRail} aria-label="Evidence authors in this room">
                 <span data-actor="you"><b>YOU</b>prediction</span>
                 <span data-actor="gpt"><b>GPT PROPOSAL</b>absent in fixture</span>
@@ -348,16 +398,12 @@ export function ConservationLab() {
           <div className={styles.stepLabel}><span>0{phase + 1} / 05</span><b>{PIPS[phase].plain}</b></div>
 
           {phase === 0 && (
-            <div className={styles.predictionControls}>
-              <div className={styles.culpritChoices} role="group" aria-label="Predicted failing link">
-                {CULPRITS.map((item) => (
-                  <button key={item.id} type="button" aria-pressed={culprit === item.id} onClick={() => setCulprit(item.id)}>
-                    <b>{item.label}</b><span>{item.detail}</span>
-                  </button>
-                ))}
-              </div>
-              <label><span>WHY?</span><input value={predictionReason} maxLength={240} onChange={(event) => setPredictionReason(event.target.value)} placeholder="Commit a reason before reveal" /></label>
-            </div>
+            <PredictionFields
+              culprit={culprit}
+              reason={predictionReason}
+              onCulprit={(value) => setCulprit(value)}
+              onReason={(value) => setPredictionReason(value)}
+            />
           )}
 
           {phase === 1 && <p className={styles.actionMessage}>The valid fitted case shows real model error. The dramatic legacy claim still needs its own reference and domain audit.</p>}

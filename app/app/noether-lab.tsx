@@ -42,6 +42,13 @@ type ExperimentKey = "circular" | "eccentric";
 type RevisionChoice = "accept" | "decline" | "";
 type TransferChoice = "A" | "B" | "unsure" | "";
 
+const SIGNATURE_SUMMARY: Record<Signature, string> = {
+  closes: "close",
+  precesses: "precess",
+  escapes: "escape",
+  unsure: "do something I am not yet sure about",
+};
+
 const EVENT_LABELS: Record<BeliefReplayEvent["type"], string> = {
   request_frozen: "Raw words",
   interpretation_received: "GPT map",
@@ -833,7 +840,7 @@ function NoetherInstrument() {
               {commitStep === 3 && (
                 <div className="commit-summary">
                   <span className="surface-kicker">Your sealed claim</span>
-                  <p>I expect the orbit to <b>{signature}</b>.</p>
+                  <p>I expect the orbit to <b>{signature ? SIGNATURE_SUMMARY[signature] : "not set"}</b>.</p>
                   <p>I chose <b>Experiment {chosenExperiment === "circular" ? "A" : "B"}</b> because {predictionReason}</p>
                   <fieldset className="confidence-ticks">
                     <legend>How confident are you?</legend>

@@ -197,6 +197,87 @@ export function CosmosLab() {
 
   const addTest = () => setPhase(4);
 
+  const renderControls = () => (
+    <>
+      <div className={styles.controlCopy}>
+        <span>STEP {phase + 1} / 6</span>
+        <b>{["RELEASE", "DEFLECT", "COMMIT", "DESCEND", "INTERVENE", "HORIZON"][phase]}</b>
+      </div>
+
+      {phase === 0 && (
+        <>
+          <p className={styles.controlMessage}>Three saved semantic seeds are present. None has earned dominance.</p>
+          <button className={styles.primaryAction} type="button" onClick={() => setPhase(1)}>RELEASE THE MEANINGS</button>
+        </>
+      )}
+
+      {phase === 1 && (
+        <>
+          <label className={styles.massControl}>
+            <span>CORRELATION MASS <output>{massLabel(mass)}</output></span>
+            <input
+              type="range"
+              min="-100"
+              max="100"
+              step="1"
+              value={mass}
+              onChange={(event) => setMass(Number(event.target.value))}
+              aria-label="Move the correlation mass between the three semantic routes"
+            />
+          </label>
+          <button className={styles.primaryAction} type="button" onClick={() => setPhase(2)}>FREEZE THIS FIELD</button>
+        </>
+      )}
+
+      {phase === 2 && (
+        <>
+          <div className={styles.predictionForm}>
+            <div role="group" aria-label="Predicted dominant route">
+              {ROUTES.map((route) => (
+                <button key={route.id} type="button" aria-pressed={prediction === route.id} onClick={() => setPrediction(route.id)}>
+                  {route.shortLabel}
+                </button>
+              ))}
+            </div>
+            <label>
+              <span>WHY WILL IT DOMINATE?</span>
+              <input value={reason} maxLength={180} onChange={(event) => setReason(event.target.value)} placeholder="One reason, before reveal" />
+            </label>
+          </div>
+          <button className={styles.primaryAction} type="button" disabled={!prediction || !reason.trim()} onClick={commitPrediction}>COMMIT BEFORE REVEAL</button>
+        </>
+      )}
+
+      {phase === 3 && (
+        <>
+          <p className={styles.controlMessage}>
+            {askCount ? `The same route has been repeated ${askCount} ${askCount === 1 ? "time" : "times"}. New evidence remains zero.` : `The field selected ${dominant.label}. Your prediction was ${commitment?.route === dominant.id ? "the same" : "different"}.`}
+          </p>
+          <div className={styles.actionPair}>
+            <button className={styles.secondaryAction} type="button" disabled={askCount >= 3} onClick={() => setAskCount((count) => Math.min(3, count + 1))}>ASK AGAIN</button>
+            <button className={styles.primaryAction} type="button" onClick={addTest}>ADD A TEST</button>
+          </div>
+        </>
+      )}
+
+      {phase === 4 && (
+        <>
+          <p className={styles.controlMessage}><b>WIDE-RADIUS PROBE:</b> vary distance while keeping source conditions explicit. This adds a constraint, not a verdict.</p>
+          <button className={styles.primaryAction} type="button" onClick={() => setPhase(5)}>CROSS THE HORIZON</button>
+        </>
+      )}
+
+      {phase === 5 && (
+        <RoomExit
+          roomId="cosmos"
+          bridge={BRIDGE}
+          nextHref="/lab?demo=orbit-v1&tour=1"
+          nextLabel="Keep the worlds apart in the Lab"
+        />
+      )}
+    </>
+  );
+
   return (
     <main
       className={styles.shell}
@@ -232,6 +313,15 @@ export function CosmosLab() {
               <span>REPEATED CONTINUATIONS</span>
               <b>{askCount}</b>
             </div>
+          </div>
+
+          <div
+            className={`${styles.controlDock} ${styles.mobileControlDock}`}
+            role="region"
+            aria-label="Current Hallucination Horizon action"
+            data-testid="cosmos-mobile-action"
+          >
+            {renderControls()}
           </div>
 
           <dl className={styles.semanticState} aria-label="Text equivalent for the semantic field">
@@ -376,85 +466,8 @@ export function CosmosLab() {
         </figure>
       </section>
 
-      <footer className={styles.controlDock}>
-        <div className={styles.controlCopy}>
-          <span>STEP {phase + 1} / 6</span>
-          <b>{["RELEASE", "DEFLECT", "COMMIT", "DESCEND", "INTERVENE", "HORIZON"][phase]}</b>
-        </div>
-
-        {phase === 0 && (
-          <>
-            <p className={styles.controlMessage}>Three saved semantic seeds are present. None has earned dominance.</p>
-            <button className={styles.primaryAction} type="button" onClick={() => setPhase(1)}>RELEASE THE MEANINGS</button>
-          </>
-        )}
-
-        {phase === 1 && (
-          <>
-            <label className={styles.massControl}>
-              <span>CORRELATION MASS <output>{massLabel(mass)}</output></span>
-              <input
-                type="range"
-                min="-100"
-                max="100"
-                step="1"
-                value={mass}
-                onChange={(event) => setMass(Number(event.target.value))}
-                aria-label="Move the correlation mass between the three semantic routes"
-              />
-            </label>
-            <button className={styles.primaryAction} type="button" onClick={() => setPhase(2)}>FREEZE THIS FIELD</button>
-          </>
-        )}
-
-        {phase === 2 && (
-          <>
-            <div className={styles.predictionForm}>
-              <div role="group" aria-label="Predicted dominant route">
-                {ROUTES.map((route) => (
-                  <button key={route.id} type="button" aria-pressed={prediction === route.id} onClick={() => setPrediction(route.id)}>
-                    {route.shortLabel}
-                  </button>
-                ))}
-              </div>
-              <label>
-                <span>WHY WILL IT DOMINATE?</span>
-                <input value={reason} maxLength={180} onChange={(event) => setReason(event.target.value)} placeholder="One reason, before reveal" />
-              </label>
-            </div>
-            <button className={styles.primaryAction} type="button" disabled={!prediction || !reason.trim()} onClick={commitPrediction}>COMMIT BEFORE REVEAL</button>
-          </>
-        )}
-
-        {phase === 3 && (
-          <>
-            <p className={styles.controlMessage}>
-              {askCount ? `The same route has been repeated ${askCount} ${askCount === 1 ? "time" : "times"}. New evidence remains zero.` : `The field selected ${dominant.label}. Your prediction was ${commitment?.route === dominant.id ? "the same" : "different"}.`}
-            </p>
-            <div className={styles.actionPair}>
-              <button className={styles.secondaryAction} type="button" disabled={askCount >= 3} onClick={() => setAskCount((count) => Math.min(3, count + 1))}>ASK AGAIN</button>
-              <button className={styles.primaryAction} type="button" onClick={addTest}>ADD A TEST</button>
-            </div>
-          </>
-        )}
-
-        {phase === 4 && (
-          <>
-            <p className={styles.controlMessage}><b>WIDE-RADIUS PROBE:</b> vary distance while keeping source conditions explicit. This adds a constraint, not a verdict.</p>
-            <button className={styles.primaryAction} type="button" onClick={() => setPhase(5)}>CROSS THE HORIZON</button>
-          </>
-        )}
-
-        {phase === 5 && (
-          <>
-            <RoomExit
-              roomId="cosmos"
-              bridge={BRIDGE}
-              nextHref="/lab?demo=orbit-v1&tour=1"
-              nextLabel="Keep the worlds apart in the Lab"
-            />
-          </>
-        )}
+      <footer className={`${styles.controlDock} ${styles.desktopControlDock}`}>
+        {renderControls()}
       </footer>
 
       <span className={styles.srOnly} aria-live="polite">

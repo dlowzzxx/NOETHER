@@ -513,6 +513,10 @@
     position: static;
   }
 
+  .shell[data-phase="predict"] .decisionPanel {
+    order: -1;
+  }
+
   .nasaGrid {
     grid-template-columns: 1fr;
   }

@@ -11,7 +11,7 @@ a request for repeated review loops.
 | Artemis engine + NASA reference | commit `6a3faef` | green checkpoint |
 | Corrected PINN evidence | commit `eee5947` | green checkpoint |
 | Four-room museum integration | commit `9c19ac4` | green checkpoint |
-| App build / full local suite | production build + 78/78 (71 core + 7 release audits) | green |
+| App build / full local suite | production build + 79/79 (72 core + 7 release audits) | green |
 | Release-surface audit | 7/7 asset, remote-resource, unsafe-HTML, credential, secret, analytics, keyboard, link, performance checks | green |
 | MCP companion | 12/12 + typecheck | green |
 | TypeScript / ESLint | app typecheck + full lint | green |
@@ -22,18 +22,18 @@ a request for repeated review loops.
 
 | Gate | Evidence | Status |
 |---|---|---|
-| 1280×720 initial COSMOS | zero horizontal offenders; zero undersized controls; action visible | pass |
-| 1280×720 initial Conservation | zero horizontal offenders; zero undersized controls; action visible | pass |
-| 1280×720 initial Mission | zero horizontal offenders; zero undersized controls; commit visible after compact-height repair | pass |
-| 1440×900 foyer/Lab | earlier bounded browser pass | pass |
-| 390×844 all rooms | CSS/source contracts only | **Luna/OWNER real-browser gate** |
-| 200% zoom all rooms | one-column contracts only | **Luna/OWNER real-browser gate** |
-| keyboard-only full tour | semantic controls present; click backend unavailable | **Luna/OWNER gate** |
+| 1280×720 all five routes | zero page overflow, clipped text, or undersized applicable controls; Director and primary action visible/reachable | direct implementation-browser pass |
+| 1440×900 all five routes | zero page overflow, clipped text, or undersized applicable controls; Director and primary action visible/reachable | direct implementation-browser pass |
+| 390×844 all five routes | zero page overflow, clipped text, or undersized applicable controls after bounded COSMOS/Conservation/Mission action-order repairs | direct implementation-browser pass; independent gate remains |
+| 200% zoom all rooms | 720×450 structural proxy is green; actual browser zoom was unavailable | **Luna/OWNER real-browser gate** |
+| keyboard-only full tour | both drawers pass focus entry, Tab/Shift+Tab wrap, Escape close, and opener restoration; backend could not activate the complete tour with Enter | **Luna/OWNER complete-tour gate** |
 | reduced motion | CSS + stable endpoint contracts | **Luna/OWNER real-browser gate** |
-| screenshots | in-app capture backend unavailable in this pass | **VERIFIER gate** |
+| screenshots | settled 390×844 room captures stored outside git at `C:\dev\BuildWeek\noether-release-evidence\browser-a3f4956\` | implementation evidence only; owner selects submission media |
 
-The browser backend could navigate, expose semantic DOM, and measure bounds but could not capture
-screenshots or complete click automation. Those rows remain open; they are not relabeled pass.
+The capable browser pass exercised real controls through Mission reveal, Conservation reveal, both Lab
+experiments, and all six COSMOS states. It also captured screenshots and measured rendered bounds.
+It could not expose actual page zoom, emulate runtime reduced motion, or dispatch Enter to start the
+complete guided tour; those rows remain open rather than being inferred from source or viewport proxies.
 
 ## Performance snapshot
 
@@ -61,11 +61,11 @@ screenshots or complete click automation. Those rows remain open; they are not r
 | Objective requirement | Strongest current evidence | Finding |
 |---|---|---|
 | Museum shell, `/lab`, Director, authorship, no scientific cross-room state | commits `bb3a53e`, `9c19ac4`; SSR and tour-state attacks | locally implemented; Luna/owner visual gate open |
-| Causal COSMOS valley/horizon | deterministic six-state interaction + sealed SSR + reduced-motion/SVG text contract | locally implemented; real mobile/zoom/keyboard evidence open |
+| Causal COSMOS valley/horizon | deterministic six-state interaction + sealed SSR + direct 390×844 interaction/screenshots + reduced-motion/SVG text contract | locally implemented; actual zoom/reduced-motion and independent gate open |
 | Artemis port + pinned NASA reference | `6a3faef`, exact three hashes, deterministic mission tests, scoped EME2000 lane | locally green; real browser gate open |
 | Corrected PINN evidence autopsy | `eee5947`, deterministic regeneration, analytic Kepler authority, quarantine tests | locally green; real browser gate open |
 | Integrated guided tour | ordered route-state tests and non-scientific receipt | locally green; complete keyboard walkthrough open |
-| Full regression/provenance/security matrix | app 78/78, MCP 12/12, app/MCP typecheck, lint, dev/Worker smokes | mechanical matrix green; Luna one-pass matrix open |
+| Full regression/provenance/security matrix | app 79/79, MCP 12/12, app/MCP typecheck, lint, dev/Worker smokes | mechanical matrix green; Luna one-pass matrix open |
 | Genuine hosted GPT-5.6 MCP trace | public endpoint code and official four-tool companion | **missing; H4a owner/public-account gate** |
 | Three formative learner observations | blank, non-leading `OBSERVATIONS.md` protocol | **missing; H5 requires three real people** |
 | Codex `/feedback` evidence | majority core commits in this task; technical task id recorded in runbook | **missing; H6 owner UI action** |

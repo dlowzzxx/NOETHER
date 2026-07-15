@@ -55,6 +55,11 @@ test("Conservation autopsy commits a diagnosis before revealing separated eviden
   const sealedMarkup = room.slice(sealedStart, firstReveal);
   assert.match(sealedMarkup, /SEALED/);
   assert.doesNotMatch(sealedMarkup, /\.metrics|legacyAudit|\.toFixed\(|POSITION ERROR|ENERGY DRIFT|QUARANTINED/);
+  assert.ok(
+    sealedMarkup.indexOf("data-mobile-prediction") < sealedMarkup.indexOf("actorRail")
+      && sealedMarkup.indexOf("data-mobile-prediction") < sealedMarkup.indexOf("sealedPipeline"),
+    "mobile prediction must precede author and sealed-evidence previews in reading order",
+  );
 
   assert.match(room, /FINAL EXPORTED PINN TRACE/);
   assert.match(room, /EXACT \/ REGENERATED REFERENCE/);
@@ -125,6 +130,9 @@ test("Conservation room has responsive reflow and reduced-motion handling", asyn
   assert.match(css, /max-width:\s*720px/);
   assert.match(css, /max-width:\s*460px/);
   assert.match(css, /overflow-y:\s*auto/);
+  assert.match(css, /\.mobilePrediction \{ display: none; \}/);
+  assert.match(css, /\.shell\[data-phase="0"\] \.actionDock \{ display: none; \}/);
+  assert.match(css, /\.mobilePrediction \.culpritChoices \{ grid-template-columns: repeat\(2,/);
   assert.doesNotMatch(css, /(?:linear|radial|conic|repeating-linear|repeating-radial)-gradient\s*\(/i);
   assert.doesNotMatch(css, /box-shadow|text-shadow|backdrop-filter|filter\s*:/i);
 });

@@ -402,6 +402,8 @@
   background: var(--night-deep);
 }
 
+.mobileControlDock { display: none; }
+
 .controlCopy {
   display: grid;
   place-content: center;
@@ -634,6 +636,14 @@
     grid-template-columns: 96px minmax(0, 1fr);
   }
 
+  .desktopControlDock { display: none; }
+
+  .mobileControlDock {
+    display: grid;
+    margin-top: 18px;
+    border: 1px solid var(--night-rule);
+  }
+
   .controlCopy { grid-row: 1 / span 2; }
 
   .controlMessage,
@@ -662,7 +672,7 @@
   .semanticState > div { grid-template-columns: 1fr; gap: 3px; }
   .phenomenon { height: 350px; margin-inline: -6px; }
   .phenomenon figcaption { grid-template-columns: 1fr; gap: 3px; }
-  .controlDock { grid-template-columns: 78px minmax(0, 1fr); }
+  .controlDock { grid-template-columns: 96px minmax(0, 1fr); }
   .controlMessage,
   .bridge,
   .massControl { padding-inline: 14px; }

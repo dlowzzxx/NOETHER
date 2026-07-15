@@ -1224,6 +1224,31 @@ Still open: H4a public GPT-5.6 Developer Mode trace, H5 three genuine observatio
 Next: OWNER may give handoff 031 to Luna once. CORE-CODEX-01 waits only on the named owner/real-human
 gates; it does not add another room, review cycle, or speculative feature.
 
+## [042] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — Mobile action order repaired in a capable browser
+Status: LOCAL BROWSER/MECHANICAL CHECKPOINT GREEN / INDEPENDENT AND OWNER GATES STILL OPEN
+Rendered evidence: Exercised all five routes at 390×844, 1280×720, and 1440×900 with rendered-bound
+  measurement and settled screenshots. Final views have zero detected horizontal page overflow,
+  clipped text, or undersized visible applicable controls. A 720×450 structural proxy also reflowed
+  cleanly, but actual 200% page zoom remains explicitly UNVERIFIED.
+Repair: Moved the shared COSMOS mobile action before the long semantic figure, the shared
+  Conservation prediction controls before sealed evidence cards, and Mission's decision panel before
+  its sealed instrument during prediction on narrow layouts. Corrected the Lab display grammar from
+  “precesses” to “precess” through a typed display map. Scientific engines, constants, state
+  transitions, evidence values, and authority boundaries did not change.
+Interaction: Completed Mission prediction/reveal, Conservation prediction/reveal, all six COSMOS
+  causal states, and both deterministic Lab experiments. Both modal drawers pass focus entry,
+  Tab/Shift+Tab wrapping, Escape close, and opener restoration. The browser backend could not dispatch
+  Enter to activate the complete guided tour and could not expose actual zoom or reduced-motion
+  emulation; those capabilities remain UNVERIFIED without another local loop.
+Evidence: `evidence/042-core-browser-reflow.md` records the matrix and the outside-git screenshot
+  directory. Production build and app suite pass 79/79 (72 core + 7 release audits); app lint,
+  typecheck, dev-host smoke, and Worker smoke pass. MCP was unchanged from the prior 12/12 + typecheck
+  checkpoint.
+Boundary: No Luna/reviewer loop, push, deployment, visibility change, Developer Mode/plugin action,
+  external login, API spend, `/feedback`, learner observation, video upload, or Devpost mutation
+  occurred. H4a/H5/H6/H7, public release, actual zoom/reduced-motion/full keyboard-tour evidence,
+  video, and final submission remain owner or independent-verifier gates.
+
 ## [041] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — Autonomous release-readiness gaps closed once
 Status: LOCAL MECHANICAL MATRIX GREEN / OWNER AND INDEPENDENT GATES STILL OPEN
 Authority audit: Re-read the reset authority chain and reconciled the goal against the shipped
