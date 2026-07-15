@@ -1,4 +1,5 @@
 export const TOUR_STORAGE_KEY = "noether.museum.tour.v1";
+export const TOUR_STATE_EVENT = "noether:museum-tour-change";
 
 export const TOUR_ROOM_ORDER = ["cosmos", "lab", "conservation", "mission"] as const;
 
@@ -79,6 +80,7 @@ export function completeTourRoom(
 
 export function nextTourHref(state: MuseumTourState): string {
   const safe = parseTourState(state);
-  const nextRoom = TOUR_ROOM_ORDER[Math.min(safe.tourStep, TOUR_ROOM_ORDER.length - 1)];
+  if (safe.tourStep >= TOUR_ROOM_ORDER.length) return "/?tour=result";
+  const nextRoom = TOUR_ROOM_ORDER[safe.tourStep];
   return nextRoom ? `/${nextRoom}?tour=1` : "/";
 }

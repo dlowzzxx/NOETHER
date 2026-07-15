@@ -43,18 +43,42 @@ test("server-renders the moved Intuition Lab with evidence sealed", async () => 
   assert.doesNotMatch(html, /Position RMSE|20\.2°|NON-DISCRIMINATING|DISCRIMINATING · ABOVE/);
 });
 
-test("COSMOS is a bounded prelude and carries only the allowlisted example", async () => {
+test("COSMOS server-renders the causal exhibit with dominance sealed", async () => {
   const response = await render("/cosmos");
   const source = await readFile(new URL("../app/cosmos/cosmos-lab.tsx", import.meta.url), "utf8");
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /Hallucination Horizon/i);
-  assert.match(html, /saved example · no live model call/i);
-  assert.match(source, /href="\/lab\?demo=orbit-v1"/);
-  assert.match(source, /step >= 1[\s\S]*routeLabels/);
-  assert.match(source, /step >= 3[\s\S]*evidenceCounter/);
-  assert.doesNotMatch(html, /SOURCE IS WEAKER|DISTANCE LAW CHANGES|ENVIRONMENT INTERFERES|EVIDENCE ADDED ON THIS PAGE/);
+  assert.match(html, /Planning fixture · deterministic SVG · no live model call/i);
+  assert.match(html, /Three semantic seeds sealed until release/i);
+  assert.match(source, /nextHref="\/lab\?demo=orbit-v1&tour=1"/);
+  assert.match(source, /phase >= 1[\s\S]*styles\.routes/);
+  assert.match(source, /phase >= 3|revealed = phase >= 3/);
+  assert.match(source, /ASK AGAIN[\s\S]*ADD A TEST/);
+  assert.doesNotMatch(html, /SOURCE IS WEAKER|DISTANCE LAW CHANGES|ENVIRONMENT INTERFERES|MODEL CONTINUATION \/ RELEASED FOR TEST/);
   assert.doesNotMatch(html, /Position RMSE|20\.2°|CIRCULAR TRAP|DISCRIMINATING EXPERIMENT/);
+});
+
+test("Conservation server-renders suspicion before any corrected metric", async () => {
+  const response = await render("/conservation");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>Conservation Landscape[^<]*NOETHER<\/title>/i);
+  assert.match(html, /Which one breaks\?/);
+  assert.match(html, /No measured result exists in this initial view\./);
+  assert.match(html, /LOCK SUSPICION \/ REVEAL TRACE/);
+  assert.doesNotMatch(html, /7\.076|1463\.753|MODEL FAILURE \/ QUARANTINED|MEAN POSITION ERROR|MAX ENERGY DRIFT/);
+});
+
+test("Mission server-renders the learner call before model or NASA consequence", async () => {
+  const response = await render("/mission");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>Artemis Mission Room[^<]*NOETHER<\/title>/i);
+  assert.match(html, /Five metres per second can choose a different future\./);
+  assert.match(html, /No trajectory, outcome, or NASA reference is present before commitment\./);
+  assert.match(html, /COMMIT YOUR OUTCOME \/ REVEAL THREE FUTURES/);
+  assert.doesNotMatch(html, /ONE DOMINANT CONSEQUENCE|Closest lunar altitude|NASA\/JSC FLIGHT-DERIVED REFERENCE|EARTH-CENTER RANGE/);
 });
 
 test("removes the starter identity and preserves the M0 authority boundary", async () => {
@@ -118,7 +142,7 @@ test("removes the starter identity and preserves the M0 authority boundary", asy
   assert.match(css, /@media \(max-width:\s*720px\)/);
   assert.match(css, /\.mobile-source-toggle[\s\S]*?min-height:\s*44px/);
   assert.match(css, /\.wordmark a[\s\S]*?min-width:\s*44px[\s\S]*?min-height:\s*44px/);
-  assert.match(cosmosCss, /@media \(max-height:\s*600px\) and \(min-width:\s*521px\)/);
+  assert.match(cosmosCss, /@media \(max-height:\s*620px\) and \(min-width:\s*721px\)/);
   assert.doesNotMatch(css, /(?:linear|radial|conic|repeating-linear|repeating-radial)-gradient\s*\(/i);
   assert.doesNotMatch(css, /box-shadow|text-shadow/i);
   const declarationsOutsideTokens = css.replace(/:root\s*\{[\s\S]*?\}/, "");

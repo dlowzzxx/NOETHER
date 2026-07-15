@@ -11,6 +11,7 @@ import Link from "next/link";
 import { OrbitCanvas } from "./orbit-canvas";
 import { Director, LAB_DIRECTOR_PIPS, type MuseumActor } from "@/components/museum/director";
 import { MuseumHeader } from "@/components/museum/museum-shell";
+import { RoomExit } from "@/components/museum/room-exit";
 import {
   CIRCULAR_EXPERIMENT_ID,
   ECCENTRIC_EXPERIMENT_ID,
@@ -595,41 +596,58 @@ function NoetherInstrument() {
       why: "A fair test needs a controlled contrast, not only a preferred sentence.",
     };
     if (actIndex === 2) return {
-      actor: "YOU",
-      prompt: "Commit your expected outcome before any trajectory or verdict exists.",
+      actor: shutterOpening ? "MODEL" : "YOU",
+      prompt: shutterOpening
+        ? "Your claim is locked. The deterministic model may now compile."
+        : commitStep === 0
+          ? "Call the orbit's shape before seeing a trajectory."
+          : commitStep === 1
+            ? "Choose the experiment most likely to expose the difference."
+            : commitStep === 2
+              ? "Explain why that experiment should separate the worlds."
+              : "Check your sealed claim, set confidence, then lock it.",
       why: "Prediction-before-reveal prevents the result from rewriting what you remember believing.",
+    };
+    if (actIndex === 3 && playing) return {
+      actor: "MODEL",
+      prompt: "Watch the deterministic trace; the engine, not GPT, computes it.",
+      why: "Only the experiment changes here. The compiled model remains immutable across both runs.",
     };
     if (actIndex === 3 && !activeRecorded) return {
       actor: "MODEL",
-      prompt: "Run the selected initial conditions without changing the candidate law.",
+      prompt: "Run your chosen experiment; the chamber contains only initial conditions.",
       why: "Only the experiment changes here. The compiled model remains immutable across both runs.",
     };
     if (actIndex === 3) return {
       actor: "EVIDENCE",
       prompt: recordedExperiments.size === 1
-        ? "Read the scoped result, then change only the radial range."
-        : "Compare both results before explaining what the experiment could distinguish.",
+        ? "Change only the initial distance and run the other experiment."
+        : "Compare what overlap concealed with what the wider orbit exposed.",
       why: "One test can hide a difference that another initial condition exposes.",
     };
     if (rebuildStep <= 2) return {
       actor: "YOU",
-      prompt: "Explain the evidence and record what changed in your own belief.",
+      prompt: rebuildStep === 0
+        ? "Explain why perfect overlap could not distinguish the worlds."
+        : rebuildStep === 1
+          ? "Separate numerical coherence from agreement with the reference."
+          : "Write what changed before seeing GPT's proposed revision.",
       why: "GPT's revision remains sealed until your interpretation of the evidence is committed.",
     };
     if (rebuildStep === 3) return {
       actor: "GPT PROPOSAL",
-      prompt: "Inspect the semantic revision, then accept or decline it as a new hypothesis.",
+      prompt: "GPT proposes another meaning. Accept it only as a new hypothesis.",
       why: "The proposal changes the interpretation class; it does not inherit the previous result.",
     };
     if (rebuildStep === 4) return {
       actor: "MODEL",
-      prompt: "Run the revised hypothesis against the same deterministic experiment contract.",
+      prompt: "Run the revision against the same named reference.",
       why: "A revision earns a fresh run, not a reward for sounding more plausible.",
     };
     return {
       actor: "YOU",
       prompt: rebuildStep === 5
-        ? "Transfer the mechanism to an unfamiliar orbit before seeing feedback."
+        ? "Transfer the principle to an unfamiliar orbit before feedback."
         : "Inspect the belief replay and keep the remaining uncertainty visible.",
       why: "The final artifact records authorship and uncertainty; it does not assign mastery.",
     };
@@ -641,6 +659,7 @@ function NoetherInstrument() {
         room="lab"
         actor={directorState.actor}
         provenanceLabel="Canonical planning fixture · no live model call"
+        showActor={false}
       />
       <Director
         actor={directorState.actor}
@@ -1004,6 +1023,12 @@ function NoetherInstrument() {
                   <h1 id="rebuild-heading" ref={headingRef} tabIndex={-1}>You did not receive an answer. You built an experiment.</h1>
                   <div className="completion-line"><span>{beforeMeaning}</span><i>→</i><span>{afterMeaning}</span></div>
                   <p className="completion-note">No mastery badge. No claim of truth. The artifact records what changed, who changed it, and what remains untested.</p>
+                  <RoomExit
+                    roomId="lab"
+                    bridge="Even physics-shaped evidence can mislead when the model, domain, or benchmark is wrong."
+                    nextHref="/conservation?tour=1"
+                    nextLabel="Enter Conservation Landscape"
+                  />
                 </>
               )}
             </div>

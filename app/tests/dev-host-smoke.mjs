@@ -81,17 +81,36 @@ try {
   );
   assert.equal(response.status, 200, output.slice(-4_000));
   const homeHtml = await response.text();
-  assert.match(homeHtml, /data-frozen-learner-source=""/);
+  assert.match(homeHtml, /START THE GUIDED TOUR/);
+  assert.doesNotMatch(homeHtml, /data-frozen-learner-source=""/);
+
+  const labResponse = await fetch("http://127.0.0.1:3000/lab");
+  assert.equal(labResponse.status, 200);
+  const labHtml = await labResponse.text();
+  assert.match(labHtml, /data-frozen-learner-source=""/);
+  assert.doesNotMatch(labHtml, /Position RMSE|20\.2°|NON-DISCRIMINATING|DISCRIMINATING · ABOVE/);
 
   const cosmosResponse = await fetch("http://127.0.0.1:3000/cosmos");
   assert.equal(cosmosResponse.status, 200);
   const cosmosHtml = await cosmosResponse.text();
   assert.doesNotMatch(
     cosmosHtml,
-    /SOURCE IS WEAKER|DISTANCE LAW CHANGES|ENVIRONMENT INTERFERES|EVIDENCE ADDED ON THIS PAGE/,
+    /SOURCE IS WEAKER|DISTANCE LAW CHANGES|ENVIRONMENT INTERFERES|MODEL CONTINUATION \/ RELEASED FOR TEST/,
   );
 
-  console.log("Exact Luna dev command reached 127.0.0.1:3000; both step-zero SSR gates passed.");
+  const conservationResponse = await fetch("http://127.0.0.1:3000/conservation");
+  assert.equal(conservationResponse.status, 200);
+  const conservationHtml = await conservationResponse.text();
+  assert.match(conservationHtml, /No measured result exists in this initial view\./);
+  assert.doesNotMatch(conservationHtml, /7\.076|1463\.753|MODEL FAILURE \/ QUARANTINED/);
+
+  const missionResponse = await fetch("http://127.0.0.1:3000/mission");
+  assert.equal(missionResponse.status, 200);
+  const missionHtml = await missionResponse.text();
+  assert.match(missionHtml, /No trajectory, outcome, or NASA reference is present before commitment\./);
+  assert.doesNotMatch(missionHtml, /ONE DOMINANT CONSEQUENCE|Closest lunar altitude|EARTH-CENTER RANGE/);
+
+  console.log("Vinext reached 127.0.0.1:3000; all five museum routes passed their SSR gates.");
 } finally {
   await stopChildTree();
 }

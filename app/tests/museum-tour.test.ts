@@ -35,3 +35,12 @@ test("museum tour rejects scientific and unknown cross-route state", () => {
     EMPTY_TOUR_STATE,
   );
 });
+
+test("museum tour finishes at a non-scientific lobby receipt", () => {
+  const complete = ["cosmos", "lab", "conservation", "mission"].reduce(
+    (state, room) => completeTourRoom(state, room as "cosmos" | "lab" | "conservation" | "mission"),
+    startTour(),
+  );
+  assert.equal(nextTourHref(complete), "/?tour=result");
+  assert.deepEqual(complete.completedRoomIds, ["cosmos", "lab", "conservation", "mission"]);
+});

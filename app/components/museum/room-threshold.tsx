@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { TOUR_STORAGE_KEY, encodeTourState, startTour } from "@/lib/tour/state";
+import { TOUR_STATE_EVENT, TOUR_STORAGE_KEY, encodeTourState, startTour } from "@/lib/tour/state";
 
 const THRESHOLDS = [
   {
@@ -45,6 +45,12 @@ export function RoomThresholds() {
 
   const beginTour = () => {
     window.sessionStorage.setItem(TOUR_STORAGE_KEY, encodeTourState(startTour()));
+    window.dispatchEvent(new Event(TOUR_STATE_EVENT));
+  };
+
+  const beginFreeExplore = () => {
+    window.sessionStorage.removeItem(TOUR_STORAGE_KEY);
+    window.dispatchEvent(new Event(TOUR_STATE_EVENT));
   };
 
   return (
@@ -64,6 +70,7 @@ export function RoomThresholds() {
             onMouseEnter={() => setActive(room.id)}
             onFocus={() => setActive(room.id)}
             onTouchStart={() => setActive(room.id)}
+            onClick={beginFreeExplore}
           >
             <span>{room.number}</span>
             <b>{room.name}</b>

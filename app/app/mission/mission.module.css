@@ -1,0 +1,607 @@
+.shell {
+  width: 100%;
+  height: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: var(--paper);
+  background: var(--night);
+}
+
+.room {
+  display: grid;
+  gap: clamp(16px, 2vw, 28px);
+  width: min(100%, 1560px);
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 44px);
+  padding-bottom: clamp(44px, 7vw, 96px);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 34%);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(16px, 2vw, 26px);
+  border-bottom: 1px solid var(--night-rule);
+}
+
+.intro > div,
+.workbench > *,
+.panelHeader > div,
+.nasaLane header > div,
+.limitations > div {
+  min-width: 0;
+}
+
+.eyebrow,
+.stepLabel,
+.panelHeader span,
+.nasaLane header span,
+.limitations span,
+.priorLabel,
+.consequence > span,
+.authorTag {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.eyebrow,
+.stepLabel,
+.panelHeader span,
+.nasaLane header span,
+.limitations span,
+.consequence > span {
+  color: var(--paper-muted);
+}
+
+.intro h1 {
+  max-width: 920px;
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 76px);
+  font-weight: 440;
+  line-height: .96;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.priorLabel {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--night-rule);
+  color: var(--paper-muted);
+  line-height: 1.45;
+}
+
+.priorLabel b {
+  color: var(--learner);
+}
+
+.consequence {
+  display: grid;
+  gap: 8px;
+  padding: clamp(18px, 2.4vw, 32px);
+  border: 1px solid var(--engine);
+  background: var(--night-deep);
+}
+
+.consequence h2 {
+  max-width: 1050px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 48px);
+  font-weight: 480;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.consequence p {
+  margin: 0;
+  color: var(--paper-muted);
+  line-height: 1.5;
+}
+
+.consequence p b {
+  color: var(--paper);
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(320px, .72fr);
+  gap: clamp(14px, 2vw, 24px);
+  align-items: start;
+}
+
+.visualPanel,
+.decisionPanel,
+.nasaLane,
+.limitations {
+  min-width: 0;
+  border: 1px solid var(--night-rule);
+  background: var(--night-deep);
+}
+
+.panelHeader,
+.nasaLane > header {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--night-rule);
+}
+
+.panelHeader h2,
+.nasaLane h2,
+.limitations h2 {
+  margin: 3px 0 0;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.15;
+}
+
+.authorTag {
+  flex: none;
+  padding: 8px 10px;
+  border: 1px solid currentColor;
+  color: var(--engine) !important;
+}
+
+.nasaLane .authorTag {
+  color: var(--mint) !important;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  min-height: clamp(360px, 46vw, 660px);
+  border: 0;
+  background: var(--night-deep);
+  touch-action: pan-y;
+}
+
+.canvas[data-reference-visible="true"] {
+  min-height: clamp(560px, 64vw, 850px);
+}
+
+.playback {
+  display: grid;
+  grid-template-columns: auto auto minmax(180px, 1fr);
+  gap: 8px;
+  align-items: center;
+  padding: 12px;
+  border-top: 1px solid var(--night-rule);
+}
+
+.playback button,
+.optionGrid button,
+.outcomeGrid button {
+  min-height: 48px;
+  border: 1px solid var(--night-rule);
+  color: var(--paper);
+  background: var(--night-lift);
+}
+
+.playback button:hover,
+.optionGrid button:hover,
+.outcomeGrid button:hover,
+.playback button[aria-pressed="true"],
+.optionGrid button[aria-pressed="true"],
+.outcomeGrid button[aria-pressed="true"] {
+  border-color: var(--learner);
+  color: var(--night-deep);
+  background: var(--learner);
+}
+
+.playback label,
+.nasaScrub {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .06em;
+}
+
+.playback label span,
+.nasaScrub span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.playback input,
+.nasaScrub input {
+  width: 100%;
+  min-height: 26px;
+  accent-color: var(--learner);
+}
+
+.branchLegend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--night-rule);
+  list-style: none;
+}
+
+.branchLegend li {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px;
+  border-right: 1px solid var(--night-rule);
+}
+
+.branchLegend li:last-child {
+  border-right: 0;
+}
+
+.branchLegend li[data-selected="true"] {
+  background: var(--night-lift);
+}
+
+.branchLegend span,
+.branchLegend b {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .05em;
+}
+
+.branchLegend li[data-branch="minus"] span {
+  color: var(--vermilion);
+}
+
+.branchLegend li[data-branch="nominal"] span {
+  color: var(--engine);
+}
+
+.branchLegend li[data-branch="plus"] span {
+  color: var(--gpt);
+}
+
+.branchLegend small {
+  color: var(--paper-muted);
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.decisionPanel {
+  position: sticky;
+  top: 12px;
+}
+
+.decisionPanel form,
+.modelReadout {
+  display: grid;
+  gap: 20px;
+  padding: clamp(18px, 2vw, 28px);
+}
+
+.decisionPanel h2 {
+  margin: 5px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.5vw, 40px);
+  font-weight: 450;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.decisionPanel fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.decisionPanel legend {
+  margin-bottom: 9px;
+  color: var(--paper-muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+.decisionPanel fieldset:disabled {
+  opacity: .52;
+}
+
+.optionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.optionGrid button {
+  display: grid;
+  gap: 3px;
+  align-content: center;
+  padding: 9px 6px;
+}
+
+.optionGrid button b {
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.optionGrid button span {
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.outcomeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.outcomeGrid button {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+
+.sealNotice,
+.evidenceOpen {
+  margin: 0;
+  color: var(--paper-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.primaryAction {
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 16px;
+  color: var(--night-deep);
+  background: var(--engine);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.primaryAction:hover:not(:disabled) {
+  color: var(--paper);
+  background: var(--vermilion);
+}
+
+.primaryAction:disabled {
+  color: var(--paper-muted);
+  background: var(--night-faint);
+}
+
+.modelReadout dl {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--night-rule);
+}
+
+.modelReadout dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--night-rule);
+}
+
+.modelReadout dt {
+  color: var(--paper-muted);
+  font-size: 11px;
+}
+
+.modelReadout dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.nasaLane > p {
+  margin: 0;
+  padding: 22px;
+  color: var(--paper-muted);
+}
+
+.nasaGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr) minmax(260px, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: clamp(16px, 2vw, 24px);
+}
+
+.nasaMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--night-rule);
+}
+
+.nasaMetrics div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border-right: 1px solid var(--night-rule);
+}
+
+.nasaMetrics div:last-child {
+  border-right: 0;
+}
+
+.nasaMetrics span {
+  color: var(--paper-muted);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .05em;
+}
+
+.nasaMetrics b {
+  font-size: clamp(15px, 1.4vw, 20px);
+  overflow-wrap: anywhere;
+}
+
+.frameNote {
+  padding-left: 16px;
+  border-left: 1px solid var(--mint);
+}
+
+.frameNote b {
+  color: var(--mint);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .06em;
+}
+
+.frameNote p {
+  margin: 7px 0 0;
+  color: var(--paper-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.limitations {
+  display: grid;
+  grid-template-columns: minmax(220px, .7fr) minmax(0, 1.8fr);
+  gap: clamp(20px, 4vw, 60px);
+  padding: clamp(18px, 2.5vw, 32px);
+}
+
+.limitations ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 28px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--paper-muted);
+  line-height: 1.45;
+}
+
+.room :global(.museum-room-exit) {
+  border: 1px solid var(--night-rule);
+}
+
+.srOnly {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (max-width: 960px) {
+  .intro,
+  .workbench,
+  .limitations {
+    grid-template-columns: 1fr;
+  }
+
+  .decisionPanel {
+    position: static;
+  }
+
+  .nasaGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .frameNote {
+    padding-top: 14px;
+    padding-left: 0;
+    border-top: 1px solid var(--mint);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .room {
+    gap: 14px;
+    padding: 14px;
+    padding-bottom: 52px;
+  }
+
+  .intro h1 {
+    font-size: clamp(34px, 12vw, 54px);
+  }
+
+  .canvas {
+    min-height: 350px;
+  }
+
+  .canvas[data-reference-visible="true"] {
+    min-height: 580px;
+  }
+
+  .playback {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .playback label {
+    grid-column: 1 / -1;
+  }
+
+  .branchLegend,
+  .nasaMetrics,
+  .limitations ul {
+    grid-template-columns: 1fr;
+  }
+
+  .branchLegend li,
+  .nasaMetrics div {
+    border-right: 0;
+    border-bottom: 1px solid var(--night-rule);
+  }
+
+  .branchLegend li:last-child,
+  .nasaMetrics div:last-child {
+    border-bottom: 0;
+  }
+
+  .optionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .modelReadout dl div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .modelReadout dd {
+    text-align: left;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 961px) {
+  .room { gap: 12px; padding-block: 14px 34px; }
+  .intro { padding-bottom: 10px; }
+  .intro h1 { font-size: 42px; }
+  .priorLabel { padding: 10px; font-size: 8px; }
+  .canvas { min-height: 300px; }
+  .decisionPanel form,
+  .modelReadout { gap: 11px; padding: 14px; }
+  .decisionPanel h2 { font-size: 26px; }
+  .optionGrid button { min-height: 44px; }
+  .sealNotice { font-size: 10px; line-height: 1.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell *,
+  .shell *::before,
+  .shell *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}

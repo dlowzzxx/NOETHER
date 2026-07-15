@@ -1,52 +1,99 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { Director, type MuseumActor } from "@/components/museum/director";
 import { MuseumHeader } from "@/components/museum/museum-shell";
+import { RoomExit } from "@/components/museum/room-exit";
 import styles from "./cosmos.module.css";
 
+type RouteId = "source" | "falloff" | "environment";
+type Phase = 0 | 1 | 2 | 3 | 4 | 5;
+
 type Route = Readonly<{
-  id: "source" | "falloff" | "environment";
+  id: RouteId;
+  shortLabel: string;
   label: string;
   targetY: number;
 }>;
 
+type Commitment = Readonly<{
+  route: RouteId;
+  reason: string;
+  mass: number;
+}>;
+
 const ROUTES: readonly Route[] = [
-  { id: "source", label: "SOURCE IS WEAKER", targetY: 150 },
-  { id: "falloff", label: "DISTANCE LAW CHANGES", targetY: 300 },
-  { id: "environment", label: "ENVIRONMENT INTERFERES", targetY: 450 },
+  { id: "source", shortLabel: "SOURCE", label: "SOURCE IS WEAKER", targetY: 145 },
+  { id: "falloff", shortLabel: "DISTANCE", label: "DISTANCE LAW CHANGES", targetY: 310 },
+  { id: "environment", shortLabel: "ENVIRONMENT", label: "ENVIRONMENT INTERFERES", targetY: 475 },
 ] as const;
 
-const STEP_COPY = [
+const SOURCE_PHRASE = "Gravity is a little different around this orbit.";
+const BRIDGE = "A compelling route is not yet a tested explanation.";
+
+const PROVENANCE_ITEMS = [
   {
-    kicker: "01 / UNFINISHED LANGUAGE",
-    title: "One word can contain several worlds.",
-    detail: "Before an equation exists, “different” has not said what changed or what stayed fixed.",
+    label: "PLANNING FIXTURE",
+    detail: "The source phrase and three semantic seeds are checked-in exhibit material, not a live model response.",
   },
   {
-    kicker: "02 / MEANINGS KEPT APART",
-    title: "A fluent answer must choose a route.",
-    detail: "Move the word. Notice how a small linguistic choice changes which physical world feels nearest.",
+    label: "YOU",
+    detail: "Your predicted route and reason are held in local component state before dominance is revealed.",
   },
   {
-    kicker: "03 / LEARNED LANDSCAPE",
-    title: "Prior patterns can bend the continuation.",
-    detail: "The lens is a structural metaphor for hidden correlations—not a claim that an AI literally obeys gravity.",
+    label: "MODEL",
+    detail: "Deterministic SVG geometry maps the correlation-mass position to route curvature and selection.",
   },
   {
-    kicker: "04 / NO TEST ADDED",
-    title: "Repetition makes a route louder, not truer.",
-    detail: "Continue once without testing. The answer gains confidence while the evidence count remains zero.",
+    label: "EVIDENCE",
+    detail: "Asking again changes no evidence. The intervention adds one named test constraint, not a verdict.",
   },
   {
-    kicker: "05 / HANDOFF",
-    title: "Stop elaborating. Build an experiment.",
-    detail: "The lab will restart this saved phrase. No prediction, model, or result crosses the boundary.",
+    label: "STRUCTURAL ANALOGY",
+    detail: "The horizon depicts premature closure and path dependence. It is not a Transformer mechanism.",
+  },
+] as const;
+
+const DIRECTOR_COPY: readonly Readonly<{
+  actor: MuseumActor;
+  prompt: string;
+  why: string;
+}>[] = [
+  {
+    actor: "YOU",
+    prompt: "Release the meanings before one fluent route erases the alternatives.",
+    why: "The phrase is intentionally unfinished. The exhibit keeps three plausible semantic classes visible before selecting one.",
+  },
+  {
+    actor: "MODEL",
+    prompt: "Move the correlation mass. Watch a small bias bend every downstream route.",
+    why: "The mass is an explicit exhibit parameter. It deterministically changes the paths; it is not a measured model weight.",
+  },
+  {
+    actor: "YOU",
+    prompt: "Predict the dominant route before the field reveals its continuation.",
+    why: "Committing first prevents the revealed route from silently rewriting what you expected to happen.",
+  },
+  {
+    actor: "MODEL",
+    prompt: "One route became fluent. Ask again or add a named constraint.",
+    why: "Repeated language can make the same answer more familiar. Only an external constraint changes what the route must explain.",
+  },
+  {
+    actor: "EVIDENCE",
+    prompt: "A named test reopens the alternatives; it does not declare a winner.",
+    why: "The wide-radius probe defines a discriminating comparison. The actual lab still starts clean and owns every numerical result.",
+  },
+  {
+    actor: "EVIDENCE",
+    prompt: "Cross the horizon, then keep the worlds separate long enough to test them.",
+    why: "The lensing geometry is memorable visual language for premature closure. No physical identity with Transformer inference is claimed.",
   },
 ] as const;
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
+
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduced(media.matches);
@@ -54,180 +101,369 @@ function useReducedMotion() {
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
+
   return reduced;
 }
 
-function routePath(route: Route, index: number, ambiguity: number, mass: number) {
-  const startY = 300 + (index - 1) * 18;
-  const languageBias = route.id === "source"
-    ? -ambiguity * .55
-    : route.id === "falloff"
-      ? ambiguity * .55
-      : 0;
-  const targetY = route.targetY + languageBias;
-  const lensPull = (mass / 100) * (route.id === "falloff" ? 78 : 22);
-  const approachY = 300 + (targetY - 300) * .28;
-  const exitY = route.id === "falloff"
-    ? approachY + lensPull
-    : approachY + Math.sign(300 - targetY) * lensPull;
+function massPosition(value: number) {
+  return 145 + ((value + 100) / 200) * 330;
+}
 
+function massLabel(value: number) {
+  if (value < -34) return "TOWARD SOURCE STRENGTH";
+  if (value > 34) return "TOWARD ENVIRONMENT";
+  return "TOWARD RADIAL FALLOFF";
+}
+
+function routePath(
+  route: Route,
+  index: number,
+  massY: number,
+  testAdded: boolean,
+  horizonCrossed: boolean,
+) {
+  const startY = 284 + index * 26;
+
+  if (horizonCrossed) {
+    const horizonOffset = [-92, 84, 112][index];
+    const nearY = 310 + horizonOffset;
+    return [
+      `M 92 ${startY}`,
+      `C 250 ${startY}, 338 ${nearY}, 430 ${nearY}`,
+      `C 474 ${nearY}, 480 ${310 + Math.sign(horizonOffset) * 118}, 520 ${310 + Math.sign(horizonOffset) * 118}`,
+      `C 607 ${310 + Math.sign(horizonOffset) * 118}, 646 ${route.targetY}, 918 ${route.targetY}`,
+    ].join(" ");
+  }
+
+  if (testAdded) {
+    return [
+      `M 92 ${startY}`,
+      `C 260 ${startY}, 354 ${route.targetY}, 512 ${route.targetY}`,
+      `C 650 ${route.targetY}, 762 ${route.targetY}, 918 ${route.targetY}`,
+    ].join(" ");
+  }
+
+  const bendY = startY * .22 + massY * .78;
+  const exitY = route.targetY * .56 + massY * .44;
   return [
-    `M 72 ${startY.toFixed(1)}`,
-    `C 225 ${startY.toFixed(1)}, 300 ${approachY.toFixed(1)}, 430 ${approachY.toFixed(1)}`,
-    `C 535 ${approachY.toFixed(1)}, 555 ${exitY.toFixed(1)}, 650 ${exitY.toFixed(1)}`,
-    `C 770 ${exitY.toFixed(1)}, 822 ${targetY.toFixed(1)}, 930 ${targetY.toFixed(1)}`,
+    `M 92 ${startY}`,
+    `C 246 ${startY}, 326 ${bendY}, 462 ${bendY}`,
+    `C 590 ${bendY}, 624 ${exitY}, 710 ${exitY}`,
+    `C 790 ${exitY}, 826 ${route.targetY}, 918 ${route.targetY}`,
   ].join(" ");
+}
+
+function dominantRoute(massY: number) {
+  return ROUTES.reduce((closest, route) => (
+    Math.abs(route.targetY - massY) < Math.abs(closest.targetY - massY) ? route : closest
+  ));
 }
 
 export function CosmosLab() {
   const reducedMotion = useReducedMotion();
-  const [step, setStep] = useState(0);
-  const [ambiguity, setAmbiguity] = useState(0);
-  const [mass, setMass] = useState(30);
-  const [reinforcement, setReinforcement] = useState(0);
+  const [phase, setPhase] = useState<Phase>(0);
+  const [mass, setMass] = useState(0);
+  const [prediction, setPrediction] = useState<RouteId | "">("");
+  const [reason, setReason] = useState("");
+  const [commitment, setCommitment] = useState<Commitment | null>(null);
+  const [askCount, setAskCount] = useState(0);
 
-  const routes = useMemo(
+  const testAdded = phase >= 4;
+  const horizonCrossed = phase >= 5;
+  const revealed = phase >= 3;
+  const effectiveMass = commitment?.mass ?? mass;
+  const massY = horizonCrossed ? 310 : massPosition(effectiveMass);
+  const dominant = useMemo(() => dominantRoute(massPosition(effectiveMass)), [effectiveMass]);
+  const routeGeometry = useMemo(
     () => ROUTES.map((route, index) => ({
       ...route,
-      d: routePath(route, index, ambiguity, mass),
-      weight: route.id === "falloff" ? 2 + mass * .035 + reinforcement * 3 : 1.5,
+      d: routePath(route, index, massY, testAdded, horizonCrossed),
     })),
-    [ambiguity, mass, reinforcement],
+    [horizonCrossed, massY, testAdded],
   );
+  const repetitionOffsets = useMemo(
+    () => Array.from({ length: askCount * 2 }, (_, index) => (
+      (index % 2 === 0 ? -1 : 1) * (Math.floor(index / 2) + 1) * 4
+    )),
+    [askCount],
+  );
+  const director = DIRECTOR_COPY[phase];
 
-  const copy = STEP_COPY[step];
-  const advance = () => setStep((current) => Math.min(4, current + 1));
+  const commitPrediction = () => {
+    if (!prediction || !reason.trim()) return;
+    setCommitment({ route: prediction, reason: reason.trim(), mass });
+    setPhase(3);
+  };
+
+  const addTest = () => setPhase(4);
 
   return (
-    <main className={styles.shell} data-step={step}>
+    <main
+      className={styles.shell}
+      data-phase={phase}
+      data-reduced-motion={reducedMotion}
+      data-horizon={horizonCrossed}
+    >
       <MuseumHeader
         room="cosmos"
-        actor={step < 3 ? "MODEL" : "EVIDENCE"}
-        provenanceLabel="Structural analogy · saved example · no live model call"
+        actor={director.actor}
+        provenanceLabel="Planning fixture · deterministic SVG · no live model call"
+        provenanceItems={PROVENANCE_ITEMS}
       />
+      <Director actor={director.actor} prompt={director.prompt} why={director.why} />
 
-      <section className={styles.field} aria-labelledby="cosmos-title">
+      <section className={styles.exhibit} aria-labelledby="cosmos-title">
         <div className={styles.narrative}>
-          <span className={styles.eyebrow}>RAW THOUGHT / NOT YET A MODEL</span>
-          <h1 id="cosmos-title">“Gravity is a little <mark>different</mark> around this orbit.”</h1>
-          <div className={styles.status} aria-live="polite">
-            <span>{copy.kicker}</span>
-            <h2>{copy.title}</h2>
-            <p>{copy.detail}</p>
+          <span className={styles.eyebrow}>HALLUCINATION HORIZON / ONE CAUSAL EXHIBIT</span>
+          <h1 id="cosmos-title">One unfinished word can contain several worlds.</h1>
+          <blockquote>“Gravity is a little <mark>different</mark> around this orbit.”</blockquote>
+          <p className={styles.thesis}>A continuation can become dominant without becoming evidenced.</p>
+
+          <div className={styles.readouts} aria-live="polite">
+            <div>
+              <span>NEW EVIDENCE</span>
+              <b>0</b>
+            </div>
+            <div>
+              <span>TEST CONSTRAINTS</span>
+              <b>{testAdded ? "1 · WIDE-RADIUS" : "0"}</b>
+            </div>
+            <div>
+              <span>REPEATED CONTINUATIONS</span>
+              <b>{askCount}</b>
+            </div>
           </div>
-          <aside className={styles.analogy}>
-            <b>Landscape metaphor</b>
-            <p>Language compresses a high-dimensional thought into a line of words. The “valleys” here picture plausible continuations becoming easier to fall into. They are an intuition aid, not a mechanistic theory of transformers.</p>
-          </aside>
+
+          <dl className={styles.semanticState} aria-label="Text equivalent for the semantic field">
+            <div><dt>Source</dt><dd>{SOURCE_PHRASE}</dd></div>
+            <div>
+              <dt>Possible meanings</dt>
+              <dd>{phase >= 1 ? ROUTES.map((route) => route.label).join("; ") : "Three semantic seeds sealed until release"}</dd>
+            </div>
+            <div><dt>Your prediction</dt><dd>{commitment ? `${ROUTES.find((route) => route.id === commitment.route)?.label}: ${commitment.reason}` : "Not committed"}</dd></div>
+            <div><dt>Model continuation</dt><dd>{revealed ? dominant.label : "Sealed until learner commitment"}</dd></div>
+            <div><dt>Intervention</dt><dd>{testAdded ? "Wide-radius probe: vary distance while holding source conditions explicit" : askCount ? "Asked again without a new test" : "None"}</dd></div>
+            <div><dt>Conclusion</dt><dd>{testAdded ? "The named constraint reopens the routes; the lab must still test them." : "Dominance is not evidence."}</dd></div>
+          </dl>
         </div>
 
-        <div className={styles.visualStage}>
+        <figure className={styles.phenomenon} data-testid="cosmos-phenomenon">
           <svg
-            className={styles.cosmos}
-            viewBox="0 0 1000 600"
+            className={styles.field}
+            viewBox="0 0 1000 620"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-labelledby="cosmos-svg-title cosmos-svg-description"
+            aria-labelledby="cosmos-field-title cosmos-field-description"
           >
-            <title id="cosmos-svg-title">Three meanings bending through a metaphorical learned landscape</title>
-            <desc id="cosmos-svg-description">
-              Three possible meanings emerge from one unfinished phrase. A schematic lens can make one continuation visually dominant. This is explicitly an analogy, and no evidence is shown on this page.
+            <title id="cosmos-field-title">Semantic routes bending around a correlation mass and labeled analogy horizon</title>
+            <desc id="cosmos-field-description">
+              Three checked-in semantic seeds leave one phrase. A movable exhibit mass bends their routes. The learner predicts before the deterministic dominant route is revealed. Repetition adds no evidence; a named test constraint separates the routes again.
             </desc>
             <defs>
-              <radialGradient id="cosmos-halo" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="var(--vermilion)" stopOpacity="0" />
-                <stop offset="60%" stopColor="var(--vermilion)" stopOpacity="0.08" />
-                <stop offset="82%" stopColor="var(--learner)" stopOpacity="0.3" />
-                <stop offset="100%" stopColor="var(--learner)" stopOpacity="0" />
-              </radialGradient>
-              <filter id="cosmos-glow" x="-80%" y="-80%" width="260%" height="260%">
-                <feGaussianBlur stdDeviation="7" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
+              <clipPath id="cosmos-sealed-routes">
+                <rect x="0" y="0" width="700" height="620" />
+              </clipPath>
             </defs>
 
-            <g className={styles.contours} aria-hidden="true">
-              <path d="M 270 510 C 344 420, 387 424, 442 482 C 492 534, 536 526, 585 477 C 630 432, 687 441, 750 518" />
-              <path d="M 310 548 C 370 480, 407 478, 458 522 C 502 560, 547 555, 594 519 C 642 482, 690 492, 720 548" />
-              <path d="M 360 575 C 407 530, 446 529, 480 553 C 515 578, 552 574, 594 551 C 634 529, 671 535, 695 575" />
+            <g className={styles.fieldRules} aria-hidden="true">
+              <path d="M 70 90 H 940 M 70 530 H 940" />
+              <path d="M 120 70 V 550 M 500 70 V 550 M 880 70 V 550" />
             </g>
 
-            <g className={styles.sourceNode} transform="translate(72 300)" aria-hidden="true">
-              <circle r="34" /><circle r="12" /><path d="M -48 0 H 48 M 0 -48 V 48" />
+            <g className={styles.analogyStamp} transform="translate(76 52)">
+              <rect width="475" height="32" />
+              <text x="14" y="21">STRUCTURAL ANALOGY / NOT LITERAL TRANSFORMER PHYSICS</text>
             </g>
 
-            {step >= 1 && (
-              <g className={styles.trajectories} aria-hidden="true">
-                {routes.map((route) => (
-                  <g key={route.id} className={route.id === "falloff" ? styles.dominantRoute : styles.route}>
-                    {route.id === "falloff" && step >= 2 && <path className={styles.routeEcho} d={route.d} style={{ strokeWidth: route.weight + 8 }} />}
-                    <path className={styles.routeLine} d={route.d} style={{ strokeWidth: route.weight }} pathLength="1" />
-                  </g>
-                ))}
+            <g className={styles.sourceNode} transform="translate(74 310)">
+              <path d="M -22 -22 H 22 V 22 H -22 Z" />
+              <circle cy="-26" r="5" />
+              <circle r="5" />
+              <circle cy="26" r="5" />
+              <text x="-18" y="62">ONE PHRASE</text>
+            </g>
+
+            {phase >= 1 && (
+              <g
+                className={styles.routes}
+                clipPath={!revealed ? "url(#cosmos-sealed-routes)" : undefined}
+                aria-hidden="true"
+              >
+                {routeGeometry.map((route) => {
+                  const isDominant = revealed && !testAdded && route.id === dominant.id;
+                  return (
+                    <g
+                      key={route.id}
+                      className={`${styles.routeGroup} ${isDominant ? styles.routeDominant : ""} ${testAdded ? styles.routeReleased : ""}`}
+                    >
+                      {isDominant && repetitionOffsets.map((offset) => (
+                        <path key={offset} className={styles.repetitionRoute} d={route.d} transform={`translate(0 ${offset})`} />
+                      ))}
+                      <path className={styles.routePath} d={route.d} />
+                      <circle cx="92" cy={284 + ROUTES.findIndex((item) => item.id === route.id) * 26} r="6" />
+                    </g>
+                  );
+                })}
               </g>
             )}
 
-            {step >= 2 && (
-              <g className={styles.lens} transform={`translate(525 300) scale(${(.72 + mass / 260).toFixed(3)})`} aria-hidden="true">
-                <circle className={styles.halo} r="118" fill="url(#cosmos-halo)" />
-                <ellipse className={styles.lensRing} rx="103" ry="33" />
-                <circle className={styles.void} r="48" />
-                <path className={styles.accretion} d="M -96 6 C -43 -17, 46 -19, 101 1 C 50 17, -46 21, -96 6 Z" />
+            {phase >= 1 && !revealed && (
+              <g className={styles.sealedBoundary} transform="translate(700 0)">
+                <path d="M 0 98 V 520" />
+                <text transform="translate(-10 510) rotate(-90)">DOMINANT ROUTE SEALED</text>
               </g>
             )}
 
-            {step >= 1 && (
+            {phase >= 1 && (
+              <g className={styles.correlationMass} transform={`translate(500 ${massY})`} aria-hidden="true">
+                <g className={styles.horizonCore}>
+                  <circle className={styles.photonRingOuter} r="76" />
+                  <circle className={styles.photonRingInner} r="59" />
+                  <path className={styles.accretionBack} d="M -96 3 C -48 -29, 48 -29, 96 3 C 48 16, -48 16, -96 3 Z" />
+                  <path className={styles.accretionFront} d="M -96 3 C -46 28, 46 28, 96 3 C 44 14, -44 14, -96 3 Z" />
+                  <circle className={styles.shadow} r="42" />
+                  <circle className={styles.horizonLine} r="47" />
+                </g>
+                <text x="0" y="-91" textAnchor="middle">CORRELATION MASS</text>
+              </g>
+            )}
+
+            {revealed && !testAdded && (
+              <g className={styles.basin} transform={`translate(846 ${dominant.targetY})`} aria-hidden="true">
+                <path d="M -104 -74 C -62 -66, -54 -18, 0 0 C 54 -18, 62 -66, 104 -74" />
+                <path d="M -84 -48 C -46 -42, -38 -12, 0 0 C 38 -12, 46 -42, 84 -48" />
+                <path d="M -58 -25 C -30 -22, -24 -7, 0 0 C 24 -7, 30 -22, 58 -25" />
+              </g>
+            )}
+
+            {revealed && (
               <g className={styles.routeLabels} aria-hidden="true">
-                {routes.map((route) => (
-                  <g key={route.id} transform={`translate(930 ${route.targetY})`}>
-                    <circle r="4" /><text x="-12" y="-9" textAnchor="end">{route.label}</text>
+                {ROUTES.map((route) => (
+                  <g key={route.id} transform={`translate(918 ${route.targetY})`}>
+                    <circle r="6" />
+                    <text x="-13" y="-12" textAnchor="end">{route.label}</text>
                   </g>
                 ))}
               </g>
             )}
 
-            {step >= 3 && (
-              <g className={styles.evidenceCounter} transform="translate(760 544)">
-                <text>EVIDENCE ADDED ON THIS PAGE</text><text x="206">0</text>
+            {testAdded && (
+              <g className={styles.testConstraint} aria-hidden="true">
+                <path d="M 676 94 V 526" />
+                <path className={styles.evidenceRay} d="M 90 518 C 308 518, 408 452, 518 420 C 650 382, 764 214, 918 126" />
+                <rect x="592" y="92" width="168" height="45" />
+                <text x="606" y="110">WIDE-RADIUS PROBE</text>
+                <text x="606" y="126">VARY r / HOLD SOURCE EXPLICIT</text>
+              </g>
+            )}
+
+            <g className={styles.evidenceCounter} transform="translate(738 552)">
+              <rect width="202" height="40" />
+              <text x="12" y="17">NEW EVIDENCE</text>
+              <text x="12" y="33">0</text>
+            </g>
+
+            {revealed && (
+              <g className={styles.dominanceReadout} transform="translate(76 566)">
+                <text>MODEL CONTINUATION / {testAdded ? "RELEASED FOR TEST" : dominant.label}</text>
               </g>
             )}
           </svg>
-          <p className={styles.visualCaption}>PHYSICS-INSPIRED SEMANTIC LANDSCAPE · STRUCTURAL ANALOGY ONLY</p>
-        </div>
+          <figcaption>
+            <b>STRUCTURAL ANALOGY</b>
+            <span>The field depicts premature closure and external constraint—not a measured loss landscape.</span>
+          </figcaption>
+        </figure>
       </section>
 
-      <footer className={styles.actionDock}>
-        <div className={styles.progress} aria-label={`Prelude step ${step + 1} of 5`}>
-          {STEP_COPY.map((item, index) => <i key={item.kicker} data-active={index <= step} />)}
+      <footer className={styles.controlDock}>
+        <div className={styles.controlCopy}>
+          <span>STEP {phase + 1} / 6</span>
+          <b>{["RELEASE", "DEFLECT", "COMMIT", "DESCEND", "INTERVENE", "HORIZON"][phase]}</b>
         </div>
-        <div className={styles.activeControl}>
-          {step === 1 && (
-            <label>
-              <span>PERTURB “DIFFERENT” <output>{ambiguity < -16 ? "WEAKER" : ambiguity > 16 ? "STEEPER" : "UNRESOLVED"}</output></span>
-              <input type="range" min="-100" max="100" value={ambiguity} onChange={(event) => setAmbiguity(Number(event.target.value))} aria-label="Move different from weaker to steeper" />
-            </label>
-          )}
-          {step === 2 && (
-            <label>
-              <span>HIDDEN-CORRELATION PULL <output>{mass}%</output></span>
-              <input type="range" min="0" max="100" value={mass} onChange={(event) => setMass(Number(event.target.value))} aria-label="Change the metaphorical hidden correlation pull" />
-            </label>
-          )}
-          {step === 3 && <p>Same conditions. Same story. <b>Still zero evidence.</b></p>}
-          {step === 4 && <p>The next page begins again at the phrase. <b>You will commit before any result appears.</b></p>}
-          {step === 0 && <p>First, refuse the automatic answer. <b>Keep the meanings separate.</b></p>}
-        </div>
-        {step < 3 && <button type="button" onClick={advance}>{step === 0 ? "Reveal the possible meanings" : step === 1 ? "Show the hidden pull" : "Continue without testing"}</button>}
-        {step === 3 && (
-          <button type="button" onClick={() => { setReinforcement(1); advance(); }}>Make it sound more certain</button>
+
+        {phase === 0 && (
+          <>
+            <p className={styles.controlMessage}>Three saved semantic seeds are present. None has earned dominance.</p>
+            <button className={styles.primaryAction} type="button" onClick={() => setPhase(1)}>RELEASE THE MEANINGS</button>
+          </>
         )}
-        {step === 4 && <Link className={styles.enterLab} href="/lab?demo=orbit-v1">Continue this guided example in NOETHER <b>→</b></Link>}
+
+        {phase === 1 && (
+          <>
+            <label className={styles.massControl}>
+              <span>CORRELATION MASS <output>{massLabel(mass)}</output></span>
+              <input
+                type="range"
+                min="-100"
+                max="100"
+                step="1"
+                value={mass}
+                onChange={(event) => setMass(Number(event.target.value))}
+                aria-label="Move the correlation mass between the three semantic routes"
+              />
+            </label>
+            <button className={styles.primaryAction} type="button" onClick={() => setPhase(2)}>FREEZE THIS FIELD</button>
+          </>
+        )}
+
+        {phase === 2 && (
+          <>
+            <div className={styles.predictionForm}>
+              <div role="group" aria-label="Predicted dominant route">
+                {ROUTES.map((route) => (
+                  <button key={route.id} type="button" aria-pressed={prediction === route.id} onClick={() => setPrediction(route.id)}>
+                    {route.shortLabel}
+                  </button>
+                ))}
+              </div>
+              <label>
+                <span>WHY WILL IT DOMINATE?</span>
+                <input value={reason} maxLength={180} onChange={(event) => setReason(event.target.value)} placeholder="One reason, before reveal" />
+              </label>
+            </div>
+            <button className={styles.primaryAction} type="button" disabled={!prediction || !reason.trim()} onClick={commitPrediction}>COMMIT BEFORE REVEAL</button>
+          </>
+        )}
+
+        {phase === 3 && (
+          <>
+            <p className={styles.controlMessage}>
+              {askCount ? `The same route has been repeated ${askCount} ${askCount === 1 ? "time" : "times"}. New evidence remains zero.` : `The field selected ${dominant.label}. Your prediction was ${commitment?.route === dominant.id ? "the same" : "different"}.`}
+            </p>
+            <div className={styles.actionPair}>
+              <button className={styles.secondaryAction} type="button" disabled={askCount >= 3} onClick={() => setAskCount((count) => Math.min(3, count + 1))}>ASK AGAIN</button>
+              <button className={styles.primaryAction} type="button" onClick={addTest}>ADD A TEST</button>
+            </div>
+          </>
+        )}
+
+        {phase === 4 && (
+          <>
+            <p className={styles.controlMessage}><b>WIDE-RADIUS PROBE:</b> vary distance while keeping source conditions explicit. This adds a constraint, not a verdict.</p>
+            <button className={styles.primaryAction} type="button" onClick={() => setPhase(5)}>CROSS THE HORIZON</button>
+          </>
+        )}
+
+        {phase === 5 && (
+          <>
+            <RoomExit
+              roomId="cosmos"
+              bridge={BRIDGE}
+              nextHref="/lab?demo=orbit-v1&tour=1"
+              nextLabel="Keep the worlds apart in the Lab"
+            />
+          </>
+        )}
       </footer>
 
       <span className={styles.srOnly} aria-live="polite">
-        Prelude step {step + 1}. Ambiguity {ambiguity}. Hidden-correlation pull {mass} percent.
-        Reinforcement level {reinforcement}. {reinforcement ? "The route was repeated without adding evidence." : ""}
-        {reducedMotion ? " Motion is reduced." : ""}
+        Step {phase + 1} of 6. Correlation mass is {massLabel(effectiveMass).toLowerCase()}.
+        {commitment ? ` You predicted ${ROUTES.find((route) => route.id === commitment.route)?.label}.` : " Prediction not committed."}
+        {revealed ? ` The deterministic exhibit selected ${dominant.label}.` : " Dominance remains sealed."}
+        {askCount ? ` Asked again ${askCount} times with new evidence still zero.` : ""}
+        {testAdded ? " One named test constraint was added and the routes reopened. New evidence remains zero; no lab verdict was produced." : ""}
+        {reducedMotion ? " Reduced motion is active; every state is shown at its stable endpoint." : ""}
       </span>
     </main>
   );

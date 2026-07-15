@@ -1,9 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Director, type MuseumActor } from "./director";
 import { ProvenanceDrawer, type ProvenanceItem } from "./provenance-drawer";
+import { TOUR_STATE_EVENT, TOUR_STORAGE_KEY } from "@/lib/tour/state";
+
+function subscribeToTourState(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(TOUR_STATE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(TOUR_STATE_EVENT, onStoreChange);
+  };
+}
+
+function guidedTourSnapshot() {
+  return new URLSearchParams(window.location.search).get("tour") === "1"
+    || window.sessionStorage.getItem(TOUR_STORAGE_KEY) !== null;
+}
 
 export type MuseumRoomId = "lobby" | "cosmos" | "lab" | "conservation" | "mission";
 
@@ -33,14 +48,17 @@ export function MuseumHeader({
   actor,
   provenanceLabel,
   provenanceItems = DEFAULT_PROVENANCE,
+  showActor = true,
 }: Readonly<{
   room: MuseumRoomId;
   actor: MuseumActor;
   provenanceLabel: string;
   provenanceItems?: readonly ProvenanceItem[];
+  showActor?: boolean;
 }>) {
   const [mapOpen, setMapOpen] = useState(false);
   const [provenanceOpen, setProvenanceOpen] = useState(false);
+  const guided = useSyncExternalStore(subscribeToTourState, guidedTourSnapshot, () => false);
   const mapCloseRef = useRef<HTMLButtonElement>(null);
   const current = ROOM_LINKS.find((item) => item.id === room) ?? ROOM_LINKS[0];
 
@@ -51,18 +69,20 @@ export function MuseumHeader({
 
   return (
     <>
-      <header className="museum-header">
+      <header className="museum-header" data-show-actor={showActor}>
         <Link className="museum-wordmark" href="/" aria-label="NOETHER museum lobby">
           <b>NOETHER</b><span>MUSEUM OF TESTABLE ANSWERS</span>
         </Link>
         <div className="museum-room-id">
-          <span>{current.number} / 04</span>
+          <span>{room !== "lobby" && guided ? "GUIDED TOUR" : `${current.number} / 04`}</span>
           <b>{current.name}</b>
         </div>
         <span className="museum-header-provenance">{provenanceLabel}</span>
-        <div className="museum-header-owner" aria-label={`Current author: ${actor}`}>
-          <span>NOW</span><b>{actor}</b>
-        </div>
+        {showActor && (
+          <div className="museum-header-owner" aria-label={`Current author: ${actor}`}>
+            <span>NOW</span><b>{actor}</b>
+          </div>
+        )}
         <button type="button" className="museum-header-button" aria-expanded={mapOpen} onClick={() => setMapOpen(true)}>
           ROOMS
         </button>
@@ -117,7 +137,7 @@ export function MuseumShell({
 }>) {
   return (
     <div className={`museum-shell museum-shell--${room} ${className}`.trim()}>
-      <MuseumHeader room={room} actor={actor} provenanceLabel={provenanceLabel} provenanceItems={provenanceItems} />
+      <MuseumHeader room={room} actor={actor} provenanceLabel={provenanceLabel} provenanceItems={provenanceItems} showActor={false} />
       <Director actor={actor} prompt={director.prompt} why={director.why} />
       <main className="museum-room-stage">{children}</main>
     </div>

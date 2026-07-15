@@ -92,13 +92,37 @@ try {
   const pageResponse = await fetch(`${origin}/`);
   assert.equal(pageResponse.status, 200);
   assert.match(pageResponse.headers.get("content-type") ?? "", /^text\/html\b/i);
+
+  const routeContracts = [
+    ["/lab", "AI can answer a different question than the one in your head."],
+    ["/cosmos", "Three semantic seeds sealed until release"],
+    ["/conservation", "No measured result exists in this initial view."],
+    ["/mission", "No trajectory, outcome, or NASA reference is present before commitment."],
+  ];
+  for (const [pathname, marker] of routeContracts) {
+    const routeResponse = await fetch(`${origin}${pathname}`);
+    const routeHtml = await routeResponse.text();
+    assert.equal(routeResponse.status, 200, pathname);
+    assert.match(routeHtml, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), pathname);
+  }
+
+  const assetContracts = [
+    ["/data/artemis-ii/artemis-ii-eme2000.v1.json", "noether.artemis-ii.reference.v1"],
+    ["/data/pinn/evidence/manifest.v1.json", "noether.conservation.manifest.v1"],
+  ];
+  for (const [pathname, schemaVersion] of assetContracts) {
+    const assetResponse = await fetch(`${origin}${pathname}`);
+    assert.equal(assetResponse.status, 200, pathname);
+    const artifact = await assetResponse.json();
+    assert.equal(artifact.schemaVersion, schemaVersion, pathname);
+  }
   assert.equal(
     existsSync(obsoleteGeneratedState),
     false,
     "Production Worker recreated state below dist/server/.wrangler.",
   );
 
-  console.log(`NOETHER production Worker smoke passed at ${origin}: batch=413, page=200, generated-state=clean.`);
+  console.log(`NOETHER production Worker smoke passed at ${origin}: MCP gate, five routes, pinned data, and generated-state are clean.`);
 } finally {
   await stopChildTree();
   rmSync(runtimeConfigPath, { force: true });

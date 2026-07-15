@@ -61,7 +61,7 @@ it, continue every non-host task and report the exact authority gate rather than
 
 ### Hallucination Horizon
 
-- [ ] **COSMOS-RESET — Causal valley and black-hole/lensing phenomenon** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **COSMOS-RESET — Causal valley and black-hole/lensing phenomenon** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** MUSEUM-0.
   - **Goal:** replace the polite schematic with the memorable, labeled interaction in `COSMOS.md`.
   - **AC:** release → deflect → learner commit → descend → ask-again/add-test → horizon → lab works;
@@ -85,7 +85,7 @@ it, continue every non-host task and report the exact authority gate rather than
     OEM 2.0, EME2000, UTC, km, km/s, span, transformation, attribution, and no-endorsement notice;
     build has no runtime NASA fetch.
 
-- [ ] **MISSION-1 — Prediction-first lunar mission room** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **MISSION-1 — Prediction-first lunar mission room** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** MISSION-0.
   - **Goal:** port one strong guided mission lesson to React/Canvas and meaningfully extend it with a
     NASA-published reference replay.
@@ -109,7 +109,7 @@ it, continue every non-host task and report the exact authority gate rather than
     and its reported error is dominated by a coarse reference phase error; remaining examples have
     independently reproduced numbers, domain checks, hashes, and honest limitations.
 
-- [ ] **CONS-1 — Prediction-first evidence autopsy** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **CONS-1 — Prediction-first evidence autopsy** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** CONS-0.
   - **Goal:** turn the corrected audit into the room defined in `PINN-REVIVAL.md`, not a revived
     dashboard.
@@ -121,7 +121,7 @@ it, continue every non-host task and report the exact authority gate rather than
 
 ### Integration, live model, and release
 
-- [ ] **TOUR-1 — Canonical guided museum and result artifact** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [C:CORE-CODEX-01] **TOUR-1 — Canonical guided museum and result artifact** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** LAB-RESET, COSMOS-RESET, MISSION-1, CONS-1.
   - **Goal:** make the rooms one educational product and one filmable story.
   - **AC:** canonical order is COSMOS → LAB → CONSERVATION → MISSION → result; every bridge is

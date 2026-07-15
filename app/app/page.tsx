@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MuseumShell } from "@/components/museum/museum-shell";
 import { RoomThresholds } from "@/components/museum/room-threshold";
+import { TourReceipt } from "@/components/museum/tour-receipt";
 
 export const metadata: Metadata = {
   title: "NOETHER — The Museum of Testable Answers",
@@ -28,6 +29,7 @@ export default function MuseumLobby() {
         </p>
       </section>
       <RoomThresholds />
+      <TourReceipt />
     </MuseumShell>
   );
 }

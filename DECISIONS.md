@@ -1162,3 +1162,39 @@ Evidence: the delegated bounded audit reports 12/12 focused tests green, plus ty
   superseded COSMOS rendered-source expectations and are reserved for the integration checkpoint.
 Next: CONS-1 may turn this corrected audit into a prediction-first room; no quarantined legacy
   headline may re-enter as a model verdict.
+
+## [039] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — Four-room museum locally integrated
+Status: GREEN LOCAL INTEGRATION / READY FOR INDEPENDENT VERIFICATION / TOUR-1 CLAIMED
+COSMOS: Replaced the old schematic with one six-state causal SVG exhibit: release three semantic
+  routes, move an explicit correlation mass, commit a prediction, reveal dominance, ask again with
+  new evidence fixed at zero, add one wide-radius test constraint, and cross a labeled structural-
+  analogy horizon. No internal Transformer metric, starfield, remote asset, or API call is implied.
+Mission: Added a prediction-first 445 / 450 / 455 m/s branch ensemble under one frozen planar
+  Earth–Moon Verlet model. The deterministic outcomes are ARRIVE / RETURN / RETURN; code-native
+  Canvas supports replay, pause, step, scrub, DPR/resize, semantic text, and reduced-motion endpoint.
+  A separate same-origin NASA/JSC lane exposes 3D Earth-center range and speed plus an explicitly
+  labeled EME2000 X–Y projection. It computes no planar-vs-3D position score and retains the NASA
+  no-endorsement and flight-derived-planning-reference limitations.
+Conservation: Added the prediction-first evidence autopsy over the frozen CONS-0 artifacts. The room
+  separates measured export, regenerated analytic reference, and diagnostic reconstruction; plots
+  explicitly magnified error vectors; exposes energy, angular momentum, convergence, and physical-
+  domain checks; quarantines the old model-failure headline; and requires a learner-authored
+  four-part belief diff before the scoped result.
+Tour: COSMOS → LAB → CONSERVATION → MISSION now ends in a non-scientific lobby receipt. Only ordered
+  room ids and a tour step use session storage. Free exploration clears tour progress at the foyer
+  and room exits preserve free mode; guided exits advance progress. No hypothesis, prediction, AST,
+  model, trajectory, verdict, metric, or evidence value crosses a route.
+Legibility: A bounded in-app-browser pass at 1280×720 found zero horizontal offenders and zero
+  undersized interactive controls in initial COSMOS, Conservation, and Mission views. All three
+  expose the current author, purpose, and primary action in the first viewport; Mission gained a
+  compact-height layout so its commit action fits. The browser backend could not capture screenshots
+  or complete click automation, so 390×844, 200% zoom, keyboard-only, and reduced-motion interaction
+  certification remain explicitly delegated rather than inferred.
+Evidence: production build is green; typecheck and full lint are green; the integrated app suite is
+  71/71 green after one obsolete COSMOS media-query assertion was updated; dev-host smoke serves all
+  five routes with precommit results sealed; production-Worker smoke passes the four-message MCP
+  batch gate, all routes, both pinned-data schemas, and generated-state topology. No API call, spend,
+  deployment, visibility change, Developer Mode action, external login, or public action occurred.
+Next: Independent verifier runs the remaining real-browser matrix once. In parallel, CORE-CODEX-01
+  proceeds to H5 cold-view observations, release-copy/provenance convergence, and the OWNER-gated
+  hosted GPT-5.6 trace; no new room or mode is opened.
