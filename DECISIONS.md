@@ -963,3 +963,21 @@ Boundary: No deployment, visibility, Developer Mode, ChatGPT connection, API cal
 Next: Hand the exact commit to Luna using `reviews/026-luna-025-final-runtime-recheck.md`. A verifier
   with a capable real browser or the OWNER must execute the three runtime accessibility gates. Only
   independent GREEN plus explicit OWNER approval can unlock public access and H4a capture.
+
+## [032] 2026-07-15 - LUNA - Final runtime recheck of ae2f575
+Status: NOT GREEN / NO NEW SOURCE DEFECT FOUND / H4A AND M1-2 OPEN
+What: Luna independently followed `reviews/026-luna-025-final-runtime-recheck.md` against exact
+  commit `ae2f575a2b04cb5f36a091e382ff9730409d934c`. App and MCP installs, typechecks, lint, 33/33
+  app tests, 12/12 MCP tests, exact dev-host 127.0.0.1:3000, Worker batch=413/page=200/
+  generated-state=clean, and generated-state path cleanup passed.
+Blocking and unverified gates: all four exact npm audit commands failed at the official endpoint
+  `https://registry.npmjs.org/-/npm/v1/security/audits/quick` with `npm error audit endpoint returned
+  an error`. The only connected browser backend exposed no actual page-zoom, CDP, or media-emulation
+  capability; two zoom shortcuts left scale=1 and eight Tab attempts left focus on BODY, while the
+  runtime reduced-motion query remained false. Actual 200% zoom, complete keyboard-only traversal,
+  and reduced-motion runtime behavior are UNVERIFIED, not PASS. Therefore this is not GREEN.
+Boundary: No source, planning/product, deployment, visibility, Developer Mode, ChatGPT, or API-spend
+  action occurred. Only the requested report and this decision are intended tracked changes; the
+  owner-supplied untracked review remains untouched. H4a remains open.
+Next: Obtain exact official audit-service results and a capable real browser or owner evidence for
+  the three runtime gates. Do not enable Developer Mode or public access before an independent GREEN.
