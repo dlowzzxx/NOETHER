@@ -14,6 +14,7 @@ a request for repeated review loops.
 | App build / full local suite | production build + 80/80 (72 core + 8 release/rehearsal audits) | green |
 | Release-surface audit | 7/7 asset, remote-resource, unsafe-HTML, credential, secret, analytics, keyboard, link, performance checks | green |
 | Demo rehearsal audit | 1/1 continuous 175-second timeline; every local shot anchored to a real product state; hosted shot remains H4a-gated | green contract; owner stopwatch/recording open |
+| Social preview | 1731×909 project-authored card; exact hash and provenance ledger; absolute OG/X metadata on verified Sites hostname | locally green; ships with next approved deployment |
 | MCP companion | 12/12 + typecheck | green |
 | TypeScript / ESLint | app typecheck + full lint | green |
 | Dev host | five routes; initial scientific results sealed | green |
@@ -72,7 +73,7 @@ complete guided tour; those rows remain open rather than being inferred from sou
 | Codex `/feedback` evidence | majority core commits in this task; technical task id recorded in runbook | **missing; H6 owner UI action** |
 | Public unrestricted build | Sites project configured; local production Worker green | **missing; owner public-deployment approval** |
 | Under-2:57 public demo | executable 2:55 real-state map + exact shot draft + truth checks | timeline contract green; **stopwatch/recording remain owner + H10 gates** |
-| Devpost package | English story/tags/tagline/prior-work/claim boundaries drafted | URLs, screenshots, video, Session ID, repo access and final submit remain owner gates |
+| Devpost package | English story/tags/tagline/prior-work/claim boundaries + hashed social preview drafted | URLs, product screenshots, video, Session ID, repo access and final submit remain owner gates |
 
 No row with missing or indirect evidence is counted complete. `OWNER-RUNBOOK.md` is the sole external
 execution sequence; it supersedes ad-hoc chat instructions but not the Official Rules.

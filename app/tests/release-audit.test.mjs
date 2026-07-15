@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
@@ -29,8 +30,15 @@ test("shipped public assets contain no legacy music or unexplained executable me
   assert.equal(relative.some((file) => /interstellar|notimeforcaution/iu.test(file)), false);
   assert.equal(relative.some((file) => /\.(?:mp3|wav|m4a|aac|ogg|flac|mp4|mov|webm)$/iu.test(file)), false);
   assert.ok(relative.includes("public/favicon.svg"));
+  assert.ok(relative.includes("public/og.png"));
   assert.ok(relative.includes("public/data/artemis-ii/manifest.json"));
   assert.ok(relative.includes("public/data/pinn/evidence/manifest.v1.json"));
+
+  const socialCard = await readFile(path.join(APP_ROOT, "public", "og.png"));
+  assert.equal(
+    createHash("sha256").update(socialCard).digest("hex"),
+    "df76fc5d17258828e5b46de3a2849a2fb10ac4d4af2f65e4241bb655add15dc3",
+  );
 });
 
 test("runtime UI sources contain no remote asset loader, analytics, unsafe HTML, or credential relay", async () => {

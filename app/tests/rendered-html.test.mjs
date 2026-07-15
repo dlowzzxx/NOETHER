@@ -21,6 +21,8 @@ test("server-renders the NOETHER museum foyer without scientific leakage", async
 
   const html = await response.text();
   assert.match(html, /<title>NOETHER[^<]*Museum of Testable Answers<\/title>/i);
+  assert.match(html, /property="og:image" content="https:\/\/noether-intuition-lab\.aanisakrasniqi\.chatgpt\.site\/og\.png"/i);
+  assert.match(html, /name="twitter:card" content="summary_large_image"/i);
   assert.match(html, /Make a prediction before the machine gets to persuade you\./);
   assert.match(html, /START THE GUIDED TOUR/);
   assert.match(html, /HALLUCINATION HORIZON/);

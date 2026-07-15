@@ -1312,3 +1312,23 @@ Boundary: This does not claim stopwatch evidence, public hosting, H4a, H5, H6, H
   audio, YouTube, or Devpost completion. No push, deployment, visibility change, Developer Mode
   action, external login, API spend, `/feedback`, learner observation, upload, or submission mutation
   occurred.
+
+## [045] 2026-07-15 — CORE-CODEX-01 (GPT-5.6 Sol) — Submission preview gained a truthful visual identity
+Status: LOCAL SOCIAL-ASSET CHECKPOINT GREEN / DEPLOYMENT AND OWNER VISUAL GATES OPEN
+Asset: Generated exactly one landscape social card from the frozen museum design language, inspected
+  its text and diagram at original resolution, and shipped it as `app/public/og.png`. It separates
+  learner prediction, GPT proposal, deterministic model, and named evidence; it contains no external
+  source image, protected mark, scientific metric, product-state claim, or generic space wallpaper.
+Provenance: `PROVENANCE.md` and `evidence/045-social-preview.md` record the generation path, final
+  prompt, 1731×909 dimensions, limitations, and exact SHA-256
+  `DF76FC5D17258828E5B46DE3A2849A2FB10AC4D4AF2F65E4241BB655ADD15DC3`.
+Sites boundary: A read-only Sites lookup verified the existing project hostname
+  `https://noether-intuition-lab.aanisakrasniqi.chatgpt.site` and `custom` access. Metadata now emits
+  an absolute OG image on that origin plus `summary_large_image`; the old private deployment was not
+  promoted, changed, or represented as reset-product release evidence.
+Verification: Production build, all 80 app tests, lint, and typecheck pass. Rendered HTML proves the
+  absolute OG image and X/Twitter card, while the release audit pins the raster hash and preserves the
+  no-remote-runtime-asset/security boundary.
+Boundary: This card is a submission/link-preview asset, not an H7 product screenshot. No push,
+  version save, deployment, access change, Developer Mode action, account login, API spend,
+  `/feedback`, learner observation, video upload, or Devpost mutation occurred.

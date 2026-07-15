@@ -159,7 +159,24 @@ limitations: project mark only; not a NASA, OpenAI, or third-party logo
 ```
 
 No raster image, audio, video, remote font, analytics script, NASA logo/insignia, or asset from either
-prior project's interface ships in `app/public`.
+prior project's interface ships in `app/public`; the only shipped raster is the new project-authored
+social preview ledgered below.
+
+### Project-authored social preview
+
+```text
+runtime path: app/public/og.png
+source: one built-in OpenAI image-generation pass directed by CORE-CODEX-01
+owner/author: OWNER project direction + Codex prompt/art direction + generated raster
+use basis: project-authored promotional asset; no third-party logo, mark, or source image
+created: 2026-07-15
+sha256: DF76FC5D17258828E5B46DE3A2849A2FB10AC4D4AF2F65E4241BB655ADD15DC3
+dimensions: 1731 × 909 PNG
+classification: decorative / social preview
+public attribution: none required
+limitations: conceptual authorship diagram, not a scientific result, measured loss landscape, or
+  product screenshot; exact title/tagline text was visually inspected before shipping
+```
 
 ### Artemis II reference
 
