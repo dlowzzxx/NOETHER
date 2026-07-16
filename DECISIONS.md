@@ -1535,3 +1535,61 @@ Residual risks (named, not blocking): SCHEMA-3 is the keystone — every lane ha
   can substitute for the Jul-17/18 build-in-hand verdicts.
 Files: DECISIONS.md only.
 Next: OWNER pastes the GOAL-RESET-3 command; CORE-CODEX-01 begins SCHEMA-3.
+
+## [052] 2026-07-16 — CORE-CODEX-01 — First Reset-3 playable vertical checkpoint
+Status: LOCAL CHECKPOINT READY / HUMAN USEFULNESS AND PUBLIC REPLACEMENT OPEN
+Product: The local `/` is now the Curiosity Workbench rather than the rejected museum foyer. It
+  begins with a touchable orbit and an ordinary question; preserves the exact learner source;
+  supports append-only create/edit/pin/reject/connect/open-world/result operations; turns the
+  checked-in bottle branch into a bounded pressure world; records a learner prediction only when
+  they choose an experiment; and returns a scoped measurement plus a new wall-stiffness question
+  to the same lineage. Arbitrary questions can retain exact learner-authored branches without being
+  falsely forced into a physics mode. Checked-in Moon and prior-PINN branches route honestly to
+  their living worlds.
+Worlds: `/mission` now continuously integrates an audited guided Earth–Moon model with a deliberate
+  paused start, invariant time-warp batching, camera agency, telemetry, burn branches, event tape,
+  modal WHY/NASA lanes, and a scoped 300 km stop. `/orbit` runs the exact frozen prior PINN weights
+  against analytic Kepler and an independent Verlet cross-check, lets the learner change/draw a
+  launch, refuses unsupported initial conditions, and exposes benchmark/domain sabotage. The
+  rejected museum remains available at `/museum`; the public deployment was not changed.
+Browser evidence: A live 1280×720 local walk completed question → map → pressure world → prediction
+  → separated initial/final evidence → result. It also opened both living worlds. That pass caught
+  and repaired an Orbit instruction/legend overlap, a false `YES · COMPARE` label after the prior
+  PINN refused a changed launch, and an ambiguous Artemis screen-reader playback status. This is
+  layout/interaction evidence only, not an experiential-quality verdict. Current mobile/200% and
+  naive-human acceptance remain open in `OWNER-VERTICAL-3.md`.
+Mechanical evidence: app lint PASS; app typecheck PASS; production build PASS; app tests 123/123
+  PASS. The full suite includes graph authority/lineage, pressure measurement, guided-runtime
+  invariance, camera, real frozen-weight inference, solver/refusal/sabotage, release/security, and
+  server-render route checks.
+Known gaps: ARTEMIS-LIVE-2 custom timing/0–3,200 m/s sandbox and simultaneous ±5 m/s previews are
+  not built. PINN-H-3 is not trained. The prior PINN remains a time-only one-trajectory predictor.
+No OWNER or naive learner has accepted the product, and no RC/winner claim is made.
+Files: `OWNER-VERTICAL-3.md`, Reset-3 brain/status files, the root/museum/mission/orbit routes,
+  Curiosity/mission/orbit libraries, and their tests.
+Next: keep `OWNER-VERTICAL-3` open while autonomous ARTEMIS-LIVE-2, PINN-H-3 preregistration,
+  GPT-3, accessibility, performance, provenance, and integration work continues.
+
+## [053] 2026-07-16 — CORE-CODEX-01 — GPT-3 four-tool bounded MCP surface implemented
+Status: ENDPOINT SKELETON READY / HOSTED ROUTE AND REAL GPT-5.6 TRACE OPEN
+Decision: Replace the rejected central-force-first tools with exactly `map_question`,
+  `bridge_concepts`, `configure_world`, and `challenge_claim`. All are strict read-only,
+  non-destructive, closed-world data tools with exact input/output schemas. The obsolete hypothesis
+  widget resource is retained only for transport compatibility and is attached to none of them.
+Authority: `map_question` requires exact quote offsets and materially different branches;
+  unsupported branches stay useful by naming the missing experiment. `bridge_concepts` keeps shared
+  structure, break point, and discriminator together. `configure_world` reuses the shared
+  `WorldProposalSchema` and deterministic `compileWorldProposal`; it rejects unknown/rejected
+  lineage, no-op/cross-family/extra/out-of-range patches, generated laws, and unsupported Moon-mass
+  fabrication, and returns only the accepted proposal plus changed-field names. `challenge_claim`
+  separates source/inference/speculation and forbids model-owned verdict language.
+Evidence: MCP tests 12/12 PASS; MCP typecheck PASS; app typecheck PASS; diff whitespace check PASS.
+The implementation follows the official Apps SDK tool-design/server guidance for one-job tools,
+structured content with output schemas, and tool annotations.
+Boundary: No ChatGPT cookie, Plus relay, project API key, credential, API spend, Developer Mode
+change, public endpoint, or model-selection claim occurred. This unblocks the OWNER-only
+`H4-DECISION-3`; only a genuine selected-host trace can close `H4a-3`.
+Files: `mcp/server.ts`, `mcp/src/core.ts`, `mcp/src/schemas.ts`, MCP tests/package/readme, TASKS and
+  this decision log.
+Next: checkpoint locally, then continue ARTEMIS-LIVE-2 and PINN-H-3 preregistration while the OWNER
+  performs the vertical/usefulness gate and later chooses the authorized hosted route.

@@ -1,0 +1,115 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const rootUrl = new URL("../components/workbench/curiosity-workbench.tsx", import.meta.url);
+const orbitUrl = new URL("../components/workbench/living-orbit.tsx", import.meta.url);
+const mapUrl = new URL("../components/workbench/constellation-map.tsx", import.meta.url);
+const pressureUrl = new URL("../components/workbench/pressure-world.tsx", import.meta.url);
+const cssUrl = new URL("../components/workbench/workbench.module.css", import.meta.url);
+
+test("root begins with touch and question, not a museum lobby or prediction toll", async () => {
+  const source = await readFile(rootUrl, "utf8");
+  assert.match(source, /<LivingOrbit/);
+  assert.match(source, /What are you wondering\?/);
+  assert.match(source, /A half-formed ‘why\?’ is enough/);
+  assert.match(source, /Drag the cyan arrow—or ask a question\. No lesson gate\./);
+  assert.doesNotMatch(source, /MuseumShell|RoomThresholds|START THE GUIDED TOUR|confidence/i);
+});
+
+test("bottle fixture executes question to map to configured world to measured lineage", async () => {
+  const source = await readFile(rootUrl, "utf8");
+  assert.match(source, /Why can a sealed bottle change shape after a mountain-to-coast drive\?/);
+  assert.match(source, /compileWorldProposal\(proposal, graph\)/);
+  assert.match(source, /type: "open_world"/);
+  assert.match(source, /nodeId === "pressure-branch" \? pressureProposal/);
+  assert.match(source, /sourceNodeId: nodeId/);
+  assert.match(source, /type: "record_result"/);
+  assert.match(source, /sourceNodeIds: \["pressure-branch"\]/);
+  assert.match(source, /How stiff were the bottle walls\?/);
+  assert.match(source, /Bottle-wall stiffness and exact deformation remain unmodeled/);
+});
+
+test("free play precedes deliberate experiment recording", async () => {
+  const [root, pressure] = await Promise.all([readFile(rootUrl, "utf8"), readFile(pressureUrl, "utf8")]);
+  assert.match(pressure, /Drag downhill/);
+  assert.match(pressure, /Record this change/);
+  assert.match(root, /RECORD AN EXPERIMENT/);
+  assert.match(root, /I think outside pressure will/);
+  assert.match(root, /disabled=\{!prediction\}/);
+  assert.ok(root.indexOf("Record this change") < 0, "world owns the optional record action");
+  assert.match(root, /YOUR PREDICTION, THEN THE MEASUREMENT/);
+  assert.match(root, /INITIAL OUTSIDE/);
+  assert.match(root, /FINAL OUTSIDE/);
+  assert.match(root, /OBSERVED DIRECTION/);
+  assert.match(root, /Separate final-state loading check/);
+});
+
+test("living orbit offers direct pointer and equivalent controls", async () => {
+  const source = await readFile(orbitUrl, "utf8");
+  assert.match(source, /onPointerDown/);
+  assert.match(source, /onPointerMove/);
+  assert.match(source, /type="range"/);
+  assert.match(source, /Nudge velocity left/);
+  assert.match(source, /Use the arrow keys to nudge velocity/);
+  assert.match(source, /Velocity x is/);
+  assert.match(source, />Step</);
+  assert.match(source, /visibilitychange/);
+  assert.match(source, /prefers-reduced-motion: reduce/);
+});
+
+test("map nodes remain semantic buttons and expose edit, pin, reject, and PLAY THIS", async () => {
+  const source = await readFile(mapUrl, "utf8");
+  assert.match(source, /className=\{styles\.constellationNode\}/);
+  assert.match(source, /<button type="button"/);
+  assert.match(source, /Play this pressure branch/);
+  assert.match(source, />Edit</);
+  assert.match(source, /selected\.rejected \? "Rejected" : "Reject"/);
+  assert.match(source, /SIMULATION RESULT/);
+  assert.match(source, /aria-pressed=/);
+  assert.match(source, /Pinned\. /);
+  assert.match(source, /Rejected\./);
+});
+
+test("arbitrary questions keep an honest learner-authored branch path", async () => {
+  const [root, map] = await Promise.all([readFile(rootUrl, "utf8"), readFile(mapUrl, "utf8")]);
+  assert.match(map, /Add my own branch/);
+  assert.match(map, /Add in my words/);
+  assert.match(root, /type: "capture_source"/);
+  assert.match(root, /actor: "learner"/);
+  assert.match(root, /NOETHER has not treated it as an AI claim or a measured result/);
+});
+
+test("Moon and prior-PINN examples expose honestly labeled checked-in world branches", async () => {
+  const [root, map] = await Promise.all([readFile(rootUrl, "utf8"), readFile(mapUrl, "utf8")]);
+  assert.match(root, /isMission \? "mission-branch" : "orbit-branch"/);
+  assert.match(root, /nodeId === "mission-branch"/);
+  assert.match(root, /nodeId === "orbit-branch"/);
+  assert.match(root, /actor: "source"/);
+  assert.match(root, /router\.push\(launch\.config\.adapterId === "mission\.v1" \? "\/mission" : "\/orbit"\)/);
+  assert.match(map, /CHECKED-IN WORLD BRANCH/);
+  assert.match(map, /Open checked-in Artemis world/);
+  assert.match(map, /Open checked-in Orbit Lab/);
+});
+
+test("prediction dialog traps focus, closes on Escape, and restores its trigger", async () => {
+  const source = await readFile(rootUrl, "utf8");
+  assert.match(source, /firstPredictionRef\.current\?\.focus/);
+  assert.match(source, /event\.key === "Escape"/);
+  assert.match(source, /event\.key !== "Tab"/);
+  assert.match(source, /experimentTriggerRef\.current\?\.focus/);
+  assert.match(source, /aria-modal="true"/);
+});
+
+test("workbench reflows and reduced motion preserves functional surfaces", async () => {
+  const css = await readFile(cssUrl, "utf8");
+  assert.match(css, /max-width: 820px/);
+  assert.match(css, /max-width: 460px/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /overflow-y: auto/);
+  assert.match(css, /--inspector-width/);
+  assert.match(css, /min-height: 44px/);
+  assert.doesNotMatch(css, /\.workbenchHeader nav \{ display: none/);
+  assert.doesNotMatch(css, /(?:linear|radial|conic)-gradient\s*\(/i);
+  assert.doesNotMatch(css, /backdrop-filter|box-shadow|text-shadow/i);
+});

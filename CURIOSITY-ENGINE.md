@@ -1,6 +1,9 @@
 # CURIOSITY-ENGINE.md — NOETHER product reset 3
 
-Status: **REVIEWS 035/036 ADJUDICATED; EXECUTION WAITS FOR THE OWNER'S RESET-3 `/goal`.**
+Status: **RESET-3 ACTIVE; FIRST LOCAL QUESTION→MAP→WORLD→MEASUREMENT SLICE AND GPT-3 TOOL
+SKELETON IMPLEMENTED.**
+`OWNER-VERTICAL-3` and naive-human comprehension remain open; no public replacement or RC claim
+has been made.
 
 This document supersedes the museum as the final product direction. The public museum remains a
 working rejected prototype and a source of reusable engines, data, tests, and provenance. Reviews

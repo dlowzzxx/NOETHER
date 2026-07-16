@@ -5,7 +5,6 @@ import test from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 
-import { CANONICAL_INTERPRETATION } from "../../app/lib/noether/fixtures.ts";
 import { createNoetherServer } from "../server.ts";
 import {
   MAX_MCP_BATCH_ITEMS,
@@ -13,50 +12,91 @@ import {
   handleNoetherMcpRequest,
 } from "../worker-handler.ts";
 
-test("MCP server advertises the ordered learner-first tool surface and iframe resource", async () => {
+const question = "Why can a sealed bottle change shape after a mountain-to-coast drive?";
+
+function sourceAnchor(quote: string) {
+  const start = question.indexOf(quote);
+  assert.notEqual(start, -1);
+  return { sourceId: "request-1", quote, start, end: start + quote.length };
+}
+
+function mapArguments() {
+  return {
+    source: { id: "request-1", text: question, actor: "learner" },
+    questionNode: {
+      id: "question-1",
+      kind: "question",
+      actor: "learner",
+      label: "Why did the sealed bottle change shape?",
+      detail: "The learner asks which mechanism changes a sealed bottle during descent.",
+      sourceAnchors: [sourceAnchor("sealed bottle")],
+      sourceNodeIds: [],
+    },
+    branches: [
+      {
+        id: "pressure-branch",
+        kind: "possible_mechanism",
+        actor: "gpt",
+        label: "Outside pressure changed during descent",
+        detail: "A changed pressure difference can load the flexible bottle wall.",
+        sourceAnchors: [sourceAnchor("mountain-to-coast")],
+        sourceNodeIds: ["question-1"],
+        branchType: "causal_mechanism",
+        distinguishingClaim: "External pressure supplies the changed load in this branch.",
+        execution: { status: "adapter_candidate", adapterId: "pressure.v1", missingExperiment: null },
+      },
+      {
+        id: "temperature-branch",
+        kind: "assumption",
+        actor: "gpt",
+        label: "Temperature may not have stayed fixed",
+        detail: "A temperature history could change the trapped gas pressure during the drive.",
+        sourceAnchors: [sourceAnchor("drive")],
+        sourceNodeIds: ["question-1"],
+        branchType: "boundary_condition",
+        distinguishingClaim: "The trapped gas temperature history is load-bearing in this branch.",
+        execution: {
+          status: "unsupported_useful",
+          adapterId: null,
+          missingExperiment: {
+            name: "Temperature-matched bottle drive",
+            neededMeasurement: "Record gas temperature and wall shape while reproducing the pressure path.",
+          },
+        },
+      },
+    ],
+  };
+}
+
+test("MCP advertises exactly the four Reset-3 tools with read-only closed-world annotations", async () => {
   const widgetHtml = readFileSync(new URL("../../app/worker/noether-widget.html", import.meta.url), "utf8");
   const server = createNoetherServer(widgetHtml);
-  const client = new Client({ name: "noether-test-client", version: "0.1.0" });
+  const client = new Client({ name: "noether-test-client", version: "0.2.0" });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
   try {
     const tools = await client.listTools();
     assert.deepEqual(
       tools.tools.map((tool) => tool.name),
-      [
-        "propose_interpretations",
-        "compile_committed_world",
-        "run_deterministic_experiment",
-        "propose_semantic_revision",
-      ],
+      ["map_question", "bridge_concepts", "configure_world", "challenge_claim"],
     );
     for (const tool of tools.tools) {
-      assert.match(tool.description ?? "", /learner|Learner/);
+      assert.equal(tool.annotations?.readOnlyHint, true);
+      assert.equal(tool.annotations?.destructiveHint, false);
       assert.equal(tool.annotations?.openWorldHint, false);
+      assert.ok(tool.outputSchema, `${tool.name} must advertise an exact output schema`);
+      assert.equal((tool.outputSchema as { additionalProperties?: boolean }).additionalProperties, false);
+      assert.equal((tool._meta as { ui?: unknown } | undefined)?.ui, undefined, "legacy widget must not attach to new tools");
     }
 
+    // The resource can remain for transport compatibility but is not referenced by a new tool.
     const resources = await client.listResources();
     assert.equal(resources.resources.length, 1);
     assert.equal(resources.resources[0]?.uri, "ui://noether/hypothesis-ledger.html");
-    const resource = await client.readResource({ uri: "ui://noether/hypothesis-ledger.html" });
-    assert.match(resource.contents[0]?.mimeType ?? "", /^text\/html/);
 
-    const result = await client.callTool({
-      name: "propose_interpretations",
-      arguments: {
-        hypothesis: CANONICAL_INTERPRETATION.utterance,
-        thoughtUnits: CANONICAL_INTERPRETATION.thoughtUnits,
-        thoughtLinks: CANONICAL_INTERPRETATION.thoughtLinks,
-        ambiguityStatus: CANONICAL_INTERPRETATION.ambiguityStatus,
-        candidates: CANONICAL_INTERPRETATION.candidates,
-        clarifyingQuestion: CANONICAL_INTERPRETATION.clarifyingQuestion,
-      },
-    });
+    const result = await client.callTool({ name: "map_question", arguments: mapArguments() });
     assert.equal(result.isError, undefined);
-    assert.equal(
-      (result.structuredContent as { stage?: string } | undefined)?.stage,
-      "interpretations_proposed",
-    );
+    assert.equal((result.structuredContent as { stage?: string } | undefined)?.stage, "question_mapped");
   } finally {
     await client.close();
     await server.close();
@@ -79,7 +119,7 @@ test("Web Standard Worker transport initializes and bounds request bodies", asyn
       params: {
         protocolVersion: "2025-06-18",
         capabilities: {},
-        clientInfo: { name: "worker-test", version: "0.1.0" },
+        clientInfo: { name: "worker-test", version: "0.2.0" },
       },
     }),
   }), widgetHtml);

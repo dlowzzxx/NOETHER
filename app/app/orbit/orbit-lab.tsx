@@ -1,0 +1,438 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { assertFixedPinnExport, type FixedPinnExport } from "@/lib/conservation";
+import {
+  FITTED_HIGH_E_SCENARIO,
+  ORBIT_SCENARIOS,
+  buildReferenceBundle,
+  comparisonMetrics,
+  earthRadiusNormalized,
+  evaluatePriorPinn,
+  type InitialStateSource,
+  type OrbitOverlays,
+  type OrbitScenarioPack,
+  type OrbitState,
+  type Point2,
+  type PriorPinnRun,
+  type ReferenceBundle,
+} from "@/lib/orbit";
+import { OrbitWorld } from "./orbit-world";
+import styles from "./orbit.module.css";
+
+const DEFAULT_OVERLAYS: OrbitOverlays = {
+  errorVectors: true,
+  trainingSupport: true,
+  collocationPolicy: false,
+  domain: true,
+  learnerArc: true,
+};
+
+function cloneState(state: OrbitState): OrbitState {
+  return { x: state.x, y: state.y, vx: state.vx, vy: state.vy };
+}
+
+function keepAwayFromPointMassSingularity(state: OrbitState): OrbitState {
+  const radius = Math.hypot(state.x, state.y);
+  if (radius >= 0.05) return state;
+  const angle = radius > 1e-9 ? Math.atan2(state.y, state.x) : 0;
+  return { ...state, x: Math.cos(angle) * 0.05, y: Math.sin(angle) * 0.05 };
+}
+
+function format(value: number | null, digits = 3): string {
+  if (value === null || !Number.isFinite(value)) return "—";
+  return value.toLocaleString(undefined, { maximumFractionDigits: digits });
+}
+
+function normalizedToKm(value: number | null, scenario: OrbitScenarioPack): number | null {
+  return value === null ? null : value * scenario.semiMajorAxisM / 1000;
+}
+
+export function OrbitLab() {
+  const [priorModel, setPriorModel] = useState<FixedPinnExport | null>(null);
+  const [priorLoadError, setPriorLoadError] = useState<string | null>(null);
+  const [scenarioId, setScenarioId] = useState(FITTED_HIGH_E_SCENARIO.id);
+  const scenario = useMemo(
+    () => ORBIT_SCENARIOS.find((candidate) => candidate.id === scenarioId) ?? FITTED_HIGH_E_SCENARIO,
+    [scenarioId],
+  );
+  const [initialState, setInitialState] = useState<OrbitState>(() => cloneState(FITTED_HIGH_E_SCENARIO.initialState));
+  const [initialStateSource, setInitialStateSource] = useState<InitialStateSource>("frozen_export");
+  const [referenceMode, setReferenceMode] = useState<ReferenceBundle["mode"]>("trusted");
+  const [overlays, setOverlays] = useState<OrbitOverlays>(DEFAULT_OVERLAYS);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState<1 | 4>(1);
+  const [drawing, setDrawing] = useState(false);
+  const [learnerArc, setLearnerArc] = useState<readonly Point2[]>([]);
+  const [predictionPoint, setPredictionPoint] = useState<Point2>(() => ({
+    x: FITTED_HIGH_E_SCENARIO.initialState.x,
+    y: FITTED_HIGH_E_SCENARIO.initialState.y,
+  }));
+  const lastFrame = useRef<number | null>(null);
+
+  const reference = useMemo(
+    () => buildReferenceBundle(initialState, scenario, referenceMode),
+    [initialState, referenceMode, scenario],
+  );
+  const prior = useMemo<PriorPinnRun>(() => {
+    if (priorLoadError) return {
+      status: "unavailable",
+      code: "MODEL_LOAD_FAILED",
+      modelLabel: "Prior direct t-to-state PINN",
+      explanation: priorLoadError,
+    };
+    if (!priorModel) return {
+      status: "loading",
+      code: "MODEL_LOADING",
+      modelLabel: "Prior direct t-to-state PINN",
+      explanation: "Loading the checked-in frozen weights from this site.",
+    };
+    return evaluatePriorPinn(priorModel, { scenarioId, initialState, initialStateSource });
+  }, [initialState, initialStateSource, priorLoadError, priorModel, scenarioId]);
+  const supportRun = useMemo(() => priorModel ? evaluatePriorPinn(priorModel, {
+      scenarioId: FITTED_HIGH_E_SCENARIO.id,
+      initialState: FITTED_HIGH_E_SCENARIO.initialState,
+      initialStateSource: "frozen_export",
+    }) : null,
+    [priorModel],
+  );
+  if (supportRun && supportRun.status !== "ready") throw new Error("FROZEN_SUPPORT_TRACE_UNAVAILABLE");
+
+  const lastIndex = reference.primary.samples.length - 1;
+  const metrics = useMemo(
+    () => comparisonMetrics(reference.primary, prior, initialState, index),
+    [index, initialState, prior, reference.primary],
+  );
+  const referenceSample = reference.primary.samples[Math.min(index, lastIndex)];
+  const priorSample = prior.status === "ready" ? prior.trace.samples[Math.min(index, prior.trace.samples.length - 1)] : null;
+  const physicalDomain = reference.primary.physicalDomain;
+  const referenceAuditKm = normalizedToKm(reference.maxNumericalVsAnalytic, scenario);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/data/pinn/models/highly_elliptical.v1.json")
+      .then((response) => {
+        if (!response.ok) throw new Error(`Frozen weights returned HTTP ${response.status}.`);
+        return response.json() as Promise<unknown>;
+      })
+      .then((payload) => {
+        const model = payload as FixedPinnExport;
+        assertFixedPinnExport(model);
+        if (!cancelled) setPriorModel(model);
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) setPriorLoadError(error instanceof Error ? error.message : "Frozen weights could not be loaded.");
+      });
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    const visibility = () => {
+      if (document.visibilityState === "hidden") setPlaying(false);
+    };
+    document.addEventListener("visibilitychange", visibility);
+    return () => document.removeEventListener("visibilitychange", visibility);
+  }, []);
+
+  useEffect(() => {
+    if (!playing) {
+      lastFrame.current = null;
+      return;
+    }
+    let animationFrame = 0;
+    const tick = (now: number) => {
+      const previous = lastFrame.current ?? now;
+      const elapsed = Math.min(80, now - previous);
+      const advance = Math.max(1, Math.floor(elapsed / 18) * speed);
+      if (elapsed >= 15) {
+        setIndex((current) => {
+          const next = Math.min(lastIndex, current + advance);
+          if (next >= lastIndex) setPlaying(false);
+          return next;
+        });
+        lastFrame.current = now;
+      }
+      animationFrame = requestAnimationFrame(tick);
+    };
+    animationFrame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [lastIndex, playing, speed]);
+
+  const selectScenario = (id: string) => {
+    const next = ORBIT_SCENARIOS.find((candidate) => candidate.id === id);
+    if (!next) return;
+    setScenarioId(next.id);
+    setInitialState(cloneState(next.initialState));
+    setInitialStateSource(next.initialStateSource);
+    setReferenceMode("trusted");
+    setIndex(0);
+    setPlaying(false);
+    setDrawing(false);
+    setLearnerArc([]);
+    setPredictionPoint({ x: next.initialState.x, y: next.initialState.y });
+  };
+
+  const modifyInitialState = (state: OrbitState) => {
+    setInitialState(keepAwayFromPointMassSingularity(state));
+    setInitialStateSource("learner_modified");
+    setIndex(0);
+    setPlaying(false);
+  };
+
+  const reset = () => {
+    setInitialState(cloneState(scenario.initialState));
+    setInitialStateSource(scenario.initialStateSource);
+    setReferenceMode("trusted");
+    setIndex(0);
+    setPlaying(false);
+    setDrawing(false);
+    setLearnerArc([]);
+    setPredictionPoint({ x: scenario.initialState.x, y: scenario.initialState.y });
+  };
+
+  const toggleOverlay = (key: keyof OrbitOverlays) => {
+    setOverlays((current) => ({ ...current, [key]: !current[key] }));
+  };
+
+  const launch = () => {
+    setDrawing(false);
+    if (index >= lastIndex) setIndex(0);
+    setPlaying((current) => !current);
+  };
+
+  const preciseControl = (
+    key: keyof OrbitState,
+    value: number,
+  ) => modifyInitialState({ ...initialState, [key]: value });
+
+  return (
+    <main className={styles.lab} data-domain={physicalDomain} data-prior-status={prior.status}>
+      <header className={styles.topbar}>
+        <Link href="/" className={styles.wordmark} aria-label="NOETHER Curiosity Engine home">
+          <b>NOETHER</b><span>Curiosity Engine</span>
+        </Link>
+        <div className={styles.routeTitle}><span>Orbit challenge</span><b>Change the launch</b></div>
+        <div className={styles.statusPill} data-status={physicalDomain === "exterior" ? "good" : "danger"}>
+          {physicalDomain === "exterior" ? "ABOVE EARTH" : "CROSSES EARTH"}
+        </div>
+      </header>
+
+      <section className={styles.instrument} aria-labelledby="orbit-question">
+        <div className={styles.worldPane}>
+          <div className={styles.questionPlate}>
+            <span>THE QUESTION</span>
+            <h1 id="orbit-question">Did the AI learn gravity, or memorize one movie?</h1>
+            <p>Move the pink launch point or speed arrow. Then press Launch.</p>
+          </div>
+
+          {supportRun?.status === "ready" ? <OrbitWorld
+            reference={reference.primary}
+            prior={prior.status === "ready" ? prior.trace : null}
+            supportTrace={supportRun.trace}
+            initialState={initialState}
+            earthRadius={earthRadiusNormalized(scenario)}
+            index={index}
+            overlays={overlays}
+            editable
+            drawing={drawing}
+            learnerArc={learnerArc}
+            onInitialStateChange={modifyInitialState}
+            onLearnerArcChange={setLearnerArc}
+          /> : <div className={styles.modelLoading} role="status">Loading the prior orbit movie…</div>}
+
+          <div className={styles.metricHud} aria-label="Live measurements">
+            <div><span>AI VS PHYSICS</span><b>{format(normalizedToKm(metrics.currentPositionError, scenario), 2)} km</b></div>
+            <div><span>PHYSICS ENERGY DRIFT</span><b>{format(metrics.currentReferenceEnergyDriftPct, 4)}%</b></div>
+            <div><span>OLD AI MOMENTUM DRIFT</span><b>{format(metrics.currentPriorMomentumDriftPct, 4)}%</b></div>
+            <div><span>GRAVITY-LAW ERROR</span><b>{format(metrics.currentResidualNorm, 4)}</b></div>
+          </div>
+
+          <div className={styles.transport} aria-label="Orbit playback">
+            <button className={styles.launchButton} type="button" onClick={launch}>
+              {playing ? "Pause" : index === 0 || index === lastIndex ? "Launch" : "Resume"}
+            </button>
+            <button type="button" onClick={() => { setPlaying(false); setIndex((current) => Math.min(lastIndex, current + 1)); }}>Step</button>
+            <button type="button" onClick={reset}>Reset</button>
+            <label className={styles.scrubber}>
+              <span>Orbit {format(index / lastIndex * 100, 1)}%</span>
+              <input
+                aria-label="Scrub orbit time"
+                type="range"
+                min="0"
+                max={lastIndex}
+                value={index}
+                onChange={(event) => { setPlaying(false); setIndex(Number(event.target.value)); }}
+              />
+            </label>
+            <label className={styles.speedControl}>
+              <span>Rate</span>
+              <select value={speed} onChange={(event) => setSpeed(Number(event.target.value) as 1 | 4)}>
+                <option value="1">1×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <aside className={styles.controlPanel} aria-label="Experiment controls and evidence">
+          <section className={styles.controlSection}>
+            <div className={styles.sectionHeading}><span>01</span><b>Choose a launch</b></div>
+            <label className={styles.selectLabel}>
+              <span>Scenario</span>
+              <select value={scenarioId} onChange={(event) => selectScenario(event.target.value)}>
+                {ORBIT_SCENARIOS.map((candidate) => (
+                  <option key={candidate.id} value={candidate.id}>{candidate.label}</option>
+                ))}
+              </select>
+            </label>
+            <p className={styles.microcopy}>{scenario.teachingNote}</p>
+          </section>
+
+          <section className={styles.modelCard} data-status={prior.status} aria-live="polite">
+            <span>Old AI orbit predictor</span>
+            <p>A physics-informed neural network (PINN) was trained to replay one orbit from time alone.</p>
+            {prior.status === "ready" ? (
+              <><b>Its saved movie is available</b><p>{prior.limitation}</p></>
+            ) : prior.status === "refused" ? (
+              <><b>It cannot accept this launch</b><code>{prior.code}</code><p>{prior.explanation}</p></>
+            ) : prior.status === "loading" ? (
+              <><b>Loading its saved model</b><code>{prior.code}</code><p>{prior.explanation}</p></>
+            ) : <><b>Its saved model is unavailable</b><code>{prior.code}</code><p>{prior.explanation}</p></>}
+          </section>
+
+          <details className={styles.metricDefinitions}>
+            <summary>What do these measurements mean?</summary>
+            <dl>
+              <div><dt>AI vs physics</dt><dd>Position error: the distance between the old AI movie and the trusted orbit.</dd></div>
+              <div><dt>Physics energy drift</dt><dd>Relative change in specific orbital energy (ΔE) inside the numerical reference.</dd></div>
+              <div><dt>Old AI momentum drift</dt><dd>Relative change in specific angular momentum (Δh) along the PINN movie.</dd></div>
+              <div><dt>Gravity-law error</dt><dd>The ordinary differential equation (ODE) residual norm: how far the movie misses the stated gravity law.</dd></div>
+            </dl>
+          </details>
+
+          <section className={styles.controlSection}>
+            <div className={styles.sectionHeading}><span>02</span><b>What was actually saved</b></div>
+            <label className={styles.selectLabel}>
+              <span>Saved version</span>
+              <select value="final-export" onChange={() => undefined}>
+                <option value="final-export">Final saved model · directly measured</option>
+                <option disabled>No earlier training snapshots were saved</option>
+              </select>
+            </label>
+            <p className={styles.microcopy}>We do not invent missing training stages or replay them as measurements.</p>
+          </section>
+
+          <details className={styles.preciseControls}>
+            <summary>Precise launch controls</summary>
+            {(["x", "y", "vx", "vy"] as const).map((key) => (
+              <label key={key}>
+                <span>{key === "x" ? "Position X" : key === "y" ? "Position Y" : key === "vx" ? "Velocity X" : "Velocity Y"}</span>
+                <input
+                  type="range"
+                  min={key === "x" || key === "y" ? -2.5 : -4.5}
+                  max={key === "x" || key === "y" ? 2.5 : 4.5}
+                  step="0.01"
+                  value={initialState[key]}
+                  onChange={(event) => preciseControl(key, Number(event.target.value))}
+                />
+                <output>{format(initialState[key], 3)}</output>
+              </label>
+            ))}
+          </details>
+
+          <section className={styles.controlSection}>
+            <div className={styles.sectionHeading}><span>03</span><b>Look closer</b></div>
+            <div className={styles.toggleGrid}>
+              {([
+                ["errorVectors", "Show where the AI misses"],
+                ["trainingSupport", "Show the AI's learned orbit"],
+                ["collocationPolicy", "Estimate training sample points"],
+                ["domain", "Show Earth safety rings"],
+              ] as const).map(([key, label]) => (
+                <button key={key} type="button" aria-pressed={overlays[key]} onClick={() => toggleOverlay(key)}>{label}</button>
+              ))}
+            </div>
+            {overlays.collocationPolicy && (
+              <p className={styles.policyWarning}>This is only a reconstruction of the training sampling policy; the exact random training batches were not preserved.</p>
+            )}
+            <button
+              className={styles.drawButton}
+              type="button"
+              aria-pressed={drawing}
+              onClick={() => { setDrawing((current) => !current); setPlaying(false); setIndex(0); }}
+            >
+              {drawing ? "Finish my arc" : learnerArc.length ? "Redraw my next arc" : "Draw where I think it goes"}
+            </button>
+            <details className={styles.predictionControls}>
+              <summary>Build my prediction with a keyboard</summary>
+              <p>Choose the next point yourself, then add it to your pink path.</p>
+              {(["x", "y"] as const).map((axis) => (
+                <label key={axis}>
+                  <span>{axis === "x" ? "Next point: left / right" : "Next point: down / up"}</span>
+                  <input
+                    aria-label={axis === "x" ? "Prediction point horizontal position" : "Prediction point vertical position"}
+                    type="range"
+                    min="-2.5"
+                    max="2.5"
+                    step="0.05"
+                    value={predictionPoint[axis]}
+                    onChange={(event) => setPredictionPoint((current) => ({ ...current, [axis]: Number(event.target.value) }))}
+                  />
+                  <output>{format(predictionPoint[axis], 2)}</output>
+                </label>
+              ))}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPlaying(false);
+                    setDrawing(false);
+                    setLearnerArc((current) => [...current, predictionPoint].slice(-240));
+                  }}
+                >Add this point</button>
+                <button type="button" onClick={() => setLearnerArc([])} disabled={learnerArc.length === 0}>Clear my prediction</button>
+              </div>
+            </details>
+          </section>
+
+          <section className={styles.sabotageSection}>
+            <div className={styles.sectionHeading}><span>04</span><b>Test the test itself</b></div>
+            <button
+              type="button"
+              aria-pressed={referenceMode === "coarse_sabotage"}
+              onClick={() => { setReferenceMode((current) => current === "trusted" ? "coarse_sabotage" : "trusted"); setIndex(0); setPlaying(false); }}
+            >
+              {referenceMode === "trusted" ? "Make the physics calculation too coarse" : "Restore the trusted physics calculation"}
+            </button>
+            <button type="button" onClick={() => selectScenario("earth-crossing-sabotage")}>Try an impossible Earth-crossing path</button>
+            <p>{reference.limitation}</p>
+            <dl>
+              <div><dt>Physics cross-check</dt><dd>{format(referenceAuditKm, 3)} km max</dd></div>
+              <div><dt>Calculation steps</dt><dd>{reference.numericalSteps.toLocaleString()}</dd></div>
+              <div><dt>Can we judge the AI?</dt><dd>{physicalDomain === "intersects_earth"
+                ? "NO · TEST INVALID"
+                : prior
+                  ? "YES · COMPARE"
+                  : "NO · AI HAS NO PREDICTION"}</dd></div>
+            </dl>
+          </section>
+
+          <details className={styles.evidenceDrawer}>
+            <summary>How this comparison was made</summary>
+            <table>
+              <caption>Exact normalized state · provenance</caption>
+              <thead><tr><th>Lane</th><th>x</th><th>y</th><th>vx</th><th>vy</th></tr></thead>
+              <tbody>
+                <tr><th>Physics reference</th><td>{format(referenceSample.state.x)}</td><td>{format(referenceSample.state.y)}</td><td>{format(referenceSample.state.vx)}</td><td>{format(referenceSample.state.vy)}</td></tr>
+                <tr><th>Prior PINN (old AI)</th><td>{format(priorSample?.state.x ?? null)}</td><td>{format(priorSample?.state.y ?? null)}</td><td>{format(priorSample?.state.vx ?? null)}</td><td>{format(priorSample?.state.vy ?? null)}</td></tr>
+              </tbody>
+            </table>
+            <p>The cyan reference uses analytic Kepler mechanics and an independent high-resolution Velocity Verlet cross-check. The amber lane runs the OWNER-built frozen PINN weights in this browser. This is synthetic two-body mechanics, not observational telemetry.</p>
+          </details>
+        </aside>
+      </section>
+    </main>
+  );
+}

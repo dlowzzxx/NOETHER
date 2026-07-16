@@ -1,178 +1,249 @@
 import { z } from "zod";
 
-const stableId = z
+import {
+  WorldProposalSchema,
+} from "../../app/lib/curiosity/contracts.ts";
+
+export const stableIdSchema = z
   .string()
-  .regex(/^[a-z0-9][a-z0-9_-]{0,63}$/)
-  .describe("A stable lowercase identifier; do not invent a learner decision with it.");
+  .min(1)
+  .max(80)
+  .regex(/^[a-zA-Z0-9][a-zA-Z0-9._:-]*$/)
+  .describe("A stable artifact id. It identifies a proposal; it never stands in for learner consent.");
 
 const boundedText = (maximum: number, description: string) => z
+  .string()
+  .trim()
+  .min(1)
+  .max(maximum)
+  .describe(description);
+
+const exactText = (maximum: number, description: string) => z
   .string()
   .min(1)
   .max(maximum)
   .refine((value) => value.trim().length > 0, "Must contain non-whitespace text.")
   .describe(description);
 
-export const semanticClassSchema = z.enum([
-  "radial_exponent_change",
-  "source_strength_change",
-  "environment_dependent_correction",
-  "other_in_domain",
-]);
-
-const thoughtUnitSchema = z.object({
-  id: stableId,
-  kind: z.enum(["observation", "question", "analogy", "causal_claim", "uncertainty"]),
-  paraphrase: boundedText(280, "A tentative paraphrase, never a truth verdict or praise."),
-  quotedUserWords: boundedText(500, "An exact contiguous quote copied from the raw hypothesis."),
-  loadBearing: z.boolean().describe("Whether changing this thought would materially change a candidate world."),
+export const sourceDocumentSchema = z.object({
+  id: stableIdSchema,
+  text: exactText(2_000, "Exact source text. Preserve whitespace because quote offsets refer to it."),
+  actor: z.enum(["learner", "source"]),
 }).strict();
 
-const thoughtLinkSchema = z.object({
-  fromId: stableId,
-  toId: stableId,
-  relation: z.enum(["supports", "depends_on", "analogizes", "contradicts", "questions"]),
+export const sourceAnchorSchema = z.object({
+  sourceId: stableIdSchema,
+  quote: exactText(500, "An exact contiguous quote copied from the named source document."),
+  start: z.number().int().min(0),
+  end: z.number().int().positive(),
 }).strict();
 
-const interpretationCandidateSchema = z.object({
-  id: stableId,
-  label: boundedText(100, "Short neutral label for this possible meaning."),
-  semanticClass: semanticClassSchema,
-  paraphrase: boundedText(280, "One possible meaning, presented as a proposal for learner review."),
-  quotedUserWords: z
-    .array(boundedText(500, "An exact contiguous quote copied from the raw hypothesis."))
-    .min(1)
-    .max(3),
-  premiseIds: z.array(stableId).min(1).max(8),
-  hiddenAssumptions: z
-    .array(boundedText(280, "A hidden assumption surfaced for learner inspection."))
-    .max(5),
-  executableInV1: z.boolean().describe(
-    "True only for radial-exponent or source-strength candidates. Environmental and other candidates remain visible but non-executable; the server rejects mismatches.",
-  ),
+const questionNodeSchema = z.object({
+  id: stableIdSchema,
+  kind: z.literal("question"),
+  actor: z.literal("learner"),
+  label: boundedText(120, "A short label that preserves the learner's question rather than answering it."),
+  detail: boundedText(420, "A faithful description of the unfinished learner question."),
+  sourceAnchors: z.array(sourceAnchorSchema).min(1).max(4),
+  sourceNodeIds: z.array(stableIdSchema).length(0),
 }).strict();
 
-export const proposeInterpretationsShape = {
-  hypothesis: boundedText(500, "The learner's raw hypothesis, copied exactly and never rewritten in this field."),
-  thoughtUnits: z.array(thoughtUnitSchema).min(1).max(8),
-  thoughtLinks: z.array(thoughtLinkSchema).max(10),
-  ambiguityStatus: z.enum(["unambiguous", "ambiguous"]),
-  candidates: z.array(interpretationCandidateSchema).min(1).max(4),
-  clarifyingQuestion: boundedText(280, "A neutral question that leaves the choice with the learner.").nullable(),
-};
+export const adapterIdSchema = z.enum(["pressure.v1", "mission.v1", "orbit.v1"]);
 
-export const interpretationSchema = z.object({
-  schemaVersion: z.literal("noether.interpretation.v2"),
-  utterance: boundedText(500, "The exact frozen learner hypothesis."),
-  thoughtUnits: proposeInterpretationsShape.thoughtUnits,
-  thoughtLinks: proposeInterpretationsShape.thoughtLinks,
-  ambiguityStatus: proposeInterpretationsShape.ambiguityStatus,
-  candidates: proposeInterpretationsShape.candidates,
-  clarifyingQuestion: proposeInterpretationsShape.clarifyingQuestion,
-}).strict();
-
-export const interpretationProposalSchema = z.object({
-  interpretationToken: z.string().regex(/^interpretation_[a-f0-9]{32}$/),
-  interpretation: interpretationSchema,
-}).strict();
-
-export const modelSchema = z.discriminatedUnion("kind", [
+const branchExecutionSchema = z.discriminatedUnion("status", [
   z.object({
-    schemaVersion: z.literal("noether.central-force.v1"),
-    kind: z.literal("inverse_square"),
-    mu: z.number().finite().min(0.8).max(1.2),
+    status: z.literal("adapter_candidate"),
+    adapterId: adapterIdSchema,
+    missingExperiment: z.null(),
   }).strict(),
   z.object({
-    schemaVersion: z.literal("noether.central-force.v1"),
-    kind: z.literal("power_law"),
-    mu: z.number().finite().min(0.8).max(1.2),
-    epsilon: z.number().finite().min(-0.5).max(0.5),
-    referenceLength: z.number().finite().positive().max(10),
+    status: z.literal("unsupported_useful"),
+    adapterId: z.null(),
+    missingExperiment: z.object({
+      name: boundedText(100, "A concrete name for the experiment NOETHER is missing."),
+      neededMeasurement: boundedText(280, "What that missing experiment would need to change or measure."),
+    }).strict(),
   }).strict(),
 ]);
 
-const predictionSchema = z.object({
-  experimentId: z.enum(["kepler-circular-r1-v1", "kepler-eccentric-a1-e04-v1"]),
-  expectedSignature: z.enum(["closes", "precesses", "escapes", "unknown"]),
-  expectedSeparation: z.enum(["overlapping", "separating", "unknown"]),
-  rationale: boundedText(280, "A model prediction, not a learner prediction and not a verdict."),
-}).strict();
-
-export const compilationSchema = z.object({
-  schemaVersion: z.literal("noether.compilation.v2"),
-  interpretationId: stableId,
-  model: modelSchema,
-  predictions: z.array(predictionSchema).length(2),
-  assumptions: z.array(boundedText(280, "An explicit modeling assumption for learner inspection.")).max(8),
-}).strict();
-
-const learnerPredictionSchema = z.object({
-  expectedSignature: z.enum(["closes", "precesses", "escapes", "unsure"]),
-  chosenExperiment: z.enum(["circular", "eccentric"]),
-  reason: boundedText(500, "The learner's own reason, copied faithfully rather than completed by the model."),
-  confidence: z.number().int().min(1).max(5),
-}).strict();
-
-export const learnerCommitmentReceiptSchema = z.object({
-  commitmentId: stableId,
-  selectedMeaningId: stableId,
-  selectedCandidateId: stableId,
-  selectedSemanticClass: semanticClassSchema,
-  learnerConfirmationQuote: boundedText(
+const branchNodeSchema = z.object({
+  id: stableIdSchema,
+  kind: z.enum([
+    "observation",
+    "possible_mechanism",
+    "assumption",
+    "analogy",
+    "open_question",
+    "contradiction",
+    "testable_consequence",
+  ]),
+  actor: z.literal("gpt"),
+  label: boundedText(120, "A neutral label for one possible branch."),
+  detail: boundedText(420, "A tentative branch description, not a truth verdict."),
+  sourceAnchors: z.array(sourceAnchorSchema).min(1).max(4),
+  sourceNodeIds: z.array(stableIdSchema).length(1),
+  branchType: z.enum([
+    "causal_mechanism",
+    "boundary_condition",
+    "analogy_transfer",
+    "measurement_path",
+    "counterexample",
+    "alternative_interpretation",
+  ]),
+  distinguishingClaim: boundedText(
     280,
-    "A verbatim learner confirmation from the conversation. Never fabricate this quote or call the tool before it exists.",
+    "The one assumption, mechanism, or observation that makes this branch materially different from the others.",
   ),
-  learnerPrediction: learnerPredictionSchema,
-  commitmentStatus: z.literal("learner_confirmed"),
+  execution: branchExecutionSchema,
 }).strict();
 
-export const compileCommittedWorldShape = {
-  interpretationProposal: interpretationProposalSchema,
-  commitmentReceipt: learnerCommitmentReceiptSchema,
-  compilation: compilationSchema,
+export const mapQuestionInputShape = {
+  source: sourceDocumentSchema.refine((source) => source.actor === "learner", {
+    message: "The question source must be learner-authored.",
+  }),
+  questionNode: questionNodeSchema,
+  branches: z.array(branchNodeSchema).min(2).max(6),
 };
 
-export const committedWorldSchema = z.object({
-  committedWorldToken: z.string().regex(/^world_[a-f0-9]{32}$/),
-  interpretationProposal: interpretationProposalSchema,
-  commitmentReceipt: learnerCommitmentReceiptSchema,
-  compilation: compilationSchema,
-}).strict();
+export const mapQuestionInputSchema = z.object(mapQuestionInputShape).strict();
 
-export const runExperimentShape = {
-  committedWorld: committedWorldSchema,
-  experimentId: z.enum(["kepler-circular-r1-v1", "kepler-eccentric-a1-e04-v1"]),
+export const mapQuestionOutputShape = {
+  stage: z.literal("question_mapped"),
+  source: sourceDocumentSchema,
+  questionNode: questionNodeSchema,
+  branches: z.array(branchNodeSchema).min(2).max(6),
+  learnerActionRequired: z.literal("review_edit_pin_or_reject_branches"),
+  authorityNotice: z.string(),
 };
 
-const semanticRevisionSchema = z.object({
-  revisionId: stableId,
-  fromSemanticClass: semanticClassSchema,
-  toSemanticClass: semanticClassSchema,
-  semanticDelta: boundedText(280, "A meaning-level change, never praise or a declaration of truth."),
-  compilation: compilationSchema,
+export const mapQuestionOutputSchema = z.object(mapQuestionOutputShape).strict();
+
+const conceptSchema = z.object({
+  id: stableIdSchema,
+  label: boundedText(120, "A short name for the source-grounded concept."),
+  description: boundedText(420, "A source-grounded concept description."),
+  sourceAnchors: z.array(sourceAnchorSchema).min(1).max(4),
 }).strict();
 
-const beliefDiffSchema = z.object({
-  beforeMeaning: boundedText(500, "The learner's stated prior meaning."),
-  afterMeaning: boundedText(500, "The learner's stated current meaning or uncertainty."),
-  remainsUntested: boundedText(500, "What the learner says remains untested."),
-  learnerAuthoredReason: boundedText(500, "Why the learner changed or retained their belief, in their own words."),
-}).strict();
-
-export const proposeRevisionShape = {
-  committedWorld: committedWorldSchema,
-  experimentId: z.enum(["kepler-circular-r1-v1", "kepler-eccentric-a1-e04-v1"]),
-  evidenceToken: z.string().regex(/^evidence_[a-f0-9]{32}$/),
-  beliefDiff: beliefDiffSchema,
-  revision: semanticRevisionSchema,
+const bridgeBodyShape = {
+  sourceDocuments: z.array(sourceDocumentSchema).min(1).max(4),
+  leftConcept: conceptSchema,
+  rightConcept: conceptSchema,
+  sharedStructure: z.object({
+    statement: boundedText(420, "The limited structural similarity being proposed."),
+    sourceAnchors: z.array(sourceAnchorSchema).min(2).max(8),
+  }).strict(),
+  breakPoint: z.object({
+    statement: boundedText(420, "Where the analogy stops transferring and why."),
+    sourceAnchors: z.array(sourceAnchorSchema).min(1).max(4),
+  }).strict(),
+  discriminator: z.object({
+    name: boundedText(100, "A named observation or experiment that could separate the concepts."),
+    changes: boundedText(280, "What the discriminator changes."),
+    measures: boundedText(280, "What the discriminator measures."),
+    separatingOutcomes: z.tuple([
+      boundedText(280, "An outcome expected under one branch."),
+      boundedText(280, "A different outcome expected under the competing branch."),
+    ]),
+    sourceConceptIds: z.tuple([stableIdSchema, stableIdSchema]),
+  }).strict(),
 };
 
-export const proposeInterpretationsInputSchema = z.object(proposeInterpretationsShape).strict();
-export const compileCommittedWorldInputSchema = z.object(compileCommittedWorldShape).strict();
-export const runExperimentInputSchema = z.object(runExperimentShape).strict();
-export const proposeRevisionInputSchema = z.object(proposeRevisionShape).strict();
+export const bridgeConceptsInputShape = bridgeBodyShape;
+export const bridgeConceptsInputSchema = z.object(bridgeConceptsInputShape).strict();
 
-export type ProposeInterpretationsInput = z.infer<typeof proposeInterpretationsInputSchema>;
-export type CompileCommittedWorldInput = z.infer<typeof compileCommittedWorldInputSchema>;
-export type CommittedWorld = z.infer<typeof committedWorldSchema>;
-export type RunExperimentInput = z.infer<typeof runExperimentInputSchema>;
-export type ProposeRevisionInput = z.infer<typeof proposeRevisionInputSchema>;
+export const bridgeConceptsOutputShape = {
+  stage: z.literal("concepts_bridged"),
+  ...bridgeBodyShape,
+  learnerActionRequired: z.literal("inspect_shared_structure_and_break_point"),
+  authorityNotice: z.string(),
+};
+
+export const bridgeConceptsOutputSchema = z.object(bridgeConceptsOutputShape).strict();
+
+export const knownNodeSchema = z.object({
+  id: stableIdSchema,
+  status: z.enum(["active", "rejected"]),
+}).strict();
+
+export const configureWorldInputShape = {
+  knownNodes: z.array(knownNodeSchema).min(1).max(50),
+  proposal: WorldProposalSchema,
+};
+
+export const configureWorldInputSchema = z.object(configureWorldInputShape).strict();
+
+export const changedWorldFieldSchema = z.enum([
+  "altitudeM",
+  "ambientPressurePa",
+  "gasTemperatureK",
+  "startingVolumeL",
+  "sealed",
+  "ignitionOffsetMinutes",
+  "deltaVBranchMps",
+  "mu",
+  "centralMassKg",
+  "initialPosition",
+  "initialVelocity",
+  "validDomain",
+]);
+
+export const configureWorldOutputShape = {
+  stage: z.literal("world_configuration_validated"),
+  accepted: z.literal(true),
+  proposal: WorldProposalSchema,
+  changedFields: z.array(changedWorldFieldSchema).min(1).max(5),
+  learnerActionRequired: z.literal("review_configuration_then_choose_whether_to_open_world"),
+  authorityNotice: z.string(),
+};
+
+export const configureWorldOutputSchema = z.object(configureWorldOutputShape).strict();
+
+const challengeBodyShape = {
+  sourceDocuments: z.array(sourceDocumentSchema).min(1).max(6),
+  claim: z.object({
+    id: stableIdSchema,
+    text: exactText(500, "The claim being examined, preserved without a server-authored verdict."),
+    sourceAnchors: z.array(sourceAnchorSchema).min(1).max(6),
+  }).strict(),
+  separation: z.object({
+    source: z.array(z.object({
+      id: stableIdSchema,
+      anchor: sourceAnchorSchema,
+    }).strict()).min(1).max(8),
+    inference: z.array(z.object({
+      id: stableIdSchema,
+      statement: boundedText(420, "A stated inference, not a fact label or verdict."),
+      sourceItemIds: z.array(stableIdSchema).min(1).max(8),
+    }).strict()).min(1).max(8),
+    speculation: z.array(z.object({
+      id: stableIdSchema,
+      statement: boundedText(420, "A stated speculation, kept visibly separate from source and inference."),
+      inferenceIds: z.array(stableIdSchema).min(1).max(8),
+    }).strict()).min(1).max(8),
+  }).strict(),
+  nextTest: z.object({
+    name: boundedText(100, "A named next test, not a verdict."),
+    changes: boundedText(280, "What the next test changes."),
+    measures: boundedText(280, "What the next test measures."),
+    discriminator: boundedText(420, "How different observations would bear differently on the claim."),
+    sourceNodeIds: z.array(stableIdSchema).min(1).max(8),
+  }).strict(),
+};
+
+export const challengeClaimInputShape = challengeBodyShape;
+export const challengeClaimInputSchema = z.object(challengeClaimInputShape).strict();
+
+export const challengeClaimOutputShape = {
+  stage: z.literal("claim_challenged"),
+  ...challengeBodyShape,
+  learnerActionRequired: z.literal("inspect_separation_then_choose_next_test"),
+  authorityNotice: z.string(),
+};
+
+export const challengeClaimOutputSchema = z.object(challengeClaimOutputShape).strict();
+
+export type MapQuestionInput = z.infer<typeof mapQuestionInputSchema>;
+export type BridgeConceptsInput = z.infer<typeof bridgeConceptsInputSchema>;
+export type ConfigureWorldInput = z.infer<typeof configureWorldInputSchema>;
+export type ChallengeClaimInput = z.infer<typeof challengeClaimInputSchema>;

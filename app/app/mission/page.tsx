@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { MissionLab } from "./mission-lab";
 
 export const metadata: Metadata = {
-  title: "Artemis Mission Room — NOETHER",
+  title: "Artemis Live — NOETHER",
   description:
-    "Predict how a five metre-per-second burn change branches under one deterministic Earth–Moon model, then compare scoped range and speed with a named NASA/JSC Artemis II reference.",
+    "Fly a continuously integrated educational Earth–Moon mission, change a five metre-per-second burn branch, and inspect a separate named NASA/JSC reference lane.",
 };
 
 export default function MissionPage() {

@@ -1,145 +1,290 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 
-import { Director, type MuseumActor } from "@/components/museum/director";
-import { MuseumHeader } from "@/components/museum/museum-shell";
-import { RoomExit } from "@/components/museum/room-exit";
-import type { ProvenanceItem } from "@/components/museum/provenance-drawer";
-import type { CompactNasaReference } from "@/lib/mission/nasa-reference.ts";
-import { MissionCanvas } from "./mission-canvas";
 import {
-  MISSION_BRANCHES,
-  type MissionBranchId,
-  type MissionOutcome,
-} from "./mission-scenarios";
+  GUIDED_BRANCHES,
+  GUIDED_PHASE_COPY,
+  NASA_ARTEMIS_II_SOURCE,
+  advanceGuidedMission,
+  createGuidedMissionRuntime,
+  createMissionCamera,
+  deriveMissionTelemetry,
+  formatMissionClock,
+  formatMissionDistance,
+  interpolateGuidedMissionState,
+  missionSemanticSnapshot,
+  stepGuidedMission,
+} from "@/lib/mission/index.ts";
+import type {
+  CompactNasaReference,
+  GuidedBranchId,
+  GuidedMissionRuntime,
+  MissionCameraState,
+  MissionCameraTarget,
+} from "@/lib/mission/index.ts";
+import { MissionCanvas } from "./mission-canvas";
 import styles from "./mission.module.css";
 
-type RoomPhase = "predict" | "model" | "evidence";
-type ReferenceStatus = "idle" | "loading" | "ready" | "error";
-
-interface Commitment {
-  readonly branchId: MissionBranchId;
-  readonly prediction: MissionOutcome;
-}
-
-const BRIDGE = "Small choices branch under one law; good judgment keeps the model and evidence visible.";
-const OUTCOMES: readonly MissionOutcome[] = ["ARRIVE", "MISS", "IMPACT", "RETURN"];
-
-const PROVENANCE_ITEMS: readonly ProvenanceItem[] = Object.freeze([
-  {
-    label: "PRIOR WORK",
-    detail: "The original owner-built browser simulator and mission teaching grammar predate Build Week.",
-  },
-  {
-    label: "MODEL",
-    detail: "Build Week extraction: typed deterministic planar restricted Earth–Moon velocity-Verlet code.",
-  },
-  {
-    label: "EVIDENCE",
-    detail: "NASA/JSC/FOD/FDO Artemis II flight-derived planning/reference ephemeris, EME2000 and UTC.",
-  },
-  {
-    label: "LIMIT",
-    detail: "Educational comparison only; not flight software, telemetry at every sample, NASA-certified, or endorsed.",
-  },
+const WARP_OPTIONS = Object.freeze([1, 100, 1_000, 10_000] as const);
+const CAMERA_TARGETS: readonly Readonly<{
+  id: Exclude<MissionCameraTarget, "free">;
+  label: string;
+}>[] = Object.freeze([
+  Object.freeze({ id: "orion", label: "Orion" }),
+  Object.freeze({ id: "earth", label: "Earth" }),
+  Object.freeze({ id: "moon", label: "Moon" }),
+  Object.freeze({ id: "fit", label: "Fit" }),
 ]);
 
-const DIRECTOR: Record<RoomPhase, Readonly<{ actor: MuseumActor; prompt: string; why: string }>> = {
-  predict: {
-    actor: "YOU",
-    prompt: "Choose one burn, then commit what its future will be.",
-    why: "The trajectory stays sealed so the model cannot write your prediction for you.",
-  },
-  model: {
-    actor: "MODEL",
-    prompt: "Scrub all three futures, then inspect the consequence of your five metres per second.",
-    why: "One deterministic law receives three nearby initial conditions and owns every displayed classification.",
-  },
-  evidence: {
-    actor: "EVIDENCE",
-    prompt: "Compare range and speed without pretending two different frames are the same trajectory.",
-    why: "The NASA lane is a named 3D EME2000 reference, not a score for this planar model.",
-  },
-};
+interface FlightState {
+  readonly runtime: GuidedMissionRuntime;
+  readonly caughtUp: boolean;
+}
+
+type ReferenceStatus = "idle" | "loading" | "ready" | "error";
+type DrawerId = "why" | "reference";
+
+const FOCUSABLE_SELECTOR = [
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "[tabindex]:not([tabindex='-1'])",
+].join(",");
+
+function outcomeCopy(runtime: GuidedMissionRuntime): Readonly<{
+  title: string;
+  detail: string;
+}> {
+  switch (runtime.status) {
+    case "REENTRY_APPROACH_REACHED":
+      return {
+        title: "Reentry approach reached",
+        detail:
+          "The model stops at 300 km altitude. Atmosphere, heating, parachutes, splashdown, and recovery are not simulated.",
+      };
+    case "IMPACT_EARTH":
+      return {
+        title: "Earth radius crossed",
+        detail: "This branch crossed the model's Earth boundary before scoped completion.",
+      };
+    case "IMPACT_MOON":
+      return {
+        title: "Moon radius crossed",
+        detail: "This branch crossed the model's lunar surface boundary.",
+      };
+    case "ESCAPE":
+      return {
+        title: "Outbound escape",
+        detail: "This branch crossed the scoped escape boundary with positive Earth-relative energy.",
+      };
+    case "TIMEOUT":
+      return {
+        title: "Twelve-day horizon reached",
+        detail: "The branch completed a lunar encounter but did not return to the scoped Earth boundary in time.",
+      };
+    case "RUNNING":
+      return { title: "Mission running", detail: "The live state is still advancing." };
+  }
+}
 
 function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(media.matches);
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(query.matches);
     update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
-  return reduced;
+  return reducedMotion;
 }
 
-function isCompactReference(value: unknown): value is CompactNasaReference {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const record = value as Record<string, unknown>;
-  if (record.schemaVersion !== "noether.artemis-ii.reference.v1") return false;
-  if (record.referenceFrame !== "EME2000" || record.timeSystem !== "UTC") return false;
-  if (!Array.isArray(record.samples) || record.samples.length === 0) return false;
-  return record.samples.every((sample) => (
-    Array.isArray(sample)
-    && sample.length === 8
-    && sample.every((field) => typeof field === "number" && Number.isFinite(field))
-  ));
-}
+function useModalDrawer(open: boolean, onClose: () => void) {
+  const dialogRef = useRef<HTMLElement>(null);
+  const initialFocusRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef(onClose);
 
-function branchById(id: MissionBranchId) {
-  return MISSION_BRANCHES.find((branch) => branch.id === id) ?? MISSION_BRANCHES[1];
+  useEffect(() => {
+    closeRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const previousFocus = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+
+    initialFocusRef.current?.focus();
+
+    const focusableElements = () => (
+      [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)]
+        .filter((element) => element.getClientRects().length > 0)
+    );
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeRef.current();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = focusableElements();
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable.at(-1) ?? first;
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !dialog.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      queueMicrotask(() => {
+        if (previousFocus?.isConnected) previousFocus.focus();
+      });
+    };
+  }, [open]);
+
+  return { dialogRef, initialFocusRef };
 }
 
 export function MissionLab() {
-  const reducedMotion = useReducedMotion();
-  const [phase, setPhase] = useState<RoomPhase>("predict");
-  const [selectedBranchId, setSelectedBranchId] = useState<MissionBranchId | null>(null);
-  const [prediction, setPrediction] = useState<MissionOutcome | null>(null);
-  const [commitment, setCommitment] = useState<Commitment | null>(null);
-  const [modelProgress, setModelProgress] = useState(0);
+  const [flight, setFlight] = useState<FlightState>(() => {
+    const runtime = createGuidedMissionRuntime();
+    return { runtime, caughtUp: true };
+  });
   const [playing, setPlaying] = useState(false);
-  const [nasaReference, setNasaReference] = useState<CompactNasaReference | null>(null);
+  const [warp, setWarp] = useState<(typeof WARP_OPTIONS)[number]>(100);
+  const [camera, setCamera] = useState<MissionCameraState>(() => (
+    createMissionCamera(createGuidedMissionRuntime().state)
+  ));
+  const [activeDrawer, setActiveDrawer] = useState<DrawerId | null>(null);
   const [referenceStatus, setReferenceStatus] = useState<ReferenceStatus>("idle");
+  const [nasaReference, setNasaReference] = useState<CompactNasaReference | null>(null);
   const [nasaProgress, setNasaProgress] = useState(0);
-  const director = DIRECTOR[phase];
-  const committedBranch = branchById(commitment?.branchId ?? "nominal");
-  const displayedModelProgress = reducedMotion && phase !== "predict" ? 1 : modelProgress;
-  const displayedPlaying = playing && !reducedMotion;
+  const surfaceRef = useRef<HTMLDivElement>(null);
+  const playingRef = useRef(playing);
+  const warpRef = useRef(warp);
+  const reducedMotion = useReducedMotion();
+  const runtime = flight.runtime;
+  const isPlaying = playing && runtime.status === "RUNNING";
+  const drawerOpen = activeDrawer !== null;
+  const closeDrawer = () => setActiveDrawer(null);
+  const { dialogRef, initialFocusRef } = useModalDrawer(drawerOpen, closeDrawer);
 
   useEffect(() => {
-    if (!playing || phase === "predict" || reducedMotion) return;
-    let previous = performance.now();
+    const surface = surfaceRef.current;
+    if (!surface) return;
+    surface.inert = drawerOpen;
+    return () => {
+      surface.inert = false;
+    };
+  }, [drawerOpen]);
+
+  useEffect(() => {
+    playingRef.current = isPlaying;
+    warpRef.current = warp;
+  }, [isPlaying, warp]);
+
+  useEffect(() => {
     let frame = 0;
+    let lastTime = performance.now();
+    const resetWallClock = () => {
+      lastTime = performance.now();
+    };
     const tick = (now: number) => {
-      const delta = now - previous;
-      previous = now;
-      setModelProgress((current) => {
-        const next = Math.min(1, current + (delta / 12_000));
-        if (next >= 1) setPlaying(false);
-        return next;
-      });
+      const wallSeconds = Math.min(0.1, Math.max(0, (now - lastTime) / 1_000));
+      lastTime = now;
+      if (playingRef.current && !document.hidden && wallSeconds > 0) {
+        setFlight((current) => {
+          const advanced = advanceGuidedMission(
+            current.runtime,
+            wallSeconds * warpRef.current,
+            420,
+          );
+          return {
+            runtime: advanced.runtime,
+            caughtUp: advanced.caughtUp,
+          };
+        });
+      }
       frame = requestAnimationFrame(tick);
     };
+    document.addEventListener("visibilitychange", resetWallClock);
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [phase, playing, reducedMotion]);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", resetWallClock);
+    };
+  }, []);
+
+  const resetBranch = (branchId: GuidedBranchId = runtime.branchId) => {
+    const nextRuntime = createGuidedMissionRuntime(branchId);
+    setFlight({ runtime: nextRuntime, caughtUp: true });
+    setCamera(createMissionCamera(nextRuntime.state));
+    setPlaying(false);
+  };
+
+  const stepOnce = () => {
+    setPlaying(false);
+    setFlight((current) => ({
+      runtime: stepGuidedMission(current.runtime),
+      caughtUp: true,
+    }));
+  };
 
   useEffect(() => {
-    if (phase !== "evidence") return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const element = event.target as HTMLElement | null;
+      if (element && ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(element.tagName)) {
+        return;
+      }
+      if (event.key === " ") {
+        event.preventDefault();
+        if (runtime.status === "RUNNING") setPlaying((current) => !current);
+      } else if (event.key === ".") {
+        event.preventDefault();
+        stepOnce();
+      } else if (event.key.toLowerCase() === "r") {
+        event.preventDefault();
+        resetBranch();
+      } else if (/^[1-4]$/u.test(event.key)) {
+        event.preventDefault();
+        setWarp(WARP_OPTIONS[Number(event.key) - 1]);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  useEffect(() => {
+    if (activeDrawer !== "reference" || referenceStatus !== "loading") return;
     const controller = new AbortController();
     fetch("/data/artemis-ii/artemis-ii-eme2000.v1.json", {
-      cache: "force-cache",
       signal: controller.signal,
+      credentials: "same-origin",
     })
       .then((response) => {
-        if (!response.ok) throw new Error(`REFERENCE_HTTP_${response.status}`);
-        return response.json() as Promise<unknown>;
+        if (!response.ok) throw new Error(`NASA_REFERENCE_${response.status}`);
+        return response.json() as Promise<CompactNasaReference>;
       })
-      .then((value) => {
-        if (!isCompactReference(value)) throw new Error("REFERENCE_SCHEMA_INVALID");
-        setNasaReference(value);
+      .then((reference) => {
+        setNasaReference(reference);
         setReferenceStatus("ready");
       })
       .catch((error: unknown) => {
@@ -147,297 +292,295 @@ export function MissionLab() {
         setReferenceStatus("error");
       });
     return () => controller.abort();
-  }, [phase]);
+  }, [activeDrawer, referenceStatus]);
 
-  const nasaSample = useMemo(() => {
-    if (!nasaReference) return null;
+  const displayState = interpolateGuidedMissionState(runtime);
+  const telemetry = deriveMissionTelemetry(runtime, displayState);
+  const phaseCopy = GUIDED_PHASE_COPY[runtime.phase];
+  const semantic = missionSemanticSnapshot(runtime, phaseCopy.title, displayState);
+  const latestEvent = runtime.events.at(-1);
+  const outcome = outcomeCopy(runtime);
+  const selectedReferenceSample = useMemo(() => {
+    if (!nasaReference || nasaReference.samples.length === 0) return null;
     const index = Math.min(
       nasaReference.samples.length - 1,
-      Math.round(nasaProgress * (nasaReference.samples.length - 1)),
+      Math.floor(nasaProgress * (nasaReference.samples.length - 1)),
     );
     return nasaReference.samples[index];
   }, [nasaProgress, nasaReference]);
+  const nasaMetrics = selectedReferenceSample ? {
+    elapsedDays: selectedReferenceSample[1] / 86_400,
+    rangeKm: Math.hypot(
+      selectedReferenceSample[2],
+      selectedReferenceSample[3],
+      selectedReferenceSample[4],
+    ),
+    speedKmS: Math.hypot(
+      selectedReferenceSample[5],
+      selectedReferenceSample[6],
+      selectedReferenceSample[7],
+    ),
+  } : null;
 
-  const nasaMetrics = useMemo(() => {
-    if (!nasaSample) return null;
-    return {
-      elapsedDays: nasaSample[1] / 86_400,
-      earthRangeKm: Math.hypot(nasaSample[2], nasaSample[3], nasaSample[4]),
-      speedKmS: Math.hypot(nasaSample[5], nasaSample[6], nasaSample[7]),
-    };
-  }, [nasaSample]);
-
-  const commitPrediction = () => {
-    if (!selectedBranchId || !prediction) return;
-    setCommitment(Object.freeze({ branchId: selectedBranchId, prediction }));
-    setPhase("model");
-    setModelProgress(reducedMotion ? 1 : 0);
-    setPlaying(!reducedMotion);
+  const chooseCamera = (target: Exclude<MissionCameraTarget, "free">) => {
+    setCamera((current) => ({ ...current, target }));
   };
 
-  const togglePlayback = () => {
-    if (reducedMotion) {
-      setPlaying(false);
-      setModelProgress(1);
-      return;
-    }
-    if (modelProgress >= 1) setModelProgress(0);
-    setPlaying((current) => !current);
+  const openReference = () => {
+    setActiveDrawer("reference");
+    if (referenceStatus === "idle") setReferenceStatus("loading");
   };
-
-  const revealEvidence = () => {
-    setPlaying(false);
-    setModelProgress(1);
-    setReferenceStatus("loading");
-    setPhase("evidence");
-  };
-
-  const predictionMatched = Boolean(
-    commitment && commitment.prediction === committedBranch.outcome,
-  );
 
   return (
-    <main className={styles.shell} data-phase={phase} data-reduced-motion={reducedMotion}>
-      <MuseumHeader
-        room="mission"
-        actor={director.actor}
-        provenanceLabel="Prior simulator · rebuilt + NASA/JSC reference"
-        provenanceItems={PROVENANCE_ITEMS}
-      />
-      <Director actor={director.actor} prompt={director.prompt} why={director.why} />
-
-      <div className={styles.room}>
-        <header className={styles.intro}>
-          <div>
-            <span className={styles.eyebrow}>ARTEMIS MISSION ROOM / CONTROLLED PREDICTION</span>
-            <h1>Five metres per second can choose a different future.</h1>
-          </div>
-          <p className={styles.priorLabel}>
-            <b>PRIOR SIMULATOR · APRIL 2026</b>
-            <span>RE-ENGINEERED + NASA REFERENCE · BUILD WEEK JULY 2026</span>
-          </p>
-        </header>
-
-        {phase !== "predict" && commitment && (
-          <section className={styles.consequence} aria-live="polite" aria-labelledby="mission-consequence">
-            <span>ONE DOMINANT CONSEQUENCE / {committedBranch.label}</span>
-            <h2 id="mission-consequence">{committedBranch.outcome}: {committedBranch.consequence}</h2>
-            <p>
-              You predicted <b>{commitment.prediction}</b>. The deterministic model classified this branch as{" "}
-              <b>{committedBranch.outcome}</b>—{predictionMatched ? "the same call" : "a belief worth updating"}.
-            </p>
-          </section>
-        )}
-
-        <div className={styles.workbench}>
-          <section className={styles.visualPanel} aria-labelledby="mission-visual-title">
-            <header className={styles.panelHeader}>
-              <div>
-                <span>DETERMINISTIC INSTRUMENT</span>
-                <h2 id="mission-visual-title">Three nearby burns, one fixed law</h2>
-              </div>
-              <span className={styles.authorTag}>MODEL</span>
-            </header>
-
-            <MissionCanvas
-              branches={MISSION_BRANCHES}
-              selectedBranchId={commitment?.branchId ?? selectedBranchId ?? "nominal"}
-              revealed={phase !== "predict"}
-              modelProgress={displayedModelProgress}
-              nasaReference={phase === "evidence" ? nasaReference : null}
-              nasaProgress={nasaProgress}
-            />
-
-            <p id="mission-canvas-description" className={styles.srOnly}>
-              {phase === "predict"
-                ? "Three deterministic model trajectories are sealed until a learner prediction is committed."
-                : `The minus five metres per second branch is ${MISSION_BRANCHES[0].outcome}; the nominal branch is ${MISSION_BRANCHES[1].outcome}; the plus five metres per second branch is ${MISSION_BRANCHES[2].outcome}. ${phase === "evidence" ? "A separate NASA/JSC EME2000 X–Y reference projection is shown below the model plot." : "NASA evidence is not yet open."}`}
-            </p>
-
-            {phase !== "predict" && (
-              <div className={styles.playback} aria-label="Model trajectory playback">
-                <button type="button" onClick={togglePlayback} aria-pressed={displayedPlaying}>
-                  {displayedPlaying ? "PAUSE" : displayedModelProgress >= 1 ? "REPLAY" : "PLAY"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPlaying(false);
-                    setModelProgress((current) => Math.min(1, current + 0.05));
-                  }}
-                >
-                  STEP +5%
-                </button>
-                <label>
-                  <span>MODEL REPLAY <output>{Math.round(displayedModelProgress * 100)}%</output></span>
-                  <input
-                    type="range"
-                    min="0"
-                    max="1000"
-                    value={Math.round(displayedModelProgress * 1_000)}
-                    onChange={(event) => {
-                      setPlaying(false);
-                      setModelProgress(Number(event.target.value) / 1_000);
-                    }}
-                    aria-label="Scrub the deterministic model replay"
-                  />
-                </label>
-              </div>
-            )}
-
-            {phase !== "predict" && (
-              <ul className={styles.branchLegend} aria-label="Text equivalent for all deterministic branches">
-                {MISSION_BRANCHES.map((branch) => (
-                  <li key={branch.id} data-branch={branch.id} data-selected={branch.id === commitment?.branchId}>
-                    <span>{branch.label}</span>
-                    <b>{branch.outcome}</b>
-                    <small>
-                      Closest lunar altitude {branch.minMoonAltitudeKm.toLocaleString(undefined, { maximumFractionDigits: 0 })} km · max Earth range {branch.maxEarthRangeKm.toLocaleString(undefined, { maximumFractionDigits: 0 })} km
-                    </small>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
-          <aside className={styles.decisionPanel} aria-labelledby="mission-decision-title">
-            {phase === "predict" ? (
-              <form onSubmit={(event) => { event.preventDefault(); commitPrediction(); }}>
-                <span className={styles.stepLabel}>YOU / PREDICTION SEALED</span>
-                <h2 id="mission-decision-title">Choose the burn you are willing to call.</h2>
-
-                <fieldset>
-                  <legend>1 / BURN BRANCH</legend>
-                  <div className={styles.optionGrid} role="group" aria-label="Choose a trans-lunar burn branch">
-                    {MISSION_BRANCHES.map((branch) => (
-                      <button
-                        key={branch.id}
-                        type="button"
-                        aria-pressed={selectedBranchId === branch.id}
-                        onClick={() => setSelectedBranchId(branch.id)}
-                      >
-                        <b>{branch.label}</b>
-                        <span>{branch.transLunarDvMps} m/s model Δv</span>
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-
-                <fieldset disabled={!selectedBranchId}>
-                  <legend>2 / YOUR OUTCOME</legend>
-                  <div className={styles.outcomeGrid} role="group" aria-label="Predict the branch outcome">
-                    {OUTCOMES.map((outcome) => (
-                      <button
-                        key={outcome}
-                        type="button"
-                        aria-pressed={prediction === outcome}
-                        onClick={() => setPrediction(outcome)}
-                      >
-                        {outcome}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-
-                <p className={styles.sealNotice}>No trajectory, outcome, or NASA reference is present before commitment.</p>
-                <button
-                  className={styles.primaryAction}
-                  type="submit"
-                  disabled={!selectedBranchId || !prediction}
-                >
-                  COMMIT YOUR OUTCOME / REVEAL THREE FUTURES
-                </button>
-              </form>
-            ) : (
-              <div className={styles.modelReadout}>
-                <span className={styles.stepLabel}>MODEL / CLASSIFICATION</span>
-                <h2 id="mission-decision-title">The five-metre change survives the same equations.</h2>
-                <dl>
-                  <div><dt>Chosen branch</dt><dd>{committedBranch.label} / {committedBranch.transLunarDvMps} m/s</dd></div>
-                  <div><dt>Your call</dt><dd>{commitment?.prediction}</dd></div>
-                  <div><dt>Model call</dt><dd>{committedBranch.outcome}</dd></div>
-                  <div><dt>Model horizon</dt><dd>{committedBranch.durationDays.toFixed(2)} days</dd></div>
-                  <div><dt>Stop condition</dt><dd>{committedBranch.endReason.replaceAll("_", " ")}</dd></div>
-                </dl>
-                {phase === "model" && (
-                  <button className={styles.primaryAction} type="button" onClick={revealEvidence}>
-                    OPEN THE NASA REFERENCE LANE
-                  </button>
-                )}
-                {phase === "evidence" && (
-                  <p className={styles.evidenceOpen}>Evidence lane open. The model remains visibly separate.</p>
-                )}
-              </div>
-            )}
-          </aside>
+    <main className={styles.shell} data-run-status={runtime.status}>
+      <div
+        ref={surfaceRef}
+        className={styles.appSurface}
+        aria-hidden={drawerOpen ? true : undefined}
+      >
+      <header className={styles.topBar}>
+        <Link className={styles.wordmark} href="/" aria-label="Return to the NOETHER workbench">
+          <b>NOETHER</b>
+          <span>ARTEMIS LIVE</span>
+        </Link>
+        <div className={styles.phaseReadout}>
+          <span>PHASE {Math.min(11, runtime.events.length)} / 11</span>
+          <b>{phaseCopy.title}</b>
         </div>
+        <output className={styles.clock} aria-label="Mission model time">
+          {formatMissionClock(telemetry.elapsedSeconds)}
+        </output>
+        <button
+          type="button"
+          className={styles.headerButton}
+          aria-haspopup="dialog"
+          onClick={() => setActiveDrawer("why")}
+        >
+          WHY?
+        </button>
+        <button
+          type="button"
+          className={styles.headerButton}
+          aria-haspopup="dialog"
+          onClick={openReference}
+        >
+          NASA DATA
+        </button>
+      </header>
 
-        {phase === "evidence" && (
-          <section className={styles.nasaLane} aria-labelledby="nasa-reference-title">
-            <header>
-              <div>
-                <span>NASA/JSC FLIGHT-DERIVED REFERENCE</span>
-                <h2 id="nasa-reference-title">Range and speed in Earth-centered EME2000</h2>
-              </div>
-              <span className={styles.authorTag}>EVIDENCE</span>
-            </header>
+      <section className={styles.worldStage} aria-label="Live Artemis educational mission">
+        <MissionCanvas
+          runtime={runtime}
+          camera={camera}
+          reducedMotion={reducedMotion}
+          onCameraChange={setCamera}
+        />
 
-            {referenceStatus === "loading" && <p role="status">Loading the checked-in same-origin reference…</p>}
-            {referenceStatus === "error" && (
-              <p role="alert">The pinned local reference could not be read. No replacement values were fabricated.</p>
-            )}
-            {referenceStatus === "ready" && nasaReference && nasaMetrics && (
-              <div className={styles.nasaGrid}>
-                <div className={styles.nasaMetrics} aria-live="polite">
-                  <div><span>REFERENCE ELAPSED</span><b>{nasaMetrics.elapsedDays.toFixed(2)} days</b></div>
-                  <div><span>EARTH-CENTER RANGE</span><b>{nasaMetrics.earthRangeKm.toLocaleString(undefined, { maximumFractionDigits: 0 })} km</b></div>
-                  <div><span>EARTH-CENTER SPEED</span><b>{nasaMetrics.speedKmS.toFixed(3)} km/s</b></div>
-                </div>
-                <label className={styles.nasaScrub}>
-                  <span>REFERENCE TIMELINE <output>{Math.round(nasaProgress * 100)}%</output></span>
-                  <input
-                    type="range"
-                    min="0"
-                    max="1000"
-                    value={Math.round(nasaProgress * 1_000)}
-                    onChange={(event) => setNasaProgress(Number(event.target.value) / 1_000)}
-                    aria-label="Scrub the NASA Artemis II reference timeline"
-                  />
-                </label>
-                <div className={styles.frameNote}>
-                  <b>EME2000 X–Y PROJECTION / REFERENCE ONLY</b>
-                  <p>
-                    Range and speed use all three coordinates. The drawing projects X and Y only.
-                    Different initial conditions, dimensions, frames, and operational burns mean no position-error score is computed.
-                  </p>
-                </div>
-              </div>
-            )}
-          </section>
-        )}
-
-        <section className={styles.limitations} aria-labelledby="mission-limitations-title">
-          <div>
-            <span>AUTHORITY BOUNDARY</span>
-            <h2 id="mission-limitations-title">Useful model. Named evidence. Different jobs.</h2>
-          </div>
-          <ul>
-            <li>Planar restricted Earth–Moon model; no Sun, J2, atmosphere, attitude, or operational navigation burns.</li>
-            <li>“RETURN” means an Earth-radius crossing after lunar passage, not a modeled landing or recovery.</li>
-            <li>NASA/JSC OEM samples are flight-derived planning/reference ephemeris, not raw telemetry at every timestamp.</li>
-            <li>Educational comparison only—neither flight software nor NASA-certified or endorsed.</li>
-          </ul>
+        <section className={styles.phaseCard}>
+          <span>{runtime.status === "RUNNING" && isPlaying ? "LIVE MODEL" : "MODEL PAUSED"}</span>
+          <h1>{phaseCopy.title}</h1>
+          <p>{runtime.status === "RUNNING" ? phaseCopy.prompt : outcome.detail}</p>
+          {latestEvent && <small>LAST EVENT · {latestEvent.title}</small>}
         </section>
 
-        {phase === "evidence" && (
-          <RoomExit
-            roomId="mission"
-            bridge={BRIDGE}
-            nextHref="/?tour=result"
-            nextLabel="SEE YOUR TOUR RESULT"
-          />
+        <aside className={styles.telemetryPanel} aria-label="Live mission telemetry">
+          <div className={styles.telemetryHeading}>
+            <span>MODEL TELEMETRY</span>
+            <i data-active={playing && runtime.status === "RUNNING"} aria-hidden="true" />
+          </div>
+          <dl>
+            <div><dt>Velocity</dt><dd>{(telemetry.speedMps / 1_000).toFixed(2)} km/s</dd></div>
+            <div><dt>Earth altitude</dt><dd>{formatMissionDistance(telemetry.earthAltitudeM)}</dd></div>
+            <div><dt>Earth range</dt><dd>{formatMissionDistance(telemetry.earthRangeM)}</dd></div>
+            <div><dt>Lunar altitude</dt><dd>{formatMissionDistance(telemetry.moonAltitudeM)}</dd></div>
+            <div><dt>Closest Moon</dt><dd>{formatMissionDistance(telemetry.closestMoonAltitudeM)}</dd></div>
+            <div><dt>Earth acceleration</dt><dd>{telemetry.acceleration.earthMagnitudeMps2.toExponential(2)} m/s²</dd></div>
+            <div><dt>Moon acceleration</dt><dd>{telemetry.acceleration.moonMagnitudeMps2.toExponential(2)} m/s²</dd></div>
+            <div><dt>Earth-relative energy</dt><dd>{(telemetry.earthSpecificEnergyJkg / 1e6).toFixed(2)} MJ/kg</dd></div>
+          </dl>
+        </aside>
+
+        <nav className={styles.cameraControls} aria-label="Mission camera">
+          <span>CAMERA</span>
+          {CAMERA_TARGETS.map((target) => (
+            <button
+              key={target.id}
+              type="button"
+              aria-pressed={camera.target === target.id}
+              onClick={() => chooseCamera(target.id)}
+            >
+              {target.label}
+            </button>
+          ))}
+        </nav>
+
+        <fieldset className={styles.branchControls}>
+          <legend>RESTART WITH A MOON-TRANSFER BURN</legend>
+          {Object.values(GUIDED_BRANCHES).map((branch) => (
+            <button
+              key={branch.id}
+              type="button"
+              aria-pressed={runtime.branchId === branch.id}
+              onClick={() => resetBranch(branch.id)}
+            >
+              <b>{branch.label}</b>
+              <span>{branch.tliDeltaVMps} m/s</span>
+            </button>
+          ))}
+        </fieldset>
+
+        <section className={styles.flightControls} aria-label="Mission time controls">
+          <button
+            type="button"
+            className={styles.playButton}
+            disabled={runtime.status !== "RUNNING"}
+            aria-pressed={isPlaying}
+            onClick={() => setPlaying((current) => !current)}
+          >
+            {isPlaying ? "PAUSE" : runtime.status === "RUNNING" ? "PLAY" : "STOPPED"}
+            <kbd>SPACE</kbd>
+          </button>
+          <button type="button" onClick={stepOnce} disabled={runtime.status !== "RUNNING"}>
+            STEP <kbd>.</kbd>
+          </button>
+          <div className={styles.warpControls} role="group" aria-label="Model time warp">
+            {WARP_OPTIONS.map((option, index) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={warp === option}
+                onClick={() => setWarp(option)}
+              >
+                {option.toLocaleString("en-US")}× <kbd>{index + 1}</kbd>
+              </button>
+            ))}
+          </div>
+          <button type="button" onClick={() => resetBranch()}>
+            RESTART <kbd>R</kbd>
+          </button>
+          {!flight.caughtUp && <span className={styles.catchup} role="status">CATCHING UP</span>}
+        </section>
+
+        {runtime.status !== "RUNNING" && (
+          <section className={styles.resultCard} role="status">
+            <span>{runtime.branchId.toUpperCase()} · {runtime.selectedTliDeltaVMps} m/s</span>
+            <h2>{outcome.title}</h2>
+            <p>{outcome.detail}</p>
+            <button type="button" onClick={() => resetBranch()}>RETRY THIS BRANCH</button>
+          </section>
         )}
+      </section>
       </div>
+
+      <p id="mission-semantic-state" className={styles.srOnly}>
+        Phase: {semantic.phase}. Playback: {isPlaying ? "playing" : "paused"}.
+        Model state: {semantic.runStatus}. Model time: {semantic.modelTime}.
+        Orion speed: {semantic.spacecraftSpeed}. Earth altitude: {semantic.earthAltitude}.
+        Lunar altitude: {semantic.lunarAltitude}. Closest lunar altitude: {semantic.closestLunarAltitude}.
+        Burn: {semantic.burn}. Scope: {semantic.scope}
+      </p>
+
+      <p className={styles.srOnly} aria-live="polite" aria-atomic="true">
+        Mission phase: {phaseCopy.title}.
+        {latestEvent ? ` Latest event: ${latestEvent.title}. ${latestEvent.summary}` : ""}
+      </p>
+
+      {activeDrawer === "why" && (
+        <aside
+          ref={dialogRef}
+          className={styles.drawer}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mission-why-title"
+          tabIndex={-1}
+        >
+          <button
+            ref={initialFocusRef}
+            type="button"
+            className={styles.drawerClose}
+            onClick={closeDrawer}
+          >
+            CLOSE
+          </button>
+          <span>WHAT THE MODEL IS DOING</span>
+          <h2 id="mission-why-title">{phaseCopy.title}</h2>
+          <p className={styles.drawerLead}>{phaseCopy.why}</p>
+          <dl className={styles.scopeList}>
+            <div><dt>Law</dt><dd>Planar Newtonian Earth–Moon point masses with a massless spacecraft.</dd></div>
+            <div><dt>Integrator</dt><dd>Deterministic velocity Verlet on an audited 10 / 60 / 300 second schedule.</dd></div>
+            <div><dt>Warp</dt><dd>Batches that same schedule. It never enlarges a physics step.</dd></div>
+            <div><dt>Missing</dt><dd>Sun, J2, atmosphere, attitude, operational navigation, heating, and landing.</dd></div>
+          </dl>
+          <h3>EVENT TAPE</h3>
+          <ol className={styles.eventTape}>
+            {[...runtime.events].reverse().map((event) => (
+              <li key={event.id}>
+                <time>{formatMissionClock(event.elapsedSeconds)}</time>
+                <div><b>{event.title}</b><p>{event.summary}</p></div>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )}
+
+      {activeDrawer === "reference" && (
+        <aside
+          ref={dialogRef}
+          className={`${styles.drawer} ${styles.referenceDrawer}`}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="nasa-title"
+          tabIndex={-1}
+        >
+          <button
+            ref={initialFocusRef}
+            type="button"
+            className={styles.drawerClose}
+            onClick={closeDrawer}
+          >
+            CLOSE
+          </button>
+          <span>SEPARATE EVIDENCE LANE</span>
+          <h2 id="nasa-title">NASA/JSC flight-derived reference</h2>
+          <p className={styles.drawerLead}>
+            Earth-centered EME2000 planning/reference ephemeris. It is not this 2D model, live telemetry,
+            certification, or endorsement.
+          </p>
+          {referenceStatus === "loading" && <p role="status">Reading the pinned local reference…</p>}
+          {referenceStatus === "error" && (
+            <p role="alert">The checked-in reference could not be read. No values were substituted.</p>
+          )}
+          {referenceStatus === "ready" && nasaMetrics && (
+            <>
+              <div className={styles.referenceMetrics} aria-live="polite">
+                <div><span>Elapsed</span><b>{nasaMetrics.elapsedDays.toFixed(2)} days</b></div>
+                <div><span>3D Earth range</span><b>{nasaMetrics.rangeKm.toLocaleString("en-US", { maximumFractionDigits: 0 })} km</b></div>
+                <div><span>3D speed</span><b>{nasaMetrics.speedKmS.toFixed(3)} km/s</b></div>
+              </div>
+              <label className={styles.referenceScrub}>
+                <span>REFERENCE TIMELINE <output>{Math.round(nasaProgress * 100)}%</output></span>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  value={Math.round(nasaProgress * 1_000)}
+                  onChange={(event) => setNasaProgress(Number(event.target.value) / 1_000)}
+                />
+              </label>
+            </>
+          )}
+          <div className={styles.referenceBoundary}>
+            <b>NO POSITION SCORE</b>
+            <p>
+              Different dimensions, frames, initial states, and burn programs make a naive point-by-point
+              error score invalid. The reference lane reports only its own range and speed.
+            </p>
+          </div>
+          <a href={NASA_ARTEMIS_II_SOURCE.landingPage} target="_blank" rel="noreferrer">
+            OPEN THE NAMED NASA SOURCE ↗
+          </a>
+        </aside>
+      )}
     </main>
   );
 }

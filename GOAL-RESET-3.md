@@ -1,8 +1,8 @@
 # GOAL-RESET-3.md — persistent execution contract
 
-Status: **READY FOR OWNER ACTIVATION.** This supersedes `GOAL-RESET-2.md`. The actual `/goal`
-objective is intentionally short enough for Codex's 4,000-character limit; this file holds the full
-contract it points to.
+Status: **ACTIVE.** The OWNER activated this contract on 2026-07-16. It supersedes
+`GOAL-RESET-2.md`; the objective remains open until its actual definition of done is met. The
+command below is preserved as the exact activation record.
 
 ## Exact command
 

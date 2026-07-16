@@ -1,493 +1,595 @@
 .shell {
   width: 100%;
+  height: 100vh;
   height: 100svh;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
   color: var(--paper);
-  background: var(--night);
+  background: #03060b;
 }
 
-.room {
+.appSurface {
+  height: 100%;
+}
+
+.topBar {
+  position: relative;
+  z-index: 40;
   display: grid;
-  gap: clamp(16px, 2vw, 28px);
-  width: min(100%, 1560px);
-  margin: 0 auto;
-  padding: clamp(18px, 3vw, 44px);
-  padding-bottom: clamp(44px, 7vw, 96px);
-}
-
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 34%);
-  gap: clamp(20px, 4vw, 64px);
-  align-items: end;
-  padding-bottom: clamp(16px, 2vw, 26px);
-  border-bottom: 1px solid var(--night-rule);
-}
-
-.intro > div,
-.workbench > *,
-.panelHeader > div,
-.nasaLane header > div,
-.limitations > div {
+  grid-template-columns: minmax(180px, .72fr) minmax(220px, 1fr) auto auto auto;
+  align-items: stretch;
+  height: 58px;
   min-width: 0;
+  border-bottom: 1px solid rgb(242 238 228 / 16%);
+  background: rgb(3 6 11 / 94%);
 }
 
-.eyebrow,
-.stepLabel,
-.panelHeader span,
-.nasaLane header span,
-.limitations span,
-.priorLabel,
-.consequence > span,
-.authorTag {
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0 18px;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.wordmark b {
+  font-size: 16px;
+  font-weight: 850;
+  letter-spacing: .15em;
+}
+
+.wordmark span,
+.phaseReadout span,
+.clock,
+.headerButton,
+.phaseCard > span,
+.phaseCard small,
+.telemetryHeading,
+.cameraControls,
+.branchControls legend,
+.branchControls span,
+.flightControls,
+.drawer > span,
+.drawerClose,
+.scopeList dt,
+.eventTape time,
+.referenceMetrics span,
+.referenceScrub,
+.referenceBoundary b {
   font-family: var(--mono);
-  font-size: 10px;
-  font-style: normal;
-  font-weight: 600;
-  letter-spacing: .08em;
+  font-size: 9px;
+  letter-spacing: .075em;
   text-transform: uppercase;
 }
 
-.eyebrow,
-.stepLabel,
-.panelHeader span,
-.nasaLane header span,
-.limitations span,
-.consequence > span {
-  color: var(--paper-muted);
+.wordmark span {
+  overflow: hidden;
+  color: var(--mint);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.intro h1 {
-  max-width: 920px;
-  margin: 8px 0 0;
-  font-family: var(--serif);
-  font-size: clamp(36px, 5vw, 76px);
-  font-weight: 440;
-  line-height: .96;
+.phaseReadout {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: 0 18px;
+  border-left: 1px solid rgb(242 238 228 / 13%);
+}
+
+.phaseReadout span { color: var(--paper-muted); }
+
+.phaseReadout b {
+  overflow: hidden;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clock {
+  display: grid;
+  min-width: 112px;
+  place-items: center;
+  padding: 0 12px;
+  border-left: 1px solid rgb(242 238 228 / 13%);
+  color: var(--engine);
+  font-size: 10px;
+}
+
+.headerButton {
+  min-width: 78px;
+  padding: 0 14px;
+  border-left: 1px solid rgb(242 238 228 / 13%);
+  color: var(--paper-muted);
+  background: transparent;
+}
+
+.headerButton:hover {
+  color: #03060b;
+  background: var(--paper);
+}
+
+.worldStage {
+  position: relative;
+  height: calc(100% - 58px);
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.worldStage::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(90deg, rgb(3 6 11 / 42%), transparent 20%, transparent 76%, rgb(3 6 11 / 34%)),
+    linear-gradient(0deg, rgb(3 6 11 / 48%), transparent 23%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.canvas:active { cursor: grabbing; }
+
+.canvas:focus-visible {
+  outline: 3px solid var(--learner);
+  outline-offset: -5px;
+}
+
+.phaseCard,
+.telemetryPanel,
+.cameraControls,
+.branchControls,
+.flightControls,
+.resultCard {
+  position: absolute;
+  z-index: 4;
+  min-width: 0;
+  border: 1px solid rgb(242 238 228 / 18%);
+  background: rgb(3 6 11 / 84%);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 24%);
+}
+
+.phaseCard {
+  top: 20px;
+  left: 20px;
+  width: min(420px, 38vw);
+  padding: 16px 18px;
+  border-left: 3px solid var(--mint);
+}
+
+.phaseCard > span { color: var(--mint); }
+
+.phaseCard h1 {
+  margin: 6px 0 4px;
+  font-size: clamp(22px, 2.4vw, 38px);
+  font-weight: 570;
+  line-height: 1;
   letter-spacing: -.035em;
-  text-wrap: balance;
 }
 
-.priorLabel {
-  display: grid;
-  gap: 8px;
+.phaseCard p {
+  max-width: 36ch;
   margin: 0;
-  padding: 16px;
-  border: 1px solid var(--night-rule);
   color: var(--paper-muted);
-  line-height: 1.45;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
-.priorLabel b {
-  color: var(--learner);
+.phaseCard small {
+  display: block;
+  margin-top: 10px;
+  color: var(--paper);
+  font-size: 8px;
 }
 
-.consequence {
+.telemetryPanel {
+  top: 20px;
+  right: 20px;
+  width: min(300px, 28vw);
+}
+
+.telemetryHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgb(242 238 228 / 14%);
+  color: var(--paper-muted);
+}
+
+.telemetryHeading i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--paper-muted);
+  border-radius: 50%;
+}
+
+.telemetryHeading i[data-active="true"] {
+  border-color: var(--mint);
+  background: var(--mint);
+}
+
+.telemetryPanel dl {
   display: grid;
-  gap: 8px;
-  padding: clamp(18px, 2.4vw, 32px);
-  border: 1px solid var(--engine);
-  background: var(--night-deep);
-}
-
-.consequence h2 {
-  max-width: 1050px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(26px, 3.4vw, 48px);
-  font-weight: 480;
-  line-height: 1.03;
-  text-wrap: balance;
 }
 
-.consequence p {
+.telemetryPanel dl > div {
+  min-width: 0;
+  padding: 10px 12px;
+  border-right: 1px solid rgb(242 238 228 / 12%);
+  border-bottom: 1px solid rgb(242 238 228 / 12%);
+}
+
+.telemetryPanel dl > div:nth-child(2n) { border-right: 0; }
+.telemetryPanel dl > div:nth-last-child(-n + 2) { border-bottom: 0; }
+
+.telemetryPanel dt {
+  overflow: hidden;
+  color: var(--paper-muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.telemetryPanel dd {
+  overflow: hidden;
+  margin: 4px 0 0;
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cameraControls {
+  bottom: 92px;
+  left: 20px;
+  display: flex;
+  align-items: stretch;
+  min-height: 46px;
+}
+
+.cameraControls > span {
+  display: grid;
+  place-items: center;
+  padding: 0 12px;
+  color: var(--paper-muted);
+}
+
+.cameraControls button {
+  min-width: 58px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-left: 1px solid rgb(242 238 228 / 14%);
+  color: var(--paper-muted);
+  background: transparent;
+  font-size: 11px;
+}
+
+.cameraControls button:hover,
+.cameraControls button[aria-pressed="true"] {
+  color: #03060b;
+  background: var(--paper);
+}
+
+.branchControls {
+  right: 20px;
+  bottom: 92px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(78px, 1fr));
+  min-width: 276px;
+  margin: 0;
+  padding: 18px 0 0;
+}
+
+.branchControls legend {
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  color: var(--paper-muted);
+}
+
+.branchControls button {
+  display: grid;
+  min-height: 52px;
+  place-content: center;
+  padding: 5px 10px;
+  border-left: 1px solid rgb(242 238 228 / 14%);
+  color: var(--paper-muted);
+  background: transparent;
+}
+
+.branchControls button:first-of-type { border-left: 0; }
+.branchControls button:hover { color: var(--paper); background: rgb(255 255 255 / 8%); }
+
+.branchControls button[aria-pressed="true"] {
+  color: #03060b;
+  background: var(--engine);
+}
+
+.branchControls b { font-size: 11px; }
+.branchControls span { margin-top: 2px; font-size: 7px; }
+
+.flightControls {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(130px, .55fr) minmax(84px, .34fr) minmax(360px, 1.7fr) minmax(110px, .45fr);
+  min-height: 74px;
+  border-inline: 0;
+  border-bottom: 0;
+  background: rgb(3 6 11 / 95%);
+}
+
+.flightControls > button,
+.warpControls button {
+  position: relative;
+  min-height: 72px;
+  padding: 0 16px;
+  border-right: 1px solid rgb(242 238 228 / 14%);
+  color: var(--paper-muted);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+
+.flightControls > button:hover:not(:disabled),
+.warpControls button:hover,
+.warpControls button[aria-pressed="true"] {
+  color: #03060b;
+  background: var(--paper);
+}
+
+.flightControls .playButton {
+  color: #03060b;
+  background: var(--engine);
+}
+
+.flightControls button:disabled {
+  color: rgb(185 181 172 / 42%);
+  background: transparent;
+}
+
+.flightControls kbd {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  color: currentColor;
+  font-family: var(--mono);
+  font-size: 7px;
+  font-weight: 400;
+  opacity: .62;
+}
+
+.warpControls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.catchup {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  padding: 5px 9px;
+  color: #03060b;
+  background: var(--vermilion);
+  transform: translateX(-50%);
+}
+
+.resultCard {
+  top: 50%;
+  left: 50%;
+  width: min(520px, calc(100% - 36px));
+  padding: clamp(22px, 4vw, 42px);
+  border-top: 3px solid var(--engine);
+  transform: translate(-50%, -56%);
+}
+
+.resultCard > span {
+  color: var(--engine);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+.resultCard h2 {
+  margin: 9px 0 8px;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+
+.resultCard p {
   margin: 0;
   color: var(--paper-muted);
   line-height: 1.5;
 }
 
-.consequence p b {
-  color: var(--paper);
-}
-
-.workbench {
-  display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(320px, .72fr);
-  gap: clamp(14px, 2vw, 24px);
-  align-items: start;
-}
-
-.visualPanel,
-.decisionPanel,
-.nasaLane,
-.limitations {
-  min-width: 0;
-  border: 1px solid var(--night-rule);
-  background: var(--night-deep);
-}
-
-.panelHeader,
-.nasaLane > header {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 68px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--night-rule);
-}
-
-.panelHeader h2,
-.nasaLane h2,
-.limitations h2 {
-  margin: 3px 0 0;
-  font-size: clamp(17px, 1.5vw, 22px);
-  line-height: 1.15;
-}
-
-.authorTag {
-  flex: none;
-  padding: 8px 10px;
-  border: 1px solid currentColor;
-  color: var(--engine) !important;
-}
-
-.nasaLane .authorTag {
-  color: var(--mint) !important;
-}
-
-.canvas {
-  display: block;
+.resultCard button {
   width: 100%;
-  min-height: clamp(360px, 46vw, 660px);
-  border: 0;
-  background: var(--night-deep);
-  touch-action: pan-y;
-}
-
-.canvas[data-reference-visible="true"] {
-  min-height: clamp(560px, 64vw, 850px);
-}
-
-.playback {
-  display: grid;
-  grid-template-columns: auto auto minmax(180px, 1fr);
-  gap: 8px;
-  align-items: center;
-  padding: 12px;
-  border-top: 1px solid var(--night-rule);
-}
-
-.playback button,
-.optionGrid button,
-.outcomeGrid button {
-  min-height: 48px;
-  border: 1px solid var(--night-rule);
-  color: var(--paper);
-  background: var(--night-lift);
-}
-
-.playback button:hover,
-.optionGrid button:hover,
-.outcomeGrid button:hover,
-.playback button[aria-pressed="true"],
-.optionGrid button[aria-pressed="true"],
-.outcomeGrid button[aria-pressed="true"] {
-  border-color: var(--learner);
-  color: var(--night-deep);
-  background: var(--learner);
-}
-
-.playback label,
-.nasaScrub {
-  display: grid;
-  gap: 7px;
-  min-width: 0;
+  margin-top: 22px;
+  color: #03060b;
+  background: var(--engine);
   font-family: var(--mono);
   font-size: 9px;
-  letter-spacing: .06em;
+  font-weight: 700;
 }
 
-.playback label span,
-.nasaScrub span {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+.drawer {
+  position: fixed;
+  top: 58px;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  width: min(480px, 94vw);
+  padding: 28px;
+  overflow-y: auto;
+  border-left: 2px solid var(--mint);
+  color: var(--paper);
+  background: #071016;
+  box-shadow: -24px 0 70px rgb(0 0 0 / 42%);
+  animation: drawer-enter 220ms ease-out both;
 }
 
-.playback input,
-.nasaScrub input {
-  width: 100%;
-  min-height: 26px;
-  accent-color: var(--learner);
+.drawer:focus { outline: none; }
+
+.drawer:focus-visible {
+  outline: 3px solid var(--learner);
+  outline-offset: -4px;
 }
 
-.branchLegend {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--night-rule);
-  list-style: none;
-}
-
-.branchLegend li {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-  padding: 12px;
-  border-right: 1px solid var(--night-rule);
-}
-
-.branchLegend li:last-child {
-  border-right: 0;
-}
-
-.branchLegend li[data-selected="true"] {
-  background: var(--night-lift);
-}
-
-.branchLegend span,
-.branchLegend b {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .05em;
-}
-
-.branchLegend li[data-branch="minus"] span {
-  color: var(--vermilion);
-}
-
-.branchLegend li[data-branch="nominal"] span {
-  color: var(--engine);
-}
-
-.branchLegend li[data-branch="plus"] span {
-  color: var(--gpt);
-}
-
-.branchLegend small {
+.drawerClose {
+  float: right;
+  min-width: 62px;
+  padding: 0 12px;
+  border: 1px solid rgb(242 238 228 / 20%);
   color: var(--paper-muted);
-  font-size: 11px;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
+  background: transparent;
 }
 
-.decisionPanel {
-  position: sticky;
-  top: 12px;
+.drawer > span {
+  display: block;
+  margin: 8px 80px 12px 0;
+  color: var(--mint);
 }
 
-.decisionPanel form,
-.modelReadout {
-  display: grid;
-  gap: 20px;
-  padding: clamp(18px, 2vw, 28px);
-}
-
-.decisionPanel h2 {
-  margin: 5px 0 0;
-  font-family: var(--serif);
-  font-size: clamp(26px, 2.5vw, 40px);
-  font-weight: 450;
-  line-height: 1.02;
-  text-wrap: balance;
-}
-
-.decisionPanel fieldset {
-  min-width: 0;
+.drawer h2 {
+  clear: both;
   margin: 0;
-  padding: 0;
-  border: 0;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: .98;
+  letter-spacing: -.04em;
 }
 
-.decisionPanel legend {
-  margin-bottom: 9px;
+.drawerLead {
+  margin: 14px 0 28px;
+  color: var(--paper-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.scopeList {
+  margin: 0 0 32px;
+  border-top: 1px solid rgb(242 238 228 / 18%);
+}
+
+.scopeList > div {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgb(242 238 228 / 14%);
+}
+
+.scopeList dt { color: var(--mint); }
+
+.scopeList dd {
+  margin: 0;
+  color: var(--paper-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.drawer h3 {
+  margin: 0 0 10px;
   color: var(--paper-muted);
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: .08em;
 }
 
-.decisionPanel fieldset:disabled {
-  opacity: .52;
+.eventTape {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.optionGrid {
+.eventTape li {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid rgb(242 238 228 / 13%);
+}
+
+.eventTape time { color: var(--paper-muted); }
+.eventTape b { font-size: 12px; }
+.eventTape p { margin: 4px 0 0; color: var(--paper-muted); font-size: 12px; line-height: 1.4; }
+
+.referenceDrawer { border-color: var(--gpt); }
+.referenceDrawer > span { color: var(--gpt); }
+
+.referenceMetrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid rgb(242 238 228 / 18%);
+}
+
+.referenceMetrics > div {
+  display: grid;
   gap: 7px;
-}
-
-.optionGrid button {
-  display: grid;
-  gap: 3px;
-  align-content: center;
-  padding: 9px 6px;
-}
-
-.optionGrid button b {
-  font-family: var(--mono);
-  font-size: 11px;
-}
-
-.optionGrid button span {
-  font-size: 9px;
-  line-height: 1.2;
-}
-
-.outcomeGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-}
-
-.outcomeGrid button {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .06em;
-}
-
-.sealNotice,
-.evidenceOpen {
-  margin: 0;
-  color: var(--paper-muted);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.primaryAction {
-  width: 100%;
-  min-height: 58px;
-  padding: 12px 16px;
-  color: var(--night-deep);
-  background: var(--engine);
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .06em;
-}
-
-.primaryAction:hover:not(:disabled) {
-  color: var(--paper);
-  background: var(--vermilion);
-}
-
-.primaryAction:disabled {
-  color: var(--paper-muted);
-  background: var(--night-faint);
-}
-
-.modelReadout dl {
-  display: grid;
-  margin: 0;
-  border-top: 1px solid var(--night-rule);
-}
-
-.modelReadout dl div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--night-rule);
-}
-
-.modelReadout dt {
-  color: var(--paper-muted);
-  font-size: 11px;
-}
-
-.modelReadout dd {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: 10px;
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-
-.nasaLane > p {
-  margin: 0;
-  padding: 22px;
-  color: var(--paper-muted);
-}
-
-.nasaGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr) minmax(260px, 1fr);
-  gap: 18px;
-  align-items: center;
-  padding: clamp(16px, 2vw, 24px);
-}
-
-.nasaMetrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--night-rule);
-}
-
-.nasaMetrics div {
-  display: grid;
-  gap: 6px;
   min-width: 0;
-  padding: 12px;
-  border-right: 1px solid var(--night-rule);
+  padding: 13px 10px;
+  border-right: 1px solid rgb(242 238 228 / 14%);
 }
 
-.nasaMetrics div:last-child {
-  border-right: 0;
-}
+.referenceMetrics > div:last-child { border-right: 0; }
+.referenceMetrics span { color: var(--paper-muted); font-size: 7px; }
+.referenceMetrics b { overflow: hidden; font-size: 12px; text-overflow: ellipsis; }
 
-.nasaMetrics span {
+.referenceScrub {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 28px;
   color: var(--paper-muted);
-  font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: .05em;
 }
 
-.nasaMetrics b {
-  font-size: clamp(15px, 1.4vw, 20px);
-  overflow-wrap: anywhere;
+.referenceScrub span { display: flex; justify-content: space-between; gap: 10px; }
+.referenceScrub input { width: 100%; min-height: 32px; accent-color: var(--gpt); }
+
+.referenceBoundary {
+  padding: 16px;
+  border-left: 2px solid var(--gpt);
+  background: rgb(113 146 255 / 7%);
 }
 
-.frameNote {
-  padding-left: 16px;
-  border-left: 1px solid var(--mint);
-}
+.referenceBoundary b { color: var(--gpt); }
+.referenceBoundary p { margin: 7px 0 0; color: var(--paper-muted); font-size: 13px; line-height: 1.45; }
 
-.frameNote b {
-  color: var(--mint);
+.referenceDrawer > a {
+  display: grid;
+  min-height: 52px;
+  place-items: center;
+  margin-top: 22px;
+  color: #03060b;
+  background: var(--gpt);
   font-family: var(--mono);
   font-size: 9px;
-  letter-spacing: .06em;
-}
-
-.frameNote p {
-  margin: 7px 0 0;
-  color: var(--paper-muted);
-  font-size: 12px;
-  line-height: 1.45;
-}
-
-.limitations {
-  display: grid;
-  grid-template-columns: minmax(220px, .7fr) minmax(0, 1.8fr);
-  gap: clamp(20px, 4vw, 60px);
-  padding: clamp(18px, 2.5vw, 32px);
-}
-
-.limitations ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 28px;
-  margin: 0;
-  padding-left: 18px;
-  color: var(--paper-muted);
-  line-height: 1.45;
-}
-
-.room :global(.museum-room-exit) {
-  border: 1px solid var(--night-rule);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .srOnly {
@@ -502,102 +604,222 @@
   border: 0 !important;
 }
 
-@media (max-width: 960px) {
-  .intro,
-  .workbench,
-  .limitations {
-    grid-template-columns: 1fr;
-  }
-
-  .decisionPanel {
-    position: static;
-  }
-
-  .shell[data-phase="predict"] .decisionPanel {
-    order: -1;
-  }
-
-  .nasaGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .frameNote {
-    padding-top: 14px;
-    padding-left: 0;
-    border-top: 1px solid var(--mint);
-    border-left: 0;
-  }
+@keyframes drawer-enter {
+  from { opacity: 0; transform: translateX(36px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-@media (max-width: 620px) {
-  .room {
-    gap: 14px;
-    padding: 14px;
-    padding-bottom: 52px;
+@media (max-width: 900px) {
+  .topBar {
+    grid-template-columns: minmax(120px, .7fr) minmax(160px, 1fr) auto auto auto;
   }
 
-  .intro h1 {
-    font-size: clamp(34px, 12vw, 54px);
+  .wordmark { padding: 0 12px; }
+  .wordmark span { display: none; }
+  .phaseReadout { padding: 0 12px; }
+  .clock { min-width: 92px; padding-inline: 8px; font-size: 8px; }
+  .headerButton { min-width: 58px; padding-inline: 8px; font-size: 7px; }
+
+  .phaseCard { width: min(380px, 48vw); }
+  .telemetryPanel { width: min(280px, 38vw); }
+  .telemetryPanel dl > div:nth-child(n + 7) { display: none; }
+
+  .flightControls {
+    grid-template-columns: 112px 76px minmax(300px, 1fr) 94px;
+  }
+
+  .flightControls > button,
+  .warpControls button { padding-inline: 8px; font-size: 8px; }
+}
+
+@media (max-width: 650px) {
+  .topBar {
+    grid-template-columns: 92px minmax(0, 1fr) 74px 45px 62px;
+    height: 56px;
+  }
+
+  .worldStage { height: calc(100% - 56px); }
+  .wordmark { padding-inline: 9px; }
+  .wordmark b { font-size: 13px; letter-spacing: .08em; }
+  .phaseReadout { padding-inline: 8px; }
+  .phaseReadout span { display: none; }
+  .phaseReadout b { font-size: 9px; }
+  .clock { min-width: 0; padding: 0 4px; font-size: 8px; }
+  .headerButton { min-width: 0; padding: 0 4px; font-size: 8px; letter-spacing: 0; }
+
+  .worldStage::after { display: none; }
+
+  .phaseCard {
+    top: 8px;
+    left: 8px;
+    width: calc(100% - 16px);
+    padding: 10px 12px;
+  }
+
+  .phaseCard h1 { margin-block: 4px 2px; font-size: 21px; }
+  .phaseCard p { max-width: none; font-size: 11px; }
+  .phaseCard small { display: none; }
+
+  .telemetryPanel {
+    top: 104px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+  }
+
+  .telemetryHeading { min-height: 30px; }
+  .telemetryPanel dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .telemetryPanel dl > div { padding: 7px 6px; border-bottom: 0; }
+  .telemetryPanel dl > div:nth-child(n + 5) { display: none; }
+  .telemetryPanel dt { font-size: 8px; }
+  .telemetryPanel dd { font-size: 9px; }
+
+  .cameraControls {
+    top: 183px;
+    bottom: auto;
+    left: 8px;
+    min-height: 40px;
+  }
+
+  .cameraControls > span { display: none; }
+  .cameraControls button { min-width: 49px; padding-inline: 8px; font-size: 9px; }
+
+  .branchControls {
+    right: 8px;
+    bottom: 128px;
+    left: 8px;
+    grid-template-columns: repeat(3, 1fr);
+    min-width: 0;
+  }
+
+  .branchControls button { min-height: 48px; }
+  .branchControls span { font-size: 8px; }
+
+  .flightControls {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 52px 58px;
+    min-height: 110px;
+  }
+
+  .flightControls > button,
+  .warpControls button { min-height: 52px; }
+  .flightControls > button:nth-of-type(3) { grid-column: 3; grid-row: 1; }
+  .warpControls { grid-column: 1 / -1; grid-row: 2; }
+  .warpControls button { min-height: 58px; font-size: 8px; }
+
+  .resultCard { transform: translate(-50%, -66%); }
+  .drawer { top: 56px; width: 100%; padding: 22px; }
+  .referenceMetrics { grid-template-columns: 1fr; }
+  .referenceMetrics > div { border-right: 0; border-bottom: 1px solid rgb(242 238 228 / 14%); }
+  .referenceMetrics > div:last-child { border-bottom: 0; }
+}
+
+@media (max-height: 680px) and (min-width: 651px) {
+  .phaseCard { top: 10px; padding: 10px 13px; }
+  .phaseCard h1 { font-size: 24px; }
+  .phaseCard p { font-size: 11px; }
+  .telemetryPanel { top: 10px; }
+  .telemetryPanel dl > div { padding-block: 6px; }
+  .telemetryPanel dl > div:nth-child(n + 7) { display: none; }
+  .cameraControls,
+  .branchControls { bottom: 78px; }
+  .flightControls { min-height: 62px; }
+  .flightControls > button,
+  .warpControls button { min-height: 60px; }
+}
+
+@media (max-height: 650px) {
+  .shell {
+    overflow-y: auto;
+  }
+
+  .appSurface {
+    min-height: 100%;
+    height: auto;
+  }
+
+  .topBar {
+    position: sticky;
+    top: 0;
+  }
+
+  .worldStage {
+    display: grid;
+    gap: 8px;
+    height: auto;
+    min-height: calc(100svh - 58px);
+    padding: 8px;
+    overflow: visible;
+  }
+
+  .worldStage::after { display: none; }
+
+  .canvas,
+  .phaseCard,
+  .telemetryPanel,
+  .cameraControls,
+  .branchControls,
+  .flightControls,
+  .resultCard {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    transform: none;
   }
 
   .canvas {
-    min-height: 350px;
+    order: 1;
+    min-height: 240px;
+    height: min(58svh, 360px);
   }
 
-  .canvas[data-reference-visible="true"] {
-    min-height: 580px;
+  .phaseCard { order: 2; }
+  .telemetryPanel { order: 3; }
+  .cameraControls { order: 4; }
+  .branchControls { order: 5; }
+  .flightControls { order: 6; }
+  .resultCard { order: 7; }
+
+  .cameraControls,
+  .branchControls {
+    bottom: auto;
   }
 
-  .playback {
-    grid-template-columns: 1fr 1fr;
+  .flightControls {
+    right: auto;
+    bottom: auto;
+    left: auto;
   }
 
-  .playback label {
-    grid-column: 1 / -1;
-  }
-
-  .branchLegend,
-  .nasaMetrics,
-  .limitations ul {
-    grid-template-columns: 1fr;
-  }
-
-  .branchLegend li,
-  .nasaMetrics div {
-    border-right: 0;
-    border-bottom: 1px solid var(--night-rule);
-  }
-
-  .branchLegend li:last-child,
-  .nasaMetrics div:last-child {
-    border-bottom: 0;
-  }
-
-  .optionGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .modelReadout dl div {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-
-  .modelReadout dd {
-    text-align: left;
+  .resultCard {
+    top: auto;
+    left: auto;
   }
 }
 
-@media (max-height: 760px) and (min-width: 961px) {
-  .room { gap: 12px; padding-block: 14px 34px; }
-  .intro { padding-bottom: 10px; }
-  .intro h1 { font-size: 42px; }
-  .priorLabel { padding: 10px; font-size: 8px; }
-  .canvas { min-height: 300px; }
-  .decisionPanel form,
-  .modelReadout { gap: 11px; padding: 14px; }
-  .decisionPanel h2 { font-size: 26px; }
-  .optionGrid button { min-height: 44px; }
-  .sealNotice { font-size: 10px; line-height: 1.35; }
+@media (max-height: 650px) and (max-width: 650px) {
+  .worldStage {
+    min-height: calc(100svh - 56px);
+  }
+
+  .telemetryPanel,
+  .cameraControls,
+  .branchControls {
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+  }
+
+  .cameraControls button {
+    flex: 1;
+  }
+
+  .branchControls {
+    padding-top: 22px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -606,6 +828,6 @@
   .shell *::after {
     scroll-behavior: auto !important;
     animation: none !important;
-    transition-duration: .01ms !important;
+    transition: none !important;
   }
 }

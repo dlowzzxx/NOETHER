@@ -1,0 +1,345 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  CONSTELLATION_SCHEMA, WORLD_PROPOSAL_SCHEMA, applyConstellationOperation, compileWorldProposal,
+  createConstellation, measurePressureWorld, standardAtmospherePressure,
+  type ConstellationNodeInput, type ConstellationOperation, type ConstellationState,
+  type PressureMeasurement, type PressureWorldConfig, type WorldProposal,
+} from "@/lib/curiosity";
+import { ConstellationMap } from "./constellation-map";
+import { LivingOrbit } from "./living-orbit";
+import { PressureWorld } from "./pressure-world";
+import styles from "./workbench.module.css";
+
+type Surface = "map" | "world" | "evidence";
+type Phase = "free" | "mapped" | "exploring" | "experiment" | "reported";
+type Prediction = "increase" | "decrease" | "stay close";
+
+const BOTTLE_QUESTION = "Why can a sealed bottle change shape after a mountain-to-coast drive?";
+const MOON_QUESTION = "Can five metres per second change a journey around the Moon?";
+const PINN_QUESTION = "Did this neural network learn gravity, or memorize one orbit?";
+const SEAL_ALTITUDE_M = 2_500;
+const EXAMPLES = [
+  { short: "A sealed bottle after a drive", full: BOTTLE_QUESTION },
+  { short: "Five metres per second at the Moon", full: MOON_QUESTION },
+  { short: "Did the network learn gravity?", full: PINN_QUESTION },
+] as const;
+
+interface RecordedPressureExperiment {
+  readonly measurement: PressureMeasurement;
+  readonly prediction: Prediction;
+  readonly altitudeM: number;
+  readonly initialOutsidePressurePa: number;
+}
+
+type OperationInput = ConstellationOperation extends infer Operation
+  ? Operation extends ConstellationOperation ? Omit<Operation, "schemaVersion" | "operationId" | "sequence"> : never : never;
+
+function append(state: ConstellationState, input: OperationInput): ConstellationState {
+  return applyConstellationOperation(state, {
+    schemaVersion: CONSTELLATION_SCHEMA, operationId: `workbench-op-${state.operations.length + 1}`,
+    sequence: state.operations.length + 1, ...input,
+  } as unknown as ConstellationOperation);
+}
+
+function exactAnchor(text: string, quote: string, sourceId = "learner-question") {
+  const start = text.indexOf(quote);
+  if (start < 0) throw new Error(`Fixture quote missing: ${quote}`);
+  return { sourceId, quote, start, end: start + quote.length };
+}
+
+function addNode(state: ConstellationState, node: ConstellationNodeInput): ConstellationState {
+  return append(state, { type: "create", actor: node.actor, node });
+}
+
+function buildQuestionMap(question: string): ConstellationState {
+  let state = createConstellation([{ id: "learner-question", text: question, actor: "learner" }]);
+  state = addNode(state, { id: "question-root", kind: "question", actor: "learner", label: question,
+    detail: "Your exact question. Editing the map never overwrites this source sentence.",
+    sourceAnchors: [exactAnchor(question, question)], sourceNodeIds: [] });
+  if (question === MOON_QUESTION || question === PINN_QUESTION) {
+    const isMission = question === MOON_QUESTION;
+    const quote = isMission ? "five metres per second" : "neural network learn gravity";
+    const nodeId = isMission ? "mission-branch" : "orbit-branch";
+    state = addNode(state, {
+      id: nodeId,
+      kind: "testable_consequence",
+      actor: "source",
+      label: isMission
+        ? "Change the planned lunar branch burn by five metres per second."
+        : "Launch a new orbit and race the prior PINN against reference solvers.",
+      detail: isMission
+        ? "A checked-in Artemis scenario exposes how a small branch-burn change alters the journey."
+        : "A checked-in Orbit Lab exposes where the prior time-only network predicts, refuses, or loses to deterministic references.",
+      sourceAnchors: [exactAnchor(question, quote)],
+      sourceNodeIds: ["question-root"],
+    });
+    state = append(state, {
+      type: "connect",
+      actor: "source",
+      edge: { id: `edge-question-${nodeId}`, fromNodeId: "question-root", toNodeId: nodeId, relation: "tests" },
+    });
+    return state;
+  }
+  if (question !== BOTTLE_QUESTION) return state;
+  const branches: readonly ConstellationNodeInput[] = [
+    { id: "pressure-branch", kind: "testable_consequence", actor: "gpt", label: "Outside air pressure increased on the way down.",
+      detail: "If the bottle stayed sealed, descending changes the pressure pushing on its walls.",
+      sourceAnchors: [exactAnchor(question, "mountain-to-coast")], sourceNodeIds: ["question-root"] },
+    { id: "temperature-branch", kind: "possible_mechanism", actor: "gpt", label: "The gas inside may have changed temperature.",
+      detail: "Temperature can change gas pressure even without changing altitude.",
+      sourceAnchors: [exactAnchor(question, "change shape")], sourceNodeIds: ["question-root"] },
+    { id: "wall-branch", kind: "possible_mechanism", actor: "gpt", label: "The bottle walls respond to a pressure difference.",
+      detail: "Pressure loading and wall stiffness are different parts of the explanation.",
+      sourceAnchors: [exactAnchor(question, "bottle")], sourceNodeIds: ["question-root"] },
+    { id: "sealed-assumption", kind: "assumption", actor: "gpt", label: "The bottle stayed sealed.",
+      detail: "If air leaked, inside pressure could equalize without squeezing the walls.",
+      sourceAnchors: [exactAnchor(question, "sealed")], sourceNodeIds: ["question-root", "pressure-branch"] },
+  ];
+  for (const node of branches) state = addNode(state, node);
+  const links = [
+    ["question-root", "pressure-branch", "suggests"], ["question-root", "temperature-branch", "suggests"],
+    ["question-root", "wall-branch", "suggests"], ["sealed-assumption", "pressure-branch", "tests"],
+  ] as const;
+  for (const [fromNodeId, toNodeId, relation] of links) state = append(state, { type: "connect", actor: "gpt",
+    edge: { id: `edge-${fromNodeId}-${toNodeId}`, fromNodeId, toNodeId, relation } });
+  return state;
+}
+
+function pressureProposal(altitudeM: number): WorldProposal {
+  return { schemaVersion: WORLD_PROPOSAL_SCHEMA, adapterId: "pressure.v1", basePackId: "bottle-mountain-drive.v1",
+    patch: { altitudeM }, sourceNodeIds: ["pressure-branch"],
+    rationale: "The learner selected the altitude/pressure branch; deterministic code owns the gas-law pack." };
+}
+
+function supportedProposal(nodeId: string): WorldProposal | null {
+  if (nodeId === "mission-branch") return {
+    schemaVersion: WORLD_PROPOSAL_SCHEMA,
+    adapterId: "mission.v1",
+    basePackId: "artemis-free-return.v1",
+    patch: { deltaVBranchMps: 5 },
+    sourceNodeIds: [nodeId],
+    rationale: "The learner selected the checked-in five-metres-per-second Artemis branch.",
+  };
+  if (nodeId === "orbit-branch") return {
+    schemaVersion: WORLD_PROPOSAL_SCHEMA,
+    adapterId: "orbit.v1",
+    basePackId: "kepler-launch.v1",
+    patch: { initialVelocity: [0, 1.05], validDomain: "exterior_orbit" },
+    sourceNodeIds: [nodeId],
+    rationale: "The learner selected the checked-in prior-PINN generalization test.",
+  };
+  return null;
+}
+
+function pressureChangeWords(deltaPa: number): { direction: string; amount: string } {
+  if (Math.abs(deltaPa) < 50) return { direction: "stayed nearly unchanged", amount: "less than 0.1 kPa" };
+  return {
+    direction: deltaPa > 0 ? "increased" : "decreased",
+    amount: `${(Math.abs(deltaPa) / 1_000).toFixed(1)} kPa`,
+  };
+}
+
+function predictionWords(prediction: Prediction): string {
+  return prediction === "stay close" ? "Outside pressure will stay close" : `Outside pressure will ${prediction}`;
+}
+
+export function CuriosityWorkbench() {
+  const router = useRouter();
+  const experimentSheetRef = useRef<HTMLElement>(null);
+  const firstPredictionRef = useRef<HTMLInputElement>(null);
+  const experimentTriggerRef = useRef<HTMLElement | null>(null);
+  const [surface, setSurface] = useState<Surface>("world");
+  const [phase, setPhase] = useState<Phase>("free");
+  const [questionDraft, setQuestionDraft] = useState("");
+  const [question, setQuestion] = useState<string | null>(null);
+  const [graph, setGraph] = useState<ConstellationState | null>(null);
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [pressureConfig, setPressureConfig] = useState<PressureWorldConfig | null>(null);
+  const [prediction, setPrediction] = useState<Prediction | null>(null);
+  const [reported, setReported] = useState<RecordedPressureExperiment | null>(null);
+  const liveMeasurement = useMemo(() => pressureConfig ? measurePressureWorld(pressureConfig) : null, [pressureConfig]);
+
+  useEffect(() => {
+    if (phase !== "experiment") return;
+    const frame = requestAnimationFrame(() => firstPredictionRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [phase]);
+
+  const mapQuestion = () => {
+    const nextQuestion = questionDraft.trim();
+    if (!nextQuestion) return;
+    const nextGraph = buildQuestionMap(nextQuestion);
+    setQuestion(nextQuestion); setGraph(nextGraph); setSelectedNodeId("question-root"); setSurface("map"); setPhase("mapped");
+  };
+  const mutateGraph = (input: OperationInput) => setGraph((current) => current ? append(current, input) : current);
+  const addLearnerBranch = (branchText: string) => {
+    if (!graph) return;
+    const text = branchText.trim();
+    if (!text) return;
+    const suffix = graph.operations.length + 1;
+    const sourceId = `learner-branch-source-${suffix}`;
+    const nodeId = `learner-branch-${suffix}`;
+    let next = append(graph, {
+      type: "capture_source",
+      actor: "learner",
+      source: { id: sourceId, text, actor: "learner" },
+    });
+    next = addNode(next, {
+      id: nodeId,
+      kind: "possible_mechanism",
+      actor: "learner",
+      label: text,
+      detail: "A branch you added in your own words. NOETHER has not treated it as an AI claim or a measured result.",
+      sourceAnchors: [exactAnchor(text, text, sourceId)],
+      sourceNodeIds: ["question-root"],
+    });
+    next = append(next, {
+      type: "connect",
+      actor: "learner",
+      edge: { id: `edge-question-${nodeId}`, fromNodeId: "question-root", toNodeId: nodeId, relation: "suggests" },
+    });
+    setGraph(next);
+    setSelectedNodeId(nodeId);
+  };
+  const openSelectedWorld = (nodeId: string) => {
+    if (!graph) return;
+    const proposal = nodeId === "pressure-branch" ? pressureProposal(1_800) : supportedProposal(nodeId);
+    if (!proposal) return;
+    const launch = compileWorldProposal(proposal, graph);
+    const runId = nodeId === "pressure-branch" ? "bottle-run-1" : `${nodeId}-run-1`;
+    const next = append(graph, { type: "open_world", actor: "learner", runId, sourceNodeId: nodeId, proposal });
+    setGraph(next);
+    if (launch.config.adapterId === "pressure.v1") {
+      setPressureConfig(launch.config); setSurface("world"); setPhase("exploring");
+      return;
+    }
+    router.push(launch.config.adapterId === "mission.v1" ? "/mission" : "/orbit");
+  };
+  const openExperiment = () => {
+    experimentTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setPrediction(null);
+    setPhase("experiment");
+  };
+  const closeExperiment = () => {
+    setPhase("exploring");
+    requestAnimationFrame(() => experimentTriggerRef.current?.focus());
+  };
+  const trapExperimentFocus = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeExperiment();
+      return;
+    }
+    if (event.key !== "Tab" || !experimentSheetRef.current) return;
+    const focusable = Array.from(experimentSheetRef.current.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+    ));
+    if (focusable.length === 0) return;
+    const first = focusable[0]!;
+    const last = focusable[focusable.length - 1]!;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); first.focus();
+    }
+  };
+  const runComparison = () => {
+    if (!liveMeasurement || !prediction || !pressureConfig) return;
+    setReported({
+      measurement: liveMeasurement,
+      prediction,
+      altitudeM: pressureConfig.altitudeM,
+      initialOutsidePressurePa: standardAtmospherePressure(SEAL_ALTITUDE_M),
+    });
+    setSurface("evidence"); setPhase("reported");
+  };
+  const addResultToMap = () => {
+    if (!graph || !reported) return;
+    const outsideDeltaPa = reported.measurement.ambientPressurePa - reported.initialOutsidePressurePa;
+    const observed = pressureChangeWords(outsideDeltaPa);
+    const loading = Math.abs(reported.measurement.drivingPressurePa) / 1_000;
+    const loadingDirection = reported.measurement.drivingPressurePa >= 0 ? "above" : "below";
+    let next = append(graph, { type: "record_result", actor: "engine", runId: "bottle-run-1",
+      sourceNodeIds: ["pressure-branch"], node: { id: "pressure-result", kind: "measurement", actor: "engine",
+        label: `Outside pressure ${observed.direction}: ${(reported.initialOutsidePressurePa / 1_000).toFixed(1)} → ${(reported.measurement.ambientPressurePa / 1_000).toFixed(1)} kPa.`,
+        detail: `${predictionWords(reported.prediction)}. Separately, final outside pressure was ${loading.toFixed(1)} kPa ${loadingDirection} the fixed-volume sealed gas. Bottle-wall stiffness and exact deformation remain unmodeled.`,
+        sourceAnchors: [], sourceNodeIds: ["pressure-branch"] } });
+    next = addNode(next, { id: "wall-open-question", kind: "open_question", actor: "gpt", label: "How stiff were the bottle walls?",
+      detail: "The pressure model measured loading. A wall-material model would be needed to predict exact shape.",
+      sourceAnchors: [], sourceNodeIds: ["pressure-result", "wall-branch"] });
+    next = append(next, { type: "connect", actor: "engine", edge: { id: "edge-pressure-result", fromNodeId: "pressure-branch", toNodeId: "pressure-result", relation: "measures" } });
+    next = append(next, { type: "connect", actor: "gpt", edge: { id: "edge-wall-question", fromNodeId: "pressure-result", toNodeId: "wall-open-question", relation: "suggests" } });
+    setGraph(next); setSelectedNodeId("pressure-result"); setSurface("map"); setPhase("mapped");
+  };
+
+  return <main className={styles.workbench} data-surface={surface} data-phase={phase}>
+    <header className={styles.workbenchHeader}>
+      <button type="button" className={styles.wordmark} onClick={() => { setSurface("world"); setPhase("free"); }}><b>NOETHER</b><span>THE CURIOSITY ENGINE</span></button>
+      {question && <p className={styles.currentQuestion}>{question}</p>}
+      <nav aria-label="World shortcuts"><Link href="/mission">Fly Artemis</Link><Link href="/orbit">Orbit Lab</Link></nav>
+    </header>
+
+    {phase === "free" && <section className={styles.freeStage}><LivingOrbit /><div className={styles.questionDock}>
+      <span>START ANYWHERE</span><h1>What are you wondering?</h1>
+      <div className={styles.questionInput}><textarea value={questionDraft} onChange={(event) => setQuestionDraft(event.target.value)}
+        placeholder="A half-formed ‘why?’ is enough." rows={2} aria-label="Your question" />
+        <button type="button" onClick={mapQuestion} disabled={!questionDraft.trim()}>Map this question</button></div>
+      <div className={styles.exampleSparks} aria-label="Example questions">{EXAMPLES.map((example) =>
+        <button key={example.short} type="button" title={example.full} onClick={() => setQuestionDraft(example.full)}><i />{example.short}</button>)}</div>
+      <p>Drag the cyan arrow—or ask a question. No lesson gate.</p>
+    </div></section>}
+
+    {phase !== "free" && <div className={styles.surfaceStage}>
+      {surface === "map" && graph && <ConstellationMap state={graph} selectedNodeId={selectedNodeId} onSelect={setSelectedNodeId}
+        onPlay={openSelectedWorld} onAddBranch={addLearnerBranch}
+        onPin={(nodeId) => mutateGraph({ type: "pin", actor: "learner", nodeId })}
+        onReject={(nodeId) => mutateGraph({ type: "reject", actor: "learner", nodeId })}
+        onEdit={(nodeId, label, detail) => mutateGraph({ type: "edit", actor: "learner", nodeId, label, detail })} />}
+      {surface === "world" && pressureConfig && liveMeasurement && <PressureWorld config={pressureConfig} measurement={liveMeasurement}
+        onAltitudeChange={(altitudeM) => setPressureConfig((current) => current ? { ...current, altitudeM, ambientPressurePa: standardAtmospherePressure(altitudeM) } : current)}
+        onBackToMap={() => setSurface("map")} onRecord={openExperiment} />}
+      {surface === "world" && !pressureConfig && <LivingOrbit />}
+      {surface === "evidence" && reported && (() => {
+        const outsideDeltaPa = reported.measurement.ambientPressurePa - reported.initialOutsidePressurePa;
+        const observed = pressureChangeWords(outsideDeltaPa);
+        const loadingKpa = Math.abs(reported.measurement.drivingPressurePa) / 1_000;
+        const loadingDirection = reported.measurement.drivingPressurePa >= 0 ? "above" : "below";
+        return <section className={styles.evidenceStage} tabIndex={-1}>
+        <span>YOUR PREDICTION, THEN THE MEASUREMENT</span>
+        <h2>Outside pressure <b>{observed.direction}</b> by {observed.amount}.</h2>
+        <p className={styles.loadingResult}>Separate final-state loading check: outside air was <b>{loadingKpa.toFixed(1)} kPa {loadingDirection}</b> the modeled sealed gas at fixed volume. That is not the same comparison as initial versus final outside pressure.</p>
+        <dl><div><dt>YOUR PREDICTION</dt><dd>{predictionWords(reported.prediction)}.</dd></div>
+          <div><dt>INITIAL OUTSIDE</dt><dd>{(reported.initialOutsidePressurePa / 1_000).toFixed(1)} kPa at {SEAL_ALTITUDE_M.toLocaleString()} m</dd></div>
+          <div><dt>FINAL OUTSIDE</dt><dd>{(reported.measurement.ambientPressurePa / 1_000).toFixed(1)} kPa at {Math.round(reported.altitudeM).toLocaleString()} m</dd></div>
+          <div><dt>OBSERVED DIRECTION</dt><dd>Outside pressure {observed.direction}.</dd></div>
+          <div><dt>HELD FIXED</dt><dd>Gas amount, temperature, starting volume, sealed state</dd></div>
+          <div><dt>MODEL</dt><dd>Ideal gas + standard-atmosphere approximation</dd></div>
+          <div><dt>NOT MODELED</dt><dd>Wall stiffness, leaks, heat transfer, exact deformation</dd></div></dl>
+        <div className={styles.evidenceActions}><button type="button" onClick={() => setSurface("world")}>Try another change</button>
+          <button type="button" className={styles.primaryAction} onClick={addResultToMap}>Add result to my map</button></div>
+      </section>; })()}
+      {phase === "experiment" && pressureConfig && <div className={styles.experimentBackdrop} role="presentation" onKeyDown={trapExperimentFocus}>
+        <section ref={experimentSheetRef} className={styles.experimentSheet} role="dialog" aria-modal="true" aria-labelledby="experiment-title" tabIndex={-1}>
+          <span>RECORD AN EXPERIMENT</span><h2 id="experiment-title">What do you expect before we compare?</h2>
+          <dl><div><dt>I changed</dt><dd>Altitude: 2,500 m → {Math.round(pressureConfig.altitudeM)} m</dd></div>
+            <div><dt>I held fixed</dt><dd>Sealed bottle, gas temperature, starting volume</dd></div></dl>
+          <fieldset><legend>I think outside pressure will…</legend>{(["increase", "decrease", "stay close"] as const).map((choice) =>
+            <label key={choice} data-selected={prediction === choice}><input type="radio" name="prediction" value={choice}
+              ref={choice === "increase" ? firstPredictionRef : undefined}
+              checked={prediction === choice} onChange={() => setPrediction(choice)} />{choice}</label>)}</fieldset>
+          <div><button type="button" onClick={closeExperiment}>Keep exploring</button>
+            <button type="button" className={styles.primaryAction} disabled={!prediction} onClick={runComparison}>Run this comparison</button></div>
+        </section></div>}
+    </div>}
+
+    {phase !== "free" && <nav className={styles.surfaceSwitcher} aria-label="Workbench surfaces">
+      <button type="button" data-current={surface === "map"} onClick={() => setSurface("map")} disabled={!graph}>Map</button>
+      <button type="button" data-current={surface === "world"} onClick={() => setSurface("world")}>World</button>
+      <button type="button" data-current={surface === "evidence"} onClick={() => reported && setSurface("evidence")} disabled={!reported}>Evidence</button>
+    </nav>}
+  </main>;
+}

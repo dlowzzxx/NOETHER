@@ -1,10 +1,12 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **RESET-3 BRAIN READY; EXECUTION WAITS FOR THE OWNER'S `GOAL-RESET-3` COMMAND.** Reviews
-035/036 are adjudicated in `CURIOSITY-ENGINE.md` Section 0 and DECISIONS [050]. The public museum,
-RESET-0, and unamended RESET-2 DAGs are working rejected-prototype/history only.
+Status: **RESET-3 ACTIVE; THE FIRST LOCAL VERTICAL SLICE IS READY FOR OWNER USE.** `SCHEMA-3`,
+`LOOP-3`, `ARTEMIS-LIVE-1`, and `PINN-LIVE-1` are implemented locally and await the human
+`OWNER-VERTICAL-3` gate. Reviews 035/036 are adjudicated in `CURIOSITY-ENGINE.md` Section 0 and
+DECISIONS [050]. The public museum, RESET-0, and unamended RESET-2 DAGs are working
+rejected-prototype/history only; no public replacement has occurred.
 
-Historical status: **OWNER PRODUCT RESET READY FOR EXECUTION AFTER `/goal`.** Review 030 restores Artemis, PINN,
+Historical superseded status: **OWNER PRODUCT RESET WAS READY FOR EXECUTION AFTER `/goal`.** Review 030 restores Artemis, PINN,
 COSMOS, and black-hole spectacle inside one coherent museum; reviews 028/029 supply the Director and
 legibility grammar. The prior Luna loop established mechanical/audit health but did not disprove the
 OWNER-observed overlap or stranger confusion. Do not rerun incapable-browser checks. The current
@@ -49,7 +51,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     `PARKING.md`, `GOAL-RESET-3.md`, golden corpus journey, persona, scientific boundaries, and this
     DAG agree; no product source changes before OWNER activates the goal.
 
-- [ ] **SCHEMA-3 — Freeze the smallest shared spine** `[CORE-CODEX-01 / EXEC-ENGINE]`
+- [R] **SCHEMA-3 — Freeze the smallest shared spine** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** RESET-3 accepted by OWNER `/goal`.
   - **Goal:** prevent the graph, GPT tools, and worlds from inventing incompatible contracts.
   - **AC:** append-only graph ops for create/edit/pin/reject/connect/PLAY THIS/result; <=50 nodes;
@@ -60,7 +62,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
 
 ### First completion axis
 
-- [ ] **LOOP-3 — One complete Curiosity Engine loop** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **LOOP-3 — One complete Curiosity Engine loop** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** SCHEMA-3.
   - **Goal:** make the product identity real before multiplying modes.
   - **AC:** living touchable orbit exists under the root question prompt; touch-first and type-first
@@ -71,7 +73,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
 
 ### Playable long poles
 
-- [ ] **ARTEMIS-LIVE-1 — Restore live guided play and camera feel** `[CORE-CODEX-01 / EXEC-ENGINE + EXEC-PRODUCT]`
+- [R] **ARTEMIS-LIVE-1 — Restore live guided play and camera feel** `[CORE-CODEX-01 / EXEC-ENGINE + EXEC-PRODUCT]`
   - **Depends:** SCHEMA-3; may run parallel with LOOP-3.
   - **Goal:** replace sliced polylines with the smallest faithful continuously integrated mission.
   - **AC:** audited typed dynamics; at least one complete guided phase chain with event boundaries;
@@ -81,7 +83,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     only if profiling/isolation warrants; no unsafe prior assets/claims. Full 12-beat polish may land
     in LIVE-2, but LIVE-1 must already be a game rather than a chart.
 
-- [ ] **PINN-LIVE-1 — Restore the playable failure lab** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **PINN-LIVE-1 — Restore the playable failure lab** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** SCHEMA-3 and corrected CONS-0 evidence.
   - **Goal:** let a learner change the launch and discover the prior model's actual limitation.
   - **AC:** default launch comparison, not autopsy; draggable initial position/velocity; prior
@@ -117,7 +119,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     browser inference; held-out/OOD position, potential, energy, angular momentum, and rollout reports
     per seed; honest `NON_DISCRIMINATING`; no SympNet/exact-conservation claim unless earned.
 
-- [ ] **GPT-3 — Question cartographer and bounded world configurator** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **GPT-3 — Question cartographer and bounded world configurator** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** SCHEMA-3; transport may be prepared in parallel.
   - **AC:** strict `map_question`, `bridge_concepts`, `configure_world`, `challenge_claim`;
     `configure_world` only selects one of three adapter families and proposes allowlisted patches

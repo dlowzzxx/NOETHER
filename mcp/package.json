@@ -2,7 +2,7 @@
   "name": "noether-chatgpt-companion",
   "version": "0.1.0",
   "private": true,
-  "description": "Stateless MCP Apps companion for NOETHER's learner-first hypothesis loop.",
+  "description": "Stateless MCP companion for NOETHER's source-anchored Curiosity Engine.",
   "type": "module",
   "engines": {
     "node": ">=22.13.0"

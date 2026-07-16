@@ -1,36 +1,30 @@
-import { createHash } from "node:crypto";
+import { z } from "zod";
 
 import {
-  INTERPRETATION_SCHEMA,
-  REFERENCE_RMSE_THRESHOLD,
-  SOLVER_RMSE_THRESHOLD,
-  validateCompilation,
-  validateCentralForceHypothesis,
-  validateInterpretation,
-  validateRevision,
-} from "../../app/lib/noether/contracts.ts";
-import type {
-  CentralForceModel,
-  ExperimentId,
-  Interpretation,
-  SemanticClass,
-  SemanticRevision,
-} from "../../app/lib/noether/contracts.ts";
-import { runExperiment } from "../../app/lib/noether/engine.ts";
+  CONSTELLATION_SCHEMA,
+  type ConstellationNode,
+  type ConstellationState,
+} from "../../app/lib/curiosity/contracts.ts";
+import {
+  MISSION_BASE_PACK,
+  ORBIT_BASE_PACK,
+  PRESSURE_BASE_PACK,
+  compileWorldProposal,
+} from "../../app/lib/curiosity/worlds.ts";
 
 import {
-  compileCommittedWorldInputSchema,
-  committedWorldSchema,
-  proposeInterpretationsInputSchema,
-  proposeRevisionInputSchema,
-  runExperimentInputSchema,
-} from "./schemas.ts";
-import type {
-  CommittedWorld,
-  CompileCommittedWorldInput,
-  ProposeInterpretationsInput,
-  ProposeRevisionInput,
-  RunExperimentInput,
+  bridgeConceptsInputSchema,
+  bridgeConceptsOutputSchema,
+  challengeClaimInputSchema,
+  challengeClaimOutputSchema,
+  configureWorldInputSchema,
+  configureWorldOutputSchema,
+  mapQuestionInputSchema,
+  mapQuestionOutputSchema,
+  type BridgeConceptsInput,
+  type ChallengeClaimInput,
+  type ConfigureWorldInput,
+  type MapQuestionInput,
 } from "./schemas.ts";
 
 export class CompanionValidationError extends Error {
@@ -43,233 +37,300 @@ export class CompanionValidationError extends Error {
   }
 }
 
-function assertContract(label: string, codes: readonly string[]): void {
-  if (codes.length > 0) throw new CompanionValidationError(label, codes);
+function reject(label: string, code: string): never {
+  throw new CompanionValidationError(label, [code]);
 }
 
-function assertSemanticModelCompatibility(
-  semanticClass: SemanticClass,
-  model: CentralForceModel,
+function assertUnique(values: readonly string[], label: string, code: string): void {
+  if (new Set(values).size !== values.length) reject(label, code);
+}
+
+type SourceDocument = { readonly id: string; readonly text: string };
+type SourceAnchor = { readonly sourceId: string; readonly quote: string; readonly start: number; readonly end: number };
+
+function sourceMap(documents: readonly SourceDocument[], label: string): ReadonlyMap<string, SourceDocument> {
+  assertUnique(documents.map((document) => document.id), label, "SOURCE_ID_DUPLICATE");
+  return new Map(documents.map((document) => [document.id, document]));
+}
+
+function assertAnchor(anchor: SourceAnchor, sources: ReadonlyMap<string, SourceDocument>, label: string): void {
+  const source = sources.get(anchor.sourceId);
+  if (!source) reject(label, "SOURCE_ANCHOR_UNKNOWN");
+  if (anchor.end <= anchor.start || anchor.end > source.text.length) {
+    reject(label, "SOURCE_ANCHOR_RANGE_INVALID");
+  }
+  if (source.text.slice(anchor.start, anchor.end) !== anchor.quote) {
+    reject(label, "SOURCE_ANCHOR_QUOTE_MISMATCH");
+  }
+}
+
+function assertAnchors(
+  anchors: readonly SourceAnchor[],
+  sources: ReadonlyMap<string, SourceDocument>,
+  label: string,
 ): void {
-  if (semanticClass === "radial_exponent_change" && model.kind !== "power_law") {
-    throw new CompanionValidationError("world compilation", ["SEMANTIC_MODEL_KIND_MISMATCH"]);
-  }
-  if (semanticClass === "source_strength_change" && model.kind !== "inverse_square") {
-    throw new CompanionValidationError("world compilation", ["SEMANTIC_MODEL_KIND_MISMATCH"]);
-  }
-  if (semanticClass === "environment_dependent_correction" || semanticClass === "other_in_domain") {
-    throw new CompanionValidationError("world compilation", ["SEMANTIC_CLASS_NOT_EXECUTABLE_IN_V1"]);
-  }
+  for (const anchor of anchors) assertAnchor(anchor, sources, label);
 }
 
-function stableValue(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(stableValue);
-  if (value !== null && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value as Record<string, unknown>)
-        .sort(([left], [right]) => left.localeCompare(right))
-        .map(([key, child]) => [key, stableValue(child)]),
-    );
-  }
-  return value;
+const verdictLanguage = /\b(?:proves?|disproves?|confirmed?|debunked?|definitively|certainly\s+(?:true|false)|is\s+(?:true|false|correct|incorrect))\b/i;
+
+function assertNoModelVerdict(values: readonly string[], label: string): void {
+  if (values.some((value) => verdictLanguage.test(value))) reject(label, "MODEL_VERDICT_FORBIDDEN");
 }
 
-function digest(prefix: "interpretation" | "world" | "evidence", value: unknown): string {
-  const hex = createHash("sha256")
-    .update(JSON.stringify(stableValue(value)))
-    .digest("hex")
-    .slice(0, 32);
-  return `${prefix}_${hex}`;
+function normalized(value: string): string {
+  return value
+    .normalize("NFKC")
+    .toLocaleLowerCase("en-US")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 }
 
-function committedWorldToken(input: CompileCommittedWorldInput): string {
-  return digest("world", input);
+function tokenOverlap(left: string, right: string): number {
+  const leftTokens = new Set(normalized(left).split(" ").filter(Boolean));
+  const rightTokens = new Set(normalized(right).split(" ").filter(Boolean));
+  if (leftTokens.size === 0 || rightTokens.size === 0) return 0;
+  let intersection = 0;
+  for (const token of leftTokens) if (rightTokens.has(token)) intersection += 1;
+  return intersection / Math.min(leftTokens.size, rightTokens.size);
 }
 
-function assertInterpretationProposal(value: CompileCommittedWorldInput["interpretationProposal"]): Interpretation {
-  const interpretation = value.interpretation as Interpretation;
-  assertContract(
-    "interpretation proposal",
-    validateInterpretation(interpretation, { utterance: interpretation.utterance }),
-  );
-  if (value.interpretationToken !== digest("interpretation", interpretation)) {
-    throw new CompanionValidationError("interpretation proposal", ["INTERPRETATION_TOKEN_MISMATCH"]);
-  }
-  return interpretation;
+function anchorKey(anchor: SourceAnchor): string {
+  return `${anchor.sourceId}:${anchor.start}:${anchor.end}:${anchor.quote}`;
 }
 
-function assertCommittedWorld(value: unknown): CommittedWorld {
-  const parsed = committedWorldSchema.safeParse(value);
-  if (!parsed.success) {
-    throw new CompanionValidationError("committed world", ["COMMITTED_WORLD_SHAPE_INVALID"]);
+export function mapQuestion(rawInput: unknown) {
+  const input: MapQuestionInput = mapQuestionInputSchema.parse(rawInput);
+  const sources = sourceMap([input.source], "question map");
+  assertAnchors(input.questionNode.sourceAnchors, sources, "question map");
+  for (const anchor of input.questionNode.sourceAnchors) {
+    if (anchor.sourceId !== input.source.id) reject("question map", "QUESTION_SOURCE_MISMATCH");
   }
-  const { committedWorldToken: suppliedToken, ...payload } = parsed.data;
-  const interpretation = assertInterpretationProposal(payload.interpretationProposal);
-  assertContract("committed world", validateCompilation(payload.compilation));
-  if (payload.compilation.interpretationId !== payload.commitmentReceipt.selectedMeaningId) {
-    throw new CompanionValidationError("committed world", ["COMMITMENT_COMPILATION_MISMATCH"]);
+
+  const nodeIds = [input.questionNode.id, ...input.branches.map((branch) => branch.id)];
+  assertUnique(nodeIds, "question map", "NODE_ID_DUPLICATE");
+  assertUnique(input.branches.map((branch) => branch.branchType), "question map", "BRANCH_TYPE_DUPLICATE");
+
+  for (const branch of input.branches) {
+    assertAnchors(branch.sourceAnchors, sources, "question map");
+    if (branch.sourceNodeIds[0] !== input.questionNode.id) {
+      reject("question map", "BRANCH_LINEAGE_INVALID");
+    }
+    assertNoModelVerdict([
+      branch.label,
+      branch.detail,
+      branch.distinguishingClaim,
+      ...(branch.execution.status === "unsupported_useful"
+        ? [branch.execution.missingExperiment.name, branch.execution.missingExperiment.neededMeasurement]
+        : []),
+    ], "question map");
   }
-  const selectedCandidate = interpretation.candidates.find(
-    (candidate) => candidate.id === payload.commitmentReceipt.selectedCandidateId,
-  );
-  if (!selectedCandidate) {
-    throw new CompanionValidationError("committed world", ["SELECTED_CANDIDATE_NOT_IN_PROPOSAL"]);
+
+  for (let leftIndex = 0; leftIndex < input.branches.length; leftIndex += 1) {
+    for (let rightIndex = leftIndex + 1; rightIndex < input.branches.length; rightIndex += 1) {
+      const left = input.branches[leftIndex]!;
+      const right = input.branches[rightIndex]!;
+      const leftFingerprint = `${left.label} ${left.detail} ${left.distinguishingClaim}`;
+      const rightFingerprint = `${right.label} ${right.detail} ${right.distinguishingClaim}`;
+      if (normalized(leftFingerprint) === normalized(rightFingerprint)
+        || tokenOverlap(left.distinguishingClaim, right.distinguishingClaim) >= 0.9) {
+        reject("question map", "DUPLICATE_BRANCH_MEANING");
+      }
+    }
   }
-  if (!selectedCandidate.executableInV1) {
-    throw new CompanionValidationError("committed world", ["SELECTED_CANDIDATE_NOT_EXECUTABLE"]);
-  }
-  if (selectedCandidate.semanticClass !== payload.commitmentReceipt.selectedSemanticClass) {
-    throw new CompanionValidationError("committed world", ["SELECTED_SEMANTIC_CLASS_MISMATCH"]);
-  }
-  assertSemanticModelCompatibility(
-    payload.commitmentReceipt.selectedSemanticClass,
-    payload.compilation.model as CentralForceModel,
-  );
-  if (suppliedToken !== committedWorldToken(payload)) {
-    throw new CompanionValidationError("committed world", ["COMMITTED_WORLD_TOKEN_MISMATCH"]);
-  }
-  return parsed.data;
+
+  return mapQuestionOutputSchema.parse({
+    stage: "question_mapped",
+    source: input.source,
+    questionNode: input.questionNode,
+    branches: input.branches,
+    learnerActionRequired: "review_edit_pin_or_reject_branches",
+    authorityNotice:
+      "These branches are source-anchored proposals. Unsupported branches stay visible with the experiment NOETHER is missing; the learner may edit, pin, or reject every branch.",
+  });
 }
 
-function trajectoryPreview(
-  samples: readonly { readonly x: number; readonly y: number }[],
-  maximum = 96,
-): readonly { readonly x: number; readonly y: number }[] {
-  if (samples.length <= maximum) return samples.map(({ x, y }) => ({ x, y }));
-  const preview: { x: number; y: number }[] = [];
-  for (let index = 0; index < maximum; index += 1) {
-    const sourceIndex = Math.round(index * (samples.length - 1) / (maximum - 1));
-    const point = samples[sourceIndex]!;
-    preview.push({ x: point.x, y: point.y });
+export function bridgeConcepts(rawInput: unknown) {
+  const input: BridgeConceptsInput = bridgeConceptsInputSchema.parse(rawInput);
+  const sources = sourceMap(input.sourceDocuments, "concept bridge");
+  if (input.leftConcept.id === input.rightConcept.id) reject("concept bridge", "CONCEPT_IDS_MUST_DIFFER");
+  assertAnchors(input.leftConcept.sourceAnchors, sources, "concept bridge");
+  assertAnchors(input.rightConcept.sourceAnchors, sources, "concept bridge");
+  assertAnchors(input.sharedStructure.sourceAnchors, sources, "concept bridge");
+  assertAnchors(input.breakPoint.sourceAnchors, sources, "concept bridge");
+
+  const sharedKeys = new Set(input.sharedStructure.sourceAnchors.map(anchorKey));
+  const coversLeft = input.leftConcept.sourceAnchors.some((anchor) => sharedKeys.has(anchorKey(anchor)));
+  const coversRight = input.rightConcept.sourceAnchors.some((anchor) => sharedKeys.has(anchorKey(anchor)));
+  if (!coversLeft || !coversRight) reject("concept bridge", "SHARED_STRUCTURE_LINEAGE_INCOMPLETE");
+
+  const conceptAnchorKeys = new Set([
+    ...input.leftConcept.sourceAnchors.map(anchorKey),
+    ...input.rightConcept.sourceAnchors.map(anchorKey),
+  ]);
+  if (!input.breakPoint.sourceAnchors.some((anchor) => conceptAnchorKeys.has(anchorKey(anchor)))) {
+    reject("concept bridge", "BREAK_POINT_LINEAGE_INVALID");
   }
-  return preview;
+
+  const expectedConceptIds = [input.leftConcept.id, input.rightConcept.id].sort();
+  const suppliedConceptIds = [...input.discriminator.sourceConceptIds].sort();
+  if (suppliedConceptIds[0] !== expectedConceptIds[0] || suppliedConceptIds[1] !== expectedConceptIds[1]) {
+    reject("concept bridge", "DISCRIMINATOR_CONCEPT_LINEAGE_INVALID");
+  }
+  assertUnique(suppliedConceptIds, "concept bridge", "DISCRIMINATOR_CONCEPT_ID_DUPLICATE");
+  assertNoModelVerdict([
+    input.sharedStructure.statement,
+    input.breakPoint.statement,
+    input.discriminator.name,
+    input.discriminator.changes,
+    input.discriminator.measures,
+    ...input.discriminator.separatingOutcomes,
+  ], "concept bridge");
+
+  return bridgeConceptsOutputSchema.parse({
+    stage: "concepts_bridged",
+    ...input,
+    learnerActionRequired: "inspect_shared_structure_and_break_point",
+    authorityNotice:
+      "This is a bounded analogy proposal. The shared structure, the break point, and the separating observation remain visible together; none is a truth verdict.",
+  });
 }
 
-export function proposeInterpretations(rawInput: unknown) {
-  const input: ProposeInterpretationsInput = proposeInterpretationsInputSchema.parse(rawInput);
-  assertContract("hypothesis domain", validateCentralForceHypothesis(input.hypothesis));
-  const interpretation: Interpretation = {
-    schemaVersion: INTERPRETATION_SCHEMA,
-    utterance: input.hypothesis,
-    thoughtUnits: input.thoughtUnits as Interpretation["thoughtUnits"],
-    thoughtLinks: input.thoughtLinks as Interpretation["thoughtLinks"],
-    ambiguityStatus: input.ambiguityStatus,
-    candidates: input.candidates as Interpretation["candidates"],
-    clarifyingQuestion: input.clarifyingQuestion,
+function placeholderNode(id: string, status: "active" | "rejected", sequence: number): ConstellationNode {
+  return {
+    id,
+    kind: "question",
+    actor: "learner",
+    label: id,
+    detail: "Source-lineage placeholder supplied to the stateless deterministic world validator.",
+    sourceAnchors: [],
+    sourceNodeIds: [],
+    createdSequence: sequence,
+    revisedSequence: sequence,
+    pinned: false,
+    rejected: status === "rejected",
+    editedBy: null,
   };
-  assertContract(
-    "interpretation proposal",
-    validateInterpretation(interpretation, { utterance: input.hypothesis }),
+}
+
+function constellationForNodes(input: ConfigureWorldInput): ConstellationState {
+  const nodes = Object.fromEntries(
+    input.knownNodes.map((node, index) => [node.id, placeholderNode(node.id, node.status, index + 1)]),
   );
   return {
-    stage: "interpretations_proposed" as const,
-    hypothesis: input.hypothesis,
-    interpretationToken: digest("interpretation", interpretation),
-    interpretation,
-    learnerActionRequired: "review_or_correct_then_choose" as const,
-    authorityNotice: "These are competing proposals. The learner chooses or corrects the meaning before any world is compiled.",
+    schemaVersion: CONSTELLATION_SCHEMA,
+    sources: {},
+    nodes,
+    edges: {},
+    worldRuns: {},
+    operations: [],
   };
 }
 
-export function compileCommittedWorld(rawInput: unknown) {
-  const input: CompileCommittedWorldInput = compileCommittedWorldInputSchema.parse(rawInput);
-  const interpretation = assertInterpretationProposal(input.interpretationProposal);
-  assertContract("world compilation", validateCompilation(input.compilation));
-  if (input.compilation.interpretationId !== input.commitmentReceipt.selectedMeaningId) {
-    throw new CompanionValidationError("world compilation", ["COMMITMENT_COMPILATION_MISMATCH"]);
+function equalField(left: unknown, right: unknown): boolean {
+  if (Array.isArray(left) && Array.isArray(right)) {
+    return left.length === right.length && left.every((value, index) => Object.is(value, right[index]));
   }
-  const selectedCandidate = interpretation.candidates.find(
-    (candidate) => candidate.id === input.commitmentReceipt.selectedCandidateId,
+  return Object.is(left, right);
+}
+
+function changedPatchFields(input: ConfigureWorldInput): string[] {
+  const proposal = input.proposal;
+  const base = proposal.adapterId === "pressure.v1"
+    ? PRESSURE_BASE_PACK
+    : proposal.adapterId === "mission.v1"
+      ? MISSION_BASE_PACK
+      : ORBIT_BASE_PACK;
+  return Object.entries(proposal.patch)
+    .filter(([field, value]) => !equalField(value, (base as unknown as Record<string, unknown>)[field]))
+    .map(([field]) => field);
+}
+
+export function configureWorld(rawInput: unknown) {
+  const input: ConfigureWorldInput = configureWorldInputSchema.parse(rawInput);
+  assertUnique(input.knownNodes.map((node) => node.id), "world configuration", "KNOWN_NODE_ID_DUPLICATE");
+  const knownNodes = new Map(input.knownNodes.map((node) => [node.id, node.status]));
+  for (const nodeId of input.proposal.sourceNodeIds) {
+    const status = knownNodes.get(nodeId);
+    if (!status) reject("world configuration", "WORLD_SOURCE_NODE_UNKNOWN");
+    if (status === "rejected") reject("world configuration", "WORLD_SOURCE_NODE_REJECTED");
+  }
+  assertNoModelVerdict([input.proposal.rationale], "world configuration");
+
+  try {
+    compileWorldProposal(input.proposal, constellationForNodes(input));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "WORLD_PROPOSAL_REJECTED";
+    const code = message.split(":", 1)[0]?.replace(/[^A-Z0-9_]/g, "") || "WORLD_PROPOSAL_REJECTED";
+    reject("world configuration", code);
+  }
+
+  const changedFields = changedPatchFields(input);
+  if (changedFields.length === 0) reject("world configuration", "WORLD_PATCH_NO_MATERIAL_CHANGE");
+
+  return configureWorldOutputSchema.parse({
+    stage: "world_configuration_validated",
+    accepted: true,
+    proposal: input.proposal,
+    changedFields,
+    learnerActionRequired: "review_configuration_then_choose_whether_to_open_world",
+    authorityNotice:
+      "The deterministic validator accepted this allowlisted patch. It has not opened a world, run evidence, chosen thresholds, or judged the learner's idea.",
+  });
+}
+
+function assertReferencedIds(
+  supplied: readonly string[],
+  known: ReadonlySet<string>,
+  label: string,
+  unknownCode: string,
+): void {
+  assertUnique(supplied, label, `${unknownCode}_DUPLICATE`);
+  if (supplied.some((id) => !known.has(id))) reject(label, unknownCode);
+}
+
+export function challengeClaim(rawInput: unknown) {
+  const input: ChallengeClaimInput = challengeClaimInputSchema.parse(rawInput);
+  const sources = sourceMap(input.sourceDocuments, "claim challenge");
+  assertAnchors(input.claim.sourceAnchors, sources, "claim challenge");
+  for (const item of input.separation.source) assertAnchor(item.anchor, sources, "claim challenge");
+
+  const sourceIds = input.separation.source.map((item) => item.id);
+  const inferenceIds = input.separation.inference.map((item) => item.id);
+  const speculationIds = input.separation.speculation.map((item) => item.id);
+  assertUnique(
+    [input.claim.id, ...sourceIds, ...inferenceIds, ...speculationIds],
+    "claim challenge",
+    "CHALLENGE_ARTIFACT_ID_DUPLICATE",
   );
-  if (!selectedCandidate) {
-    throw new CompanionValidationError("world compilation", ["SELECTED_CANDIDATE_NOT_IN_PROPOSAL"]);
+  const sourceIdSet = new Set(sourceIds);
+  for (const inference of input.separation.inference) {
+    assertReferencedIds(inference.sourceItemIds, sourceIdSet, "claim challenge", "INFERENCE_SOURCE_UNKNOWN");
   }
-  if (!selectedCandidate.executableInV1) {
-    throw new CompanionValidationError("world compilation", ["SELECTED_CANDIDATE_NOT_EXECUTABLE"]);
+  const inferenceIdSet = new Set(inferenceIds);
+  for (const speculation of input.separation.speculation) {
+    assertReferencedIds(speculation.inferenceIds, inferenceIdSet, "claim challenge", "SPECULATION_INFERENCE_UNKNOWN");
   }
-  if (selectedCandidate.semanticClass !== input.commitmentReceipt.selectedSemanticClass) {
-    throw new CompanionValidationError("world compilation", ["SELECTED_SEMANTIC_CLASS_MISMATCH"]);
+  assertUnique(input.nextTest.sourceNodeIds, "claim challenge", "NEXT_TEST_SOURCE_NODE_ID_DUPLICATE");
+  if (!input.nextTest.sourceNodeIds.includes(input.claim.id)) {
+    reject("claim challenge", "NEXT_TEST_CLAIM_LINEAGE_MISSING");
   }
-  assertSemanticModelCompatibility(
-    input.commitmentReceipt.selectedSemanticClass,
-    input.compilation.model as CentralForceModel,
-  );
-  const token = committedWorldToken(input);
-  return {
-    stage: "world_compiled" as const,
-    committedWorldToken: token,
-    interpretationProposal: input.interpretationProposal,
-    commitmentReceipt: input.commitmentReceipt,
-    compilation: input.compilation,
-    learnerActionRequired: "choose_an_experiment_before_reveal" as const,
-    authorityNotice: "This is the learner-committed world, not a truth claim. Only the deterministic engine may measure it.",
-  };
-}
+  assertNoModelVerdict([
+    ...input.separation.inference.map((item) => item.statement),
+    ...input.separation.speculation.map((item) => item.statement),
+    input.nextTest.name,
+    input.nextTest.changes,
+    input.nextTest.measures,
+    input.nextTest.discriminator,
+  ], "claim challenge");
 
-function computeDeterministicEvidence(committedWorld: CommittedWorld, experimentId: ExperimentId) {
-  const run = runExperiment(
-    committedWorld.compilation.model as CentralForceModel,
-    experimentId,
-    `committed-${committedWorld.committedWorldToken.slice(-10)}`,
-  );
-  const evidencePayload = {
-    committedWorldToken: committedWorld.committedWorldToken,
-    experimentId,
-    discrimination: run.discrimination,
-    metrics: run.metrics,
-  };
-  return {
-    run,
-    evidenceToken: digest("evidence", evidencePayload),
-  };
-}
-
-export function runDeterministicExperiment(rawInput: unknown) {
-  const input: RunExperimentInput = runExperimentInputSchema.parse(rawInput);
-  const committedWorld = assertCommittedWorld(input.committedWorld);
-  const { run, evidenceToken } = computeDeterministicEvidence(committedWorld, input.experimentId);
-  return {
-    stage: "evidence_measured" as const,
-    committedWorldToken: committedWorld.committedWorldToken,
-    evidenceToken,
-    experimentId: input.experimentId,
-    discrimination: run.discrimination,
-    metrics: run.metrics,
-    fixedThresholds: {
-      solverPositionRmse: SOLVER_RMSE_THRESHOLD,
-      referencePositionRmse: REFERENCE_RMSE_THRESHOLD,
-    },
-    trajectoryPreview: {
-      candidate: trajectoryPreview(run.candidatePrimary.samples),
-      independentSolver: trajectoryPreview(run.candidateIndependent.samples),
-      namedReference: trajectoryPreview(run.referencePrimary.samples),
-    },
-    learnerActionRequired: "explain_evidence_then_write_belief_diff" as const,
-    authorityNotice: "The engine measured coherence, numerical credibility, and reference separation. It did not declare the hypothesis true.",
-  };
-}
-
-export function proposeSemanticRevision(rawInput: unknown) {
-  const input: ProposeRevisionInput = proposeRevisionInputSchema.parse(rawInput);
-  const committedWorld = assertCommittedWorld(input.committedWorld);
-  const expectedEvidence = computeDeterministicEvidence(committedWorld, input.experimentId);
-  if (input.evidenceToken !== expectedEvidence.evidenceToken) {
-    throw new CompanionValidationError("semantic revision", ["EVIDENCE_TOKEN_MISMATCH"]);
-  }
-  assertContract("semantic revision", validateRevision(input.revision));
-  if (input.revision.fromSemanticClass !== committedWorld.commitmentReceipt.selectedSemanticClass) {
-    throw new CompanionValidationError("semantic revision", ["REVISION_SOURCE_CLASS_MISMATCH"]);
-  }
-  const revision = input.revision as SemanticRevision;
-  assertSemanticModelCompatibility(revision.toSemanticClass, revision.compilation.model);
-  return {
-    stage: "semantic_revision_proposed" as const,
-    evidenceToken: input.evidenceToken,
-    beliefDiff: input.beliefDiff,
-    revision,
-    learnerActionRequired: "accept_edit_or_decline_revision" as const,
-    authorityNotice: "This is a semantic alternative prompted by evidence and the learner's belief diff. It is not automatically accepted or better.",
-  };
+  return challengeClaimOutputSchema.parse({
+    stage: "claim_challenged",
+    ...input,
+    learnerActionRequired: "inspect_separation_then_choose_next_test",
+    authorityNotice:
+      "Source, inference, and speculation are kept separate. The next test is a proposal for discrimination, not a declaration that the claim is true or false.",
+  });
 }
 
 export function toToolError(error: unknown) {
@@ -280,7 +341,7 @@ export function toToolError(error: unknown) {
       _meta: { validationCodes: error.codes },
     };
   }
-  if (error instanceof Error && error.name === "ZodError") {
+  if (error instanceof z.ZodError) {
     return {
       isError: true as const,
       content: [{ type: "text" as const, text: "NOETHER rejected a malformed typed payload." }],

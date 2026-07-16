@@ -1,9 +1,11 @@
 # NOETHER — The Curiosity Engine
 
-> **Reset-3 is planned, not yet implemented.** The currently deployed Museum of Testable Answers is
-> a working prototype that the OWNER rejected on 2026-07-16 as confusing, text-heavy, insufficiently
-> playable, and unfaithful to the original Artemis/PINN experiences. It is not the final Build Week
-> product or release candidate. The replacement contract is
+> **The first local Reset-3 vertical slice is implemented, but it is not yet OWNER- or naive-human
+> accepted and is not a public release candidate.** The local root is now a living Curiosity Engine
+> workbench, `/mission` is a continuously integrated Artemis LIVE-1 experience, and `/orbit` is a
+> playable frozen-PINN-versus-reference launch lab. The currently deployed Museum of Testable
+> Answers remains a working prototype that the OWNER rejected on 2026-07-16; it has not been
+> replaced. The replacement contract is
 > [`CURIOSITY-ENGINE.md`](CURIOSITY-ENGINE.md); its execution DAG is at the top of
 > [`TASKS.md`](TASKS.md).
 
@@ -99,7 +101,8 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-The app routes are `/`, `/cosmos`, `/lab`, `/conservation`, and `/mission`.
+The app routes are `/` (Curiosity Engine), `/mission` (Artemis LIVE-1), `/orbit` (Neural Orbit Lab),
+`/museum` (the preserved rejected museum), `/cosmos`, `/lab`, and `/conservation`.
 
 To run the isolated MCP companion:
 
