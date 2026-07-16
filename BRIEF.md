@@ -1,11 +1,40 @@
 # BRIEF.md — NOETHER
 
+## OWNER reset 2 — authoritative product definition
+
+Status: **PLANNING FOR ADVERSARIAL REVIEW; EXECUTION WAITS FOR A NEW `/goal`.**
+
+The public “Museum of Testable Answers” is a technically working but OWNER-rejected prototype. Its
+engines, evidence, tests, and provenance remain valuable; its room-tour product model does not.
+`CURIOSITY-ENGINE.md` is the current authority.
+
+NOETHER is now **The Curiosity Engine**:
+
+> **Turn a question into a map you can think through and a world you can touch.**
+
+The product begins with the learner's own unfinished question, preserves it as an editable
+constellation, helps the learner move across causal scales and connect ideas without laundering
+analogy into fact, and opens supported branches as live simulations. Artemis is restored as a
+guided and custom playable mission with camera, time, telemetry, and continuous runtime. The PINN
+becomes a Neural Orbit Lab where a learner changes the launch, compares a prior trajectory
+memorizer with a new Hamiltonian law learner, and attacks the benchmark. Hallucination is taught
+through graph compression and adversarial claim-challenge—not an unrelated black hole.
+
+The primary job is no longer “complete a prewritten museum tour.” It is:
+
+> When my intuition branches faster than linear chat can preserve it, keep the branches, tell me
+> where a connection breaks, and let me manipulate a world that can test one of them.
+
+Free exploration is immediate. Prediction-before-reveal applies to named tests, not every click.
+The real acceptance test is voluntary use and comprehension by the OWNER and target learners, not
+only passing routes, tests, or layout bounds.
+
 OpenAI Build Week · July 13–21, 2026 · participant count is volatile · $100k pool
 
 Submissions close **2026-07-21 17:00 PT** = **2026-07-22 02:00 CEST**. The last 10% of the
 clock belongs to polish and pitch (PLAYBOOK §5.9).
 
-Current state: **the OWNER reopened product scope in review 030 without reopening NOETHER's idea or
+Historical state below: **the OWNER reopened product scope in review 030 without reopening NOETHER's idea or
 scientific constitution.** Reviews 028/029 correctly diagnosed missing direction and stranger
 legibility, but their recommendation to cut Artemis, PINN, and the black-hole experience is
 superseded. `MUSEUM.md` is the new product map: a guided NOETHER museum with an Intuition Lab,

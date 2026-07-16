@@ -1,5 +1,29 @@
 # DESIGN.md — NOETHER visual law
 
+## Reset-2 visual law — simulation instrument, not editorial museum
+
+Status: **AUTHORITATIVE WITH `CURIOSITY-ENGINE.md`; MUSEUM COMPOSITION BELOW IS HISTORICAL.**
+
+The public prototype's dominant black field, giant serif headlines, room list, text forms, and
+prewritten Director are rejected. The new visual center is always a draggable constellation or a
+live world. The interface should feel like a serious physics game with a thinking surface attached.
+
+- World/constellation occupies at least 70% of desktop.
+- Prompt, play/pause, time, camera target, and selected object are obvious without help.
+- Compact sans/mono UI replaces giant editorial copy; serif is optional for a single short thought,
+  never a wall.
+- Color, trails, depth cues, force fields, particles, and cinematic 2D camera work are encouraged
+  when causal.
+- Panels appear on demand and never cover the primary action or selected object.
+- No mandatory tutorial prose; teach by highlighting one real control and waiting for action.
+- MAP / WORLD / EVIDENCE preserves object identity while changing representation.
+- The full original Artemis camera/play grammar and PINN manipulation grammar are design inputs,
+  not merely implementation references.
+- A screenshot with no overlap is not accepted unless it also shows a meaningful object, available
+  action, and visible consequence.
+
+Functional browser slices—not static references—are the design review surface.
+
 Status: **OWNER-RESET MUSEUM DIRECTION AUTHORIZED; LAB VISUAL CONTRACT PRESERVED WHERE SCOPED.** The
 OWNER rejected both static references and later rejected the working product's stranger legibility.
 Reviews 028/029 supply the Director grammar; 030 restores the broader room ambition. `MUSEUM.md`

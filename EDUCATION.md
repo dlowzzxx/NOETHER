@@ -1,5 +1,37 @@
 # EDUCATION.md — NOETHER learning contract
 
+## Reset-2 learning amendment — exploration before instruction
+
+Status: **AUTHORITATIVE WITH `CURIOSITY-ENGINE.md`; THE MUSEUM SEQUENCE BELOW IS HISTORICAL.**
+
+The previous product over-applied “prediction before reveal” until every mode felt like a staged
+worksheet. Reset 2 preserves prediction for a learner-created formal test and removes it as a gate
+on free play. The learner may immediately drag, pan, zoom, scrub, change parameters, and observe
+feedback. NOETHER asks for a prediction when the learner chooses **RUN AS EXPERIMENT** or requests a
+comparison whose outcome will be recorded.
+
+The new learning loop is:
+
+`WONDER → BRANCH → PLAY → MEASURE → CONNECT`
+
+The learner's rabbit hole is the artifact. Success means the learner can recover their question
+path, separate mechanism from analogy, manipulate a supported world, and use the result to change or
+defend one connection. It does not mean completing every screen, filling every reflection field, or
+repeating project vocabulary.
+
+Every surface follows five interaction laws:
+
+1. **Object before explanation:** something meaningful can be touched within five seconds.
+2. **Immediate causal feedback:** changing a control visibly changes the world or measurement.
+3. **Implicit scaffolding:** affordances and productive constraints lead; prose is optional.
+4. **Multiple representations:** world, telemetry/graph, and plain-language mechanism stay linked.
+5. **Question generation:** the experience should make the learner ask a new “what if?”, not merely
+   recite a supplied lesson.
+
+The first observation gate is the OWNER's voluntary-use test. Only after the question →
+constellation → world vertical slice exists do three target learners attempt it. Reviewers and
+automated suites cannot substitute for that evidence.
+
 Status: **LAB LEARNING CONTRACT FROZEN; MUSEUM TRANSFER DESIGN OWNER-AUTHORIZED.** PLAN-5R3's
 commit-before-reveal and learner-agency findings remain law. `MUSEUM.md` broadens the fixed exhibits,
 not the impact claims. H5 must observe the reset product before any learning claim is made.

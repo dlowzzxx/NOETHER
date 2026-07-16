@@ -1,7 +1,12 @@
 # OWNER runbook — from local museum to submitted NOETHER
 
-Status: **DO IN ORDER; LEAVE EVIDENCE BLANK UNTIL IT EXISTS.** This is an execution checklist, not a
-new planning or review loop. Stop on a real failure and preserve the exact screen/response once.
+Status: **RESET-2 HOLD.** Public prototype deployment is complete, but H4a, learner observations,
+video, and Devpost steps below are paused until the Curiosity Engine replaces the rejected museum.
+Do not connect or record the current central-force-first MCP endpoint as final H4a evidence.
+
+Historical instruction: **DO IN ORDER; LEAVE EVIDENCE BLANK UNTIL IT EXISTS.** This is an execution
+checklist, not a new planning or review loop. Stop on a real failure and preserve the exact
+screen/response once.
 Never paste a cookie, session token, API key, residency document, or private learner chat into git.
 
 ## A. One independent verification pass

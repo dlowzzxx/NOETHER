@@ -1,6 +1,11 @@
-# MUSEUM.md — the NOETHER product reset
+# MUSEUM.md — rejected prototype history
 
-Status: **OWNER-AUTHORIZED DIRECTION, READY FOR EXECUTION AFTER `/goal`.** This document integrates
+Status: **SUPERSEDED BY `CURIOSITY-ENGINE.md` AFTER OWNER USE ON 2026-07-16.** Preserve this
+document as implementation history and as the source of still-valid evidence/provenance boundaries.
+It is not the current route, product, design, or demo authority. The current public museum is a
+working rejected prototype; reviews 033/034 prove operation, not usefulness or prior-project parity.
+
+Historical status: **OWNER-AUTHORIZED DIRECTION, READY FOR EXECUTION AFTER `/goal`.** This document integrates
 the OWNER's instruction in `reviews/030-*` with the Director and legibility findings in
 `reviews/028-*` and `reviews/029-*`. Where their scope recommendations conflict, 030 wins: NOETHER
 stays, and Artemis, the PINN evidence, the hallucination landscape, and the black-hole visual are

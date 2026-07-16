@@ -7,16 +7,18 @@ system; this file instantiates it for NOETHER.
 
 1. `AGENTS.md`
 2. `BRIEF.md`
-3. `MUSEUM.md`
-4. `EDUCATION.md`
-5. `SPEC.md`
-6. `M1-ARCHITECTURE.md` when the task touches GPT transport, Apps SDK, MCP, or API fallback
-7. `COSMOS.md`, `PINN-REVIVAL.md`, and `PROVENANCE.md` when the claimed task touches those rooms
-8. `TASKS.md`
-9. `DESIGN.md`; the two design-reference HTML files are rejected history, not source law
-10. `RULES.md`
-11. newest entries in `DECISIONS.md`
-12. only the files named by the claimed task
+3. `CURIOSITY-ENGINE.md`
+4. `WORKSPACE.md`
+5. `MUSEUM.md` (rejected museum prototype history only)
+6. `EDUCATION.md`
+7. `SPEC.md`
+8. `M1-ARCHITECTURE.md` when the task touches GPT transport, Apps SDK, MCP, or API fallback
+9. `COSMOS.md`, `PINN-REVIVAL.md`, and `PROVENANCE.md` when the claimed task touches those surfaces
+10. `TASKS.md`
+11. `DESIGN.md`; the two design-reference HTML files are rejected history, not source law
+12. `RULES.md`
+13. newest entries in `DECISIONS.md`
+14. only the files named by the claimed task
 
 Do not re-open broad idea selection. It closed in DECISIONS [007]. Reviews after planning close
 attach to a named diff or milestone gate.
@@ -44,11 +46,10 @@ attach to a named diff or milestone gate.
    is visually dominant over invariant drift.
 5. Every result names reference provenance, synthetic/observational status, domain, interval,
    metric, tolerance, and fitted-vs-held-out status.
-6. The **GPT compiler/lab** domain is nondimensional 2D central-force mechanics only. Out-of-domain
-   language fails honestly; it never triggers invented mathematics. Separately versioned museum
-   rooms may execute only their fixed, tested engines and named datasets: Earth–Moon mission
-   mechanics in `/mission`, measured/recomputed PINN evidence in `/conservation`, and a labeled
-   semantic analogy in `/cosmos`. No room launders scope or verdicts into another.
+6. **Executable scope is adapter-bounded.** GPT may map any learner question conceptually, but it
+   may configure a live world only through a strict, versioned, allowlisted world adapter. An
+   unsupported domain stays in the editable constellation and fails honestly; it never triggers
+   invented mathematics, generated code, or a nearby simulation disguised as an answer.
 7. Model transport is explicit. The primary ChatGPT App/MCP path accepts no OpenAI credential and
    never borrows ChatGPT cookies or session tokens. Any optional Responses API secret stays
    server-side and outside git, behind a hard request/output/global-budget fence.
@@ -59,11 +60,12 @@ attach to a named diff or milestone gate.
     enter only through `PROVENANCE.md`: exact source, classification, hash, license/permission,
     transformation, prior-vs-new disclosure, and honest public label are mandatory. Old pages,
     unsafe claims, unclear assets, and unlicensed music do not enter.
-11. Design tokens in `DESIGN.md` are law for shared UI chrome. A code-native phenomenon layer may
-    use bounded shader/Canvas color, depth, glow, or lens distortion only when it encodes the room's
-    causal subject and has an accessible fallback. The forbidden-list items remain automatic
-    failures everywhere else.
-12. Every implementation task preserves the M1 demo path once `DEMO.md` exists.
+11. Design tokens in `DESIGN.md` are law for shared UI chrome. The primary surface is a playable
+    scientific instrument: direct manipulation and causal feedback precede prose. A code-native
+    phenomenon layer may use Canvas/WebGL/SVG depth, glow, or lensing only when it encodes the
+    simulated subject and has an accessible semantic fallback.
+12. Every implementation task preserves the Reset-2 path once the replacement vertical slice
+    exists: question → editable map → playable world → measurement → connection.
 13. Work in light mode on `main` while one execution session is active; commit every green state
     within 20 minutes. Switch to claim/branch mode before parallel execution.
 14. A task is `[R]` after implementation evidence and `[x]` only after independent verification.
@@ -72,23 +74,37 @@ attach to a named diff or milestone gate.
     happens in Codex tasks and is attributed truthfully. Fable/Grok may plan or review; a fresh
     Codex Luna task may verify; non-Codex sessions never implement core product code. Run
     `/feedback` from `CORE-CODEX-01` before submission and preserve its Session ID.
-16. **Learner agency is a build invariant.** GPT cannot author the learner's thought review,
-    semantic contrast, prediction, experiment choice, belief diff, or transfer response. Compile,
-    GPT-prediction reveal, and trajectory rendering remain locked until commitment is complete.
+16. **Learner agency is a build invariant.** GPT cannot silently rewrite the learner's frozen words,
+    choose which branch matters, author a prediction, or turn an analogy into evidence. Free play is
+    immediate. Prediction-before-reveal gates only a learner-created recorded experiment—not every
+    click, trajectory, camera move, or exploratory parameter change.
 17. A result may be `NON_DISCRIMINATING` even when traces overlap and reference agreement passes.
     Never convert “the test cannot distinguish these worlds” into support for a hypothesis.
 18. Exact learner quotes are validated against an immutable request snapshot, never against a GPT-
     returned copy. Learner edits are overlays; original learner and GPT snapshots are append-only.
-19. Reflection order is law: both experiment reports → learner evidence explanations → learner
-    belief diff → GPT revision proposal → learner accept/run or decline → transfer. Completed stages
-    are inspect-only.
-20. **Museum coherence is a build invariant.** Every room exposes `YOU / GPT-5.6 / MODEL / EVIDENCE`,
-    prediction before reveal, one scoped result, provenance, and a bridge to the next idea. The lobby
-    and Director make the current action and author legible. No route ships as a gallery, iframe,
-    `coming soon` card, or disconnected spectacle.
+19. Recorded experiments preserve an immutable lineage: learner question and graph → chosen world
+    configuration → prediction → deterministic run → scoped measurement → learner response → any
+    GPT proposal. Completed evidence is inspect-only; exploration state remains freely reversible.
+20. **Workbench coherence is a build invariant.** `LEARNER / GPT / SIMULATION / SOURCE` remain
+    visually and structurally distinct. The constellation is the navigation and memory surface;
+    playable worlds are instruments opened from supported nodes, not disconnected rooms or
+    spectacles. A measured result returns to the map with model, domain, and provenance attached.
 21. Reviews are evidence, not a treadmill. One bounded independent check follows a merged milestone.
     A capability-unavailable browser observation is routed once to the OWNER/real browser and is not
     repeatedly relabeled as a source failure.
+22. **Usefulness and experiential parity are build invariants.** A passing state machine, build,
+    route smoke, or bounding-box audit cannot certify a product the OWNER cannot understand or use.
+    When Build Week extends prior interactive work, acceptance compares the lived interaction—not
+    only equations or outputs—with the original. Removing camera, live runtime, manipulation,
+    feedback, or learner agency requires an explicit OWNER decision.
+
+## Current owner direction — reset 2
+
+`CURIOSITY-ENGINE.md` supersedes the museum as the final product target. Until the OWNER returns
+with its new `/goal`, work is planning-only. After that command, execution prioritizes a functional
+question → constellation → playable-world vertical slice, live Artemis parity, and the Neural Orbit
+Lab. The current public museum remains a rejected prototype and regression source. No verifier is
+called before the OWNER uses the new functional vertical slice.
 
 ## Ambiguity procedure
 
@@ -98,25 +114,21 @@ attach to a named diff or milestone gate.
    and proceed.
 3. Never invent a requirement or a fact about a user, judge, dataset, API, or physical system.
 
-## Milestone gates
+## Milestone gates — reset 2
 
-- **Planning close:** SPEC/DESIGN/DAG exist; every golden number is script-verified; one fresh
-  adversarial plan review has no unresolved S0.
-- **M0 walking skeleton:** deployed fixture completes CAPTURE → FORK → COMMIT → BREAK → REBUILD,
-  including both experiment statuses, learner evidence reflection, ordered revision decision, and
-  immutable belief replay, with every layer touched once.
-- **M1 golden path:** a real GPT-5.6 thought-map/compile/revise path works through the official
-  ChatGPT Apps SDK/MCP host or the explicitly activated Responses fallback; both solvers,
-  independent learner/GPT predictions, scoped comparison, provenance, and a demo draft are visible.
-- **Museum shell:** `/` is a stranger-legible lobby, `/lab` preserves the frozen golden path, the
-  shared Director and authorship line work, and routes never imply cross-domain scientific state.
-- **M2 wow:** COSMOS terrain/lensing, the Evidence Shutter reversal, the Artemis burn ensemble, and
-  the Conservation evidence audit each have one causal interaction and accessible endpoint; only
-  then is the video path frozen and rehearsed.
-- **M3 depth:** malformed AST, prompt injection, out-of-domain input, API failure, solver
-  disagreement, bad reference evidence, and an unrehearsed in-domain utterance are handled honestly.
-- **M4 submission:** public deployment, <3-minute YouTube video, README collaboration account,
-  `/feedback` Session ID, licenses, Devpost fields, and secret scan all complete.
+- **Planning close (RESET-2):** the OWNER accepts the adversarially reviewed Curiosity Engine plan.
+- **Useful vertical slice:** the OWNER can enter a question, edit its map, immediately manipulate a
+  world, fly live Artemis, and change a launch in the Neural Orbit Lab without briefing. No verifier
+  runs before this gate.
+- **Playable parity:** guided and custom Artemis plus the prior PINN interaction meet every parity
+  item in `CURIOSITY-ENGINE.md`; scientific corrections remain intact.
+- **Model depth:** the Hamiltonian radial-law learner has reproducible multi-seed, held-out evidence
+  and browser inference; it is compared against both the prior PINN and a named reference.
+- **GPT integration:** real GPT-5.6 maps an unrehearsed question, bridges concepts, configures only a
+  supported world, and challenges a claim through official MCP without owning a numerical verdict.
+- **Release:** OWNER acceptance, three observed learners, bounded independent verification,
+  provenance/security/accessibility/performance evidence, public replacement build, <3-minute
+  truthful video, `/feedback` Session ID, and Devpost package are complete.
 
 ## Standard commands
 
@@ -141,11 +153,12 @@ Never commit `.env*`.
 > Read AGENTS.md in order. Claim exactly one highest-priority unblocked task in TASKS.md. Work in
 > the named lane inside a Codex task, implement its AC with tests, run the full relevant suite,
 > mark it [R], append a DECISIONS entry, and commit the green state. In a normal task, hand off there;
-> while an active `/goal` names the museum end state, continue to the next highest-priority unblocked
-> reset task after the checkpoint instead of stopping. If this is core M0–M3
+> while an active `/goal` names the Curiosity Engine end state, continue to the next highest-priority
+> unblocked Reset-2 task after the checkpoint instead of stopping. If this is core product
 > work, continue in designated task CORE-CODEX-01 unless its handoff explicitly says otherwise.
-> After DECISIONS [035], follow the owner-reset DAG at the top of TASKS and `MUSEUM.md`; older scope
-> fences are historical. Do not alter the lab's frozen scientific contracts and do not transfer
+> After DECISIONS [048], follow the Reset-2 DAG at the top of TASKS and `CURIOSITY-ENGINE.md`; older
+> museum scope fences are historical. Preserve reusable scientific/evidence boundaries, but do not
+> preserve a rejected interaction merely because old tests encode it. Do not transfer core
 > implementation to a non-Codex model.
 
 ### REVIEWER

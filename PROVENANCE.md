@@ -17,6 +17,44 @@ NOETHER museum, GPT/MCP compiler, shared Director, React integrations, new evide
 tests, accessibility work, and visual systems—not the original simulator, original PINN training, or
 their old results.
 
+### Reset-2 prior-work parity amendment
+
+`CURIOSITY-ENGINE.md` supersedes the museum product while preserving this ledger. “Meaningfully
+extended” now includes experiential parity, not merely importing an engine and outputs.
+
+For Artemis, the new work must distinguish:
+
+- **prior:** 12-phase mission grammar, custom TLI planner, camera interaction, live telemetry,
+  deterministic browser simulation, and original UI/claims;
+- **Build Week:** typed live runtime, corrected claims, safe React controls, keyboard/touch camera,
+  NASA/JSC evidence lane, new workbench integration, tests, and accessibility.
+
+For the PINN, the new work must distinguish:
+
+- **prior:** exported weights, fixed-orbit `t → state` architecture, parametric analytic+residual
+  architecture, original interaction grammar, training code, and measured outputs;
+- **Build Week:** corrected evidence authority, playable cross-initial-condition comparison,
+  benchmark sabotage experiment, and any genuinely new Hamiltonian radial-law learner.
+
+Every new learned model must add to this ledger before product use:
+
+```text
+model/training definition:
+training data and split:
+seeds:
+command:
+runtime/hardware:
+weights/checkpoint hashes:
+reference and baseline:
+held-out metrics:
+browser transformation/inference:
+classification:
+limitations:
+```
+
+The paper PDFs/notes in `PINN/COMMENTS` are reading material and never ship. Cite the original
+papers. The unlicensed/unknown prior Artemis media remains excluded.
+
 ## 2. Artemis import ledger
 
 | Candidate | Prior status | Build Week treatment | Ship gate |

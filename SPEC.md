@@ -1,5 +1,91 @@
 # SPEC.md — NOETHER v1
 
+## 0. Reset-2 product contract — authoritative
+
+Status: **CURIOSITY ENGINE PLAN; OLD MUSEUM SHELL CONTRACT BELOW IS HISTORICAL.** Frozen numerical,
+schema-validation, evidence, security, and provenance laws remain reusable where they do not force
+the rejected product sequence.
+
+### 0.1 Routes
+
+| Route | Reset-2 contract |
+|---|---|
+| `/` | editable thought constellation and MAP / WORLD / EVIDENCE workbench |
+| `/mission` | continuously integrated Artemis guided mission and custom launch sandbox |
+| `/orbit` | Neural Orbit Lab: reference vs prior PINN vs Hamiltonian learner |
+| `/about` | concise provenance, limits, collaboration, and sources |
+
+`/lab`, `/conservation`, and `/cosmos` become compatibility redirects only after their useful
+engines/data are integrated. No redirect ships before the replacement surface works.
+
+### 0.2 Workbench state
+
+```text
+EMPTY → QUESTION_FROZEN → GRAPH_EDITABLE
+GRAPH_EDITABLE ↔ WORLD_EXPLORING
+WORLD_EXPLORING → EXPERIMENT_DRAFT → PREDICTION_COMMITTED → EXPERIMENT_REPORTED
+EXPERIMENT_REPORTED → GRAPH_EDITABLE
+```
+
+- Free play requires no prediction or reflection form.
+- A recorded experiment requires changed/fixed quantities plus a lightweight prediction.
+- A result can create a graph node only with explicit model, measurement, scope, and provenance.
+- Learner and GPT graph edits are immutable overlays; neither silently rewrites the other.
+- Unsupported questions remain editable and may receive conceptual bridges; they never receive
+  fabricated world configuration or executable code.
+
+### 0.3 Typed graph minimum
+
+```text
+schemaVersion: "noether.constellation.v1"
+nodes:
+  id
+  actor: "learner" | "gpt" | "engine" | "source"
+  kind: "observation" | "mechanism" | "assumption" | "analogy" |
+        "open_question" | "contradiction" | "testable_consequence" | "measurement"
+  text
+  quotedLearnerWords | null
+  evidenceStatus: "unreviewed" | "proposal" | "measured" | "source_supported" | "open"
+edges:
+  id
+  fromId
+  toId
+  relation
+  sharedStructure | null
+  breakPoint | null
+  discriminator | null
+```
+
+Exact learner quotes validate against the frozen request. GPT cannot set `measured` or
+`source_supported`; deterministic code or an allowlisted named source does. Compression and
+reconstruction produce a deterministic node/edge diff.
+
+### 0.4 World adapter minimum
+
+Every executable world exposes a strict adapter with:
+
+- supported question/parameter classes;
+- validated configuration;
+- deterministic initialize/step/reset;
+- direct manipulation controls;
+- camera contract where spatial;
+- live telemetry;
+- experiment snapshot;
+- named reference and limitations;
+- semantic DOM equivalent.
+
+GPT configures only allowlisted adapter fields. It never supplies code, equations, integration
+steps, thresholds, verdicts, or evidence status.
+
+### 0.5 Experiential acceptance
+
+- meaningful manipulation within five seconds of a route opening;
+- no more than 40 mandatory words before first play;
+- MAP → WORLD in at most two learner actions for a supported node;
+- Artemis live-state/camera/telemetry/custom-planner parity per `CURIOSITY-ENGINE.md` Section 8;
+- Neural Orbit Lab drag/race/benchmark/Hamiltonian parity per Section 9;
+- the OWNER can explain and voluntarily use the vertical slice before verifier work begins.
+
 Status: **INTUITION-LAB SCIENCE/SCHEMAS FROZEN; MUSEUM SHELL OWNER-AUTHORIZED.** PLAN-4 and
 PLAN-5R3 remain valid for the central-force compiler. The route, Director, Artemis, COSMOS, and
 Conservation contracts below are additive and cannot weaken Sections 3–10.

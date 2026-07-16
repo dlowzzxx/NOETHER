@@ -1,5 +1,9 @@
 # DEMO.md — protected 2:55 film path
 
+> **RESET-2 HOLD:** This museum path is superseded and must not be recorded. VIDEO-2 is written only
+> after the Curiosity Engine vertical slice, playable Artemis parity, Neural Orbit Lab, and hosted
+> graph/world trace work. Preserve this timing evidence as rejected-prototype history.
+
 `app/lib/demo/rehearsal.ts` is the machine-checkable timing and real-state map for the shot table.
 Its audit proves continuity, source anchors, and a 175-second edit budget; it does **not** replace the
 OWNER stopwatch, recorded H4a trace, captions, or audio check. There is no product bypass or fake

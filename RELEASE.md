@@ -1,7 +1,11 @@
 # RELEASE.md — release-candidate evidence matrix
 
-Status: **PUBLIC CORE GREEN; OWNER/HOSTED-TRACE/REAL-LEARNER GATES OPEN.** This is a single convergence ledger, not
-a request for repeated review loops.
+Status: **PUBLIC REJECTED PROTOTYPE; NOT THE RESET-2 RELEASE CANDIDATE.** Sites version 3 remains
+available as historical evidence. It must not be filmed or submitted as the final product after the
+OWNER's 2026-07-16 rejection. `CURIOSITY-ENGINE.md` and RESET-2 own the replacement.
+
+The mechanical evidence below remains valid for the prototype and reusable code. It does not prove
+usefulness, playability, original-project parity, or completion of the Curiosity Engine.
 
 ## Current checkpoints
 

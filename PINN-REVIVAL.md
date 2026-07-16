@@ -1,6 +1,21 @@
 # PINN revival — Conservation Landscape
 
-Status: **OWNER-RESET CORE STAGE 1; EVIDENCE MUST BE REGENERATED BEFORE UI.** The prior PINN supplies
+Status: **SUPERSEDED BY THE NEURAL ORBIT LAB CONTRACT IN `CURIOSITY-ENGINE.md`.** The corrected
+audit, manifests, analytic references, quarantine, and provenance below remain authoritative. The
+static five-screen autopsy is rejected as the complete product.
+
+Reset-2 core question:
+
+> **Did the AI learn gravity, or memorize one movie?**
+
+The learner drags a new initial state and races the prior `t → state` PINN against a named
+reference and a newly trained Hamiltonian radial-law learner. Play, pause, scrub, camera, error
+vectors, phase space, conservation lenses, scenario selection, and benchmark sabotage are core.
+The old evidence autopsy becomes one experiment inside that playable lab. The Hamiltonian lane is
+no longer a depth cut; it requires reproducible training, seeds, splits, weights, hashes, held-out
+rollouts, and an unstructured baseline before the name ships.
+
+Historical status: **OWNER-RESET CORE STAGE 1; EVIDENCE MUST BE REGENERATED BEFORE UI.** The prior PINN supplies
 selected exported weights and measured outputs, not trustworthy conclusions. A read-only planning
 audit found a more valuable story than the old dashboard: attack the model, then attack the benchmark.
 
@@ -156,4 +171,3 @@ the mode is not called SympNet unless that compositional architecture actually e
 
 Stage 2 is the first depth cut. Full paper reproduction, live browser training, general N-body/
 relativity, and claims linking Hamiltonian learning to AGI are outside Build Week.
-

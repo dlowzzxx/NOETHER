@@ -1,5 +1,31 @@
 # OBSERVATIONS.md — H5 formative learner protocol
 
+## Reset-2 hold and replacement protocol
+
+Status: **OLD MUSEUM PROTOCOL RETIRED; ZERO RESET-2 PARTICIPANTS RECORDED.** Do not run the protocol
+below against the rejected museum and do not convert the OWNER's rejection into a positive learner
+observation. H5-2 begins only after `INTEGRATE-2`.
+
+For the Curiosity Engine, give a participant only: “This starts with your question. Please think
+aloud.” Record, without helping:
+
+1. what question they choose and whether their exact words remain recognizable in the map;
+2. whether they can drag/edit/reject/expand a node and identify what came from them versus GPT;
+3. time to the first meaningful world manipulation and number of actions from map to world;
+4. whether changing a variable produces an understandable causal response before they read help;
+5. whether they can say where one proposed analogy connects and where it breaks;
+6. whether they voluntarily ask or try a new “what if?”;
+7. one Artemis or Neural Orbit Lab task completed without briefing;
+8. exact confusion, abandonment, desired return use, and the answer to “Would you use this again?
+   For what?”
+
+Run with three real learners only after the OWNER passes `OWNER-VERTICAL-2`. Any inability to
+explain “question → map → playable world,” any primary control they cannot discover, or any “I would
+not use this” is a product finding—not a participant failure. Record anonymous facts and exact
+quotes only; do not invent percentages, mastery, or learning-gain claims.
+
+## Historical museum protocol — do not run for H5-2
+
 Status: **READY TO RUN; ZERO PARTICIPANTS RECORDED.** This file is a non-leading protocol and blank
 evidence sheet. Do not enter names, emails, invented quotes, percentages, mastery, or learning-gain
 claims. Use anonymous labels P1–P3 and record only what actually happens.
@@ -73,4 +99,3 @@ Complete only from recorded evidence:
 - Claims this supports:
 - Claims this does **not** support:
 - H5 owner sign-off date:
-

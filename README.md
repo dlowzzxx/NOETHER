@@ -1,3 +1,17 @@
+# NOETHER — The Curiosity Engine
+
+> **Reset-2 is planned, not yet implemented.** The currently deployed Museum of Testable Answers is
+> a working prototype that the OWNER rejected on 2026-07-16 as confusing, text-heavy, insufficiently
+> playable, and unfaithful to the original Artemis/PINN experiences. It is not the final Build Week
+> product or release candidate. The replacement contract is
+> [`CURIOSITY-ENGINE.md`](CURIOSITY-ENGINE.md); its execution DAG is at the top of
+> [`TASKS.md`](TASKS.md).
+
+> **Replacement promise:** Turn a question into a map you can think through and a world you can
+> touch.
+
+## Historical deployed prototype below
+
 # NOETHER — The Museum of Testable Answers
 
 > An interactive science museum where learners predict before AI persuades—and every fluent answer

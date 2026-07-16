@@ -1,6 +1,12 @@
 # COSMOS — Hallucination Horizon
 
-Status: **OWNER-RESET CORE ROOM.** The repaired v1 route remains useful code, but its polite SVG
+Status: **RETIRED AS A CORE PRODUCT SURFACE.** The OWNER's 2026-07-16 use exposed that the black
+hole/hallucination fusion was an assistant-generated conceptual conflation. `CURIOSITY-ENGINE.md`
+replaces it with a graph-compression and adversarial-claim experiment inside the root workbench.
+Black holes return only through a literal, separately scoped astrophysics model. Preserve this file
+as rejected-design history.
+
+Historical status: **OWNER-RESET CORE ROOM.** The repaired v1 route remains useful code, but its polite SVG
 diagram is not the final experience. This contract replaces the former luxury/gated framing. It
 adds a visceral terrain and black-hole/lensing phenomenon without claiming a Transformer mechanism.
 

@@ -1,7 +1,9 @@
 # SUBMISSION.md — Devpost package draft
 
-Status: **COPY DRAFT.** Repository visibility, video URL, screenshots, hosted GPT-5.6
-Session ID, three learner observations, and final rule audit remain owner/verifier gates.
+Status: **SUPERSEDED DRAFT — DO NOT COPY TO DEVPOST.** It describes the rejected museum prototype.
+Rewrite only after RC-2 and VIDEO-2. The public URL remains historical until the replacement is
+deployed. Repository visibility, video, screenshots, hosted GPT-5.6 Session ID, learner
+observations, and final rule audit remain open.
 
 ## Project
 

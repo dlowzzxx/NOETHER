@@ -1,6 +1,10 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **OWNER PRODUCT RESET READY FOR EXECUTION AFTER `/goal`.** Review 030 restores Artemis, PINN,
+Status: **RESET-2 PLAN READY FOR FABLE/GROK ADVERSARIAL REVIEW; EXECUTION WAITS FOR OWNER'S NEW
+`/goal`.** `CURIOSITY-ENGINE.md` is authoritative. The public museum and its RESET-0 DAG are
+working rejected-prototype history.
+
+Historical status: **OWNER PRODUCT RESET READY FOR EXECUTION AFTER `/goal`.** Review 030 restores Artemis, PINN,
 COSMOS, and black-hole spectacle inside one coherent museum; reviews 028/029 supply the Director and
 legibility grammar. The prior Luna loop established mechanical/audit health but did not disprove the
 OWNER-observed overlap or stranger confusion. Do not rerun incapable-browser checks. The current
@@ -9,7 +13,145 @@ access approval and H4a still gate the real GPT-5.6 hosted trace, but not museum
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
 `[x]` verified. `CORE-CODEX-01` is the designated majority-core implementation task.
 
-## Owner-reset execution map — authoritative after DECISIONS [035]
+## Reset-2 execution map — authoritative after DECISIONS [048]
+
+```text
+RESET-2[brain accepted by OWNER/Fable/Grok]
+  ├─→ SHELL-2[workbench + constellation + bottle micro-world]
+  ├─→ ARTEMIS-LIVE-1[live guided mission + camera + telemetry]
+  │      └─→ ARTEMIS-LIVE-2[custom planner + NASA evidence]
+  ├─→ PINN-LIVE-1[playable prior PINN comparison]
+  │      └─→ PINN-H-2[reproducible Hamiltonian learner]
+  └─→ GPT-2[graph/bridge/world/challenge MCP tools]
+
+SHELL-2 + ARTEMIS-LIVE-1 + PINN-LIVE-1
+  └─→ OWNER-VERTICAL-2[usefulness and parity walk; no Luna]
+
+OWNER-VERTICAL-2 + ARTEMIS-LIVE-2 + PINN-H-2 + GPT-2
+  └─→ INTEGRATE-2[question → graph → world → result → connection]
+        ├─→ H4a-2[hosted GPT-5.6 trace]
+        ├─→ H5-2[three learners]
+        └─→ RC-2 → VIDEO-2 → SUBMIT-2
+```
+
+### Planning reset
+
+- [R] **RESET-2 — Replace museum product law with the Curiosity Engine** `[CORE-CODEX-01 / PLANNER]`
+  - **Depends:** OWNER rejection, reviews 033/034, corpus, original Artemis, original PINN/papers.
+  - **Goal:** make the brain describe the product the OWNER would use.
+  - **AC:** `CURIOSITY-ENGINE.md` owns product/route/parity law; BRIEF, AGENTS, EDUCATION, SPEC,
+    DESIGN, COSMOS, PINN-REVIVAL, PROVENANCE, TASKS, RELEASE, DEMO, SUBMISSION, OWNER-RUNBOOK, and
+    DECISIONS agree; the public museum is a rejected prototype; Fable/Grok may review the plan;
+    source execution waits for a replacement `/goal`.
+
+### Workbench and familiar first question
+
+- [ ] **SHELL-2 — Curiosity workbench, constellation, and bottle micro-world** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** RESET-2 accepted.
+  - **Goal:** prove question → editable map → manipulable world in one stranger-legible vertical slice.
+  - **AC:** learner question freezes exactly; node drag/pin/edit/reject/expand/rewind; MAP/WORLD/
+    EVIDENCE; typed provenance; generic mountain-to-coast bottle tutorial; deterministic
+    pressure/ideal-gas assumptions and limits; first manipulation <=5 seconds; world in <=2 actions;
+    <=40 mandatory words; session-local replay/export; no private chat copy or API requirement.
+
+### Artemis flagship
+
+- [ ] **ARTEMIS-LIVE-1 — Restore the live guided mission** `[CORE-CODEX-01 / EXEC-ENGINE + EXEC-PRODUCT]`
+  - **Depends:** RESET-2.
+  - **Goal:** replace the precomputed chart with a continuously integrated mission world.
+  - **AC:** typed event-boundary runtime; 12 guided beats; moving Moon/Orion; mission clock,
+    pause/step/warp; live telemetry; drag/wheel/pinch/keyboard camera; follow Earth/Moon/Orion/fit;
+    offscreen pointers; code-native trails/thrust/forces; phase teaching; corrected completion/
+    failure semantics; no old media/audio/analytics/remote fonts/unsafe HTML.
+
+- [ ] **ARTEMIS-LIVE-2 — Restore custom launch play and preserve the NASA lane** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** ARTEMIS-LIVE-1.
+  - **Goal:** recover the original player agency and add honest Build Week evidence.
+  - **AC:** ignition delay 0–180 min; Δv 0–3,200 m/s; nominal/±5 m/s preview; prediction only when
+    executing a recorded branch; live outcome; reset/retry; camera tutorial; separate NASA/JSC
+    EME2000 range/speed timeline; no naive score, certification, or actual-live-mission claim;
+    prior/new disclosure in product.
+
+### Neural Orbit Lab
+
+- [ ] **PINN-LIVE-1 — Make the prior PINN failure lab playable again** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** RESET-2 and corrected CONS-0 evidence.
+  - **Goal:** make “movie memorizer vs law learner” physically discoverable.
+  - **AC:** scenario/stage selector; old measured exports; play/pause/step/scrub; camera/follow;
+    error/collocation toggles; draggable initial state; old `t → state` PINN honestly refuses new
+    initial conditions; analytic/reference lane; configuration, radial phase, error, energy, and
+    angular-momentum lenses; benchmark-resolution and Earth-domain sabotage; no fake training.
+
+- [ ] **PINN-H-2 — Train and ship a Hamiltonian radial-law learner** `[CORE-CODEX-01 / EXEC-ENGINE]`
+  - **Depends:** PINN-LIVE-1.
+  - **Goal:** add the architecture improvement requested from the source papers as real evidence.
+  - **AC:** state-conditioned `H(q,p)=|p|²/2+Vθ(r)`; Hamilton's equations; kick-drift-kick rollout;
+    multiple initial conditions; fixed splits; >=3 seeds; unstructured baseline; reproducible
+    command/runtime/hardware; weights/checkpoint hashes; held-out position/potential/energy/angular-
+    momentum/rollout evidence; browser Worker inference; never called SympNet or exact conservation
+    unless earned.
+
+### GPT-5.6 and AI Mirror
+
+- [ ] **GPT-2 — Reset MCP around the learner's real thinking process** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** RESET-2 and graph/world schemas from SHELL-2.
+  - **Goal:** make GPT-5.6 the constellation cartographer and experiment bridge.
+  - **AC:** strict `map_question`, `bridge_concepts`, `configure_world`, and
+    `challenge_claim`; exact source anchors; shared-structure/break-point/discriminator fields;
+    supported adapter allowlist; GPT cannot mark evidence, set numerics, or generate code; live
+    ChatGPT host accepts no project key/cookie; fixtures keep public app free.
+
+- [ ] **MIRROR-2 — Compression-loss and adversarial-claim interactions** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** SHELL-2 and GPT-2.
+  - **Goal:** replace the hallucination black hole with an experiment the learner understands.
+  - **AC:** rich graph → one-sentence compression → graph reconstruction → deterministic missing/
+    merged/reversed/invented edge diff; learner marks meaning-changing loss; challenge separates
+    inference/source/speculation/next test; no Transformer-mechanism, valley, gravity, string-theory,
+    or AGI claim.
+
+### Integration and human gates
+
+- [ ] **OWNER-VERTICAL-2 — Usefulness and parity walk** `[H:OWNER]`
+  - **Depends:** SHELL-2, ARTEMIS-LIVE-1, PINN-LIVE-1.
+  - **Goal:** test the product before technical verification resumes.
+  - **AC:** OWNER uses without briefing; explains question→map→world; performs one voluntary
+    manipulation in each vertical slice; compares Artemis/PINN with originals; records exact
+    confusion, missing play, and whether they would return. Any “no” is a product blocker.
+
+- [ ] **INTEGRATE-2 — One complete Curiosity Engine journey** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** OWNER-VERTICAL-2, ARTEMIS-LIVE-2, PINN-H-2, GPT-2, MIRROR-2.
+  - **Goal:** make a learner's question move through map, world, measurement, and connection.
+  - **AC:** no museum room list; supported node opens a world in <=2 actions; result returns as a
+    typed graph node; replay shows exact learner/AI/simulation/source lineage; legacy routes redirect
+    safely; app and MCP suites plus new parity tests pass.
+
+- [ ] **H4a-2 — Genuine hosted GPT-5.6 Curiosity Engine trace** `[H:OWNER + CORE-CODEX-01]`
+  - **Depends:** INTEGRATE-2 and public reset-2 endpoint.
+  - **AC:** GPT-5.6 Sol visibly selected; unrehearsed question; source-anchored map; concept bridge;
+    supported world config; measured result returned to graph; no credential/API spend; redacted
+    trace with commit/deployment/tool inputs/results/latency.
+
+- [ ] **H5-2 — Three real usefulness observations** `[H:OWNER]`
+  - **Depends:** INTEGRATE-2.
+  - **AC:** record whether each learner understands the product, acts without instruction, changes a
+    world, distinguishes analogy/evidence, and asks a new “what if?”; no invented impact metrics.
+
+- [ ] **RC-2 — Curiosity Engine release candidate** `[CORE-CODEX-01]`
+  - **Depends:** H4a-2 and H5-2.
+  - **AC:** exact public build; parity/regression/science/provenance/security/accessibility/
+    performance matrices; owner acceptance; no overlap; no rejected museum copy in primary path.
+
+- [ ] **VIDEO-2 — Protected playable demo** `[OWNER + CORE-CODEX-01]`
+  - **Depends:** RC-2 and H10.
+  - **AC:** <3:00; question→constellation→Artemis play→PINN launch change→AI connection;
+    GPT-5.6/Codex/prior-work visible; real controls and no fabricated state.
+
+- [ ] **SUBMIT-2 — Devpost close** `[OWNER]`
+  - **Depends:** VIDEO-2, H6, final rules audit.
+  - **AC:** updated story/URL/repo/video/screenshots/Session ID/provenance submitted before internal
+    deadline.
+
+## Owner-reset execution map — historical after DECISIONS [048]
 
 ```text
 RESET-0[brain] ──→ MUSEUM-0[shell/routes/provenance] ──→ LAB-RESET[Director + reflow]

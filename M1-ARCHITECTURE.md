@@ -1,5 +1,21 @@
 # M1 live-model architecture
 
+## Reset-2 amendment
+
+Status: **TRANSPORT PRESERVED; SEMANTIC TOOL CONTRACT SUPERSEDED.** The public MCP transport,
+credential boundary, Apps SDK widget pattern, request bounds, and conditional API fence remain
+valid. H4a is paused until `CURIOSITY-ENGINE.md`'s replacement tools are implemented.
+
+The Curiosity Engine uses four host-model operations:
+
+1. `map_question` — exact-source thought constellation;
+2. `bridge_concepts` — shared structure, break point, and possible discriminator;
+3. `configure_world` — strict allowlisted bottle/mission/orbit adapter configuration;
+4. `challenge_claim` — separate inference, named support, speculation, and next test.
+
+The current interpret/compile/run/revise tools remain tested historical code until the new path
+replaces them. A hosted trace against the old tools does not close H4a-2.
+
 Status: OWNER-amended 2026-07-14 after the $100 grant appeared as Codex-only credit and Developer
 Mode surfaces were confirmed available. DECISIONS [035] broadens the standalone museum, but this
 document still changes transport—not NOETHER's authority boundary or three-operation semantic

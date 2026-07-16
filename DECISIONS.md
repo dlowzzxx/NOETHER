@@ -1378,3 +1378,38 @@ Files: reviews/033-fable-live-museum-review.md, DECISIONS.md. No product files t
 Next/Needs: OWNER executes OWNER-RUNBOOK order per review §4; Grok cross-reviews 033 + the live
   origin; Sol answers only the video cold-open question and any H4a-fallback decision — no new
   rooms, no new review loops.
+
+## [048] 2026-07-16 — OWNER + CORE-CODEX-01 — Public museum rejected; Curiosity Engine planned
+Status: RESET-2 PLAN WRITTEN / EXECUTION WAITS FOR OWNER'S NEW `/goal`
+Owner evidence: The OWNER used the public product and could not understand why its modes existed,
+  what the fixture phrase meant, why hallucination was represented by a black hole, or how the
+  product would help them learn. The OWNER found the UI broken, rejected the static/text-heavy
+  experience, preferred the original playable Artemis simulator, and found that the PINN had not
+  been meaningfully revived. This direct use supersedes reviews 033/034's “good product” conclusion.
+Review disposition: 033/034 remain useful evidence that the prototype runs, routes respond, tests
+  pass, source boundaries hold, and the prose can be followed by a reviewer who already knows the
+  thesis. They did not compare experiential parity with the original Artemis/PINN or falsify
+  voluntary usefulness. Their “no new features / machine work done” order is rejected.
+Corpus correction: The OWNER's chats show a branching causal-zoom learning process and a desire for
+  AI as working memory/cartographer/formalizer. Mountains/valleys, hallucination gravity, black-hole
+  fusion, 11D→1D compression theory, and several Hamiltonian/AGI claims were assistant-originated
+  speculation. The black hole is removed from hallucination. Compression becomes a graph-diff
+  experiment; analogies must expose where they break.
+Decision: NOETHER becomes **The Curiosity Engine**: question → editable constellation → playable
+  world → measurement → new connection. Artemis regains continuous runtime, guided phases, custom
+  launch, camera, time warp, telemetry, and consequence while keeping the new NASA evidence lane.
+  Conservation becomes Neural Orbit Lab: drag a new launch, expose the prior `t→state` movie
+  memorizer, race it against reference and a reproducibly trained Hamiltonian radial-law learner,
+  and deliberately attack benchmark/domain quality.
+Learning law: Free play is immediate. Prediction-before-reveal applies to a learner-created recorded
+  experiment, not every interaction. Object and causal feedback precede explanation. A build/test/
+  route/layout pass is necessary but never sufficient without OWNER usefulness and prior-project
+  parity.
+Authority: `CURIOSITY-ENGINE.md` and the RESET-2 DAG at the top of `TASKS.md` supersede the
+  museum product/DAG. The current public Sites version is a working rejected prototype, not RC-2.
+  H4a is paused until the graph/world MCP tools replace the current central-force-first trace.
+Process: No Luna/verifier loop before the OWNER uses SHELL-2 + ARTEMIS-LIVE-1 + PINN-LIVE-1. Fable
+  and Grok may adversarially review this plan. Product execution begins only after the OWNER supplies
+  the replacement persistent `/goal`.
+Workspace: All brain/source/reviews belong under `C:\dev\BuildWeek\noether`; Artemis-Sim, PINN,
+  and chats are read-only references; root scratch/release evidence is not a second product brain.
