@@ -114,12 +114,66 @@ land. The OWNER's closing self-correction — "i shouldnt really speak to soon" 
 findings stand regardless of completeness: first-state overwhelm and dead cold-opens are already
 final-form code paths, not unfinished ones.
 
+---
+
+## ADDENDUM (same evening) — the custom-question path is an empty shell, and it is the title promise
+
+**OWNER report:** "when i type my own question it does nothing.. maybe it does nothing because we
+didnt create our AI to do stuff?" — **the OWNER's root-cause guess is exactly correct.**
+
+**Reproduced live** (typed *"why does the moon not fall into the earth?"*, clicked MAP THIS
+QUESTION):
+
+- The question **does** freeze as an immutable source node with honest provenance copy — good.
+- **Zero branches are generated.** The live cartographer (`map_question`, GPT-5.6) exists only in
+  the MCP/ChatGPT host by design; the local app carries prepared maps for the three example
+  questions only. The custom path shipped as a shell with no honest explanation of this.
+- The instruction copy still says **"Select a branch. Change it, reject it, or turn the testable
+  one into a world"** — directing the learner to branches that do not exist. This is the museum's
+  "random text" failure class: copy describing a state the screen does not have.
+- The WORLD surface for the custom node shows the default scratch orbit with **no tie to the
+  question**. Devastating detail: the test question *is literally the question the living orbit
+  answers* (orbiting = falling, Newton's cannonball), and the product could not point at its own
+  answer on the same screen.
+
+**Severity: S1.** The product's title promise — "Turn a question into a map you can think through
+and a world you can touch" — silently fails for every question that is not one of the three
+fixtures. This also retroactively explains part of "overwhelming AND underwhelming."
+
+**Repair — QUESTION-3 (bounded, honest, no fake AI):**
+1. Copy must never instruct branch actions at branch-count 0.
+2. Honest AI-location label on custom questions: "GPT-5.6 proposes branches when NOETHER runs
+   inside ChatGPT. Here, you author the branches" — and spotlight ADD MY OWN BRANCH as the primary
+   action (it already exists and works).
+3. A deterministic nearest-world suggester — plain keyword/topic matching against the three
+   worlds' vocabularies, explicitly labeled "keyword match, not AI" — so moon/fall/orbit/gravity
+   → living orbit + Artemis + Orbit Lab with PLAY THIS. The acceptance test is the exact repro
+   question above: it must resolve to the orbit worlds.
+4. Label the three examples as "worked examples with prepared maps" so the fixture/live difference
+   is honest instead of discovered by disappointment.
+
+**Consequence for scoring:** H4a-3 (the hosted GPT-5.6 trace) is now visibly load-bearing — it is
+the only place the title promise operates with a real cartographer. QUESTION-3 makes the promise
+honest without it; H4a makes it true.
+
+**Second positive signal, recorded:** "artemis is cool" — the guided mission direction is
+validated by the OWNER; remaining gaps are TUTORIAL/STAGE/ALIVE/JUICE polish, not direction.
+
+**On the OWNER's "we're just combining my old projects" verdict:** accurate about tonight's
+visible state, and the inventory explains why — everything genuinely new is currently dark:
+the custom-question spine (this finding), the AI cartographer (H4a not yet run), the Hamiltonian
+duel (preregistered, untrained), Mirror and Cannonball (unbuilt). What is visible tonight is
+therefore two rebuilt prior projects plus one new bottle. The novelty of NOETHER is the connective
+tissue, and the connective tissue is precisely the unlit part. The joke version and the winner
+version of this product are the same repository — separated by whether the spine lights up.
+
 ```text
 WALKED:   / , /mission , /orbit on the live local slice (f0b419a + working tree), after the
-          OWNER's independent walk
+          OWNER's independent walk; custom-question path reproduced end-to-end
 COUNTED:  ~30 first-state elements on /mission (opens PAUSED); 4 pre-populated metric tiles +
-          ~20 controls on /orbit before first action; bottle world = 1 object / 1 cause / staged
-FILED:    TUTORIAL-3, STAGE-3, ALIVE-3, JUICE-3 — presentation-layer, RC-gating
+          ~20 controls on /orbit before first action; bottle world = 1 object / 1 cause / staged;
+          custom question → 0 branches + orphaned instruction copy + unlinked WORLD surface
+FILED:    TUTORIAL-3, STAGE-3, ALIVE-3, JUICE-3, QUESTION-3 (S1) — RC-gating
 ```
 
 *End of review. No product files modified. Committed as a single file to keep Codex's uncommitted
