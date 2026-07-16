@@ -1413,3 +1413,33 @@ Process: No Luna/verifier loop before the OWNER uses SHELL-2 + ARTEMIS-LIVE-1 + 
   the replacement persistent `/goal`.
 Workspace: All brain/source/reviews belong under `C:\dev\BuildWeek\noether`; Artemis-Sim, PINN,
   and chats are read-only references; root scratch/release evidence is not a second product brain.
+
+## [049] 2026-07-16 — REVIEWER (Fable) — Curiosity Engine plan review 035: direction approved, six amendments
+Status: PLAN REVIEW FILED / EXECUTION STILL GATED ON OWNER'S NEW `/goal`
+Verdict: Reset direction CORRECT; plan APPROVED from the reviewer lane with amendments A1–A6.
+  033's mechanical findings stand; its experiential verdict was a category error now codified as a
+  standing law: Fable issues honesty/mechanics/parity/feasibility/risk verdicts only — experiential
+  quality belongs to naive humans; reviewer ceiling is RISK / NO-RISK-OBSERVED-UNTESTED.
+Amendments: A1 root empty-state must contain a living touchable world (the 5-second law is
+  unsatisfiable by empty graph + prompt); A2 always-shippable ordering + fallback ladder + day
+  gates with OWNER touch-tests recorded in DECISIONS (deadline is physics, not fear — sequencing,
+  not cutting; 030-compliant); A3 first naive human moved up to OWNER-VERTICAL-2 day (H5-2's three
+  formal observations unchanged); A4 H4a Developer-Mode-vs-API fallback decision deadline restated:
+  Jul-19 EOD, before RC-2/video; A5 worlds as typed JSON scenario packs + PARKING.md idea intake
+  (GPT-5.6 authoring packs via configure_world is the criterion-1 story); A6 performance/motion
+  budget — mission integrator in a Worker, warp = more fixed-dt substeps never larger dt,
+  document.hidden idle, reduced-motion keeps functional simulation.
+Stretch spec: GRAVITY-2 "One Law" ladder engineering the OWNER's black-hole/Newton ideas honestly
+  (cannonball misconception act, cosmic brake via vis-viva on the existing integrator, compactness
+  ladder with mass-threshold honesty labels, photon playground via Schwarzschild null geodesic +
+  1-D deflection table shader, tidal 1/M² beat; supernova animation ruled out as theater — the
+  mass-ladder card is the honest same lesson). Enters only after OWNER-VERTICAL-2.
+External: Aetherion-Astrophysics-Suite assessed (MIT, C++/SFML/Qt6 desktop) — precedent and
+  feature checklist, not importable code; attribute via PROVENANCE.md only if a technique is
+  consciously adapted.
+Why: OWNER rejected the museum after direct use ([048]); Sol requested adversarial review of the
+  reset plan before activating GOAL-RESET-2; OWNER requested creative input and a light
+  orchestration map (lanes + day gates in review §8 — Sol decides, DECISIONS arbitrates).
+Files: reviews/035-fable-curiosity-engine-plan-review.md, DECISIONS.md. No product files touched.
+Next/Needs: Grok cross-reviews 035 + the plan; OWNER records accepted amendments and issues the
+  replacement /goal; Sol freezes graph/pack schemas and starts SHELL-2 + ARTEMIS-LIVE-1 in parallel.
