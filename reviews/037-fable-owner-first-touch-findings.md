@@ -176,5 +176,78 @@ COUNTED:  ~30 first-state elements on /mission (opens PAUSED); 4 pre-populated m
 FILED:    TUTORIAL-3, STAGE-3, ALIVE-3, JUICE-3, QUESTION-3 (S1) — RC-gating
 ```
 
-*End of review. No product files modified. Committed as a single file to keep Codex's uncommitted
-working tree untouched.*
+---
+
+## ADDENDUM 2 (same night) — the Orbit Lab has the mechanics of the June discovery and none of its story
+
+**OWNER report:** "i dont see my june discovery in orbit lab. its just a fucking orbit lab
+nothing else." **Conceded on inspection.** The room *contains* the June machinery — the
+movie-memorizer PINN that refuses new initial conditions, the break-the-benchmark sabotage
+controls, the Earth-crossing invalid case — but at no point does it TELL the true story those
+mechanics come from. A visitor (including the founder) sees instruments, not the event.
+
+**Repair — STORY-3 (RC-gating, copy + one scenario relabel, no engine work):** the room opens on
+the case, not the controls. Three lines, sourced from CONS-0 ([038]):
+
+> *In June 2026 the founder published a benchmark result. The model conserved energy almost
+> perfectly — and the reference orbit it was judged against was broken: off by 1,463 km, with a
+> periapsis 3,197 km INSIDE the Earth. The model had missed by ~1 km. He caught his own headline
+> lying. Your turn — catch it yourself.*
+
+The "Broken Earth benchmark" scenario becomes **CASE FILE №1 — THIS ACTUALLY HAPPENED**, and the
+learner's job is to find which link breaks. That is the difference between "a fucking orbit lab"
+and "the room where the founder's own result gets caught."
+
+## ADDENDUM 3 — OWNER want-list recorded verbatim, with honest dispositions
+
+Recorded so no future builder claims these were never stated: **(1)** a cinematic mode visualizing
+string theory; **(2)** "how AI works and thinks — vectors of the AI brain, dimensions, getting the
+information from 11d+ to 1d to our screen"; **(3)** a rendered black hole with a zoom-to-surface
+Hawking-radiation lesson.
+
+Dispositions under the OWNER's own laws ([048] corpus correction: 11D→1D-as-transformer-mechanism
+and the black-hole/hallucination fusion were assistant-originated speculation the OWNER executed
+the museum for):
+
+- **(2) has an honest version and it is already in the plan: MIRROR-3 is this want.** The true
+  mechanism: a thought's structure lives in a very high-dimensional representation (real model
+  embedding widths are thousands of dimensions — larger than string theory's eleven) and must be
+  serialized through a one-dimensional token stream to reach a screen; simultaneous structure is
+  lost; reconstruction from the sentence alone is confident and partial. That is compression loss
+  + confident reconstruction — an honest ingredient of hallucination, no mysticism required. The
+  Mirror plays exactly this on the learner's own graph with a computed diff.
+- **(3) has an honest, spectacular, parked version:** Hawking temperature is real, simple, and
+  wildly counterintuitive (T ∝ 1/M: a solar-mass hole radiates at ~6×10⁻⁸ K — colder than the
+  cosmic microwave background, so today it absorbs more than it emits; evaporation time ∝ M³).
+  Parked in PARKING.md behind sourced-GR/QFT boundaries; not promised by Jul-21.
+- **(1) cannot ship as unlabeled physics-claims in this product** — that is the exact museum
+  failure the OWNER ordered removed — but its *aesthetic* (extra dimensions, projection, awe) is
+  legal as labeled cinema, which is the point of the probe below.
+
+## ADDENDUM 4 — design probe attached: `assets/037-bottleneck-probe.html`
+
+To end the argument-by-documents loop, this review attaches a **working, self-contained cinematic
+probe**: *THE BOTTLENECK* — a ~50-second choreographed scene (thought-cloud → attention → forced
+1-D serialization → lossy reconstruction → diff) built exactly on the OWNER's 11D→1D want, with
+the numbers corrected to true ones and a persistent honesty label ("captions are true; the motion
+is choreography — the Mirror computes the real diff"). Purpose: (a) prove *honest* and
+*cinematic* are not enemies; (b) serve as the taste target for JUICE-3 and a candidate cold-open
+grammar for MIRROR-3 and the demo video.
+
+**Lane note for CORE-CODEX-01:** CURIOSITY-ENGINE §11 forbids commissioning a third *static
+design reference*. This is reviewer-lane evidence attached to a review, produced on direct OWNER
+order ("do something"), not product source and not a commissioned reference; adopt, adapt, or
+reject freely — the functional-slices law stands untouched.
+
+```text
+WALKED:   / , /mission , /orbit on the live local slice (f0b419a + working tree), after the
+          OWNER's independent walk; custom-question path reproduced end-to-end
+COUNTED:  ~30 first-state elements on /mission (opens PAUSED); 4 pre-populated metric tiles +
+          ~20 controls on /orbit before first action; bottle world = 1 object / 1 cause / staged;
+          custom question → 0 branches + orphaned instruction copy + unlinked WORLD surface
+FILED:    TUTORIAL-3, STAGE-3, ALIVE-3, JUICE-3, QUESTION-3 (S1), STORY-3 — RC-gating
+ATTACHED: reviews/assets/037-bottleneck-probe.html (honest-cinema taste probe, reviewer lane)
+```
+
+*End of review. No product files modified. Committed as review-lane files only, keeping Codex's
+uncommitted working tree untouched.*
