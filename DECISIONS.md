@@ -1593,3 +1593,70 @@ Files: `mcp/server.ts`, `mcp/src/core.ts`, `mcp/src/schemas.ts`, MCP tests/packa
   this decision log.
 Next: checkpoint locally, then continue ARTEMIS-LIVE-2 and PINN-H-3 preregistration while the OWNER
   performs the vertical/usefulness gate and later chooses the authorized hosted route.
+
+## [054] 2026-07-16 — CORE-CODEX-01 — Artemis LIVE-2 learner-authored Flight Forge implemented
+Status: LOCAL IMPLEMENTATION READY / OWNER PARITY AND USEFULNESS OPEN
+Guided repair: phase numbers now follow the typed phase order rather than event count. An editorial
+  camera director follows Orion/Earth/Moon/Fit by mission phase, any learner camera input disables
+  it, and an explicit Auto control restores it. Reduced-motion users keep the scientific trail.
+Custom world: `/mission/custom` starts from a useful 400 km parking-orbit plan or strictly bounded
+  `mission.v1` parameters carried from the Curiosity Map. The learner chooses ignition delay
+  0–180 minutes and one prograde Δv 0–3,200 m/s, writes why they expect one of five scoped outcomes,
+  and seals an immutable receipt before any future path exists on screen. Only an explicit,
+  receipt-bound reveal computes the exact −5/nominal/+5 preview. Flight then advances the exact
+  sealed nominal plan through the audited adaptive schedule; pause, step, warp, trails, events,
+  telemetry, pan/pinch/wheel/keyboard and direct camera targets remain live. A completed attempt can
+  start a new receipt only by changing exactly one control.
+Authority: the 2D model reports only Earth/Moon boundary crossing, return to the declared 300 km
+  marker after flyby, outbound boundary, or twelve-day horizon. It does not claim splashdown,
+  certification, actual mission telemetry, or learner correctness. The pinned NASA/JSC EME2000
+  range/speed lane remains visibly separate on the guided route.
+Integration: selecting the checked-in Moon branch now carries its compiled ignition and Δv values
+  plus source id into Flight Forge instead of discarding the validated patch during navigation.
+Evidence: 51 focused Artemis/Curiosity tests PASS; app typecheck PASS; app lint PASS. A production
+  build also passed during the bounded custom-lab slice. These prove mechanics, not camera feel,
+  comprehension, usefulness, or desire to replay; `OWNER-VERTICAL-3` remains open.
+Files: mission guided/custom runtime, session, canvas, routes/styles/tests; Curiosity workbench;
+  TASKS, CURIOSITY-ENGINE, OWNER-VERTICAL-3, DECISIONS.
+Next: preserve this buildable checkpoint, freeze PINN-H-3 before any training outcome exists, and
+  continue independent Reset-3 work while the OWNER performs the side-by-side human gate.
+
+## [052] 2026-07-16 — OWNER + TEMPORARY ORCHESTRATOR (Fable) — Design-system decision; additive-only law
+Status: BINDING ON RESET-3 UI WORK. Full rationale + repo audit in reviews/039 §2b.
+OWNER order (verbatim, binding): "dont delete anything though." Nothing in this decision removes,
+  migrates, cleans, or tidies any existing file, room, route, or stylesheet. Additive only. Dead or
+  legacy CSS (incl. the rejected museum rooms' fully-tokenized stylesheets) is NOT a defect class
+  before submission and is not to be touched.
+Decision 1 — No third-party design system. MUI/Chakra/shadcn/Tailwind-migration/Radix **Themes**
+  rejected: they solve form/dashboard UI while DESIGN.md puts the world at >=70% of viewport (no
+  library renders a trail, force arrow, glow, or trajectory); their look is the SaaS aesthetic the
+  OWNER rejects; mid-build migration is churn with no user-visible gain.
+Decision 2 — Radix **Primitives** ACCEPTED, scoped (OWNER's call; reviewer verified against the
+  official docs: unstyled, zero pixels, tree-shakeable, WAI-ARIA + focus + keyboard). USE only for
+  surfaces being built new: Collapsible/Accordion for STAGE-3's Orbit sections 01-04 (audit: 0 a11y
+  lines today — greenfield); Tabs for MAP/WORLD/EVIDENCE only if reworked anyway; Dialog only if
+  built from scratch. DO NOT migrate mission-lab.tsx's working, tested 18-line drawer a11y. Never
+  Radix Themes or any styled kit. Import individual primitives (256 KiB client-asset budget is
+  test-enforced and has been hit once).
+Decision 3 — Signature law (JUICE-3's design contract). OWNER finding conceded: the current look is
+  AI-default (cyan-on-black/mono/glow — the reviewer's own probes are guilty). A design system
+  cannot cure this; systems produce consistency, and consistency is not character. The signature
+  already exists unused in the tokens: colour encodes WHO IS SPEAKING — --learner amber (OWNER's
+  words/predictions), --gpt blue (model proposals, never evidence), --engine lime (deterministic/
+  measured), --vermilion (contradiction/invented/refused). A GPT-proposed branch arrives blue and
+  turns lime when measured. This renders the constitution ("prediction, GPT, model, and evidence
+  can never impersonate one another") as pixels; no model defaults to semantic authorship colour.
+Decision 4 — Canvas token bridge. Root cause of drift is structural, not sloppiness: CSS custom
+  properties cannot reach a <canvas>, so each canvas invents a private palette. ADD
+  app/lib/design/tokens.ts as one source of truth with two consumers (CSS vars for DOM, plain
+  values imported by canvas). Do not rewrite globals.css. Lift the canvas kit (glow, trail-depth
+  falloff, arrow, wrapText, easings) from reviews/assets/037 + 039, which implement it twice.
+Audit (RAN, source-only, dist excluded): 28 tokens / 940 var() uses; raw hex — rejected museum
+  rooms 0, live Reset-3 rooms 90; mission-canvas.tsx hardcodes #7192ff/#ff715b/#f2eee4/#6ed5b0,
+  hand-copies of --gpt/--vermilion/--paper/--mint (silent drift already on disk); a11y lines —
+  mission-lab 18 (working), orbit-lab 0, workbench 8; fonts @fontsource self-hosted, 0 remote refs
+  (CSP-clean, already correct); 10 dependencies. Reading: the design law is intact exactly where
+  the product was REJECTED and absent exactly where the product now LIVES.
+Scope: Nothing here jumps the queue. Signature + bridge ride inside JUICE-3; Radix rides inside
+  STAGE-3. QUESTION-3 (S1) still goes first.
+Files: reviews/039-fable-orchestration-order.md (§2b), DECISIONS.md. No product files touched.

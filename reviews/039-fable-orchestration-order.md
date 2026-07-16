@@ -71,6 +71,91 @@ spec within one hour of being stated, with the OWNER's priority number on it, an
 queue order the moment the stack above clears. Nothing is refused; everything is ordered. "AI
 says no, I say yes" holds — with the one honest constraint that even yes has a sequence.
 
+## 2b. Design-system decision (OWNER-directed, 2026-07-16 late night) — ADDITIVE ONLY
+
+**OWNER order attached to this section, verbatim and binding: "dont delete anything though."**
+Nothing below removes, migrates, or cleans up any existing file, room, route, rule, or stylesheet.
+Every item is additive. Cleanup is not authorized this week by this order, and dead-code tidiness
+is explicitly NOT a defect class before submission.
+
+### 2b.1 Repo audit (RAN tonight, source-only, dist excluded)
+
+| Fact | Value |
+|---|---|
+| Design tokens defined (`globals.css :root`) | **28**, used **940×** via `var()` |
+| Raw hex in the **rejected museum** rooms (`cosmos`, `conservation`) | **0** — fully tokenized |
+| Raw hex in the **live Reset-3** rooms (`workbench`, `mission`, `orbit`) | **90** |
+| Canvas token drift | `mission-canvas.tsx` hardcodes `#7192ff`, `#ff715b`, `#f2eee4`, `#6ed5b0` — hand-copies of `--gpt`, `--vermilion`, `--paper`, `--mint`. Change a token, the canvas silently keeps the old colour. |
+| Hand-rolled a11y | `mission-lab.tsx` **18 lines** (working, tested) · `orbit-lab.tsx` **0 lines** · `curiosity-workbench.tsx` **8 lines** |
+| Fonts | `@fontsource` self-hosted, **0** remote refs — CSP-clean, already correct |
+| Dependencies | 10 — lean |
+
+**Reading:** the design law is intact exactly where the product was rejected and absent exactly
+where the product now lives. The new rooms were built fast under reset pressure; that is where the
+raw colour went. This is not sloppiness — it is structural: **CSS custom properties cannot reach a
+`<canvas>`**, so every canvas invents a private palette.
+
+### 2b.2 No third-party design system
+
+Rejected: MUI, Chakra, shadcn/ui, Tailwind migration, **Radix *Themes***. Reasons: they solve
+form/dashboard UI while `DESIGN.md` law puts the world at ≥70% of the viewport (no library renders
+a trail, force arrow, glow, or trajectory); their aesthetic is the SaaS-dashboard look the OWNER
+rejects; migration mid-build is churn with no user-visible gain; and the existing semantic token
+palette is *more* fit for this thesis than any library's generic ramp.
+
+### 2b.3 Radix **Primitives** — ACCEPTED, scoped (OWNER's call, verified)
+
+Radix Primitives are **unstyled** (zero pixels — cannot affect the look), tree-shakeable, and ship
+WAI-ARIA roles, focus management, and keyboard nav. Verified against the official docs tonight.
+
+- **USE for new surfaces only:** `Collapsible`/`Accordion` for STAGE-3's Orbit sections 01–04
+  (currently **0** a11y lines — greenfield, free correctness); `Tabs` for MAP/WORLD/EVIDENCE only
+  if that switcher is being reworked anyway; `Dialog` only for drawers built from scratch.
+- **DO NOT migrate** `mission-lab.tsx`'s working 18-line drawer/modal a11y. It passes. No-delete
+  law applies.
+- **NEVER Radix Themes**, and never a styled kit. Primitives only.
+- Import individual primitives, not the umbrella package (256 KiB client-asset budget is enforced
+  by tests and has been hit once already).
+
+### 2b.4 The signature law — JUICE-3's actual design contract
+
+The OWNER's finding, conceded by the reviewer (whose own probes are guilty of it): the current look
+is **AI-default** — cyan-on-black, mono, glow, the aesthetic every model reaches for when asked for
+"space technology." **A design system cannot cure this: systems produce consistency, and
+consistency is not character.**
+
+The cure is a signature, and it already exists in the tokens, unused:
+
+```
+--learner: #f0c96a  amber  → the OWNER's words, predictions, edits
+--gpt:     #7192ff  blue   → model proposals (never evidence)
+--engine:  #d7f542  lime   → deterministic physics / measured truth
+--vermilion:#ff715b        → contradiction, invented, refused
+```
+
+**Law: colour encodes WHO IS SPEAKING, in every room, on canvas and in DOM alike.** A GPT-proposed
+branch arrives blue; when it is tested and measured it *changes to lime* on screen. The learner's
+own sentence stays amber forever. This is the constitution — "prediction, GPT, model, and evidence
+can never impersonate one another" — rendered as pixels instead of prose. No model defaults to
+semantic authorship colour; no competitor will have it; it is the least AI-like thing available and
+it costs nothing, because JUICE-3 is touching these canvases regardless.
+
+### 2b.5 The canvas token bridge (prerequisite of JUICE-3, additive)
+
+Add `app/lib/design/tokens.ts` as a single source of truth exporting (a) the CSS custom properties
+for DOM consumers and (b) plain values imported directly by canvas renderers. Add — do not rewrite
+`globals.css`, do not touch museum stylesheets. Then lift the canvas kit (glow sprite,
+trail-with-depth-falloff, arrow, `wrapText`, easing set) from `reviews/assets/037-*.html` and
+`039-*.html`, which already implement all of it twice.
+
+### 2b.6 Scope discipline
+
+**None of 2b jumps the queue.** The bridge and the signature ride **inside JUICE-3** (item 7),
+because JUICE-3 is precisely "make three canvases read as one cinematic product" and that is
+unachievable while each canvas holds a private palette. Radix rides inside **STAGE-3** (item 3),
+where the collapsibles are being built anyway. QUESTION-3 still goes first. The orchestrator does
+not get to move a refactor ahead of the OWNER's S1.
+
 ## 3. The real problem, stated for the Devpost story (OWNER order: "not just for vibes")
 
 > **AI now answers faster than students can think. NOETHER makes the student's own question the
