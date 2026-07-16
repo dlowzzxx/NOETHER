@@ -27,17 +27,18 @@ Run `OBSERVATIONS.md` with three real target learners. Do not teach the interfac
 quotes, or convert three formative observations into a learning-gain percentage. Commit only the
 anonymous evidence sheet and the smallest resulting copy/layout correction, if one is supported.
 
-## C. Approve and publish the exact release candidate
+## C. Approve and publish the exact release candidate — COMPLETE 2026-07-16
 
-This is an external visibility change, so Codex waits for the OWNER to say: **“I approve public Sites
-deployment of commit `<SHA>`.”** After deployment:
+The OWNER approved public Sites deployment. Codex published tested commit
+`923388633a87d09329c0dd2eef9151c07d4c7384` as Sites version 3 at
+<https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>.
 
-1. Record the tested commit SHA and public HTTPS origin.
-2. Confirm `/`, `/cosmos`, `/lab`, `/conservation`, `/mission`, both pinned data manifests, and `/mcp`
-   return successfully from that origin.
-3. Repeat the smoke path in an incognito window with no account.
-4. Confirm access is unrestricted and planned to remain available through 2026-08-05.
-5. Record the deployment/version identifier; do not label an older private Sites version as RC.
+1. **Done:** tested commit SHA and public HTTPS origin recorded.
+2. **Done:** `/`, `/cosmos`, `/lab`, `/conservation`, `/mission`, both pinned data manifests,
+   `/og.png`, and a standards-shaped `/mcp` initialize request returned HTTP 200.
+3. **OWNER open:** repeat the smoke path once in an incognito window with no account.
+4. **Done:** Sites access mode is `public`; OWNER must keep it available through 2026-08-05.
+5. **Done:** Sites version 3; deployment `appgdep_6a58cb2b57c48191b75dd8ddd2154c5b`.
 
 ## D. Capture H4a — genuine hosted GPT-5.6 trace
 
@@ -54,7 +55,7 @@ Use the exact release endpoint, not localhost:
 Name: NOETHER — Museum of Testable Answers
 Description: Map competing meanings in a physics intuition, preserve the learner's prediction,
 and run deterministic central-force experiments before proposing a semantic revision.
-MCP server URL: https://<PUBLIC-ORIGIN>/mcp
+MCP server URL: https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/mcp
 ```
 
 Then:

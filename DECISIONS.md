@@ -1332,3 +1332,18 @@ Verification: Production build, all 80 app tests, lint, and typecheck pass. Rend
 Boundary: This card is a submission/link-preview asset, not an H7 product screenshot. No push,
   version save, deployment, access change, Developer Mode action, account login, API spend,
   `/feedback`, learner observation, video upload, or Devpost mutation occurred.
+
+## [046] 2026-07-16 — CORE-CODEX-01 (GPT-5.6 Sol) — Exact tested release published publicly
+Status: PUBLIC CORE GREEN / HOSTED TRACE AND OWNER EVIDENCE OPEN
+Approval: The OWNER explicitly approved public Sites deployment. The exact validated commit
+  `923388633a87d09329c0dd2eef9151c07d4c7384` was pushed to the existing Sites source repository,
+  packaged with the Sites helper, saved as version 3, and deployed successfully before access was
+  changed to `public` revision 2.
+Origin: <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>. Deployment:
+  `appgdep_6a58cb2b57c48191b75dd8ddd2154c5b`.
+Evidence: All five product routes, both pinned manifests, the social card, and a standards-shaped
+  MCP initialize request returned HTTP 200 from the public origin. The root opened with the expected
+  product title in the Codex in-app browser. See `evidence/046-public-sites-deployment.md`.
+Boundary: Public hosting is not H4a. Developer Mode connection, visibly selected GPT-5.6 Sol trace,
+  H5 learners, H6 `/feedback`, owner incognito/accessibility acceptance, repository visibility,
+  video, and Devpost remain open. No API spend or credential relay occurred.

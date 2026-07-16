@@ -201,6 +201,9 @@ No task may silently change SPEC/DESIGN frozen matter.
   Apps SDK/MCP endpoint and capture one real interpret → compile → deterministic run → revise trace.
   Record model selection, timestamp, typed tool arguments/results, latency, and commit SHA; redact
   user-private text and all tokens. Label it `RECORDED LIVE GPT-5.6 HOSTED RUN`. **Blocks:** M1-2.
+  Public transport is ready at
+  `https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/mcp`; public deployment alone does not
+  close H4a.
 - [ ] **H4b** `[H/CONDITIONAL]` Only if Developer Mode is unavailable or Devpost/OpenAI requires a
   literal API call, create separately billed API access and benchmark `gpt-5.6-sol` schema success,
   tokens, cost, and latency. Freeze the smallest reliable cap and global-budget formula; never

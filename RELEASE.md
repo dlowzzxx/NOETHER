@@ -1,6 +1,6 @@
 # RELEASE.md — release-candidate evidence matrix
 
-Status: **LOCAL CORE GREEN; OWNER/REAL-BROWSER GATES OPEN.** This is a single convergence ledger, not
+Status: **PUBLIC CORE GREEN; OWNER/HOSTED-TRACE/REAL-LEARNER GATES OPEN.** This is a single convergence ledger, not
 a request for repeated review loops.
 
 ## Current checkpoints
@@ -14,7 +14,8 @@ a request for repeated review loops.
 | App build / full local suite | production build + 80/80 (72 core + 8 release/rehearsal audits) | green |
 | Release-surface audit | 7/7 asset, remote-resource, unsafe-HTML, credential, secret, analytics, keyboard, link, performance checks | green |
 | Demo rehearsal audit | 1/1 continuous 175-second timeline; every local shot anchored to a real product state; hosted shot remains H4a-gated | green contract; owner stopwatch/recording open |
-| Social preview | 1731×909 project-authored card; exact hash and provenance ledger; absolute OG/X metadata on verified Sites hostname | locally green; ships with next approved deployment |
+| Social preview | 1731×909 project-authored card; exact hash and provenance ledger; absolute OG/X metadata on verified Sites hostname | deployed and returns HTTP 200 |
+| Public Sites release | commit `923388633a87d09329c0dd2eef9151c07d4c7384`; Sites version 3; deployment `appgdep_6a58cb2b57c48191b75dd8ddd2154c5b` | public and unrestricted |
 | MCP companion | 12/12 + typecheck | green |
 | TypeScript / ESLint | app typecheck + full lint | green |
 | Dev host | five routes; initial scientific results sealed | green |
@@ -56,7 +57,8 @@ complete guided tour; those rows remain open rather than being inferred from sou
 - **H6:** `/feedback` in `CORE-CODEX-01` and preserve Session ID.
 - **H7:** owner working-product visual review at RC.
 - **H10:** feature freeze 2026-07-20 18:00 through 2026-07-21 18:00 CEST.
-- Public deployment, repository visibility, video, and Devpost mutations require owner action/approval.
+- Repository visibility, video, and Devpost mutations require owner action/approval. Public deployment
+  is complete at <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>.
 
 ## Goal completion audit
 
@@ -68,10 +70,10 @@ complete guided tour; those rows remain open rather than being inferred from sou
 | Corrected PINN evidence autopsy | `eee5947`, deterministic regeneration, analytic Kepler authority, quarantine tests | locally green; real browser gate open |
 | Integrated guided tour | ordered route-state tests and non-scientific receipt | locally green; complete keyboard walkthrough open |
 | Full regression/provenance/security matrix | app 80/80, MCP 12/12, app/MCP typecheck, lint, dev/Worker smokes | mechanical matrix green; Luna pass found no product blocker; owner capability rows open |
-| Genuine hosted GPT-5.6 MCP trace | public endpoint code and official four-tool companion | **missing; H4a owner/public-account gate** |
+| Genuine hosted GPT-5.6 MCP trace | public endpoint and official four-tool companion | **missing; H4a owner/ChatGPT-account gate** |
 | Three formative learner observations | blank, non-leading `OBSERVATIONS.md` protocol | **missing; H5 requires three real people** |
 | Codex `/feedback` evidence | majority core commits in this task; technical task id recorded in runbook | **missing; H6 owner UI action** |
-| Public unrestricted build | Sites project configured; local production Worker green | **missing; owner public-deployment approval** |
+| Public unrestricted build | Sites version 3 from tested commit `9233886`; all five routes, two manifests, social card, and MCP initialize return 200 | **complete; public access revision 2** |
 | Under-2:57 public demo | executable 2:55 real-state map + exact shot draft + truth checks | timeline contract green; **stopwatch/recording remain owner + H10 gates** |
 | Devpost package | English story/tags/tagline/prior-work/claim boundaries + hashed social preview drafted | URLs, product screenshots, video, Session ID, repo access and final submit remain owner gates |
 

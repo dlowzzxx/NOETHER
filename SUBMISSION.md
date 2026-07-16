@@ -1,6 +1,6 @@
 # SUBMISSION.md — Devpost package draft
 
-Status: **COPY DRAFT.** Public URL, repository visibility, video URL, screenshots, hosted GPT-5.6
+Status: **COPY DRAFT.** Repository visibility, video URL, screenshots, hosted GPT-5.6
 Session ID, three learner observations, and final rule audit remain owner/verifier gates.
 
 ## Project
@@ -103,7 +103,7 @@ inference and preserve the recorded hosted trace if live entitlement changes.
 
 ## Links and upload gates
 
-- Try it: `[OWNER: add public Sites URL after approval]`
+- Try it: <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>
 - Repository: `[OWNER: make allowed URL public/add after provenance audit]`
 - Video: `[OWNER: add public YouTube URL after protected video day]`
 - Hosted GPT-5.6 trace / Session ID: `[OWNER: capture H4a and /feedback evidence; never paste tokens]`
