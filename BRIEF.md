@@ -1,12 +1,17 @@
 # BRIEF.md — NOETHER
 
-## OWNER reset 2 — authoritative product definition
+## OWNER reset 3 — authoritative product definition
 
-Status: **PLANNING FOR ADVERSARIAL REVIEW; EXECUTION WAITS FOR A NEW `/goal`.**
+Status: **REVIEWS 035/036 ADJUDICATED; EXECUTION WAITS FOR `GOAL-RESET-3`.**
 
 The public “Museum of Testable Answers” is a technically working but OWNER-rejected prototype. Its
 engines, evidence, tests, and provenance remain valuable; its room-tour product model does not.
 `CURIOSITY-ENGINE.md` is the current authority.
+
+Reset-3 adds a living root before typing, one complete question→map→configured-world→measurement→map
+completion axis, an early OWNER plus naive-human gate, adapter-specific parameter patches instead of
+a generated physics language, a fair non-rigged HNN comparison, and regime-honest literal Newtonian
+gravity content. `INTERACTION.md`, `PARKING.md`, and `GOAL-RESET-3.md` are binding companions.
 
 NOETHER is now **The Curiosity Engine**:
 

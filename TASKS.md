@@ -1,8 +1,8 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **RESET-2 PLAN READY FOR FABLE/GROK ADVERSARIAL REVIEW; EXECUTION WAITS FOR OWNER'S NEW
-`/goal`.** `CURIOSITY-ENGINE.md` is authoritative. The public museum and its RESET-0 DAG are
-working rejected-prototype history.
+Status: **RESET-3 BRAIN READY; EXECUTION WAITS FOR THE OWNER'S `GOAL-RESET-3` COMMAND.** Reviews
+035/036 are adjudicated in `CURIOSITY-ENGINE.md` Section 0 and DECISIONS [050]. The public museum,
+RESET-0, and unamended RESET-2 DAGs are working rejected-prototype/history only.
 
 Historical status: **OWNER PRODUCT RESET READY FOR EXECUTION AFTER `/goal`.** Review 030 restores Artemis, PINN,
 COSMOS, and black-hole spectacle inside one coherent museum; reviews 028/029 supply the Director and
@@ -13,7 +13,184 @@ access approval and H4a still gate the real GPT-5.6 hosted trace, but not museum
 Task states: `[ ]` unclaimed, `[C:ROLE]` claimed, `[R]` ready for independent verification,
 `[x]` verified. `CORE-CODEX-01` is the designated majority-core implementation task.
 
-## Reset-2 execution map — authoritative after DECISIONS [048]
+## Reset-3 execution map — authoritative after DECISIONS [050]
+
+```text
+RESET-3[brain + 035/036 adjudication]
+  └─→ SCHEMA-3[graph ops + pressure/mission/orbit patch unions + feature flags]
+        ├─→ LOOP-3[living root + complete question→map→world→measurement→map slice]
+        ├─→ ARTEMIS-LIVE-1[live guided core + camera + telemetry]
+        ├─→ PINN-LIVE-1[playable prior PINN/reference comparison]
+        └─→ GPT-3[four MCP tools on the same schemas]
+
+GPT-3 endpoint skeleton ──→ H4-DECISION-3[OWNER route choice by Jul-19 EOD]
+
+LOOP-3 + ARTEMIS-LIVE-1 + PINN-LIVE-1
+  └─→ OWNER-VERTICAL-3[OWNER parity walk + one naive learner; no Luna]
+
+OWNER-VERTICAL-3 + tested orbit adapter ──→ GRAVITY-3A
+GPT-3 + LOOP-3 ──→ MIRROR-3
+OWNER-VERTICAL-3 + ARTEMIS-LIVE-2 + PINN-H-3 + GPT-3 + GRAVITY-3A + MIRROR-3
+  └─→ INTEGRATE-3
+INTEGRATE-3 + H4-DECISION-3 ──→ H4a-3
+INTEGRATE-3 ──→ H5-3
+H4a-3 + H5-3 ──→ RC-3 → VIDEO-3 → SUBMIT-3
+```
+
+Named slice commits stay buildable; incomplete replacement routes remain behind flags. The public
+museum remains untouched until a coherent replacement and deployment authority exist. An OWNER or
+naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER-VERTICAL-3`.
+
+### Reset-3 planning and schemas
+
+- [R] **RESET-3 — Adjudicate 035/036 and bind execution to usefulness** `[CORE-CODEX-01 / PLANNER]`
+  - **Depends:** OWNER challenge, reviews 035/036, Reset-2 brain, original Artemis/PINN/corpus.
+  - **AC:** A1–A6/G1–G5 have explicit accept/amend/reject dispositions; `INTERACTION.md`,
+    `PARKING.md`, `GOAL-RESET-3.md`, golden corpus journey, persona, scientific boundaries, and this
+    DAG agree; no product source changes before OWNER activates the goal.
+
+- [ ] **SCHEMA-3 — Freeze the smallest shared spine** `[CORE-CODEX-01 / EXEC-ENGINE]`
+  - **Depends:** RESET-3 accepted by OWNER `/goal`.
+  - **Goal:** prevent the graph, GPT tools, and worlds from inventing incompatible contracts.
+  - **AC:** append-only graph ops for create/edit/pin/reject/connect/PLAY THIS/result; <=50 nodes;
+    three discriminated patch unions (`pressure.v1`, `mission.v1`, `orbit.v1`); versioned validators;
+    exact source-node ids; deterministic base-pack merge/rejection; feature flags; no universal
+    plugin language, generated equations/code/camera scripts/thresholds/evidence; contract tests
+    prove exact node parameter carry-through and measured-result lineage.
+
+### First completion axis
+
+- [ ] **LOOP-3 — One complete Curiosity Engine loop** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** SCHEMA-3.
+  - **Goal:** make the product identity real before multiplying modes.
+  - **AC:** living touchable orbit exists under the root question prompt; touch-first and type-first
+    both work; editable source-anchored map; direct free-play world entry; node-driven PLAY THIS
+    materially changes a validated pack; measurement returns to the same lineage; MAP/WORLD/EVIDENCE
+    progressive disclosure; frozen altitude-to-coast bottle journey passes end to end; first action
+    <=5 s; supported node→world <=2 actions; natural labels follow `INTERACTION.md`; no API required.
+
+### Playable long poles
+
+- [ ] **ARTEMIS-LIVE-1 — Restore live guided play and camera feel** `[CORE-CODEX-01 / EXEC-ENGINE + EXEC-PRODUCT]`
+  - **Depends:** SCHEMA-3; may run parallel with LOOP-3.
+  - **Goal:** replace sliced polylines with the smallest faithful continuously integrated mission.
+  - **AC:** audited typed dynamics; at least one complete guided phase chain with event boundaries;
+    moving Moon/Orion; mission clock; pause/step/warp; telemetry; drag/wheel/pinch/keyboard camera;
+    follow Earth/Moon/Orion/fit; trails/thrust/forces; deterministic outcome/retry; timestep schedule
+    invariant to UI warp; render interpolation; hidden-tab idle; reduced-motion step mode; Worker
+    only if profiling/isolation warrants; no unsafe prior assets/claims. Full 12-beat polish may land
+    in LIVE-2, but LIVE-1 must already be a game rather than a chart.
+
+- [ ] **PINN-LIVE-1 — Restore the playable failure lab** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** SCHEMA-3 and corrected CONS-0 evidence.
+  - **Goal:** let a learner change the launch and discover the prior model's actual limitation.
+  - **AC:** default launch comparison, not autopsy; draggable initial position/velocity; prior
+    `t→state` PINN honestly refuses a new initial condition; analytic/numerical reference; scenario/
+    stage selector; play/pause/step/scrub; camera/follow; error/collocation/domain overlays;
+    benchmark-resolution and Earth-domain sabotage; optional learner-drawn next arc without praise/
+    mastery badge; no fake HNN placeholder or fake training.
+
+### Early human gate
+
+- [ ] **OWNER-VERTICAL-3 — Usefulness, parity, and naive-human gate** `[H:OWNER]`
+  - **Depends:** LOOP-3, ARTEMIS-LIVE-1, PINN-LIVE-1.
+  - **AC:** OWNER uses without briefing and compares old/new Artemis plus PINN side by side for
+    camera feel, control discovery, pacing, consequence, and desire to return; one naive learner
+    gets only “This starts with your question. Please think aloud” for ten minutes; exact actions,
+    confusion, changed/fixed explanation, analogy/evidence distinction, new what-if, and return-use
+    answer recorded. Any no is a product blocker. While gate waits, all independent flagged work
+    continues. No Luna.
+
+### Depth after useful play exists
+
+- [ ] **ARTEMIS-LIVE-2 — Full guided/custom parity + NASA lane** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** ARTEMIS-LIVE-1.
+  - **AC:** all 12 scoped beats; ignition delay 0–180 min; Δv 0–3,200 m/s; nominal/±5 m/s preview;
+    prediction only for a recorded branch; live outcome/reset/retry; camera tutorial; separate pinned
+    NASA/JSC EME2000 range/speed lane; no certification, actual-live, or fake splashdown claim.
+
+- [ ] **PINN-H-3 — Fair Hamiltonian learner comparison** `[CORE-CODEX-01 / EXEC-ENGINE]`
+  - **Depends:** PINN-LIVE-1 and training-runtime preflight.
+  - **AC:** preregister architecture/data/splits/domain/metrics before result inspection;
+    `H(q,p)=|p|²/2+Vθ(r)` with Hamilton's equations and kick-drift-kick rollout; >=3 visible seeds;
+    fair same-data unstructured baseline not required to fail; exported hashed weights/checkpoints;
+    browser inference; held-out/OOD position, potential, energy, angular momentum, and rollout reports
+    per seed; honest `NON_DISCRIMINATING`; no SympNet/exact-conservation claim unless earned.
+
+- [ ] **GPT-3 — Question cartographer and bounded world configurator** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** SCHEMA-3; transport may be prepared in parallel.
+  - **AC:** strict `map_question`, `bridge_concepts`, `configure_world`, `challenge_claim`;
+    `configure_world` only selects one of three adapter families and proposes allowlisted patches
+    with source ids; deterministic validator compiles/rejects; exact quote anchoring; unsupported
+    domains remain useful graph nodes; no cookie/project key/generated code/model-owned verdict;
+    fixture path remains free; hosted trace shows meaningful question→parameter patch, not mode pick.
+
+- [ ] **GRAVITY-3A — Newton's Cannonball** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** OWNER-VERTICAL-3 and tested orbit adapter.
+  - **AC:** direct aim/fire; central mass/radius/speed controls; acceleration/force/path feedback;
+    discovers orbit-as-falling, circular/escape thresholds after play; explicit weak-field/
+    nonrelativistic boundary; no horizon/photon/GR claim. Solar Brake may join only as a bounded
+    same-engine scenario; compactness/photon/remnant/supernova stay in PARKING.md.
+
+- [ ] **MIRROR-3 — Minimum compression-loss experiment** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** LOOP-3 and GPT-3.
+  - **AC:** fixture/live graph → one sentence → reconstruction → deterministic missing/merged/
+    reversed/invented-edge diff; learner marks meaning-changing loss; no valley/gravity/string/AGI
+    mechanism claim. Full adversarial game is parked.
+
+### Integration and release
+
+- [ ] **INTEGRATE-3 — One coherent product, not three games plus a prompt** `[CORE-CODEX-01]`
+  - **Depends:** OWNER-VERTICAL-3 repairs, ARTEMIS-LIVE-2, PINN-H-3, GPT-3, GRAVITY-3A, MIRROR-3.
+  - **AC:** default question→map→patch→world→measurement→map path is real; direct worlds remain;
+    no museum room list; old routes redirect only after replacements work; result-first evidence
+    sentence with details drawer; full lineage/replay; old and new science/provenance/security suites
+    plus experiential-parity tests pass.
+
+- [ ] **H4-DECISION-3 — Choose hosted route by 2026-07-19 EOD** `[H:OWNER]`
+  - **Depends:** GPT-3 endpoint state.
+  - **AC:** present exact Developer Mode status and a disabled Responses fallback with explicit
+    cost/request fences; OWNER chooses. No credential, spend, or API enablement is implied.
+
+- [ ] **H4a-3 — Genuine hosted GPT-5.6 trace** `[H:OWNER + CORE-CODEX-01]`
+  - **Depends:** INTEGRATE-3, H4-DECISION-3, authorized public endpoint.
+  - **AC:** one route selected by H4-DECISION-3. Official route: visibly selected GPT-5.6 Sol and
+    NOETHER App/MCP. Fallback route: explicit OWNER spend approval plus exact model/response id,
+    usage, latency, and cost. Both: unrehearsed question, source-anchored map/bridge, meaningful
+    validated patch, living-world measurement returned to graph, redacted trace, no credential relay,
+    and truthful submission label.
+
+- [ ] **H5-3 — Three formal learner observations** `[H:OWNER]`
+  - **Depends:** INTEGRATE-3 and repaired early-human findings.
+  - **AC:** `OBSERVATIONS.md` Reset-3 protocol; exact behavior/quotes, no invented learning claims.
+
+- [ ] **RC-3 — Curiosity Engine release candidate** `[CORE-CODEX-01]`
+  - **Depends:** H4a-3 and H5-3.
+  - **AC:** OWNER-accepted exact build; regression/science/provenance/security/accessibility/
+    performance evidence; public replacement only with authority; no rejected museum primary path.
+  - **Time law:** target feature freeze 2026-07-20 12:00 CEST; after freeze only reproduced S0
+    repairs change primary behavior.
+
+- [ ] **VIDEO-3 — Protected playable story** `[OWNER + CORE-CODEX-01]`
+  - **Depends:** RC-3 and H10.
+  - **AC:** <3:00; cold-open mid-flight ±5 m/s Artemis/camera; question→map→world; Orbit launch
+    comparison; GPT/Codex/prior-work truth; only real controls and measured state.
+  - **Protected window:** 2026-07-20 18:00 through 2026-07-21 18:00 CEST.
+
+- [ ] **SUBMIT-3 — Devpost close** `[H:OWNER]`
+  - **Depends:** VIDEO-3, H6, final rules audit.
+  - **AC:** truthful story/URL/repo/video/screenshots/Session ID/provenance OWNER-confirmed submitted
+    by the internal target 2026-07-21 20:00 CEST, preserving six hours of margin.
+
+### Parking/drop ladder
+
+If a named date gate slips, park in this order: photon/compactness/tidal depth; Solar Brake when not
+near-zero marginal work; full Mirror game; advanced constellation grouping/auto-layout; pressure
+world depth. Never park LOOP-3, live Artemis, playable Orbit comparison, honesty labels, or hosted
+question→world proof. Parking narrows the release definition already recorded here; it never turns
+unfinished work into a completion claim.
+
+## Reset-2 execution map — historical after DECISIONS [050]
 
 ```text
 RESET-2[brain accepted by OWNER/Fable/Grok]

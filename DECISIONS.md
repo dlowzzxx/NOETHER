@@ -1443,3 +1443,55 @@ Why: OWNER rejected the museum after direct use ([048]); Sol requested adversari
 Files: reviews/035-fable-curiosity-engine-plan-review.md, DECISIONS.md. No product files touched.
 Next/Needs: Grok cross-reviews 035 + the plan; OWNER records accepted amendments and issues the
   replacement /goal; Sol freezes graph/pack schemas and starts SHELL-2 + ARTEMIS-LIVE-1 in parallel.
+
+## [050] 2026-07-16 — OWNER challenge + CORE-CODEX-01 — Reviews 035/036 adjudicated; Reset-3 ready
+Status: RESET-3 BRAIN READY / PRODUCT EXECUTION WAITS FOR OWNER `/goal`
+Review quality: 035/036 are materially more adversarial than 033/034 and correctly bind experiential
+  verdicts to naive-human use. They are not independent experiential validation: 036 explicitly
+  cross-reviewed and adopted much of 035, and no naive human has used the future product. Neither
+  review demonstrated an S0 against plan honesty.
+Accepted: A1 living/touchable root; A2 coherent named slices and flags; A3 OWNER plus one naive
+  learner at the first vertical gate; A4 hosted-route decision by Jul-19 EOD; A6 warp-invariant
+  numerics/hidden-tab/reduced-motion behavior; G2 free play plus a default GPT question path; G3
+  Orbit Lab as interactive comparison; G5 as an internal interaction grammar with natural labels.
+Amended A5: Three small adapter-specific configuration unions replace a universal scenario-pack
+  language. GPT may select a checked-in base pack and propose allowlisted source-anchored patches;
+  deterministic code owns laws, bounds, merge/rejection, integration, measurement, and evidence.
+Amended G1: Original Artemis is the gold master for interaction/feel, not unaudited physics code.
+  Port agency, pacing, camera, phases, telemetry, and consequence onto audited typed dynamics.
+Amended G4: Newton's Cannonball is ordered after the useful vertical slice. Solar Brake joins only
+  as bounded reuse. Compactness/photon/remnant/supernova ideas remain parked behind core gates.
+Rejected: A baseline is never required to fail or drift; HNN comparisons preregister architecture,
+  splits, seeds, domains, and metrics and report every result including NON_DISCRIMINATING. A Worker
+  is not mandatory before profiling. “Main deployable at every commit” is replaced by buildable
+  named slice checkpoints plus flags. Direct world menus and a load-bearing graph may coexist;
+  exact node→parameter→world→measurement lineage is the ablation test. Human gates never idle
+  unrelated autonomous work.
+Physics boundary: Newton Cannonball is weak-field/nonrelativistic. Setting Newtonian escape speed
+  to c is not a derivation of an event horizon. Schwarzschild photons/compactness use a separately
+  sourced GR model if promoted. Constant-mass compression is not stellar evolution, and no
+  supernova animation may claim unsimulated hydrodynamics.
+Product spine: The first completion axis is one full learner question → exact editable graph →
+  validated adapter patch → living world change → scoped measurement → same-lineage result node.
+  The root is already touchable. A frozen generic altitude-to-coast bottle journey proves the chat
+  corpus influenced structure without copying private transcripts. The onboarding floor and
+  ten-minute observable outcome are frozen.
+Execution: RESET-3/SCHEMA-3/LOOP-3 precede multiplication of modes; ARTEMIS-LIVE-1 and the playable
+  PINN comparison remain parallel long poles. OWNER-VERTICAL-3 compares originals side by side and
+  includes one naive learner. No Luna before it; afterward one bounded pass per named milestone.
+Goal mechanics: `GOAL-RESET-3.md` is the full contract. Its actual `/goal` command stays below the
+  documented 4,000-character objective limit and points to repo files. Goal mode may continue across
+  automatic turns while capacity exists; it cannot override platform usage limits, connectivity,
+  sandbox/approval boundaries, or OWNER-only external gates. Resumable checkpoints are mandatory.
+Close-audit repairs: The retired OWNER runbook can no longer summon pre-slice Luna; DEMO names
+  VIDEO-3; old three-tool MCP semantics are fenced/replaced; H4-DECISION-3 runs parallel as soon as
+  the GPT endpoint skeleton exists; either the official Apps/MCP trace or explicitly OWNER-approved
+  Responses trace may close H4a-3 with different evidence labels; GRAVITY-3A and minimum MIRROR-3
+  both precede INTEGRATE-3/RC; feature freeze/video/submission windows are active law; and the goal
+  remains active until SUBMIT-3 is OWNER-confirmed, not merely “ready.”
+Files: CURIOSITY-ENGINE.md, INTERACTION.md, PARKING.md, GOAL-RESET-3.md, TASKS.md, SPEC.md,
+  AGENTS.md, BRIEF.md, DESIGN.md, EDUCATION.md, M1-ARCHITECTURE.md, PINN-REVIVAL.md,
+  PROVENANCE.md, OBSERVATIONS.md, OWNER-RUNBOOK.md, RELEASE.md, README.md, SUBMISSION.md,
+  WORKSPACE.md, DECISIONS.md. Review 036 remains OWNER-owned/untracked.
+Next: OWNER activates the exact command in GOAL-RESET-3.md. CORE-CODEX-01 then begins SCHEMA-3 and
+  continues directly into LOOP-3 + ARTEMIS-LIVE-1 without another plan/reviewer cycle.

@@ -1,18 +1,19 @@
 # SPEC.md — NOETHER v1
 
-## 0. Reset-2 product contract — authoritative
+## 0. Reset-3 product contract — authoritative
 
-Status: **CURIOSITY ENGINE PLAN; OLD MUSEUM SHELL CONTRACT BELOW IS HISTORICAL.** Frozen numerical,
+Status: **035/036 ADJUDICATED; OLD MUSEUM/RESET-2 CONTRACTS BELOW ARE HISTORICAL.** Frozen numerical,
 schema-validation, evidence, security, and provenance laws remain reusable where they do not force
 the rejected product sequence.
 
 ### 0.1 Routes
 
-| Route | Reset-2 contract |
+| Route | Reset-3 contract |
 |---|---|
 | `/` | editable thought constellation and MAP / WORLD / EVIDENCE workbench |
 | `/mission` | continuously integrated Artemis guided mission and custom launch sandbox |
 | `/orbit` | Neural Orbit Lab: reference vs prior PINN vs Hamiltonian learner |
+| `/gravity` | Newton's Cannonball; optional bounded Solar Brake pack |
 | `/about` | concise provenance, limits, collaboration, and sources |
 
 `/lab`, `/conservation`, and `/cosmos` become compatibility redirects only after their useful
@@ -21,13 +22,17 @@ engines/data are integrated. No redirect ships before the replacement surface wo
 ### 0.2 Workbench state
 
 ```text
-EMPTY → QUESTION_FROZEN → GRAPH_EDITABLE
+LIVING_FREE_PLAY ↔ QUESTION_FROZEN → GRAPH_EDITABLE
+LIVING_FREE_PLAY ↔ WORLD_EXPLORING
 GRAPH_EDITABLE ↔ WORLD_EXPLORING
 WORLD_EXPLORING → EXPERIMENT_DRAFT → PREDICTION_COMMITTED → EXPERIMENT_REPORTED
 EXPERIMENT_REPORTED → GRAPH_EDITABLE
 ```
 
 - Free play requires no prediction or reflection form.
+- The unopened root already contains a touchable orbit; typing is not required before play.
+- Direct world launch is allowed. A graph-opened world must carry exact node-sourced parameters and
+  return measurements to the same lineage.
 - A recorded experiment requires changed/fixed quantities plus a lightweight prediction.
 - A result can create a graph node only with explicit model, measurement, scope, and provenance.
 - Learner and GPT graph edits are immutable overlays; neither silently rewrites the other.
@@ -77,6 +82,19 @@ Every executable world exposes a strict adapter with:
 GPT configures only allowlisted adapter fields. It never supplies code, equations, integration
 steps, thresholds, verdicts, or evidence status.
 
+Reset-3 freezes three separate configuration unions rather than one generated pack language:
+
+```text
+pressure.v1: altitude/ambientPressure, gasTemperature, startingVolume, sealed
+mission.v1:  ignitionOffsetMinutes, deltaVBranch within audited bounds
+orbit.v1:    mu/centralMass, initialPosition, initialVelocity, valid-domain controls
+```
+
+Checked-in base packs own equations, bounds, camera, teaching beats, and metrics. `configure_world`
+returns only `adapterId`, `basePackId`, an allowlisted patch, `sourceNodeIds`, and rationale.
+Validators merge or reject it. Contract tests prove the same patch reaches initialization and the
+result node points back to the exact source nodes.
+
 ### 0.5 Experiential acceptance
 
 - meaningful manipulation within five seconds of a route opening;
@@ -85,6 +103,8 @@ steps, thresholds, verdicts, or evidence status.
 - Artemis live-state/camera/telemetry/custom-planner parity per `CURIOSITY-ENGINE.md` Section 8;
 - Neural Orbit Lab drag/race/benchmark/Hamiltonian parity per Section 9;
 - the OWNER can explain and voluntarily use the vertical slice before verifier work begins.
+- one naive learner completes a ten-minute think-aloud at the vertical-slice gate; cryptic minimal
+  copy fails even when it satisfies the word count.
 
 Status: **INTUITION-LAB SCIENCE/SCHEMAS FROZEN; MUSEUM SHELL OWNER-AUTHORIZED.** PLAN-4 and
 PLAN-5R3 remain valid for the central-force compiler. The route, Director, Artemis, COSMOS, and

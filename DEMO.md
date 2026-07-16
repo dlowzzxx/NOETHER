@@ -1,6 +1,6 @@
 # DEMO.md — protected 2:55 film path
 
-> **RESET-2 HOLD:** This museum path is superseded and must not be recorded. VIDEO-2 is written only
+> **RESET-3 HOLD:** This museum path is superseded and must not be recorded. VIDEO-3 is written only
 > after the Curiosity Engine vertical slice, playable Artemis parity, Neural Orbit Lab, and hosted
 > graph/world trace work. Preserve this timing evidence as rejected-prototype history.
 

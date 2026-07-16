@@ -17,10 +17,14 @@ NOETHER museum, GPT/MCP compiler, shared Director, React integrations, new evide
 tests, accessibility work, and visual systems—not the original simulator, original PINN training, or
 their old results.
 
-### Reset-2 prior-work parity amendment
+### Reset-3 prior-work parity amendment
 
 `CURIOSITY-ENGINE.md` supersedes the museum product while preserving this ledger. “Meaningfully
 extended” now includes experiential parity, not merely importing an engine and outputs.
+
+`0xLiam0920/Aetherion-Astrophysics-Suite` is currently a named inspiration/precedent only. No code,
+shader, asset, or implementation technique has entered NOETHER. If that changes, verify the exact
+upstream commit and license first, then record the adapted technique and attribution here.
 
 For Artemis, the new work must distinguish:
 

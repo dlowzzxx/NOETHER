@@ -4,9 +4,13 @@ Status: **SUPERSEDED BY THE NEURAL ORBIT LAB CONTRACT IN `CURIOSITY-ENGINE.md`.*
 audit, manifests, analytic references, quarantine, and provenance below remain authoritative. The
 static five-screen autopsy is rejected as the complete product.
 
-Reset-2 core question:
+Reset-3 core question:
 
 > **Did the AI learn gravity, or memorize one movie?**
+
+The comparison is preregistered and may be non-discriminating. The same-data unstructured baseline
+is never selected or tuned because it produces a desired failure; every seed is reported. The OOD
+dial reveals measured behavior and domain status rather than promising the Hamiltonian lane wins.
 
 The learner drags a new initial state and races the prior `t → state` PINN against a named
 reference and a newly trained Hamiltonian radial-law learner. Play, pause, scrub, camera, error

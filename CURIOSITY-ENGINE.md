@@ -1,13 +1,58 @@
-# CURIOSITY-ENGINE.md — NOETHER product reset 2
+# CURIOSITY-ENGINE.md — NOETHER product reset 3
 
-Status: **OWNER-DIRECTED PLAN FOR ADVERSARIAL REVIEW. NO PRODUCT EXECUTION UNTIL THE OWNER RETURNS
-WITH THE NEW `/goal`.**
+Status: **REVIEWS 035/036 ADJUDICATED; EXECUTION WAITS FOR THE OWNER'S RESET-3 `/goal`.**
 
 This document supersedes the museum as the final product direction. The public museum remains a
 working rejected prototype and a source of reusable engines, data, tests, and provenance. Reviews
 033/034 correctly establish that it runs; they do not establish that it is understandable, useful,
 playable, or faithful to the prior projects. The OWNER's direct use on 2026-07-16 establishes the
 opposite.
+
+## 0. Reset-3 adjudication of reviews 035/036
+
+The reviews are materially more useful than 033/034 because they stop treating context-saturated
+reviewer comprehension as product evidence. They still cannot certify experience; the future
+product remains **UNTESTED BY NAIVE HUMANS**.
+
+Accepted:
+
+- **A1:** the root begins with a living, touchable orbital state under the question prompt;
+- **A2:** named slice checkpoints stay buildable and coherent; unfinished work remains behind flags;
+- **A3:** the OWNER and one naive learner test the first useful vertical slice, before integration;
+- **A4:** the hosted-model route/fallback decision is presented to the OWNER by 2026-07-19 EOD;
+- **A6:** time warp never changes the numerical trajectory, hidden tabs idle, and reduced motion
+  preserves functional simulation and step controls;
+- **G2/G3:** free-play worlds coexist with a default question→map→configured-world path, and Orbit
+  Lab opens as an interactive comparison rather than an autopsy;
+- **G5, amended:** one interaction grammar is documented in `INTERACTION.md`, but internal verbs are
+  not forced on learners when ordinary labels are clearer.
+
+Accepted with correction:
+
+- **A5:** there is no universal GPT-authored physics language. Three small adapter-specific scenario
+  schemas are frozen. GPT may select an adapter and propose allowlisted parameter patches with exact
+  source anchors; deterministic code validates, merges, compiles, runs, measures, or rejects them.
+- **G1:** original Artemis is the gold master for agency, pacing, camera, phases, telemetry, and
+  feel—not automatically for numerical implementation. Reuse the audited typed dynamics and port
+  the original interaction grammar with the known claims, assets, and bugs removed.
+- **G4:** Newton's Cannonball is ordered after the first vertical slice because the OWNER explicitly
+  requested it and it reuses the orbit engine. Solar Brake follows only if it is a bounded pack on
+  the same engine. Compactness, photon lensing, stellar collapse, and supernova remain parked until
+  the central loop and parity gates pass.
+
+Rejected:
+
+- the HNN baseline is never required to fail or drift. Architecture, splits, seeds, metrics, and
+  domains are preregistered; every result is reported, including `NON_DISCRIMINATING`;
+- “GPT authors a pack” never means model-authored equations, laws, thresholds, camera scripts,
+  executable code, or evidence status;
+- moving the mission runtime into a Worker is not a product law before profiling. Numerical results
+  must be invariant to UI warp; a Worker is used when isolation or measured responsiveness warrants;
+- Newtonian `v_escape = c` is not presented as a derivation of an event horizon. Newtonian lessons
+  end at their weak-field/nonrelativistic boundary; any compactness or photon experience uses a
+  separately sourced Schwarzschild/GR model;
+- daily OWNER gates do not idle autonomous work. A pending human check is recorded while every
+  independent implementation task continues.
 
 ## 1. Decision
 
@@ -64,8 +109,16 @@ NOETHER's real job is:
 > ideas really connect and where the analogy breaks, then let me manipulate a world that can test one
 > branch—without the AI silently replacing what I meant.**
 
-This is a specific Education product for physics-curious high-school, undergraduate, and
-self-directed learners. It supports three observable outcomes:
+The frozen design-floor learner is a physics-curious high-school or early-undergraduate learner who
+knows basic algebra, uses AI to ask “why?” or “what if?”, and does not already know orbital mechanics,
+Hamiltonian learning, or the product's vocabulary. Experts may use the sandbox, but their fluency
+cannot set the onboarding floor.
+
+Within ten unbriefed minutes, the target learner should be able to manipulate one world, name what
+they changed and held fixed, distinguish an analogy from measured evidence, and ask a new testable
+“what if?”. This is an acceptance target, not a claim of durable learning.
+
+The product supports three observable outcomes:
 
 - the learner can recover the path by which one question led to another;
 - the learner can distinguish an observation, mechanism, analogy, speculation, and measured result;
@@ -115,6 +168,11 @@ Any supported testable node exposes **PLAY THIS** and opens a typed world adapte
 Unsupported branches remain valuable map nodes and say why no executable world exists. NOETHER does
 not fabricate equations to make every question runnable.
 
+Worlds may also be opened directly for free play. This does not make the constellation optional in
+the personalized path: a node-opened world must receive the node's exact validated parameters, and
+its measurement must return to that same graph lineage. The ablation test is parameter/evidence
+causality—not whether a direct world menu exists.
+
 ### MEASURE
 
 Free exploration is immediate. A prediction gate appears only when the learner deliberately creates
@@ -141,11 +199,15 @@ The learner pins or rejects the bridge. The session ends with a replayable rabbi
 
 ## 5. First-run experience
 
-The root route is a full-screen workbench, not a landing page:
+The root route is a full-screen workbench, not a landing page. Before the learner types anything, a
+small orbital state is already moving and its velocity handle can be dragged. The compact question
+prompt remains immediately available. A learner may **touch first or type first**.
+
+The first surface contains:
 
 - a compact prompt: **“What are you wondering?”**
 - three optional example nodes;
-- an immediately draggable constellation;
+- a living touchable orbit plus an immediately draggable example constellation;
 - a persistent three-surface switcher: **MAP / WORLD / EVIDENCE**;
 - one contextual hint at a time.
 
@@ -163,6 +225,24 @@ demonstrates the OWNER's recurring causal-zoom pattern without copying private c
 private place details into git. A simple ideal-gas/pressure-difference model may show particles,
 inside/outside pressure, temperature, and altitude; bottle deformation is labeled qualitative
 unless a structural model is actually implemented.
+
+### Frozen owner-corpus golden journey
+
+One checked-in fixture proves that the private chat corpus affected product structure without
+copying a private transcript:
+
+1. learner asks why a sealed bottle changed shape after moving from high altitude to the coast;
+2. the map preserves branches for outside pressure, enclosed gas temperature, material response,
+   molecules, entropy, and a broader cosmology analogy;
+3. the analogy edge explicitly states where it breaks and stays `OPEN QUESTION`;
+4. **PLAY THIS** opens the pressure adapter with altitude/temperature/volume parameters carried from
+   the chosen nodes;
+5. the learner changes one quantity, records changed/fixed variables, and receives a scoped
+   pressure measurement—not a claim that the bottle deformation was structurally simulated;
+6. the measured node returns to the original map and changes which branch the learner pursues.
+
+This exact end-to-end replay is a regression fixture and an OWNER/naive-human test path. It is not a
+script the live GPT trace must imitate.
 
 ## 6. Thought Constellation contract
 
@@ -249,6 +329,17 @@ The route is not accepted until all of these are real runtime behavior:
 10. **Rights/accessibility:** no prior raster, commercial music, remote font, analytics,
     `innerHTML`, fixed viewport, or pointer-only control enters the new world.
 
+Numerical time stepping is independent of the UI warp factor. The converged step schedule may vary
+by modeled event/state, but increasing warp only batches more of the same steps; it never enlarges a
+step merely to make time pass faster. Rendering interpolates between physics states. Hidden tabs
+stop rendering and resume from controlled simulation state. Reduced motion removes decorative
+trails/parallax/glow while preserving simulation, pause, and single-step. Start with the smallest
+faithful port; move integration to a Worker only when profiling or isolation justifies it.
+
+At `OWNER-VERTICAL-3`, the original and replacement run side by side. The OWNER judges camera feel,
+control discovery, pacing, consequence, and desire to keep playing; a checklist or reviewer cannot
+substitute for that comparison.
+
 The existing typed physics, profile, NASA parser/data, prediction boundary, and tests are reused.
 The current precomputed chart renderer is replaced rather than cosmetically expanded.
 
@@ -282,11 +373,16 @@ The Hamiltonian lane is core, not “future depth.” It must have:
 - deterministic seeds and data split;
 - generated weights/checkpoints with hashes;
 - explicit Hamiltonian equations and integrator;
-- same-data unstructured baseline;
+- a preregistered same-data unstructured baseline chosen before results are inspected;
 - held-out initial-condition evaluation;
 - long-horizon position error, energy envelope, and angular-momentum drift;
 - browser inference and a replay of real checkpoints;
 - truthful runtime/hardware disclosure.
+
+All seeds are reported individually. The OOD control changes domain labels and shows measured model
+behavior; it is not tuned to manufacture failure. The baseline is not required to drift, and the
+Hamiltonian model is not required to win. If the scoped comparison cannot distinguish them, the
+product reports `NON_DISCRIMINATING` and explains what stronger experiment would be needed.
 
 It is called Hamiltonian or symplectic only if the implementation earns those names. Full browser
 training and GPU are optional; reproducible offline training plus browser inference is sufficient.
@@ -300,16 +396,47 @@ The host-model tool surface becomes:
 
 1. `map_question` — source-anchored thought nodes and materially different branches;
 2. `bridge_concepts` — shared structure, break point, and discriminator;
-3. `configure_world` — a strict adapter configuration for bottle, mission, or orbit; no generated
-   code and no unsupported-world fabrication;
+3. `configure_world` — select `pressure.v1`, `mission.v1`, or `orbit.v1` and propose an allowlisted
+   patch anchored to learner nodes; no generated law, code, threshold, camera script, or unsupported
+   world fabrication;
 4. `challenge_claim` — inference/source/speculation separation and a proposed next test.
 
-Deterministic code owns graph validation, world parameters, numerical integration, measurement,
-reference comparison, and graph diffs. GPT may propose; it cannot mark its own claim as evidenced.
+Deterministic code owns graph validation, base scenario packs, patch merging, world parameters,
+numerical integration, measurement, reference comparison, and graph diffs. GPT may propose a typed
+patch; it cannot create an adapter, alter the law, or mark its own claim as evidenced.
 
 The public app remains freely playable with checked-in example graphs and worlds. A genuine hosted
 GPT-5.6 Sol trace in ChatGPT demonstrates an unrehearsed question → graph → world configuration →
 measured-result connection. No API key, cookie relay, ChatGPT credential, or unauthorized spend.
+
+## 10A. Literal Gravity Playground — ordered, regime-honest
+
+The OWNER's new black-hole/Newton idea is accepted as physics content, never as a hallucination
+metaphor.
+
+**GRAVITY-3A — Newton's Cannonball** enters after the useful vertical slice. The learner changes
+central mass, radius, launch direction, and speed; fires; sees force/acceleration vectors; and
+discovers that at the same position Newtonian acceleration is independent of projectile speed.
+Faster sideways motion does not weaken gravity—it changes how far the projectile travels while
+falling. Circular and escape-speed relationships are named only after play. The view is explicitly
+weak-field and nonrelativistic.
+
+**GRAVITY-3B — Solar Brake** follows only if it is a bounded scenario on the same tested orbit
+adapter. The learner removes kinetic energy from a planet and watches the new orbit or radial plunge,
+with energy/angular-momentum changes tied to the applied impulse. It is not described as slowing
+time.
+
+**Compactness, photon lensing, tidal effects, stellar remnants, and supernova** remain in
+`PARKING.md` until the question→evidence loop, Artemis parity, Orbit Lab, and hosted GPT path are
+green. If promoted:
+
+- `r_s = 2GM/c²` is introduced as the Schwarzschild/GR result; setting Newtonian escape speed to
+  `c` may be shown only as a historical heuristic, never a derivation of a horizon;
+- strong-field photon paths use a separately sourced and tested Schwarzschild model;
+- constant-mass squeezing is labeled a thought experiment, not stellar evolution;
+- remnant outcomes do not collapse core mass, composition, mass loss, rotation, or equation-of-state
+  uncertainty into one universal slider;
+- no explosion animation is presented as simulated supernova hydrodynamics.
 
 ## 11. Visual and interaction law
 
@@ -367,6 +494,7 @@ Target routes:
 | `/` | Curiosity workbench and thought constellation |
 | `/mission` | live Artemis guided mission + custom sandbox |
 | `/orbit` | Neural Orbit Lab |
+| `/gravity` | Newton's Cannonball; Solar Brake only when it reuses the same tested adapter |
 | `/about` | concise project, provenance, limits, and collaboration |
 
 Legacy migration:
@@ -387,9 +515,17 @@ app/components/workbench/    map/world/evidence shell
 mcp/                         four new host-model tools + strict schemas
 ```
 
-Simulation runs in Web Workers where useful. GPU/WebGL may improve rendering or training replay but
-is not required for correctness. Session data remains local unless the learner explicitly exports
-it.
+The first three world-configuration families are small discriminated unions, not a plugin system:
+
+- `pressure.v1`: altitude/ambient pressure, gas temperature, starting volume, sealed/open state;
+- `mission.v1`: allowlisted ignition offset and Δv branch within the audited mission model;
+- `orbit.v1`: allowlisted central parameter, initial position/velocity, and valid-domain controls.
+
+Base packs, equations, parameter bounds, camera behavior, teaching beats, and measurement code are
+checked in. GPT returns only `{ adapterId, basePackId, patch, sourceNodeIds, rationale }`; deterministic
+code accepts or rejects the patch. Simulation runs in Web Workers only where useful. GPU/WebGL may
+improve rendering but is not required for correctness. Session data remains local unless explicitly
+exported.
 
 ## 14. Workspace boundary
 
@@ -407,33 +543,48 @@ tests, and checked-in evidence belong under `noether`. Existing root verificatio
 directories are historical and are not product inputs. No agent initializes, writes, or commits a
 second repository at `C:\dev\BuildWeek`.
 
-The untracked reviews 021 and 034 remain OWNER-owned files until the OWNER asks to commit them.
+The untracked reviews 021, 034, and 036 remain OWNER-owned files until the OWNER asks to commit them.
 
-## 15. Execution DAG
+## 15. Reset-3 execution DAG
 
 ```text
-RESET-2[brain accepted by OWNER/Fable/Grok]
-  ├─→ SHELL-2[workbench + constellation vertical slice + bottle tutorial]
-  ├─→ ARTEMIS-LIVE-1[live runtime + guided mission + camera + telemetry]
-  │      └─→ ARTEMIS-LIVE-2[custom planner + NASA evidence lane]
-  ├─→ PINN-LIVE-1[restore playable prior failure lab]
-  │      └─→ PINN-H-2[train + ship Hamiltonian law learner]
-  └─→ GPT-2[new graph/world MCP tools]
+RESET-3[035/036 adjudication + schemas/interaction contract]
+  └─→ SCHEMA-3[graph ops + three adapter-patch unions + feature flags]
+        ├─→ LOOP-3[living root + complete question→map→world→measurement→map fixture]
+        ├─→ ARTEMIS-LIVE-1[live guided core + camera + telemetry]
+        ├─→ PINN-LIVE-1[playable prior PINN/reference comparison]
+        └─→ GPT-3[four strict MCP tools against the same schemas]
 
-SHELL-2 + ARTEMIS-LIVE-1 + PINN-LIVE-1
-  └─→ OWNER-VERTICAL-2[usefulness/parity walk; no Luna]
+GPT-3 endpoint skeleton ──→ H4-DECISION-3[OWNER route choice by Jul-19 EOD]
 
-OWNER-VERTICAL-2 + ARTEMIS-LIVE-2 + PINN-H-2 + GPT-2
-  └─→ INTEGRATE-2[question → map → world → result → connection]
-        └─→ H4a-2[real hosted GPT-5.6 trace]
-        └─→ H5-2[three observed learners]
-        └─→ RC-2
-              └─→ VIDEO-2
-                    └─→ SUBMIT-2
+LOOP-3 + ARTEMIS-LIVE-1 + PINN-LIVE-1
+  └─→ OWNER-VERTICAL-3[OWNER side-by-side parity + one naive learner; no Luna]
+
+While OWNER-VERTICAL-3 is pending, continue every independent flagged task:
+ARTEMIS-LIVE-2 + PINN-H-3 + GPT-3 + accessibility/performance/provenance.
+
+OWNER-VERTICAL-3 + tested orbit adapter
+  ├─→ GRAVITY-3A[Newton's Cannonball; Solar Brake if bounded reuse]
+GPT-3 + LOOP-3 ──→ MIRROR-3[minimal compression/reconstruction diff]
+
+OWNER-VERTICAL-3 + ARTEMIS-LIVE-2 + PINN-H-3 + GPT-3 + GRAVITY-3A + MIRROR-3
+  └─→ INTEGRATE-3[question → map → world → result → connection]
+
+INTEGRATE-3 + H4-DECISION-3 ──→ H4a-3[selected real GPT-5.6 trace]
+INTEGRATE-3 ──→ H5-3[three observed learners]
+H4a-3 + H5-3 ──→ RC-3 → VIDEO-3 → SUBMIT-3
 ```
 
-No verifier is called before `OWNER-VERTICAL-2`. Passing old tests is a regression gate, not a
-reason to stop. After the OWNER vertical-slice walk, one bounded verifier may test the named diff.
+Named slice checkpoints remain buildable; unfinished replacement routes stay behind flags. The
+rejected public build is not replaced until a coherent slice exists and deployment is authorized.
+No verifier is called before `OWNER-VERTICAL-3`. Passing old tests is a regression gate, not a
+reason to stop. After the OWNER/naive-human walk, one bounded verifier may test a named milestone
+diff. A pending human gate never blocks unrelated autonomous work.
+
+Time protection is product law: H4 route choice by **2026-07-19 EOD**; RC-3 feature freeze target
+**2026-07-20 12:00 CEST**; protected video work **2026-07-20 18:00 through 2026-07-21 18:00 CEST**;
+internal SUBMIT-3 target **2026-07-21 20:00 CEST**, six hours before the official close. After RC
+freeze, only reproduced S0 repairs may change primary behavior.
 
 ## 16. Definition of done
 
@@ -449,13 +600,20 @@ The revamp is not complete until:
 6. the hallucination black hole and old fixture sentence are absent from the primary experience;
 7. the AI Mirror demonstrates compression loss and claim challenge without presenting metaphor as
    mechanism;
-8. one unrehearsed hosted GPT-5.6 question maps to and configures a real world through MCP;
+8. one unrehearsed GPT-5.6 question maps to and configures a real world through the OWNER-selected
+   official Apps/MCP route or explicitly approved Responses fallback, with route-specific evidence;
 9. owner and three learners complete a usefulness observation—what they tried voluntarily, where
    they became confused, and whether they formed a new “what if?”;
 10. old scientific/provenance/security tests still pass or are replaced by stronger tests for the
     new contract;
 11. the exact new build is public, the video shows real play under three minutes, `/feedback`
-    evidence is preserved, and the Devpost package describes prior/new work truthfully.
+    evidence is preserved, and the OWNER confirms the truthful Devpost submission.
+
+Additionally, the frozen owner-corpus journey must pass end to end, node-sourced parameters must
+change the opened world and measured results must return to the same lineage, the HNN comparison
+must remain honest even when non-discriminating, and the Newtonian gravity pack must state its regime
+boundary. Parked features are not silently reclassified as completed; they simply do not gate the
+Reset-3 release unless the OWNER explicitly promotes them before freeze.
 
 “Build passes,” “routes return 200,” “no overflow,” and “reviewer understood the prose” are necessary
 but never sufficient completion evidence again.

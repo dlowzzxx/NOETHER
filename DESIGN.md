@@ -1,6 +1,6 @@
 # DESIGN.md — NOETHER visual law
 
-## Reset-2 visual law — simulation instrument, not editorial museum
+## Reset-3 visual law — simulation instrument, not editorial museum
 
 Status: **AUTHORITATIVE WITH `CURIOSITY-ENGINE.md`; MUSEUM COMPOSITION BELOW IS HISTORICAL.**
 
@@ -23,6 +23,9 @@ live world. The interface should feel like a serious physics game with a thinkin
   action, and visible consequence.
 
 Functional browser slices—not static references—are the design review surface.
+
+`INTERACTION.md` owns the shared behavioral grammar. Its verbs are internal design language; actual
+controls use the most obvious context-specific wording proven by the OWNER/naive-human walk.
 
 Status: **OWNER-RESET MUSEUM DIRECTION AUTHORIZED; LAB VISUAL CONTRACT PRESERVED WHERE SCOPED.** The
 OWNER rejected both static references and later rejected the working product's stranger legibility.

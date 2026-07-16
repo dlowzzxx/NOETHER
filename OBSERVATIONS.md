@@ -1,10 +1,10 @@
 # OBSERVATIONS.md — H5 formative learner protocol
 
-## Reset-2 hold and replacement protocol
+## Reset-3 hold and replacement protocol
 
-Status: **OLD MUSEUM PROTOCOL RETIRED; ZERO RESET-2 PARTICIPANTS RECORDED.** Do not run the protocol
+Status: **OLD MUSEUM PROTOCOL RETIRED; ZERO RESET-3 PARTICIPANTS RECORDED.** Do not run the protocol
 below against the rejected museum and do not convert the OWNER's rejection into a positive learner
-observation. H5-2 begins only after `INTEGRATE-2`.
+observation. H5-3 begins only after `INTEGRATE-3`.
 
 For the Curiosity Engine, give a participant only: “This starts with your question. Please think
 aloud.” Record, without helping:
@@ -19,12 +19,13 @@ aloud.” Record, without helping:
 8. exact confusion, abandonment, desired return use, and the answer to “Would you use this again?
    For what?”
 
-Run with three real learners only after the OWNER passes `OWNER-VERTICAL-2`. Any inability to
+Run the first ten-minute naive-human session at `OWNER-VERTICAL-3`; run the three formal H5-3
+observations after `INTEGRATE-3`. Any inability to
 explain “question → map → playable world,” any primary control they cannot discover, or any “I would
 not use this” is a product finding—not a participant failure. Record anonymous facts and exact
 quotes only; do not invent percentages, mastery, or learning-gain claims.
 
-## Historical museum protocol — do not run for H5-2
+## Historical museum protocol — do not run for H5-3
 
 Status: **READY TO RUN; ZERO PARTICIPANTS RECORDED.** This file is a non-leading protocol and blank
 evidence sheet. Do not enter names, emails, invented quotes, percentages, mastery, or learning-gain

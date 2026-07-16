@@ -1,18 +1,34 @@
 # OWNER runbook — from local museum to submitted NOETHER
 
-Status: **RESET-2 HOLD.** Public prototype deployment is complete, but H4a, learner observations,
+Status: **RESET-3 HOLD.** Public prototype deployment is complete, but H4a, learner observations,
 video, and Devpost steps below are paused until the Curiosity Engine replaces the rejected museum.
 Do not connect or record the current central-force-first MCP endpoint as final H4a evidence.
+Activate `GOAL-RESET-3.md`; the Reset-2 command is superseded. OWNER-VERTICAL-3 includes an
+original-vs-new parity walk and one naive-human think-aloud before any Luna pass.
 
-Historical instruction: **DO IN ORDER; LEAVE EVIDENCE BLANK UNTIL IT EXISTS.** This is an execution
+## Current Reset-3 OWNER path
+
+1. Activate the exact command in `GOAL-RESET-3.md`.
+2. When CORE-CODEX-01 presents `OWNER-VERTICAL-3`, compare old/new Artemis and PINN side by side,
+   then run one ten-minute naive-human think-aloud. Record exact behavior; do not certify “good.”
+3. By 2026-07-19 EOD, choose official Developer Mode or the disabled, capped Responses fallback.
+   Do not paste credentials into chat/git and do not authorize spend implicitly.
+4. After integration, complete H5-3, authorized deployment/H4a-3, the protected video window,
+   `/feedback`, and SUBMIT-3. OWNER-only gates do not ask Codex to stop unrelated work.
+
+## Historical museum appendix — do not execute
+
+The remainder records the rejected museum runbook. Every imperative below is historical and void.
+
+Historical instruction: **DO IN ORDER; LEAVE EVIDENCE BLANK UNTIL IT EXISTS.** This was an execution
 checklist, not a new planning or review loop. Stop on a real failure and preserve the exact
 screen/response once.
 Never paste a cookie, session token, API key, residency document, or private learner chat into git.
 
-## A. One independent verification pass
+## Historical A. One independent verification pass — retired
 
-Give Luna exactly `reviews/031-luna-museum-rc-verification-handoff.md`. Luna may create only the
-named report/DECISIONS commit and may not repair source or start another review. Record:
+Handoff `reviews/031-luna-museum-rc-verification-handoff.md` is retired and must not be sent. The
+historical museum process once allowed Luna to create only the named report/DECISIONS commit.
 
 - verified commit:
 - report commit:

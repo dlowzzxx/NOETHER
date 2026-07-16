@@ -1,6 +1,6 @@
 # EDUCATION.md — NOETHER learning contract
 
-## Reset-2 learning amendment — exploration before instruction
+## Reset-3 learning amendment — exploration before instruction
 
 Status: **AUTHORITATIVE WITH `CURIOSITY-ENGINE.md`; THE MUSEUM SEQUENCE BELOW IS HISTORICAL.**
 
@@ -31,6 +31,12 @@ Every surface follows five interaction laws:
 The first observation gate is the OWNER's voluntary-use test. Only after the question →
 constellation → world vertical slice exists do three target learners attempt it. Reviewers and
 automated suites cannot substitute for that evidence.
+
+The onboarding floor is a physics-curious high-school or early-undergraduate learner with basic
+algebra and no assumed orbital-mechanics, Hamiltonian-ML, or NOETHER vocabulary. Within ten
+unbriefed minutes they should manipulate a world, identify changed/fixed quantities, distinguish an
+analogy from a measurement, and ask a new testable what-if. This is a design gate, not a learning-gain
+claim.
 
 Status: **LAB LEARNING CONTRACT FROZEN; MUSEUM TRANSFER DESIGN OWNER-AUTHORIZED.** PLAN-5R3's
 commit-before-reveal and learner-agency findings remain law. `MUSEUM.md` broadens the fixed exhibits,

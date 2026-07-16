@@ -29,4 +29,5 @@ empty `C:\dev\BuildWeek\.git` directory are not product inputs. Do not create an
 brain, review, or implementation file at the BuildWeek root. Cleanup is OWNER-approved housekeeping;
 do not delete historical scratch during product work.
 
-OWNER-owned untracked review files remain untouched unless explicitly authorized for commit.
+OWNER-owned untracked review files remain untouched unless explicitly authorized for commit. At
+Reset-3 planning close these include reviews 021, 034, and 036.

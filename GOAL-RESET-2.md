@@ -1,7 +1,9 @@
-# GOAL-RESET-2.md — exact replacement persistent goal
+# GOAL-RESET-2.md — superseded persistent goal
 
-Do not activate this goal until the OWNER has received Fable/Grok's adversarial review of
-`CURIOSITY-ENGINE.md` and either accepts the plan or records exact amendments.
+Status: **DO NOT ACTIVATE.** Reviews 035/036 exposed missing execution constraints and scientific
+risks. `GOAL-RESET-3.md` is authoritative.
+
+This file is historical. Do not activate its command; use `GOAL-RESET-3.md`.
 
 ```text
 /goal Replace the rejected public NOETHER museum with NOETHER — The Curiosity Engine defined by

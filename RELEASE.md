@@ -1,8 +1,8 @@
 # RELEASE.md — release-candidate evidence matrix
 
-Status: **PUBLIC REJECTED PROTOTYPE; NOT THE RESET-2 RELEASE CANDIDATE.** Sites version 3 remains
+Status: **PUBLIC REJECTED PROTOTYPE; NOT THE RESET-3 RELEASE CANDIDATE.** Sites version 3 remains
 available as historical evidence. It must not be filmed or submitted as the final product after the
-OWNER's 2026-07-16 rejection. `CURIOSITY-ENGINE.md` and RESET-2 own the replacement.
+OWNER's 2026-07-16 rejection. `CURIOSITY-ENGINE.md` and RESET-3 own the replacement.
 
 The mechanical evidence below remains valid for the prototype and reusable code. It does not prove
 usefulness, playability, original-project parity, or completion of the Curiosity Engine.

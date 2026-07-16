@@ -8,17 +8,20 @@ system; this file instantiates it for NOETHER.
 1. `AGENTS.md`
 2. `BRIEF.md`
 3. `CURIOSITY-ENGINE.md`
-4. `WORKSPACE.md`
-5. `MUSEUM.md` (rejected museum prototype history only)
-6. `EDUCATION.md`
-7. `SPEC.md`
-8. `M1-ARCHITECTURE.md` when the task touches GPT transport, Apps SDK, MCP, or API fallback
-9. `COSMOS.md`, `PINN-REVIVAL.md`, and `PROVENANCE.md` when the claimed task touches those surfaces
-10. `TASKS.md`
-11. `DESIGN.md`; the two design-reference HTML files are rejected history, not source law
-12. `RULES.md`
-13. newest entries in `DECISIONS.md`
-14. only the files named by the claimed task
+4. `INTERACTION.md`
+5. `WORKSPACE.md`
+6. `PARKING.md`
+7. `GOAL-RESET-3.md` when a Reset-3 goal is active
+8. `MUSEUM.md` (rejected museum prototype history only)
+9. `EDUCATION.md`
+10. `SPEC.md`
+11. `M1-ARCHITECTURE.md` when the task touches GPT transport, Apps SDK, MCP, or API fallback
+12. `COSMOS.md`, `PINN-REVIVAL.md`, and `PROVENANCE.md` when the claimed task touches those surfaces
+13. `TASKS.md`
+14. `DESIGN.md`; the two design-reference HTML files are rejected history, not source law
+15. `RULES.md`
+16. newest entries in `DECISIONS.md`
+17. only the files named by the claimed task
 
 Do not re-open broad idea selection. It closed in DECISIONS [007]. Reviews after planning close
 attach to a named diff or milestone gate.
@@ -64,10 +67,12 @@ attach to a named diff or milestone gate.
     scientific instrument: direct manipulation and causal feedback precede prose. A code-native
     phenomenon layer may use Canvas/WebGL/SVG depth, glow, or lensing only when it encodes the
     simulated subject and has an accessible semantic fallback.
-12. Every implementation task preserves the Reset-2 path once the replacement vertical slice
+12. Every implementation task preserves the Reset-3 path once the replacement vertical slice
     exists: question → editable map → playable world → measurement → connection.
-13. Work in light mode on `main` while one execution session is active; commit every green state
-    within 20 minutes. Switch to claim/branch mode before parallel execution.
+13. Work in light mode on `main` while one execution session is active. Commit meaningful tested
+    checkpoints; keep unfinished replacement routes behind flags so named slices remain buildable.
+    Atomic intermediate commits need not be public releases. Switch to claim/branch mode before
+    parallel execution.
 14. A task is `[R]` after implementation evidence and `[x]` only after independent verification.
 15. **Codex provenance is a build invariant.** `CORE-CODEX-01` (this Codex task) is the designated
     core implementation task and must contain the majority of M0–M3 functionality. All EXEC work
@@ -97,14 +102,21 @@ attach to a named diff or milestone gate.
     When Build Week extends prior interactive work, acceptance compares the lived interaction—not
     only equations or outputs—with the original. Removing camera, live runtime, manipulation,
     feedback, or learner agency requires an explicit OWNER decision.
+23. **Experiential verdicts require naive humans.** Builders and context-saturated reviewers may
+    report mechanics, honesty, parity, feasibility, and risks; they may not certify “good,” “fun,”
+    “legible,” or “would use.” The OWNER plus an unbriefed target learner own that gate.
+24. **Comparisons are never rigged for story.** Model architecture, splits, seeds, domains, metrics,
+    and baselines freeze before result inspection. Every seed and `NON_DISCRIMINATING` outcome is
+    reportable. No baseline is required to fail and no structured model is required to win.
 
-## Current owner direction — reset 2
+## Current owner direction — reset 3
 
-`CURIOSITY-ENGINE.md` supersedes the museum as the final product target. Until the OWNER returns
-with its new `/goal`, work is planning-only. After that command, execution prioritizes a functional
-question → constellation → playable-world vertical slice, live Artemis parity, and the Neural Orbit
-Lab. The current public museum remains a rejected prototype and regression source. No verifier is
-called before the OWNER uses the new functional vertical slice.
+Reviews 035/036 are adjudicated by `CURIOSITY-ENGINE.md` Section 0 and DECISIONS [050]. Until the
+OWNER activates `GOAL-RESET-3.md`, work is planning-only. Execution begins with one complete
+question → constellation → configured world → measurement → constellation loop, live Artemis parity,
+and the playable prior-PINN comparison. The current public museum remains a rejected prototype and
+regression source. No verifier is called before OWNER-VERTICAL-3 includes the OWNER and one naive
+learner. Human unavailability never idles independent work.
 
 ## Ambiguity procedure
 
@@ -114,9 +126,9 @@ called before the OWNER uses the new functional vertical slice.
    and proceed.
 3. Never invent a requirement or a fact about a user, judge, dataset, API, or physical system.
 
-## Milestone gates — reset 2
+## Milestone gates — reset 3
 
-- **Planning close (RESET-2):** the OWNER accepts the adversarially reviewed Curiosity Engine plan.
+- **Planning close (RESET-3):** the OWNER activates the adjudicated persistent goal.
 - **Useful vertical slice:** the OWNER can enter a question, edit its map, immediately manipulate a
   world, fly live Artemis, and change a launch in the Neural Orbit Lab without briefing. No verifier
   runs before this gate.
@@ -154,9 +166,10 @@ Never commit `.env*`.
 > the named lane inside a Codex task, implement its AC with tests, run the full relevant suite,
 > mark it [R], append a DECISIONS entry, and commit the green state. In a normal task, hand off there;
 > while an active `/goal` names the Curiosity Engine end state, continue to the next highest-priority
-> unblocked Reset-2 task after the checkpoint instead of stopping. If this is core product
+> unblocked Reset-3 task after the checkpoint instead of stopping. If this is core product
 > work, continue in designated task CORE-CODEX-01 unless its handoff explicitly says otherwise.
-> After DECISIONS [048], follow the Reset-2 DAG at the top of TASKS and `CURIOSITY-ENGINE.md`; older
+> After DECISIONS [050], follow the Reset-3 DAG at the top of TASKS, `GOAL-RESET-3.md`, and
+> `CURIOSITY-ENGINE.md`; older
 > museum scope fences are historical. Preserve reusable scientific/evidence boundaries, but do not
 > preserve a rejected interaction merely because old tests encode it. Do not transfer core
 > implementation to a non-Codex model.
