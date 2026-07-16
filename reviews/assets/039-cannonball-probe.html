@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEWTON'S CANNONBALL — a playable probe (review 039)</title>
+<style>
+  html,body{margin:0;padding:0;background:#04060c;height:100%;overflow:hidden;
+    font-family:ui-monospace,Consolas,monospace}
+  canvas{display:block;width:100vw;height:100vh}
+  #ui{position:fixed;left:50%;transform:translateX(-50%);bottom:44px;display:flex;gap:14px;
+    align-items:center;padding:10px 16px;background:rgba(10,22,34,0.82);
+    border:1px solid rgba(80,180,225,0.35);border-radius:10px;color:#cfe8f2}
+  #ui label{font-size:10px;letter-spacing:.08em;color:#8fb8cc;display:block;margin-bottom:3px}
+  #ui .val{font-size:12px;color:#dff6ff}
+  input[type=range]{width:150px;accent-color:#41d8ff}
+  button{background:#0e2a3e;color:#dff6ff;border:1px solid rgba(120,220,255,0.7);
+    border-radius:7px;padding:8px 18px;font:600 13px ui-monospace,Consolas,monospace;
+    cursor:pointer;letter-spacing:.06em}
+  button:hover{background:#14405c}
+  #row2{display:none;gap:14px;align-items:center}
+  #row2.on{display:flex}
+  .chk{font-size:11px;color:#bfe6f5;display:flex;gap:6px;align-items:center;cursor:pointer}
+  #foot{position:fixed;left:0;right:0;bottom:0;padding:6px 12px;
+    font:10px/1.4 ui-monospace,Consolas,monospace;color:#4d6b7d;letter-spacing:.08em;
+    display:flex;justify-content:space-between;pointer-events:none;text-transform:uppercase}
+  #foot b{color:#6f93a8;font-weight:600}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="ui">
+  <div>
+    <label for="spd">LAUNCH SPEED</label>
+    <input id="spd" type="range" min="0.30" max="1.60" step="0.01" value="0.70">
+    <div class="val"><span id="spdv">0.70</span> × CIRCULAR</div>
+  </div>
+  <button id="fire">FIRE&nbsp;·&nbsp;SPACE</button>
+  <div id="row2">
+    <div>
+      <label for="mass">PLANET MASS <span style="color:#5d8299">(next launch)</span></label>
+      <input id="mass" type="range" min="0.4" max="2.5" step="0.05" value="1.0">
+      <div class="val"><span id="massv">1.00</span> × M₀</div>
+    </div>
+    <label class="chk"><input id="pull" type="checkbox"> SHOW THE PULL (P)</label>
+    <button id="reset" style="padding:8px 12px">RESET (R)</button>
+  </div>
+</div>
+<div id="foot">
+  <span><b>playable probe · review 039</b> · not product code</span>
+  <span>F = GMm/r² · newtonian · planar · no atmosphere · velocity verlet</span>
+  <span>space: fire · p: pull · r: reset</span>
+</div>
+<script>
+"use strict";
+/* NEWTON'S CANNONBALL — the OWNER's black-hole-game Act 1, honest version.
+   The one lesson: gravity's pull doesn't care how fast you go. Speed changes the MISS. */
+
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',()=>{resize();wake();});resize();
+
+const qs=new URLSearchParams(location.search);
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STILL=qs.has('still');
+
+/* ---------- sim (units: R_planet=1, GM0=1) ---------- */
+const R0=1.06;                       // muzzle radius (mountain top)
+let M=1.0;                           // × M0, applies at next launch
+let GMlive=1.0;                      // GM of the active flight
+const vCirc=(gm)=>Math.sqrt(gm/R0);
+const DT=0.004;
+let ball=null;                       // {x,y,vx,vy,trail:[],swept,lastTh,done}
+let ghosts=[];                       // last 3 {trail,outcome}
+let shots=0, timeScale=REDUCED?0.55:1.0;
+let events={crash:0,orbit:0,escape:0,pullSeen:false,massSeen:false};
+let flash=0, ringPulse=0, lastOutcome='';
+let msg={text:'',until:0};
+
+function accel(x,y,gm){const r2=x*x+y*y,r=Math.sqrt(r2),f=-gm/(r2*r);return[f*x,f*y];}
+function fire(){
+  if(ball&&ball.trail.length>4)pushGhost(ball,'INTERRUPTED');
+  GMlive=M;
+  const s=parseFloat(spd.value),v=s*vCirc(GMlive);
+  ball={x:0,y:-R0,vx:v,vy:0,trail:[[0,-R0]],swept:0,lastTh:Math.atan2(-R0,0),done:false,s};
+  shots++;flash=1;
+  if(!row2.classList.contains('on')&&shots>=1){/* stage second row after first landing */}
+}
+function pushGhost(b,outcome){ghosts.unshift({trail:b.trail,outcome});ghosts=ghosts.slice(0,3);}
+function endShot(outcome){
+  if(!ball||ball.done)return;ball.done=true;lastOutcome=outcome;
+  pushGhost(ball,outcome);
+  if(outcome==='CRASH'){events.crash++;flash=1;}
+  if(outcome==='ORBIT'){events.orbit++;ringPulse=1;}
+  if(outcome==='ESCAPE')events.escape++;
+  row2.classList.add('on');            // staged disclosure: unlock mass/pull after first result
+  logLine=`SHOT ${shots} · ${ball.s.toFixed(2)} × CIRC · ${outcome}`;
+}
+let logLine='';
+function step(dtReal){
+  if(!ball||ball.done)return;
+  let t=dtReal*timeScale, n=Math.max(1,Math.round(t/DT));
+  for(let i=0;i<n;i++){
+    let[ax,ay]=accel(ball.x,ball.y,GMlive);
+    ball.x+=ball.vx*DT+0.5*ax*DT*DT; ball.y+=ball.vy*DT+0.5*ay*DT*DT;
+    const[ax2,ay2]=accel(ball.x,ball.y,GMlive);
+    ball.vx+=0.5*(ax+ax2)*DT; ball.vy+=0.5*(ay+ay2)*DT;
+    const r=Math.hypot(ball.x,ball.y);
+    const th=Math.atan2(ball.y,ball.x);let d=th-ball.lastTh;
+    if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
+    ball.swept+=Math.abs(d);ball.lastTh=th;
+    if(ball.trail.length===0||i%3===0)ball.trail.push([ball.x,ball.y]);
+    if(ball.trail.length>2600)ball.trail.shift();
+    if(r<=1.0){endShot('CRASH');break;}
+    if(ball.swept>=2*Math.PI*0.99){endShot('ORBIT');break;}
+    const E=0.5*(ball.vx*ball.vx+ball.vy*ball.vy)-GMlive/r;
+    if(E>0&&r>6){endShot('ESCAPE');break;}
+    if(r>40){endShot('ESCAPE');break;}
+  }
+}
+
+/* ---------- captions ---------- */
+function caption(){
+  const now=performance.now();
+  if(msg.text&&now<msg.until)return msg.text;
+  if(lastOutcome==='CRASH'&&events.crash===1)
+    return['IT FELL.','Everything falls — the Moon included. Go faster.'];
+  if(lastOutcome==='CRASH')
+    return['STILL FALLING.','The trick is not to stop falling. The trick is to miss.'];
+  if(lastOutcome==='ORBIT')
+    return['IT IS STILL FALLING — IT JUST KEEPS MISSING.','That is all an orbit is. Nudge the speed and watch the shape breathe.'];
+  if(lastOutcome==='ESCAPE')
+    return['GONE. PAST √2 × CIRCULAR, IT NEVER COMES BACK.','You just discovered escape velocity. Nobody told you the formula first.'];
+  return['NEWTON\'S CANNONBALL','Your idea, Act 1. One law: F = GMm/r². Aim with the slider. Fire.'];
+}
+function transient(t,ms){msg={text:t,until:performance.now()+ms};}
+
+/* ---------- render ---------- */
+const stars=[];{let s=1234;const rr=()=>((s=Math.imul(48271,s)%2147483647)/2147483647);
+  for(let i=0;i<120;i++)stars.push({x:rr(),y:rr(),tw:rr()*6.28,r:rr()*1.3+0.3});}
+const glow=document.createElement('canvas');glow.width=glow.height=64;
+{const g=glow.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);
+ gr.addColorStop(0,'rgba(105,220,255,1)');gr.addColorStop(0.4,'rgba(65,180,235,0.5)');
+ gr.addColorStop(1,'rgba(65,180,235,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);}
+let view={k:0,target:0};
+function baseK(){return Math.min(W,H)*0.155;}
+function cx(){return W*0.5} function cy(){return H*0.54}
+function toScreen(x,y){return[cx()+x*view.k, cy()+y*view.k];}
+function drawArrow(x1,y1,x2,y2,color,w){
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=w;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  const a=Math.atan2(y2-y1,x2-x1),h=5+w*1.5;
+  ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));
+  ctx.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));ctx.closePath();ctx.fill();
+}
+let last=performance.now(),frames=0,scheduled=false;
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(draw);}}
+function wake(){frames=0;last=performance.now();schedule();}
+function draw(now){
+  scheduled=false;
+  const dtReal=Math.min(0.05,(now-last)/1000);last=now;
+  step(dtReal);
+  /* camera: zoom out to keep the flight in view, ease back after */
+  let need=1.15;
+  if(ball&&!ball.done)need=Math.max(need,Math.hypot(ball.x,ball.y)*1.18);
+  for(const g of ghosts)if(g.outcome==='ORBIT')for(let i=0;i<g.trail.length;i+=40)
+    need=Math.max(need,Math.hypot(g.trail[i][0],g.trail[i][1])*1.05);
+  view.target=baseK()*Math.min(1,2.35/need);
+  if(view.k===0)view.k=view.target;
+  view.k+=(view.target-view.k)*0.045;
+
+  ctx.fillStyle='#04060c';ctx.fillRect(0,0,W,H);
+  for(const st of stars){const a=REDUCED?0.3:0.22+0.22*Math.sin(now*0.001+st.tw);
+    ctx.fillStyle=`rgba(157,184,201,${a})`;ctx.fillRect(st.x*W,st.y*H,st.r,st.r);}
+
+  const k=view.k,[pcx,pcy]=[cx(),cy()];
+  /* planet */
+  const grad=ctx.createRadialGradient(pcx-k*0.3,pcy-k*0.3,k*0.1,pcx,pcy,k);
+  grad.addColorStop(0,'#1d3b52');grad.addColorStop(0.8,'#0d2233');grad.addColorStop(1,'#081827');
+  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(pcx,pcy,k,0,6.28);ctx.fill();
+  ctx.strokeStyle='rgba(120,200,240,0.5)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.arc(pcx,pcy,k,0,6.28);ctx.stroke();
+  /* mountain + cannon at top */
+  const[mx,my]=toScreen(0,-1);
+  ctx.fillStyle='#16354c';
+  ctx.beginPath();ctx.moveTo(mx-k*0.09,my+k*0.01);ctx.lineTo(mx,my-k*0.055);ctx.lineTo(mx+k*0.09,my+k*0.01);ctx.closePath();ctx.fill();
+  const[bx,by]=toScreen(0,-R0);
+  ctx.strokeStyle='#9fd8f0';ctx.lineWidth=Math.max(2,k*0.03);
+  ctx.beginPath();ctx.moveTo(bx-k*0.05,by);ctx.lineTo(bx+k*0.02,by);ctx.stroke();
+  if(flash>0){ctx.globalAlpha=flash;ctx.drawImage(glow,bx-18,by-18,36,36);ctx.globalAlpha=1;
+    flash-=dtReal*2.2;}
+
+  /* ghosts */
+  ghosts.forEach((g,gi)=>{
+    const al=[0.28,0.16,0.09][gi]||0.08;
+    ctx.strokeStyle=g.outcome==='CRASH'?`rgba(255,150,120,${al})`
+      :g.outcome==='ESCAPE'?`rgba(190,160,255,${al})`:`rgba(120,220,255,${al})`;
+    ctx.lineWidth=1;ctx.beginPath();
+    g.trail.forEach((p,i)=>{const[sx,sy]=toScreen(p[0],p[1]);i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy);});
+    ctx.stroke();});
+
+  /* active trail + ball */
+  if(ball){
+    ctx.strokeStyle='rgba(120,220,255,0.75)';ctx.lineWidth=1.6;ctx.beginPath();
+    ball.trail.forEach((p,i)=>{const[sx,sy]=toScreen(p[0],p[1]);i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy);});
+    ctx.stroke();
+    /* the pull — acceleration arrows along the path, equal r ⇒ equal length, any speed */
+    if(pull.checked){
+      if(!events.pullSeen){events.pullSeen=true;
+        transient(['SAME DISTANCE → SAME PULL.','Amber arrows: gravity. They do not care about your speed. Speed only changes the miss.'],6500);}
+      for(let i=20;i<ball.trail.length;i+=46){
+        const[x,y]=ball.trail[i],r=Math.hypot(x,y);
+        const L=0.34*Math.min(1.6,1/(r*r));  // ∝ 1/r², capped
+        const[sx,sy]=toScreen(x,y),[ex,ey]=toScreen(x-(x/r)*L,y-(y/r)*L);
+        drawArrow(sx,sy,ex,ey,'rgba(255,180,84,0.8)',1.2);}
+    }
+    if(!ball.done){
+      const[sx,sy]=toScreen(ball.x,ball.y);
+      ctx.drawImage(glow,sx-11,sy-11,22,22);
+      ctx.fillStyle='#eaffff';ctx.beginPath();ctx.arc(sx,sy,2.6,0,6.28);ctx.fill();
+      const vv=Math.hypot(ball.vx,ball.vy);
+      const[vex,vey]=toScreen(ball.x+ball.vx/vv*0.30,ball.y+ball.vy/vv*0.30);
+      drawArrow(sx,sy,vex,vey,'rgba(120,230,255,0.9)',1.5);
+      if(pull.checked){const r=Math.hypot(ball.x,ball.y);
+        const[aex,aey]=toScreen(ball.x-(ball.x/r)*0.3,ball.y-(ball.y/r)*0.3);
+        drawArrow(sx,sy,aex,aey,'rgba(255,180,84,0.95)',1.5);}
+    }
+  }
+  if(ringPulse>0){const rr=k*(1.15+(1-ringPulse)*0.5);
+    ctx.strokeStyle=`rgba(120,230,255,${0.5*ringPulse})`;ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(pcx,pcy,rr,0,6.28);ctx.stroke();ringPulse-=dtReal*0.8;}
+
+  /* captions */
+  const cap=caption();
+  ctx.textAlign='left';
+  ctx.font='600 11px ui-monospace,Consolas,monospace';ctx.fillStyle='rgba(120,200,235,0.8)';
+  ctx.fillText('PLAYABLE PROBE — ACT 1 OF THE OWNER\'S BLACK-HOLE GAME',28,42);
+  ctx.font='700 24px ui-monospace,Consolas,monospace';ctx.fillStyle='#eaf7ff';
+  ctx.fillText(cap[0],28,72);
+  ctx.font='12px ui-monospace,Consolas,monospace';ctx.fillStyle='rgba(186,220,235,0.92)';
+  wrap(cap[1],28,94,Math.min(W*0.4,470),17);
+  /* live numbers (small, earned) */
+  ctx.font='11px ui-monospace,Consolas,monospace';ctx.fillStyle='rgba(140,190,215,0.85)';
+  const vc=vCirc(M);
+  ctx.fillText(`circular speed here: ${vc.toFixed(2)}  ·  escape: ${(Math.SQRT2*vc).toFixed(2)}  (× M₀-circular units)`,28,H-92);
+  if(logLine){ctx.fillStyle='rgba(109,150,170,0.8)';ctx.fillText(logLine,28,H-74);}
+
+  if((!STILL&&!document.hidden)||++frames<8)schedule();
+}
+function wrap(txt,x,y,mw,lh){const ws=txt.split(' ');let line='',yy=y;
+  for(const w of ws){const t=line?line+' '+w:w;
+    if(ctx.measureText(t).width>mw&&line){ctx.fillText(line,x,yy);line=w;yy+=lh;}else line=t;}
+  if(line)ctx.fillText(line,x,yy);}
+
+/* ---------- ui wiring ---------- */
+const spd=document.getElementById('spd'),spdv=document.getElementById('spdv'),
+  mass=document.getElementById('mass'),massv=document.getElementById('massv'),
+  pull=document.getElementById('pull'),row2=document.getElementById('row2');
+spd.addEventListener('input',()=>{spdv.textContent=(+spd.value).toFixed(2);wake();});
+mass.addEventListener('input',()=>{massv.textContent=(+mass.value).toFixed(2);M=+mass.value;
+  if(!events.massSeen){events.massSeen=true;
+    transient(['HEAVIER PLANET, FASTER MISS REQUIRED.','Circular speed just changed. Same law — bigger M. (A black hole is this slider, continued.)'],6000);}
+  wake();});
+pull.addEventListener('change',wake);
+document.getElementById('fire').addEventListener('click',()=>{fire();wake();});
+document.getElementById('reset').addEventListener('click',()=>{
+  ball=null;ghosts=[];lastOutcome='';logLine='';wake();});
+addEventListener('keydown',e=>{
+  if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();fire();}
+  if(e.key==='p'||e.key==='P'){pull.checked=!pull.checked;pull.dispatchEvent(new Event('change'));}
+  if(e.key==='r'||e.key==='R'){ball=null;ghosts=[];lastOutcome='';logLine='';}
+  wake();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});
+
+if(STILL){spd.value='1.00';spdv.textContent='1.00';fire();
+  for(let i=0;i<900;i++)step(1/60);}  // advance mid-orbit for capture
+wake();
+</script>
+</body>
+</html>
