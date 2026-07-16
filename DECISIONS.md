@@ -1347,3 +1347,34 @@ Evidence: All five product routes, both pinned manifests, the social card, and a
 Boundary: Public hosting is not H4a. Developer Mode connection, visibly selected GPT-5.6 Sol trace,
   H5 learners, H6 `/feedback`, owner incognito/accessibility acceptance, repository visibility,
   video, and Devpost remain open. No API spend or credential relay occurred.
+
+## [047] 2026-07-16 — REVIEWER (Claude Fable 5) — Live public museum review: GOOD, one product lever left (H4a)
+Status: REVIEW FILED — reviews/033-fable-live-museum-review.md; NO S0/S1; REMAINING WORK IS OWNER-LANE
+What: First review conducted against the LIVE PUBLIC origin as a stranger-walk, plus independent
+  suite run at HEAD 8b42396 (80/80, exit 0 — two commits past Luna's verified RC). Walked all four
+  rooms; ran the full MISSION commit->reveal cycle in production (predicted ARRIVE on NOMINAL,
+  engine ruled RETURN at 7.90 model days, no-praise copy held); stepped COSMOS 1->2 and confirmed
+  sealed dominance, EVIDENCE:0 counter, ledger flipping NOW:YOU->NOW:MODEL. New evidence no prior
+  verifier could produce: keyboard Tab order + :focus-visible PASS on the foyer (header -> room
+  links -> tour CTA, visible ring at every stop); Enter-activation of the tour anchor AMBIGUOUS
+  (synthetic Enter did not navigate, programmatic click did — likely backend key-synthesis limit;
+  needs one 10-second physical-keyboard check, folded into H7); MISSION branch-button accessible
+  names PASS (reviewer's own a11y-tree suspicion tested and withdrawn); S3 observation: foyer
+  screenshot capture timed out (renderer busy) — check decorative animation idles under
+  document.hidden/reduced-motion; interactions were instant. Verdict on the museum: coherent,
+  honest, legible at the front door; CONSERVATION's self-indicting benchmark autopsy named the
+  differentiator ("the team that wouldn't even trust their own old benchmark"). Rubric: Design and
+  Idea now strengths; Impact capped by H5=0 learners; criterion 1 has one remaining product lever —
+  H4a hosted GPT-5.6 Sol trace, whose failure branch (Developer Mode unavailable) must be decided
+  BEFORE the H10 video window. Complete remaining list (ordered, nothing new invented): H4a today;
+  H5 three learners today/tomorrow; H7 ten-minute owner walk incl. Enter check, 200% zoom, full
+  keyboard tour, OS reduced-motion; H6 /feedback Session ID; video in protected H10 window with a
+  pressure-tested first-30-seconds cold-open; Devpost mechanics + repo-visibility decision; optional
+  Luna S2 foyer CTA reorder. Grok cross-review attack surfaces named in the review's §5.
+Why: OWNER asked "is it good / winner material / what else is left" after the museum shipped
+  publicly ([046]); the one verification mode never exercised was a stranger walking the real
+  deployed product.
+Files: reviews/033-fable-live-museum-review.md, DECISIONS.md. No product files touched.
+Next/Needs: OWNER executes OWNER-RUNBOOK order per review §4; Grok cross-reviews 033 + the live
+  origin; Sol answers only the video cold-open question and any H4a-fallback decision — no new
+  rooms, no new review loops.
