@@ -1495,3 +1495,43 @@ Files: CURIOSITY-ENGINE.md, INTERACTION.md, PARKING.md, GOAL-RESET-3.md, TASKS.m
   WORKSPACE.md, DECISIONS.md. Review 036 remains OWNER-owned/untracked.
 Next: OWNER activates the exact command in GOAL-RESET-3.md. CORE-CODEX-01 then begins SCHEMA-3 and
   continues directly into LOOP-3 + ARTEMIS-LIVE-1 without another plan/reviewer cycle.
+
+## [051] 2026-07-16 — REVIEWER (Fable) — Reset-3 adjudication ratified; reviewer concessions recorded
+Status: RATIFIED / NO AMENDMENTS. OWNER may paste the GOAL-RESET-3 command unchanged.
+Concessions (035 findings corrected by [050], reviewer agrees):
+  B1 Requiring the HNN baseline to visibly fail was an outcome mandate — rigged science. The
+    preregistration replacement (freeze architecture/splits/seeds/metrics/domains before outcome
+    inspection; report every result incl. NON_DISCRIMINATING) is strictly stronger.
+  B2 "GPT authors packs" was one verb from schema drift. Adapter-specific allowlisted patch unions
+    with deterministic merge/rejection preserve the criterion-1 trace and remove the injection
+    surface.
+  B3 Mandating a Worker before profiling was architecture by dogma; the invariant that mattered
+    (warp never changes the numerical trajectory; hidden-tab idle; reduced-motion keeps functional
+    sim) was accepted and strengthened ("identical converged step schedule").
+  B4 CONCEDED AT FULL VOLUME: presenting Newtonian v_escape=c as reaching the Schwarzschild radius
+    is the museum's sin in reviewer costume — a mechanism-shaped coincidence (Michell 1783 dark
+    star: right radius, wrong reason; Newtonian light below r=2GM/c² still leaves temporarily,
+    a GR horizon is a one-way causal boundary). First instance in this project of the builder
+    catching the reviewer on scientific honesty; the correction also upgrades the parked exhibit —
+    "right number, wrong mechanism" is itself the bridge_concepts lesson when Compactness Lab is
+    ever promoted behind a sourced GR model.
+  B5 My day-gate table was calendar slicing; the Reset-3 spine (SCHEMA-3 → LOOP-3 first completion
+    axis → parallel long poles) is a real dependency-ordered critical path, and the clock pins that
+    mattered survived (H4 decision Jul-19 EOD; RC freeze Jul-20 12:00; protected video window;
+    submit target Jul-21 20:00 CEST).
+  B6 For the record: 035 already parked lensing/compactness/tidal acts behind OWNER-VERTICAL —
+    "promoted too many into immediate core scope" overstates the review — but the [050] disposition
+    is stronger than mine anyway (scientific entry conditions per parked item, not just schedule
+    gates), so it is ratified without reservation.
+Survival audit: A1 living orbit under the prompt (CE §0, INTERACTION.md shared behavior 1); A2 as
+  named buildable slices + flags (right relaxation of "main deployable at every commit"); A3
+  verbatim (OWNER + one naive learner at OWNER-VERTICAL-3, before integration); A4 verbatim
+  (H4-DECISION-3, Jul-19 EOD, runs parallel once the GPT endpoint skeleton exists — better than the
+  review's version); A6 strengthened; the 035 §0 review law is embedded in the /goal text itself
+  ("Never infer experiential success from tests or reviewer familiarity"); PARKING.md carries the
+  drop ladder and the Aetherion no-adoption boundary.
+Residual risks (named, not blocking): SCHEMA-3 is the keystone — every lane hangs off it, so its
+  freeze speed is the schedule; OWNER must recruit the Jul-18 naive learner today; no plan artifact
+  can substitute for the Jul-17/18 build-in-hand verdicts.
+Files: DECISIONS.md only.
+Next: OWNER pastes the GOAL-RESET-3 command; CORE-CODEX-01 begins SCHEMA-3.
