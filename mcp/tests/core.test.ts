@@ -6,11 +6,13 @@ import {
   bridgeConcepts,
   challengeClaim,
   configureWorld,
+  designLearningProbe,
   mapQuestion,
 } from "../src/core.ts";
 import {
   challengeClaimInputSchema,
   configureWorldInputSchema,
+  designLearningProbeInputSchema,
   mapQuestionInputSchema,
 } from "../src/schemas.ts";
 
@@ -48,7 +50,7 @@ function mapInput() {
         execution: {
           status: "adapter_candidate" as const,
           adapterId: "pressure.v1" as const,
-          missingExperiment: null,
+          probeSeed: null,
         },
       },
       {
@@ -62,15 +64,56 @@ function mapInput() {
         branchType: "boundary_condition" as const,
         distinguishingClaim: "The wall's time-dependent material response is load-bearing in this branch.",
         execution: {
-          status: "unsupported_useful" as const,
+          status: "learning_probe_candidate" as const,
           adapterId: null,
-          missingExperiment: {
-            name: "Bottle wall relaxation test",
-            neededMeasurement: "Hold pressure fixed and record wall shape versus time for the same bottle material.",
+          probeSeed: {
+            activityGoal: "Separate a changing pressure load from the wall's delayed material response.",
+            measurementIdea: "Hold pressure fixed and record wall shape versus time for the same bottle material.",
           },
         },
       },
     ],
+  };
+}
+
+function probeInput() {
+  const input = mapInput();
+  const selected = input.branches[1];
+  assert.ok(selected);
+  return {
+    sourceDocuments: [input.source],
+    selectedBranch: {
+      id: selected.id,
+      label: selected.label,
+      detail: selected.detail,
+      sourceAnchors: selected.sourceAnchors,
+      sourceNodeIds: selected.sourceNodeIds,
+    },
+    probe: {
+      id: "wall-relaxation-probe",
+      title: "Does the wall keep moving after the load stops changing?",
+      activityKind: "comparison" as const,
+      timeboxMinutes: 10,
+      change: "Use two otherwise matched bottles made from different wall materials.",
+      holdFixed: ["Pressure difference", "Temperature history", "Starting bottle shape"],
+      measure: "Record each bottle's wall displacement once per minute after pressure stops changing.",
+      separatingOutcomes: [
+        {
+          label: "Tracks pressure only",
+          observation: "Both wall shapes stop changing when the pressure difference stops changing.",
+          interpretation: "A separate slow wall response is not needed to describe this observation.",
+        },
+        {
+          label: "Material-dependent relaxation",
+          observation: "One wall keeps changing shape while the fixed pressure difference stays the same.",
+          interpretation: "A material response time bears differently on the selected branch.",
+        },
+      ] as const,
+      limits: ["This tabletop comparison does not identify a complete constitutive law."],
+      predictionPrompt: "Before measuring, which wall trace do you expect and what would surprise you?",
+      reflectionPrompt: "After measuring, which observation changed how you interpret the wall-memory branch?",
+      sourceNodeIds: [selected.id],
+    },
   };
 }
 
@@ -168,15 +211,16 @@ function challengeInput() {
   };
 }
 
-test("map_question returns materially distinct branches and preserves unsupported questions as useful nodes", () => {
+test("map_question routes every non-world branch toward a bounded learning probe", () => {
   const result = mapQuestion(mapInput());
   assert.equal(result.stage, "question_mapped");
   assert.equal(result.branches.length, 2);
-  const unsupported = result.branches.find((branch) => branch.execution.status === "unsupported_useful");
-  assert.ok(unsupported);
-  assert.equal(unsupported.execution.status, "unsupported_useful");
-  assert.equal(unsupported.execution.missingExperiment.name, "Bottle wall relaxation test");
+  const probe = result.branches.find((branch) => branch.execution.status === "learning_probe_candidate");
+  assert.ok(probe);
+  assert.equal(probe.execution.status, "learning_probe_candidate");
+  assert.match(probe.execution.probeSeed.measurementIdea, /record wall shape/);
   assert.equal(result.learnerActionRequired, "choose_one_branch_or_add_their_own_before_any_world");
+  assert.doesNotMatch(JSON.stringify(result), /unsupported/i);
 });
 
 test("map_question rejects an exact quote with mismatched offsets", () => {
@@ -219,6 +263,44 @@ test("configure_world validates one meaningful allowlisted patch and returns no 
   assert.equal("config" in result, false);
   assert.equal("threshold" in result, false);
   assert.equal("evidence" in result, false);
+  assert.equal(result.playLabel, "PLAY THIS");
+});
+
+test("design_learning_probe returns a bounded prediction-first activity ending in PLAY THIS", () => {
+  const result = designLearningProbe(probeInput());
+  assert.equal(result.stage, "learning_probe_designed");
+  assert.equal(result.accepted, true);
+  assert.equal(result.probe.separatingOutcomes.length, 2);
+  assert.equal(result.playLabel, "PLAY THIS");
+  assert.equal(result.learnerActionRequired, "commit_prediction_then_play_this_probe");
+  assert.match(result.authorityNotice, /prediction before/i);
+});
+
+test("design_learning_probe rejects missing lineage, non-separating outcomes, verdicts, and extra fields", () => {
+  const missingLineage = structuredClone(probeInput()) as any;
+  missingLineage.probe.sourceNodeIds = ["question-1"];
+  assert.throws(
+    () => designLearningProbe(missingLineage),
+    (error) => error instanceof CompanionValidationError
+      && error.codes.includes("PROBE_BRANCH_LINEAGE_MISSING"),
+  );
+
+  const duplicateOutcomes = structuredClone(probeInput()) as any;
+  duplicateOutcomes.probe.separatingOutcomes[1] = structuredClone(duplicateOutcomes.probe.separatingOutcomes[0]);
+  assert.throws(
+    () => designLearningProbe(duplicateOutcomes),
+    (error) => error instanceof CompanionValidationError
+      && error.codes.includes("PROBE_OUTCOMES_NOT_SEPARATING"),
+  );
+
+  const verdict = structuredClone(probeInput()) as any;
+  verdict.probe.reflectionPrompt = "This proves the branch is true.";
+  assert.throws(
+    () => designLearningProbe(verdict),
+    (error) => error instanceof CompanionValidationError
+      && error.codes.includes("MODEL_VERDICT_FORBIDDEN"),
+  );
+  assert.equal(designLearningProbeInputSchema.safeParse({ ...probeInput(), verdict: "PASS" }).success, false);
 });
 
 test("configure_world rejects unknown and rejected source lineage", () => {

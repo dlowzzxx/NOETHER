@@ -19,11 +19,14 @@ import {
   challengeClaimOutputSchema,
   configureWorldInputSchema,
   configureWorldOutputSchema,
+  designLearningProbeInputSchema,
+  designLearningProbeOutputSchema,
   mapQuestionInputSchema,
   mapQuestionOutputSchema,
   type BridgeConceptsInput,
   type ChallengeClaimInput,
   type ConfigureWorldInput,
+  type DesignLearningProbeInput,
   type MapQuestionInput,
 } from "./schemas.ts";
 
@@ -120,8 +123,8 @@ export function mapQuestion(rawInput: unknown) {
       branch.label,
       branch.detail,
       branch.distinguishingClaim,
-      ...(branch.execution.status === "unsupported_useful"
-        ? [branch.execution.missingExperiment.name, branch.execution.missingExperiment.neededMeasurement]
+      ...(branch.execution.status === "learning_probe_candidate"
+        ? [branch.execution.probeSeed.activityGoal, branch.execution.probeSeed.measurementIdea]
         : []),
     ], "question map");
   }
@@ -146,7 +149,7 @@ export function mapQuestion(rawInput: unknown) {
     branches: input.branches,
     learnerActionRequired: "choose_one_branch_or_add_their_own_before_any_world",
     authorityNotice:
-      "STOP HERE. Present these source-anchored branches in plain language and ask the learner to choose, edit, reject, or add one. Do not configure or open any world until the learner explicitly chooses a branch in a later message. Unsupported branches stay visible with the experiment NOETHER is missing.",
+      "STOP HERE. Present these source-anchored branches in plain language and ask the learner to choose, edit, reject, or add one. Do not start an activity until the learner explicitly chooses a branch in a later message. Then call configure_world for a matching checked-in world or design_learning_probe for every other branch. No branch may end as a capability notice.",
   });
 }
 
@@ -273,9 +276,51 @@ export function configureWorld(rawInput: unknown) {
     accepted: true,
     proposal: input.proposal,
     changedFields,
-    learnerActionRequired: "review_configuration_then_choose_whether_to_open_world",
+    playLabel: "PLAY THIS",
+    learnerActionRequired: "review_configuration_then_play_this_world",
     authorityNotice:
       "The deterministic validator accepted this allowlisted patch. It has not opened a world, run evidence, chosen thresholds, or judged the learner's idea.",
+  });
+}
+
+export function designLearningProbe(rawInput: unknown) {
+  const input: DesignLearningProbeInput = designLearningProbeInputSchema.parse(rawInput);
+  const sources = sourceMap(input.sourceDocuments, "learning probe");
+  assertAnchors(input.selectedBranch.sourceAnchors, sources, "learning probe");
+  assertUnique(input.selectedBranch.sourceNodeIds, "learning probe", "PROBE_BRANCH_SOURCE_NODE_DUPLICATE");
+  assertUnique(input.probe.sourceNodeIds, "learning probe", "PROBE_SOURCE_NODE_DUPLICATE");
+  if (!input.probe.sourceNodeIds.includes(input.selectedBranch.id)) {
+    reject("learning probe", "PROBE_BRANCH_LINEAGE_MISSING");
+  }
+  assertUnique(input.probe.holdFixed.map(normalized), "learning probe", "PROBE_HELD_FIXED_DUPLICATE");
+  const [left, right] = input.probe.separatingOutcomes;
+  const leftFingerprint = `${left.label} ${left.observation} ${left.interpretation}`;
+  const rightFingerprint = `${right.label} ${right.observation} ${right.interpretation}`;
+  if (normalized(leftFingerprint) === normalized(rightFingerprint)
+    || tokenOverlap(left.observation, right.observation) >= 0.9) {
+    reject("learning probe", "PROBE_OUTCOMES_NOT_SEPARATING");
+  }
+  assertNoModelVerdict([
+    input.selectedBranch.label,
+    input.selectedBranch.detail,
+    input.probe.title,
+    input.probe.change,
+    ...input.probe.holdFixed,
+    input.probe.measure,
+    ...input.probe.separatingOutcomes.flatMap((outcome) => [outcome.label, outcome.observation, outcome.interpretation]),
+    ...input.probe.limits,
+    input.probe.predictionPrompt,
+    input.probe.reflectionPrompt,
+  ], "learning probe");
+
+  return designLearningProbeOutputSchema.parse({
+    stage: "learning_probe_designed",
+    accepted: true,
+    ...input,
+    playLabel: "PLAY THIS",
+    learnerActionRequired: "commit_prediction_then_play_this_probe",
+    authorityNotice:
+      "Present the change, held-fixed conditions, measurement, both separating outcomes, and limits together. Ask for the learner's prediction before revealing or interpreting an outcome. End the response with the exact action label PLAY THIS.",
   });
 }
 

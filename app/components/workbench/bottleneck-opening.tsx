@@ -32,9 +32,9 @@ const PHASES = [
     caption: "In this staged example: 3 concepts survived, 4 merged into 2, 7 were lost, and 2 were invented. Compression loss plus confident reconstruction is one honest ingredient of hallucination.",
   },
   {
-    title: "PLAY IT FOR REAL",
+    title: "LEARN THE METHOD",
     durationMs: Number.POSITIVE_INFINITY,
-    caption: "This opening is choreography, not a measurement. NOETHER's Mirror starts from your own thought-map, compresses it, reconstructs it, and computes what actually survived, merged, vanished, or appeared.",
+    caption: "This opening is choreography, not a measurement. Learn predict → measure → diff in the playable course. Apply any question in the Question Lab — ChatGPT app.",
   },
 ] as const;
 
@@ -553,7 +553,7 @@ export function BottleneckOpening({ onEnter, onContinueCourse }: BottleneckOpeni
     <nav className={styles.controls} aria-label="Bottleneck playback">
       {!reducedMotion && <button type="button" onClick={togglePause}>{paused ? "PLAY" : "PAUSE"}</button>}
       <button type="button" onClick={advance}>{isFinal ? "REPLAY" : reducedMotion ? "NEXT SCENE" : "SKIP TO NEXT"}</button>
-      <button ref={skipRef} type="button" className={styles.skip} onClick={onContinueCourse}>SKIP CINEMA · START THE COURSE</button>
+      <button ref={skipRef} type="button" className={styles.skip} onClick={onContinueCourse}>SKIP CINEMA · LEARN THE METHOD</button>
     </nav>
 
     <ol className={styles.phaseRail} aria-label="Six-scene progress">
@@ -564,11 +564,11 @@ export function BottleneckOpening({ onEnter, onContinueCourse }: BottleneckOpeni
 
     {isFinal && <section className={styles.finalActions} aria-label="Continue into NOETHER">
       <span>ACT I RECEIPT · YOU NOW KNOW</span>
-      <h2>An answer is a reconstruction—not a copy of a thought.</h2>
-      <p>Now test the reflex that catches a bad reconstruction: predict first, then let a world answer.</p>
+      <h2>Learn the method. Then bring any question.</h2>
+      <p>Predict first, let a world or bounded probe answer, then inspect the difference. Apply any question in the Question Lab — ChatGPT app.</p>
       <div>
-        <button type="button" onClick={onEnter}>FREE PLAY · ASK MY OWN QUESTION</button>
-        <button type="button" className={styles.mirrorAction} onClick={onContinueCourse}>CONTINUE · FIRE THE CANNONBALL →</button>
+        <button type="button" data-free-play onClick={onEnter}>FREE PLAY · KEYWORD DOORS</button>
+        <button type="button" data-primary-action className={styles.mirrorAction} onClick={onContinueCourse}>START · FIRE ONE SHOT →</button>
       </div>
     </section>}
 

@@ -34,6 +34,20 @@
 .steps li[data-active="true"] { color: var(--field); background: var(--human); }
 .steps li[data-done="true"] { color: var(--measure); }
 
+.exampleStage { align-self: start; justify-self: center; display: grid; gap: 18px; width: min(920px, calc(100% - 36px)); padding: 42px 0 72px; }
+.exampleStage > span { color: var(--human); font-family: var(--mono); font-size: 16px; letter-spacing: .07em; text-align: center; }
+.exampleClock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.exampleClock i { height: 5px; background: var(--rule); }
+.exampleClock i[data-current="true"] { background: var(--human); animation: mirror-example-progress 5s linear both; }
+.exampleClock i[data-complete="true"] { background: var(--measure); }
+.exampleStage article { padding: clamp(24px, 5vw, 54px); border: 1px solid var(--rule); background: rgb(5 9 13 / 90%); text-align: center; }
+.exampleStage small { color: var(--measure); font-family: var(--mono); font-size: 16px; }
+.exampleStage h2 { max-width: 780px; margin: 13px auto 18px; font-family: var(--serif); font-size: clamp(36px, 5vw, 62px); font-weight: 430; letter-spacing: -.045em; line-height: 1; }
+.exampleStage article p, .exampleStage > p { max-width: 760px; margin: 0 auto; color: #c4d0d5; font-size: 19px; line-height: 1.55; text-align: center; }
+.exampleStage > button { min-height: 64px; border: 1px solid var(--human); color: var(--field); background: var(--human); font-size: 22px; font-weight: 800; }
+
+@keyframes mirror-example-progress { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
+
 .focusStage { align-self: start; justify-self: center; width: min(880px, calc(100% - 36px)); padding: 40px 0 72px; text-align: center; }
 .focusStage blockquote { margin: 18px auto 24px; font-family: var(--serif); font-size: clamp(36px, 5vw, 68px); letter-spacing: -.045em; line-height: .98; }
 .focusStage > p { max-width: 690px; margin: 0 auto 24px; color: #c4d0d5; font-size: 19px; line-height: 1.55; }

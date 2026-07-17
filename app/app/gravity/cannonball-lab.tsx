@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
 import { CourseRail } from "@/components/course/course-rail";
+import { CompletionFork } from "@/components/course/completion-fork";
 import {
   CANNONBALL_LIMITS,
   CANNONBALL_SCHEMA,
@@ -44,6 +45,7 @@ export function CannonballLab() {
   const [showPull, setShowPull] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const progressRef = useRef(0);
+  const massControlRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -128,6 +130,15 @@ export function CannonballLab() {
     setShowPull(false);
   }, []);
 
+  const varyCompletedShot = () => {
+    setConfig((current) => ({
+      ...current,
+      centralMass: Math.min(CANNONBALL_LIMITS.centralMass.max, Math.max(current.centralMass + .25, 1.25)),
+    }));
+    setShowPull(true);
+    requestAnimationFrame(() => massControlRef.current?.focus());
+  };
+
   useEffect(() => {
     const handleShortcut = (event: globalThis.KeyboardEvent) => {
       const target = event.target;
@@ -177,7 +188,14 @@ export function CannonballLab() {
           <span>ACT II RECEIPT · YOU NOW KNOW</span>
           <b>Orbit is falling while the world curves away.</b>
           <p>Speed changed the path—not the gravitational pull at that same position.</p>
-          <Link href="/gravity/light">CONTINUE · BEND LIGHT</Link>
+          <CompletionFork
+            receipt="Keep the pull visible: change the central mass, carry the method to light, or stay with the launcher."
+            varyLabel="Change the central mass"
+            carryLabel="Bend light near a black hole"
+            carryHref="/gravity/light"
+            onVary={varyCompletedShot}
+            onFreePlay={() => setShowPull(true)}
+          />
         </div>}
       </aside>}
 
@@ -195,6 +213,7 @@ export function CannonballLab() {
         {shots > 0 && <div className={styles.earnedControls}>
           <label><span>CENTRAL MASS <small>NEXT LAUNCH</small></span><output>{config.centralMass.toFixed(2)} × M₀</output>
             <input type="range" min={CANNONBALL_LIMITS.centralMass.min} max={CANNONBALL_LIMITS.centralMass.max} step="0.05" value={config.centralMass}
+              ref={massControlRef}
               onChange={(event) => setConfig({ ...config, centralMass: Number(event.target.value) })} /></label>
           <label><span>BODY RADIUS <small>NEXT LAUNCH</small></span><output>{config.centralRadius.toFixed(2)} × R₀</output>
             <input type="range" min={CANNONBALL_LIMITS.centralRadius.min} max={CANNONBALL_LIMITS.centralRadius.max} step="0.01" value={config.centralRadius}

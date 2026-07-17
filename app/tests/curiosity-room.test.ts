@@ -15,11 +15,14 @@ const cssUrl = new URL("../components/workbench/workbench.module.css", import.me
 test("root states the learning job before offering course or learner question", async () => {
   const source = await readFile(rootUrl, "utf8");
   assert.match(source, /<LivingOrbit/);
-  assert.match(source, /Turn a hunch into something you can test\./);
-  assert.match(source, /AI can answer before you have finished thinking/);
-  assert.match(source, /CONTINUE THE COURSE · FIRE ONE SHOT/);
-  assert.match(source, /USE MY OWN QUESTION/);
-  assert.match(source, /A half-formed ‘why\?’ is enough/);
+  assert.match(source, /LEARN THE METHOD/);
+  assert.match(source, /Predict before the reveal\. Measure one change\. Inspect the difference\./);
+  assert.match(source, /apply any question in the Question Lab — ChatGPT app/);
+  assert.match(source, /START WITH ONE SHOT/);
+  assert.match(source, /data-free-play/);
+  assert.match(source, /KEYWORD DOORS — NOT AI/);
+  assert.match(source, /It does not understand arbitrary questions/);
+  assert.match(source, /Try: bottle, Moon, falling, orbit, or neural network/);
   assert.match(source, /Drag your amber arrow—or ask a question\. No lesson gate\./);
   assert.doesNotMatch(source, /MuseumShell|RoomThresholds|START THE GUIDED TOUR|confidence/i);
 });
@@ -38,8 +41,9 @@ test("every direct course visit opens the honest Bottleneck cinema while explici
   assert.match(opening, /A model's internal vectors use thousands of dimensions per token—not eleven/);
   assert.match(opening, /No literal valleys\. No gravity wells\./);
   assert.match(opening, /This opening is choreography, not a measurement/);
-  assert.match(opening, /SKIP CINEMA · START THE COURSE/);
-  assert.match(opening, /CONTINUE · FIRE THE CANNONBALL/);
+  assert.match(opening, /SKIP CINEMA · LEARN THE METHOD/);
+  assert.match(opening, /START · FIRE ONE SHOT/);
+  assert.match(opening, /Apply any question in the Question Lab — ChatGPT app/);
   assert.match(opening, /ACT I RECEIPT · YOU NOW KNOW/);
   assert.match(opening, /durationMs: 19_000/);
   assert.match(opening, /document\.hidden/);
@@ -60,6 +64,9 @@ test("the course Mirror is a one-action-per-beat experiment with advanced detail
   assert.match(root, /<MirrorLab/);
   assert.match(root, />Mirror<\/button>/);
   assert.match(mirror, /COMPRESS IT TO ONE SENTENCE/);
+  assert.match(mirror, /OWNER&apos;S BOTTLE RUN · PREPARED, NOT LIVE AI/);
+  assert.match(mirror, /setPhase\("handoff"\)/);
+  assert.match(mirror, />NOW YOURS</);
   assert.match(mirror, /REBUILD FROM THE LINE/);
   assert.match(mirror, /computeMirrorDiff\(graph, reconstruction\)/);
   assert.match(mirror, /mirrorFindings\(graph, reconstruction, diff\)/);

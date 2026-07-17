@@ -2201,3 +2201,27 @@ wording, claim locks, H4 close). Cut line unchanged; gates M/L/O precede owner t
 Files: reviews/044-fable-041-adjudication-wake-order.md; DECISIONS.md.
 Next: OWNER pastes the §2 block to Sol; Sol executes W4; Grok raw files committed only on
 owner's word.
+
+## [073] 2026-07-18 — CORE-CODEX-01 — W4 loop implemented; public browser gates next
+Status: W4 SOURCE GREEN / OWNER TOUCH LOCKED / STAGING DEPLOYMENT REQUIRED FOR M+L
+
+The Wake Order in reviews/044 §2 was accepted as the single execution authority. MCP is now 0.3.1
+and advertises five tools. `map_question` routes unmatched branches to
+`learning_probe_candidate`; the new strict `design_learning_probe` validator requires a bounded
+change/hold/measure/two-outcome/limits/predict/reflect activity, exact branch lineage, and ends in
+`PLAY THIS`. `configure_world` now ends in the same action. The server instructions name the two
+faces—learn the method on the site, apply any question in the ChatGPT Question Lab—and prohibit a
+capability notice or silent orbit substitution.
+
+The public root now says **LEARN THE METHOD**; its local box is explicitly **KEYWORD DOORS — NOT
+AI** and secondary to one course action plus Free Play. Bottle, Cannonball, and Light Bender
+receipts now fork **VARY IT / CARRY IT / FREE PLAY**. Mirror opens with the owner's bottle as a
+15-second prepared worked example and hands over with **NOW YOURS**.
+
+Mechanical evidence is green: application 200/200, MCP 15/15, both TypeScript checks, ESLint, and
+the production build. The 10-question MCP matrix reaches a checked-in world or bounded probe by
+turn three with zero terminal unsupported states. The capable in-app browser cannot navigate to
+the Windows-local server under its URL policy; no alternate browser or policy workaround was used.
+Therefore GATE M and GATE L remain explicitly open until this exact W4 source is committed, pushed,
+published to the already approved public Sites project, and inspected there. Nothing is presented
+to the OWNER before those gates pass.

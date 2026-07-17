@@ -9,6 +9,7 @@ import {
   bridgeConcepts,
   challengeClaim,
   configureWorld,
+  designLearningProbe,
   mapQuestion,
   toToolError,
 } from "./src/core.ts";
@@ -19,6 +20,8 @@ import {
   challengeClaimWireOutputShape,
   configureWorldWireInputShape,
   configureWorldWireOutputShape,
+  designLearningProbeWireInputShape,
+  designLearningProbeWireOutputShape,
   mapQuestionWireInputShape,
   mapQuestionWireOutputShape,
 } from "./src/wire-schemas.ts";
@@ -44,11 +47,11 @@ export function createNoetherServer(
   options: ConstructorParameters<typeof McpServer>[1] = {},
 ): McpServer {
   const server = new McpServer(
-    { name: "noether-curiosity-companion", version: "0.3.0" },
+    { name: "noether-curiosity-companion", version: "0.3.1" },
     {
       ...options,
       instructions:
-        "NOETHER is a learner-authority curiosity engine, not an orbit bot. Follow this conversation state machine. (1) For a new learner question, call map_question only. (2) Present its materially different branches in plain language. (3) STOP and ask the learner which branch they mean, or whether they want to edit/add one. Never infer that choice from the original question and never call configure_world in the same assistant turn as map_question. (4) Only after an explicit later learner choice may configure_world validate the matching checked-in pressure, mission, or orbit adapter. Never default to orbit because it is available. If no adapter fits, keep the branch useful and name the missing experiment. bridge_concepts runs only when the learner explicitly asks to connect two concepts; challenge_claim runs only for an explicit claim. Copy every source quote exactly with offsets. Never generate a law, equation, executable code, tolerance, evidence result, truth verdict, learner decision, or praise. Deterministic code owns measurements.",
+        "NOETHER has two faces: learn the predict-measure-diff method on the public site, then APPLY IT to any question here in the ChatGPT Question Lab. Follow this state machine. (1) For a new learner question, call map_question only. (2) Present its materially different branches in plain language. (3) STOP and ask which branch the learner means, or whether they want to edit/add one. Never infer that choice and never call another NOETHER tool in the same turn. (4) After an explicit later choice, every branch must reach an activity: call configure_world for a matching checked-in pressure, mission, or orbit world; otherwise call design_learning_probe. Never default to orbit. Never end with a capability notice. A successful activity response must end with the exact action label PLAY THIS. bridge_concepts runs only when the learner explicitly asks to connect two concepts; challenge_claim runs only for an explicit claim. Copy every source quote exactly with offsets. Never generate an executable law, equation, code, tolerance, evidence result, truth verdict, learner decision, or praise. Deterministic code owns measurements.",
     },
   );
 
@@ -83,7 +86,7 @@ export function createNoetherServer(
     {
       title: "Map a question into competing branches",
       description:
-        "ALWAYS USE THIS TOOL FIRST for a new learner question, and use no other NOETHER tool in the same turn. Propose two to six materially different graph branches. Every question and branch node must carry exact source quote/start/end anchors. Branch types and distinguishing claims must differ. A branch that cannot run in pressure.v1, mission.v1, or orbit.v1 must remain visible as unsupported_useful and name the missing experiment and needed measurement. After this tool returns, show the branches and STOP so the learner can choose. Do not choose a branch, default to orbit, fabricate support, answer the question, or issue a truth verdict.",
+        "ALWAYS USE THIS TOOL FIRST for a new learner question, and use no other NOETHER tool in the same turn. Propose two to six materially different source-anchored branches. Branch types and distinguishing claims must differ. Mark each as adapter_candidate when a checked-in pressure, mission, or orbit world truly matches; otherwise mark it learning_probe_candidate with a concrete activity goal and measurement idea. After this tool returns, show the branches and STOP so the learner can choose. Do not choose a branch, default to orbit, fabricate support, answer the question, or issue a truth verdict. Every later chosen branch must reach configure_world or design_learning_probe.",
       inputSchema: mapQuestionWireInputShape,
       outputSchema: mapQuestionWireOutputShape,
       annotations: commonAnnotations,
@@ -96,7 +99,7 @@ export function createNoetherServer(
       try {
         return success(
           mapQuestion(args),
-          "I mapped competing source-anchored branches. Stop now: show them plainly and ask the learner which one they mean. Do not configure a world yet.",
+          "I mapped competing source-anchored branches. Stop now: show them plainly and ask which one the learner means. Do not start an activity yet.",
         );
       } catch (error) {
         return toToolError(error);
@@ -137,7 +140,7 @@ export function createNoetherServer(
     {
       title: "Validate a bounded world configuration",
       description:
-        "Use only after the learner explicitly chose one mapped branch in a later message. Never infer a choice from the initial question and never default to orbit. Select exactly one matching checked-in adapter/base-pack pair—pressure.v1/bottle-mountain-drive.v1, mission.v1/artemis-free-return.v1, or orbit.v1/kepler-launch.v1—and propose only its allowlisted nonempty patch plus known active source node ids and a rationale. If the chosen branch is unsupported, do not call this tool. The deterministic validator rejects unknown/rejected lineage, cross-family fields, extra fields, unsafe ranges, and no-op patches. This tool returns no generated law, code, trajectory, evidence, or verdict.",
+        "Use only after the learner explicitly chose one mapped adapter_candidate branch in a later message. Never infer a choice and never default to orbit. Select exactly one matching checked-in adapter/base-pack pair—pressure.v1/bottle-mountain-drive.v1, mission.v1/artemis-free-return.v1, or orbit.v1/kepler-launch.v1—and propose only its allowlisted nonempty patch plus known active source node ids and a rationale. If no world matches, call design_learning_probe instead. The deterministic validator rejects unknown/rejected lineage, cross-family fields, extra fields, unsafe ranges, and no-op patches. End the learner-facing response with PLAY THIS. This tool returns no generated law, code, trajectory, evidence, or verdict.",
       inputSchema: configureWorldWireInputShape,
       outputSchema: configureWorldWireOutputShape,
       annotations: commonAnnotations,
@@ -150,7 +153,34 @@ export function createNoetherServer(
       try {
         return success(
           configureWorld(args),
-          "The deterministic validator accepted this allowlisted, source-linked patch. No world or evidence has been run.",
+          "The deterministic validator accepted this allowlisted, source-linked patch. Present the configured activity and end with PLAY THIS. No world or evidence has been run yet.",
+        );
+      } catch (error) {
+        return toToolError(error);
+      }
+    },
+  );
+
+  registerAppTool(
+    server,
+    "design_learning_probe",
+    {
+      title: "Turn a chosen branch into a bounded learning activity",
+      description:
+        "Use only after the learner explicitly chose a learning_probe_candidate branch in a later message. Design one bounded activity with exactly one change, at least one held-fixed condition, one measurement, exactly two materially separating outcomes, explicit limits, a prediction-before-reveal prompt, and a reflection line. Preserve exact source anchors and include the selected branch id in probe.sourceNodeIds. This is an activity design, not a fabricated simulation, generated law, evidence result, or truth verdict. Present the complete probe and end the learner-facing response with PLAY THIS.",
+      inputSchema: designLearningProbeWireInputShape,
+      outputSchema: designLearningProbeWireOutputShape,
+      annotations: commonAnnotations,
+      _meta: {
+        "openai/toolInvocation/invoking": "Designing a bounded test for this branch…",
+        "openai/toolInvocation/invoked": "Learning Probe ready to play.",
+      },
+    },
+    async (args) => {
+      try {
+        return success(
+          designLearningProbe(args),
+          "The selected branch now has a bounded predict-measure-reflect activity. Show every limit and end with PLAY THIS.",
         );
       } catch (error) {
         return toToolError(error);

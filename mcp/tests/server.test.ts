@@ -43,7 +43,7 @@ function mapArguments() {
         sourceNodeIds: ["question-1"],
         branchType: "causal_mechanism",
         distinguishingClaim: "External pressure supplies the changed load in this branch.",
-        execution: { status: "adapter_candidate", adapterId: "pressure.v1", missingExperiment: null },
+        execution: { status: "adapter_candidate", adapterId: "pressure.v1", probeSeed: null },
       },
       {
         id: "temperature-branch",
@@ -56,11 +56,11 @@ function mapArguments() {
         branchType: "boundary_condition",
         distinguishingClaim: "The trapped gas temperature history is load-bearing in this branch.",
         execution: {
-          status: "unsupported_useful",
+          status: "learning_probe_candidate",
           adapterId: null,
-          missingExperiment: {
-            name: "Temperature-matched bottle drive",
-            neededMeasurement: "Record gas temperature and wall shape while reproducing the pressure path.",
+          probeSeed: {
+            activityGoal: "Separate temperature history from outside-pressure loading.",
+            measurementIdea: "Record gas temperature and wall shape while reproducing the pressure path.",
           },
         },
       },
@@ -93,7 +93,7 @@ function assertConservativeConnectorSchema(value: unknown, path = "schema"): voi
   }
 }
 
-test("MCP advertises exactly the four Reset-3 tools with read-only closed-world annotations", async () => {
+test("MCP v0.3.1 advertises five read-only tools and guarantees an activity path", async () => {
   const widgetHtml = readFileSync(new URL("../../app/worker/noether-widget.html", import.meta.url), "utf8");
   const server = createNoetherServer(widgetHtml);
   const client = new Client({ name: "noether-test-client", version: "0.2.0" });
@@ -103,7 +103,7 @@ test("MCP advertises exactly the four Reset-3 tools with read-only closed-world 
     const tools = await client.listTools();
     assert.deepEqual(
       tools.tools.map((tool) => tool.name),
-      ["map_question", "bridge_concepts", "configure_world", "challenge_claim"],
+      ["map_question", "bridge_concepts", "configure_world", "design_learning_probe", "challenge_claim"],
     );
     for (const tool of tools.tools) {
       assert.equal(tool.annotations?.readOnlyHint, true);
@@ -117,10 +117,15 @@ test("MCP advertises exactly the four Reset-3 tools with read-only closed-world 
     }
     const mapTool = tools.tools.find((tool) => tool.name === "map_question");
     const worldTool = tools.tools.find((tool) => tool.name === "configure_world");
+    const probeTool = tools.tools.find((tool) => tool.name === "design_learning_probe");
     assert.match(mapTool?.description ?? "", /STOP so the learner can choose/);
     assert.match(mapTool?.description ?? "", /default to orbit/);
-    assert.match(worldTool?.description ?? "", /explicitly chose one mapped branch in a later message/);
+    assert.match(worldTool?.description ?? "", /explicitly chose one mapped .*branch in a later message/);
     assert.match(worldTool?.description ?? "", /never default to orbit/i);
+    assert.match(worldTool?.description ?? "", /PLAY THIS/);
+    assert.match(probeTool?.description ?? "", /prediction/i);
+    assert.match(probeTool?.description ?? "", /PLAY THIS/);
+    assert.doesNotMatch(tools.tools.map((tool) => tool.description).join(" "), /unsupported/i);
 
     // The resource can remain for transport compatibility but is not referenced by a new tool.
     const resources = await client.listResources();
@@ -130,6 +135,47 @@ test("MCP advertises exactly the four Reset-3 tools with read-only closed-world 
     const result = await client.callTool({ name: "map_question", arguments: mapArguments() });
     assert.equal(result.isError, undefined);
     assert.equal((result.structuredContent as { stage?: string } | undefined)?.stage, "question_mapped");
+
+    const probeBranch = mapArguments().branches[1]!;
+    const probeResult = await client.callTool({
+      name: "design_learning_probe",
+      arguments: {
+        sourceDocuments: [mapArguments().source],
+        selectedBranch: {
+          id: probeBranch.id,
+          label: probeBranch.label,
+          detail: probeBranch.detail,
+          sourceAnchors: probeBranch.sourceAnchors,
+          sourceNodeIds: probeBranch.sourceNodeIds,
+        },
+        probe: {
+          id: "temperature-path-probe",
+          title: "Does temperature history change the bottle response?",
+          activityKind: "comparison",
+          timeboxMinutes: 10,
+          change: "Change only the bottle's temperature history during a matched pressure path.",
+          holdFixed: ["Bottle material", "Starting volume", "Outside pressure path"],
+          measure: "Record gas temperature and wall displacement at matched times.",
+          separatingOutcomes: [
+            {
+              label: "Matched wall traces",
+              observation: "The two wall traces remain alike despite different temperature histories.",
+              interpretation: "Temperature history has little separating power in this bounded comparison.",
+            },
+            {
+              label: "Separated wall traces",
+              observation: "The wall traces separate while the outside pressure path remains matched.",
+              interpretation: "Temperature history bears differently on the selected branch.",
+            },
+          ],
+          limits: ["This comparison does not isolate every possible material response."],
+          predictionPrompt: "Which trace pattern do you predict before looking at the measurements?",
+          reflectionPrompt: "Which observation changed your interpretation of the temperature branch?",
+          sourceNodeIds: [probeBranch.id],
+        },
+      },
+    });
+    assert.equal((probeResult.structuredContent as { playLabel?: string } | undefined)?.playLabel, "PLAY THIS");
   } finally {
     await client.close();
     await server.close();

@@ -5,9 +5,9 @@
 1. Open a **new** ChatGPT conversation and enable the NOETHER connector from the Apps/Tools menu.
 2. Start with: **“Use NOETHER to map this question. Show me the different meanings and stop before choosing a world: …”**
 3. ChatGPT should show two or more branches and ask which one you mean. Choose one in your next message.
-4. Only then ask it to validate a matching playable world. Questions outside the three checked-in worlds stay useful, but NOETHER must say what experiment is missing instead of silently routing you to orbit.
+4. Only then ask it to open a matching playable world or design a bounded learning probe. Every branch must end in an activity labeled **PLAY THIS**—never a capability notice and never a silent orbit substitution.
 
-The connector is not a separate chatbot or a login bridge. GPT runs in ChatGPT; these four tools give it NOETHER’s source, choice, and deterministic-authority rules.
+The connector is not a separate chatbot or a login bridge. GPT runs in ChatGPT; these five tools give it NOETHER’s source, choice, activity, and deterministic-authority rules. The public site teaches predict → measure → diff; the ChatGPT Question Lab applies it to any learner question.
 
 This directory is an isolated, stateless ChatGPT Apps SDK companion for NOETHER. It lets the model already hosting the ChatGPT conversation propose typed semantic artifacts, while NOETHER's existing validators and deterministic physics engine retain authority over what is executable and what the evidence says.
 
@@ -15,12 +15,13 @@ It does **not** use an OpenAI API key, impersonate a ChatGPT browser session, re
 
 ## The bounded tool surface
 
-1. `map_question` accepts one exact learner source plus a question node and two to six materially different, source-anchored branches. Unsupported branches remain useful graph nodes and must name the missing experiment and measurement.
+1. `map_question` accepts one exact learner source plus a question node and two to six materially different, source-anchored branches. Every branch is routed toward either a checked-in world or a bounded learning probe.
 2. `bridge_concepts` keeps a proposed shared structure, the point where the analogy breaks, and a named discriminator visible together. Every source claim carries exact quote offsets.
 3. `configure_world` validates one `pressure.v1`, `mission.v1`, or `orbit.v1` base-pack proposal against the shared Curiosity Engine `WorldProposalSchema` and deterministic compiler. It rejects unknown or rejected source nodes, extra or cross-family fields, unsafe values, and no-op patches. Its output contains only the proposal and changed-field names—never compiled laws, thresholds, trajectories, evidence, or verdicts.
-4. `challenge_claim` separates exact source items, inferences, and speculations, then proposes a discriminating next test without issuing a truth verdict.
+4. `design_learning_probe` turns a selected non-world branch into a prediction-first activity with one change, held-fixed conditions, one measurement, exactly two separating outcomes, explicit limits, and a reflection prompt.
+5. `challenge_claim` separates exact source items, inferences, and speculations, then proposes a discriminating next test without issuing a truth verdict.
 
-All four tools are strict, read-only, non-destructive, closed-world data tools with exact input and
+All five tools are strict, read-only, non-destructive, closed-world data tools with exact input and
 output schemas. The old hypothesis-ledger resource remains temporarily available for transport
 compatibility but is intentionally not attached to any of them; it is not the Curiosity Engine UI.
 

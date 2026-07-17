@@ -43,6 +43,7 @@
 .coursePromise a { color: var(--field); background: var(--human); font-size: 20px; font-weight: 750; }
 .coursePromise button { color: var(--human); background: transparent; }
 .questionLabel { display: block; margin: 0 0 8px; color: var(--paper); font-size: 16px; }
+.keywordDisclosure { max-width: 590px; margin: -2px 0 10px !important; color: var(--muted); font-size: 16px !important; line-height: 1.45; }
 .questionInput { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid #536973; }
 .questionInput textarea { min-height: 82px; padding: 15px; resize: none; border: 0; color: #f2eee4; background: #0d1a20; font-size: 17px; line-height: 1.35; outline: 0; }
 .questionInput button { min-width: 142px; padding: 0 16px; color: var(--field); background: var(--human); font-family: var(--mono); font-size: 10px; font-weight: 700; text-transform: uppercase; }
@@ -182,6 +183,9 @@
 .evidenceStage dd { margin: 7px 0 0; color: #c4d0d4; font-size: 12px; line-height: 1.4; }
 .evidenceActions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; }
 .evidenceActions button { border: 1px solid var(--rule); background: transparent; font-family: var(--mono); font-size: 10px; text-transform: uppercase; }
+.saveEvidence { margin-top: 12px; color: var(--muted); font-size: 16px; }
+.saveEvidence summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+.saveEvidence button { min-height: 52px; padding: 0 18px; border: 1px solid var(--human); font-family: var(--mono); }
 .experimentBackdrop { position: absolute; inset: 0 0 58px; z-index: 40; display: grid; place-items: center; padding: 20px; background: rgba(2, 7, 9, .82); }
 .experimentSheet { width: min(620px, 100%); padding: 28px; border: 1px solid var(--human); background: #0a151a; }
 .experimentSheet h2 { margin: 10px 0 20px; font-size: clamp(26px, 4vw, 44px); line-height: 1; }

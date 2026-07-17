@@ -54,14 +54,14 @@ const branchExecutionSchema = z.discriminatedUnion("status", [
   z.object({
     status: z.literal("adapter_candidate"),
     adapterId: adapterIdSchema,
-    missingExperiment: z.null(),
+    probeSeed: z.null(),
   }).strict(),
   z.object({
-    status: z.literal("unsupported_useful"),
+    status: z.literal("learning_probe_candidate"),
     adapterId: z.null(),
-    missingExperiment: z.object({
-      name: boundedText(100, "A concrete name for the experiment NOETHER is missing."),
-      neededMeasurement: boundedText(280, "What that missing experiment would need to change or measure."),
+    probeSeed: z.object({
+      activityGoal: boundedText(140, "The concrete distinction this branch can investigate without inventing a world."),
+      measurementIdea: boundedText(280, "A bounded observation or comparison that could separate outcomes."),
     }).strict(),
   }).strict(),
 ]);
@@ -193,11 +193,59 @@ export const configureWorldOutputShape = {
   accepted: z.literal(true),
   proposal: WorldProposalSchema,
   changedFields: z.array(changedWorldFieldSchema).min(1).max(5),
-  learnerActionRequired: z.literal("review_configuration_then_choose_whether_to_open_world"),
+  playLabel: z.literal("PLAY THIS"),
+  learnerActionRequired: z.literal("review_configuration_then_play_this_world"),
   authorityNotice: z.string(),
 };
 
 export const configureWorldOutputSchema = z.object(configureWorldOutputShape).strict();
+
+const selectedProbeBranchSchema = z.object({
+  id: stableIdSchema,
+  label: boundedText(120, "The learner-selected branch, preserved as a tentative interpretation."),
+  detail: boundedText(420, "The selected branch description; this is not a truth verdict."),
+  sourceAnchors: z.array(sourceAnchorSchema).min(1).max(4),
+  sourceNodeIds: z.array(stableIdSchema).min(1).max(8),
+}).strict();
+
+const separatingOutcomeSchema = z.object({
+  label: boundedText(80, "A short, neutral label for one observable outcome."),
+  observation: boundedText(280, "What the learner would observe under this outcome."),
+  interpretation: boundedText(320, "How this outcome bears differently on the selected branch without declaring truth."),
+}).strict();
+
+const learningProbeBodyShape = {
+  sourceDocuments: z.array(sourceDocumentSchema).min(1).max(4),
+  selectedBranch: selectedProbeBranchSchema,
+  probe: z.object({
+    id: stableIdSchema,
+    title: boundedText(100, "A plain-language activity title."),
+    activityKind: z.enum(["observation", "comparison", "thought_experiment", "tabletop", "data_check"]),
+    timeboxMinutes: z.number().int().min(1).max(30),
+    change: boundedText(280, "Exactly one quantity, representation, or condition the learner changes."),
+    holdFixed: z.array(boundedText(180, "A quantity or condition held fixed.")).min(1).max(6),
+    measure: boundedText(320, "One observable comparison or reading the learner records."),
+    separatingOutcomes: z.tuple([separatingOutcomeSchema, separatingOutcomeSchema]),
+    limits: z.array(boundedText(280, "What this probe cannot establish.")).min(1).max(5),
+    predictionPrompt: boundedText(280, "A neutral prompt answered before the outcome is revealed."),
+    reflectionPrompt: boundedText(320, "A post-activity prompt connecting the observation back to the branch."),
+    sourceNodeIds: z.array(stableIdSchema).min(1).max(8),
+  }).strict(),
+};
+
+export const designLearningProbeInputShape = learningProbeBodyShape;
+export const designLearningProbeInputSchema = z.object(designLearningProbeInputShape).strict();
+
+export const designLearningProbeOutputShape = {
+  stage: z.literal("learning_probe_designed"),
+  accepted: z.literal(true),
+  ...learningProbeBodyShape,
+  playLabel: z.literal("PLAY THIS"),
+  learnerActionRequired: z.literal("commit_prediction_then_play_this_probe"),
+  authorityNotice: z.string(),
+};
+
+export const designLearningProbeOutputSchema = z.object(designLearningProbeOutputShape).strict();
 
 const challengeBodyShape = {
   sourceDocuments: z.array(sourceDocumentSchema).min(1).max(6),
@@ -246,4 +294,5 @@ export const challengeClaimOutputSchema = z.object(challengeClaimOutputShape).st
 export type MapQuestionInput = z.infer<typeof mapQuestionInputSchema>;
 export type BridgeConceptsInput = z.infer<typeof bridgeConceptsInputSchema>;
 export type ConfigureWorldInput = z.infer<typeof configureWorldInputSchema>;
+export type DesignLearningProbeInput = z.infer<typeof designLearningProbeInputSchema>;
 export type ChallengeClaimInput = z.infer<typeof challengeClaimInputSchema>;

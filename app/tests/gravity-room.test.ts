@@ -16,7 +16,7 @@ test("Newton's Cannonball is a product route with direct aim and one dominant fi
     readFile(workbenchUrl, "utf8"),
   ]);
   assert.match(page, /<CannonballLab/);
-  assert.match(workbench, /href="\/gravity">CONTINUE THE COURSE · FIRE ONE SHOT/);
+  assert.match(workbench, /href="\/gravity">START WITH ONE SHOT/);
   assert.match(lab, /ONE OBJECT · ONE ACTION/);
   assert.match(lab, /FIRE · SPACE/);
   assert.match(canvas, /DRAG THE AMBER|Drag the amber arrow/i);
@@ -49,7 +49,8 @@ test("the world states its regime boundary and preserves reduced-motion and hidd
   assert.match(lab, />SHOW RESULT<\/button>/);
   assert.match(lab, /Newtonian · planar · weak-field · no atmosphere/);
   assert.match(lab, /A black hole requires a different physical model/);
-  assert.match(lab, /href="\/gravity\/light">CONTINUE · BEND LIGHT/);
+  assert.match(lab, /carryHref="\/gravity\/light"/);
+  assert.match(lab, /varyLabel="Change the central mass"/);
   assert.doesNotMatch(lab, /black hole is this slider|hallucination valley|string theory explains/i);
   assert.match(css, /min-height:\s*44px/);
   assert.match(css, /max-width:\s*820px/);

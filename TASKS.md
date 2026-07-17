@@ -1,10 +1,50 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **OWNER-FIRST-TOUCH REPAIR IS PUBLIC; H4a AND HUMAN RELEASE GATES ARE AUTHORITATIVE.** Sites
-version 8 runs exact product commit `f70b5e6`; public initialize and `tools/list` report MCP 0.3.0
-with the stop-before-world/no-orbit-default contract. `OWNER-REPAIR-3` remains implementation
-evidence, not acceptance. OWNER re-walk, naive-learner comprehension, H4a, H5, video, and RC remain
-open.
+Status: **WAKE ORDER W4 IS IMPLEMENTED AND AWAITS PUBLIC GATES M/L; OWNER TOUCH REMAINS LOCKED.**
+The source now advertises MCP 0.3.1 with five tools and a never-dead-end activity contract. The
+application and MCP suites, both typechecks, lint, and the production build are green. The existing
+Sites version 8 still runs the preceding product/MCP 0.3.0 until the W4 staging deployment below.
+
+## FINAL ROAD — reviews 043/044 and DECISIONS [069]/[070]
+
+- [R] **W4.1 NEVER-DEAD-END / `design_learning_probe`** `[CORE-CODEX-01 / EXEC-ENGINE]`
+  - Five strict read-only tools; non-world branches become `learning_probe_candidate`; the probe
+    requires one change, held-fixed conditions, one measurement, exactly two separating outcomes,
+    limits, prediction-first, reflection, exact lineage, and the final action `PLAY THIS`.
+  - **Evidence:** 10 diverse questions reach a checked-in world or a bounded probe by turn three;
+    verdict language, duplicate outcomes, missing lineage, extra fields, and schema-unsafe connector
+    constructs reject.
+- [R] **W4.2 / W4.3 TWO SURFACES + MCP 0.3.1** `[CORE-CODEX-01 / EXEC-PRODUCT + EXEC-ENGINE]`
+  - Site says **LEARN THE METHOD** and names the ChatGPT **Question Lab** as the any-question face.
+    The local input says **KEYWORD DOORS — NOT AI**, describes its narrow routing honestly, and is
+    secondary to the playable course. MCP instructions require map → learner choice → world/probe,
+    prohibit silent orbit/capability endings, and require `PLAY THIS`.
+- [R] **W4.5 COMPLETION FORKS** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - Bottle, Cannonball, and Light Bender completions expose **VARY IT / CARRY IT / FREE PLAY**;
+    bottle map curation remains available under an advanced disclosure.
+- [R] **W4.6 MIRROR-4** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - Mirror opens with the owner's bottle as a 15-second disclosed worked example, then presents one
+    handoff verb: **NOW YOURS**. A later failed GATE O demotes it to ADVANCED without deleting it.
+- [ ] **W4.4 GATE M + GATE L** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** exact W4 commit published to the existing staging URL because local navigation is
+    unavailable to the capable-browser surface; this is a browser constraint, not a product pass.
+  - **AC:** motion pixel-diff on all black-hole scenes, Case auto-play, Keyhole auto-start and
+    Cannonball handoff; zero visible interactive labels below 16px; one primary course action plus
+    Free Play on first view. OWNER receives no link or walkthrough before both gates and tests pass.
+- [ ] **W5.1 THE REAL THING** `[CORE-CODEX-01 / EXEC-ENGINE + EXEC-PRODUCT]`
+  - Port `reviews/assets/043-gargantua-probe.html` as scene 8 after Light Bender, preserving the
+    honesty labels, bake narration, tilt presets, still/reduced-motion path, hidden-tab and zero-
+    viewport guards, ≤256 KiB client budget, and disk-streaming GATE M. This is the last W5 cut.
+- [ ] **W5.2 APPS SDK BRANCH CARD** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - Four-hour timebox after W5.1; ship a tool-attached branch-card widget or the locked readable text
+    fallback. It may not weaken the deterministic/tool authority boundary.
+- [ ] **W5.3 THE BOUNDARY** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - Only after W5.1 is live. Build the honest boundary-encoding comparison and end with the learner
+    acting as the encoder; cut before W5.2 and W5.1 if necessary.
+- [ ] **W6 EVIDENCE / SUBMISSION / H4 CLOSE** `[CORE-CODEX-01 + OWNER]`
+  - Bind sealed PINN, June audit, hosted trace, and GATE O; use Grok-041 chain wording only; keep
+    “harder to fool” out unless a stranger passes retell; recommend hosted-route close after the
+    post-W4 exemplar trace. W6 never cuts.
 
 ## Major Update 2 — THE COURSE (authoritative after reviews 040/042)
 

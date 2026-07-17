@@ -73,12 +73,12 @@ const branchNode = () => z.object({
   ]),
   distinguishingClaim: boundedText(280, "What makes this branch materially different."),
   execution: z.object({
-    status: z.enum(["adapter_candidate", "unsupported_useful"]),
+    status: z.enum(["adapter_candidate", "learning_probe_candidate"]),
     adapterId: z.unknown().describe(
-      "For adapter_candidate: pressure.v1, mission.v1, or orbit.v1. For unsupported_useful: null.",
+      "For adapter_candidate: pressure.v1, mission.v1, or orbit.v1. For learning_probe_candidate: null.",
     ),
-    missingExperiment: z.unknown().describe(
-      "For adapter_candidate: null. For unsupported_useful: {name, neededMeasurement}.",
+    probeSeed: z.unknown().describe(
+      "For adapter_candidate: null. For learning_probe_candidate: {activityGoal, measurementIdea}.",
     ),
   }).strict(),
 }).strict();
@@ -146,6 +146,39 @@ const knownNode = () => z.object({
   id: stableId(),
   status: z.enum(["active", "rejected"]),
 }).strict();
+
+const selectedProbeBranch = () => z.object({
+  id: stableId(),
+  label: boundedText(120, "Learner-selected tentative branch."),
+  detail: boundedText(420, "Selected branch description; not a truth verdict."),
+  sourceAnchors: z.array(sourceAnchor()).min(1).max(4),
+  sourceNodeIds: z.array(stableId()).min(1).max(8),
+}).strict();
+
+const separatingOutcome = () => z.object({
+  label: boundedText(80, "Short neutral outcome label."),
+  observation: boundedText(280, "What the learner would observe."),
+  interpretation: boundedText(320, "How the observation bears on the branch without a truth verdict."),
+}).strict();
+
+const learningProbeBody = () => ({
+  sourceDocuments: z.array(sourceDocument()).min(1).max(4),
+  selectedBranch: selectedProbeBranch(),
+  probe: z.object({
+    id: stableId(),
+    title: boundedText(100, "Plain-language activity title."),
+    activityKind: z.enum(["observation", "comparison", "thought_experiment", "tabletop", "data_check"]),
+    timeboxMinutes: z.number().int().min(1).max(30),
+    change: boundedText(280, "Exactly one changed quantity, representation, or condition."),
+    holdFixed: z.array(boundedText(180, "One fixed quantity or condition.")).min(1).max(6),
+    measure: boundedText(320, "One observable comparison or reading."),
+    separatingOutcomes: z.array(separatingOutcome()).min(2).max(2),
+    limits: z.array(boundedText(280, "What this probe cannot establish.")).min(1).max(5),
+    predictionPrompt: boundedText(280, "Neutral prompt answered before reveal."),
+    reflectionPrompt: boundedText(320, "Post-activity reflection tied to the branch."),
+    sourceNodeIds: z.array(stableId()).min(1).max(8),
+  }).strict(),
+});
 
 const challengeBody = () => ({
   sourceDocuments: z.array(sourceDocument()).min(1).max(6),
@@ -225,7 +258,18 @@ export const configureWorldWireOutputShape = {
     "initialVelocity",
     "validDomain",
   ])).min(1).max(5),
-  learnerActionRequired: z.enum(["review_configuration_then_choose_whether_to_open_world"]),
+  playLabel: z.enum(["PLAY THIS"]),
+  learnerActionRequired: z.enum(["review_configuration_then_play_this_world"]),
+  authorityNotice: z.string(),
+};
+
+export const designLearningProbeWireInputShape = learningProbeBody();
+export const designLearningProbeWireOutputShape = {
+  stage: z.enum(["learning_probe_designed"]),
+  accepted: z.boolean(),
+  ...learningProbeBody(),
+  playLabel: z.enum(["PLAY THIS"]),
+  learnerActionRequired: z.enum(["commit_prediction_then_play_this_probe"]),
   authorityNotice: z.string(),
 };
 

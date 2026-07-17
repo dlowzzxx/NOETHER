@@ -11,6 +11,7 @@ import {
 } from "@/lib/curiosity";
 import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
 import { CourseRail } from "@/components/course/course-rail";
+import { CompletionFork } from "@/components/course/completion-fork";
 import { ConstellationMap } from "./constellation-map";
 import { BottleneckOpening } from "./bottleneck-opening";
 import { LivingOrbit } from "./living-orbit";
@@ -433,6 +434,21 @@ export function CuriosityWorkbench() {
     setGraph(next); setSelectedNodeId(resultNodeId); setSurface("map"); setPhase("mapped");
   };
 
+  const varyPressureRun = () => {
+    if (pressureConfig) {
+      const nextAltitude = pressureConfig.altitudeM < SEAL_ALTITUDE_M / 2 ? SEAL_ALTITUDE_M : 0;
+      setPressureConfig({ ...pressureConfig, altitudeM: nextAltitude, ambientPressurePa: standardAtmospherePressure(nextAltitude) });
+    }
+    setPrediction(null);
+    setSurface("world");
+    setPhase("exploring");
+  };
+
+  const freePlayPressureRun = () => {
+    setSurface("world");
+    setPhase("exploring");
+  };
+
   if (openingState === "checking") return <main className={styles.openingCheck} aria-label="Opening NOETHER" />;
   if (openingState === "visible") return <BottleneckOpening onEnter={enterWorkbench} onContinueCourse={continueCourse} />;
 
@@ -446,16 +462,17 @@ export function CuriosityWorkbench() {
 
     {phase === "free" && <section className={styles.freeStage}><LivingOrbit onInteract={touchRootObject} /><div className={styles.questionDock} data-mirror={mirrorIntent}>
       <span>{mirrorIntent ? "ACT IV · THE MIRROR" : rootGuideStep === null ? "ONE SKILL · FOUR ACTS" : `GUIDED START · ${rootGuideStep + 1} / 3`}</span>
-      <h1>{mirrorIntent ? "What must not be flattened?" : rootGuideStep === 1 ? "Now give the change a question." : "Turn a hunch into something you can test."}</h1>
+      <h1>{mirrorIntent ? "What must not be flattened?" : "LEARN THE METHOD"}</h1>
       {!mirrorIntent && !questionDraft.trim() && <div className={styles.coursePromise}>
-        <p>AI can answer before you have finished thinking. NOETHER preserves the alternatives, makes you predict, then lets deterministic worlds do the arguing.</p>
-        <div><Link href="/gravity">CONTINUE THE COURSE · FIRE ONE SHOT</Link><button type="button" onClick={() => questionInputRef.current?.focus()}>USE MY OWN QUESTION</button></div>
+        <p>Predict before the reveal. Measure one change. Inspect the difference. Learn that method here; apply any question in the Question Lab — ChatGPT app.</p>
+        <div><Link data-primary-action href="/gravity">START WITH ONE SHOT</Link><button data-free-play type="button" onClick={() => questionInputRef.current?.focus()}>FREE PLAY</button></div>
       </div>}
       {mirrorIntent && <p className={styles.mirrorPrimer}>Write the thought in your own words. First NOETHER preserves its branches; then the Mirror can test what a one-sentence reconstruction loses.</p>}
-      <label className={styles.questionLabel} htmlFor="learner-question">{mirrorIntent ? "The thought I refuse to flatten" : "Or start with your own question"}</label>
+      <label className={styles.questionLabel} htmlFor="learner-question">{mirrorIntent ? "The thought I refuse to flatten" : "KEYWORD DOORS — NOT AI"}</label>
+      {!mirrorIntent && <p className={styles.keywordDisclosure}>This local box recognizes a few checked-in topics and opens their playable worlds. It does not understand arbitrary questions. Use the ChatGPT Question Lab for that.</p>}
       <div className={styles.questionInput}><textarea ref={questionInputRef} value={questionDraft} onChange={(event) => changeQuestionDraft(event.target.value)}
-        id="learner-question" placeholder={mirrorIntent ? "The relationships I refuse to lose are…" : "A half-formed ‘why?’ is enough."} rows={2} aria-label="Your question" />
-        <button type="button" onClick={mapQuestion} disabled={!questionDraft.trim()}>{mirrorIntent ? "Build my thought map" : "Map this question"}</button></div>
+        id="learner-question" placeholder={mirrorIntent ? "The relationships I refuse to lose are…" : "Try: bottle, Moon, falling, orbit, or neural network"} rows={2} aria-label={mirrorIntent ? "Your thought" : "Keywords for local doors"} />
+        <button type="button" onClick={mapQuestion} disabled={!questionDraft.trim()}>{mirrorIntent ? "Build my thought map" : "Find local doors"}</button></div>
       <details className={styles.exampleDrawer}><summary>Need a prepared question instead?</summary>
         <div className={styles.exampleSparks} aria-label="Worked examples with prepared maps">{EXAMPLES.map((example) =>
           <button key={example.short} type="button" title={example.full} onClick={() => chooseExample(example.full)}><i /><span><small>PREPARED MAP</small>{example.short}</span></button>)}</div>
@@ -504,8 +521,17 @@ export function CuriosityWorkbench() {
           <div><dt>HELD FIXED</dt><dd>Gas amount, temperature, starting volume, sealed state</dd></div>
           <div><dt>MODEL</dt><dd>Ideal gas + standard-atmosphere approximation</dd></div>
           <div><dt>NOT MODELED</dt><dd>Wall stiffness, leaks, heat transfer, exact deformation</dd></div></dl>
-        <div className={styles.evidenceActions}><button type="button" onClick={() => setSurface("world")}>Try another change</button>
-          <button type="button" className={styles.primaryAction} onClick={addResultToMap}>Add result to my map</button></div>
+        <CompletionFork
+          receipt="You measured how one altitude change altered outside pressure while the bottle assumptions stayed visible."
+          varyLabel="Reverse the altitude change"
+          carryLabel="Use prediction-first on gravity"
+          carryHref="/gravity"
+          freeLabel="Keep exploring this bottle"
+          onVary={varyPressureRun}
+          onFreePlay={freePlayPressureRun}
+        />
+        <details className={styles.saveEvidence}><summary>Advanced · save this measurement to the thought map</summary>
+          <button type="button" className={styles.primaryAction} onClick={addResultToMap}>Add result to my map</button></details>
       </section>; })()}
       {phase === "experiment" && pressureConfig && <div className={styles.experimentBackdrop} role="presentation" onKeyDown={trapExperimentFocus}>
         <section ref={experimentSheetRef} className={styles.experimentSheet} role="dialog" aria-modal="true" aria-labelledby="experiment-title" tabIndex={-1}>

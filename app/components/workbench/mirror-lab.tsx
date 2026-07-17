@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   computeMirrorDiff,
   mirrorFindings,
@@ -13,7 +13,25 @@ import {
 } from "@/lib/curiosity";
 import styles from "./mirror-lab.module.css";
 
-type MirrorPhase = "ready" | "compressed" | "diff";
+type MirrorPhase = "example" | "handoff" | "ready" | "compressed" | "diff";
+
+const BOTTLE_EXAMPLE = [
+  {
+    kicker: "00â€“05 s · THE THOUGHT",
+    title: "The bottle run began with four relationships.",
+    body: "Altitude changed outside pressure. The bottle stayed sealed. Temperature was held fixed. The wall response remained a separate unknown.",
+  },
+  {
+    kicker: "05â€“10 s · THE KEYHOLE",
+    title: "One fluent line sounded complete.",
+    body: "‘The sealed bottle changed shape because outside pressure rose on the drive down.’ The line kept the headline and dropped the temperature and wall conditions.",
+  },
+  {
+    kicker: "10â€“15 s · THE DIFF",
+    title: "The reconstruction quietly invented heat.",
+    body: "The literal audit marked a held-fixed condition as lost, merged pressure relationships, and found HEAT — NEVER YOURS. That is a warning to inspect structure, not proof of a theory of hallucination.",
+  },
+] as const;
 
 interface MirrorRun {
   readonly reconstruction: MirrorReconstruction;
@@ -45,9 +63,27 @@ export function MirrorLab({
   const originalNodes = useMemo(() => Object.values(graph.nodes)
     .filter((node) => !node.rejected)
     .sort((left, right) => left.createdSequence - right.createdSequence), [graph]);
-  const [phase, setPhase] = useState<MirrorPhase>("ready");
+  const [phase, setPhase] = useState<MirrorPhase>("example");
+  const [exampleBeat, setExampleBeat] = useState(0);
   const [sentence, setSentence] = useState(experiment.sentence);
   const [run, setRun] = useState<MirrorRun | null>(null);
+
+  useEffect(() => {
+    if (phase !== "example") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      queueMicrotask(() => {
+        setExampleBeat(BOTTLE_EXAMPLE.length - 1);
+        setPhase("handoff");
+      });
+      return;
+    }
+    const timeout = window.setTimeout(() => {
+      if (exampleBeat >= BOTTLE_EXAMPLE.length - 1) setPhase("handoff");
+      else setExampleBeat((current) => current + 1);
+    }, 5_000);
+    return () => window.clearTimeout(timeout);
+  }, [exampleBeat, phase]);
 
   const reconstruct = () => {
     const normalizedSentence = sentence.trim();
@@ -88,14 +124,34 @@ export function MirrorLab({
         <h1 id="mirror-title">Can one sentence carry the whole thought?</h1>
         <p>Compress it. Rebuild it without the original. Then compare the relationships—not the confidence.</p>
       </div>
-      <button type="button" onClick={onBackToMap}>EXIT TO MY QUESTION</button>
+      {phase !== "example" && phase !== "handoff" && <button type="button" onClick={onBackToMap}>EXIT TO MY QUESTION</button>}
     </header>
 
     <ol className={styles.steps} aria-label="Mirror experiment steps">
-      <li data-active={phase === "ready"} data-done={phase !== "ready"}><span>1</span><b>THE THOUGHT</b></li>
+      <li data-active={phase === "example" || phase === "handoff" || phase === "ready"} data-done={phase === "compressed" || phase === "diff"}><span>1</span><b>THE THOUGHT</b></li>
       <li data-active={phase === "compressed"} data-done={phase === "diff"}><span>2</span><b>ONE SENTENCE</b></li>
       <li data-active={phase === "diff"}><span>3</span><b>THE DIFFERENCE</b></li>
     </ol>
+
+    {phase === "example" && <main className={styles.exampleStage} aria-live="polite" aria-atomic="true">
+      <span>WORKED EXAMPLE · OWNER&apos;S BOTTLE RUN · PREPARED, NOT LIVE AI</span>
+      <div className={styles.exampleClock} aria-label={`Worked example beat ${exampleBeat + 1} of ${BOTTLE_EXAMPLE.length}`}>
+        {BOTTLE_EXAMPLE.map((_, index) => <i key={index} data-current={index === exampleBeat} data-complete={index < exampleBeat} />)}
+      </div>
+      <article>
+        <small>{BOTTLE_EXAMPLE[exampleBeat]!.kicker}</small>
+        <h2>{BOTTLE_EXAMPLE[exampleBeat]!.title}</h2>
+        <p>{BOTTLE_EXAMPLE[exampleBeat]!.body}</p>
+      </article>
+      <p>Watch one complete before → bottleneck → difference story. Your own thought comes next.</p>
+    </main>}
+
+    {phase === "handoff" && <main className={styles.exampleStage} data-handoff="true">
+      <span>WORKED EXAMPLE COMPLETE</span>
+      <article><small>THE METHOD</small><h2>Preserve the structure. Compress it. Compare what came back.</h2>
+        <p>The bottle example lost a condition and invented a cause. Your map may behave differently; the audit does not know which relationship matters to you.</p></article>
+      <button type="button" data-primary-action onClick={() => setPhase("ready")}>NOW YOURS</button>
+    </main>}
 
     {phase === "ready" && <main className={styles.focusStage}>
       <span>START WITH THE STRUCTURE</span>

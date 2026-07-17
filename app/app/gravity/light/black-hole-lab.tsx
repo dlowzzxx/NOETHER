@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { CourseRail } from "@/components/course/course-rail";
+import { CompletionFork } from "@/components/course/completion-fork";
 import {
   SCHWARZSCHILD_LIGHT_FACTS,
   simulateSchwarzschildLightRay,
@@ -76,6 +77,7 @@ export function BlackHoleLab() {
   const [showLabels, setShowLabels] = useState(true);
   const [impactParameterRs, setImpactParameterRs] = useState(3.4);
   const [traces, setTraces] = useState<readonly LightRayTrace[]>([]);
+  const aimControlRef = useRef<HTMLInputElement>(null);
   const reducedMotion = useReducedMotion();
   const definition = SCENES[scene]!;
   const demoTraces = useMemo<readonly LightRayTrace[]>(() => [
@@ -106,6 +108,11 @@ export function BlackHoleLab() {
   const fire = () => {
     const next = simulateSchwarzschildLightRay(impactParameterRs);
     setTraces((current) => [...current, next].slice(-7));
+  };
+
+  const varyLightShot = () => {
+    setImpactParameterRs(2.60);
+    requestAnimationFrame(() => aimControlRef.current?.focus());
   };
 
   return <main className={styles.lab} style={DESIGN_CSS_VARIABLES} data-scene={scene}>
@@ -158,7 +165,7 @@ export function BlackHoleLab() {
 
       {scene === 6 && <section className={styles.benderControls}>
         <label><span>YOUR AIM · b / rₛ</span><output>{impactParameterRs.toFixed(2)}</output>
-          <input type="range" min="0.6" max="6" step="0.01" value={impactParameterRs} onChange={(event) => setImpactParameterRs(Number(event.target.value))} /></label>
+          <input ref={aimControlRef} type="range" min="0.6" max="6" step="0.01" value={impactParameterRs} onChange={(event) => setImpactParameterRs(Number(event.target.value))} /></label>
         <button type="button" onClick={fire}>FIRE LIGHT</button>
         <p data-outcome={latest?.outcome}>{latest ? `${latest.impactParameterRs.toFixed(2)} rₛ → ${latest.outcome.toUpperCase()}` : "Three demo beams fire first. Your shot is next."}</p>
       </section>}
@@ -169,7 +176,14 @@ export function BlackHoleLab() {
         <span>ACT II · RELATIVITY RECEIPT</span>
         <b>You bracketed the edge of light.</b>
         <p>The analytic capture threshold is b<sub>crit</sub> = 3√3/2 rₛ ≈ {SCHWARZSCHILD_LIGHT_FACTS.criticalImpactParameterRs.toFixed(3)} rₛ. The accretion image is an approximation; these beam paths are computed.</p>
-        <Link href="/orbit">CONTINUE · CATCH THE BROKEN ANSWER SHEET</Link>
+        <CompletionFork
+          receipt="You found a transition by bracketing it from both sides instead of trusting one beautiful path."
+          varyLabel="Aim closer to the edge"
+          carryLabel="Catch the broken answer sheet"
+          carryHref="/orbit"
+          onVary={varyLightShot}
+          onFreePlay={() => requestAnimationFrame(() => aimControlRef.current?.focus())}
+        />
       </aside>}
 
       <ol className={styles.sceneRail} aria-label="Black-hole lesson scenes">
