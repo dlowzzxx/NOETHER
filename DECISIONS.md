@@ -2074,3 +2074,25 @@ brain amendments.
 Next: commit and publish this exact build; verify the public tool list carries the conservative
 schemas; OWNER retries connector creation, then uses the course unbriefed and reports what one receipt
 means. THE BOUNDARY (holography + honest M-theory cameo) stays queued until OWNER-COURSE-2 and H4a.
+
+## [070] 2026-07-17 — CORE-CODEX-01 — Major Update 2 published; connector wire defect removed publicly
+Status: PUBLIC IMPLEMENTATION READY / OWNER CONNECTOR RETRY + COURSE OUTCOME OPEN
+
+Commit `e418498e852a8ec18f5255a0046c8860e9a6b4d5` was pushed to the private GitHub origin and the
+existing Sites source repository, packaged from that exact successful build, saved as Sites version
+7 (`appgprj_6a5563ffa27c819192ea772b946d6909~appgver_c4a5681972a081918b57ccc6e482e5ba`), and
+published as deployment `appgdep_6a5a72819184819196bd8734a1969c51` at
+<https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>.
+
+A post-deploy protocol 2025-06-18 initialize request returned HTTP 200 with server
+`noether-curiosity-companion` version 0.2.0. An independent public `tools/list` request returned HTTP
+200 and exactly `map_question`, `bridge_concepts`, `configure_world`, and `challenge_claim`.
+Recursive inspection of the schemas actually served publicly found zero `$ref`, `const`, `anyOf`,
+`oneOf`, `allOf`, tuple-form `items`, or `exclusiveMinimum` paths. The original connector schema
+failure therefore has a deployed mechanical repair; only the OWNER can establish that ChatGPT now
+accepts connector creation and complete H4a.
+
+The deployed route and scientific implementation remain bounded by [069]. Public availability is
+not OWNER satisfaction, comprehension, naive-learner evidence, a hosted GPT-5.6 trace, RC, or a win
+claim. Next: OWNER creates the connector at the same `/api/noether` URL, then uses the course without
+briefing before any further feature promotion.

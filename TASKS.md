@@ -1,9 +1,10 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **RESET-3 IMPLEMENTATION IS PUBLIC; H4a AND HUMAN RELEASE GATES ARE AUTHORITATIVE.** The
-question→map→world spine, first-touch repairs, Bottleneck/Mirror, Cannonball, playable Artemis,
-preregistered PINN-H-3 law duel, and four-tool GPT-3 server are deployed in Sites version 6 from
-commit `9158587`. `OWNER-VERTICAL-3`, naive-learner comprehension, H4a, H5, video, and RC remain open.
+Status: **MAJOR UPDATE 2 IS PUBLIC; H4a AND HUMAN RELEASE GATES ARE AUTHORITATIVE.** The four-act
+course, question→world spine, Bottleneck/Mirror, Cannonball, One-Way Sky, playable Artemis,
+June-first PINN-H-3 law duel, and conservative four-tool GPT-3 wire schemas are deployed in Sites
+version 7 from commit `e418498`. `OWNER-COURSE-2`, naive-learner comprehension, H4a, H5, video, and
+RC remain open.
 
 ## Major Update 2 — THE COURSE (authoritative after reviews 040/042)
 

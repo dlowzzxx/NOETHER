@@ -1,8 +1,8 @@
 # NOETHER — Compression breaks information. Measurement catches the breaks.
 
 > **Reset-3 is implemented and public, but it is not yet OWNER- or naive-human accepted and is not a
-> release candidate.** Sites version 6 serves the living Curiosity Engine, playable guided/custom
-> Artemis, Newton's Cannonball, the Bottleneck/Mirror experiment, and a preregistered Hamiltonian
+> release candidate.** Sites version 7 serves the four-act course, playable guided/custom Artemis,
+> Newton's Cannonball, The One-Way Sky/Light Bender, the Bottleneck/Mirror experiment, and a preregistered Hamiltonian
 > law duel. Its official MCP transport is reachable; the genuine ChatGPT-hosted GPT-5.6 Sol trace,
 > human observations, video, and submission remain open.
 
