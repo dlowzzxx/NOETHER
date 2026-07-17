@@ -7,10 +7,16 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { createNoetherServer } from "./server.ts";
 
 const MCP_PATH = "/mcp";
-const widgetHtml = readFileSync(
-  fileURLToPath(new URL("../app/worker/noether-widget.html", import.meta.url)),
-  "utf8",
-);
+const widgets = {
+  legacyLedgerHtml: readFileSync(
+    fileURLToPath(new URL("../app/worker/noether-widget.html", import.meta.url)),
+    "utf8",
+  ),
+  questionMapHtml: readFileSync(
+    fileURLToPath(new URL("../app/worker/question-map-widget.html", import.meta.url)),
+    "utf8",
+  ),
+};
 
 export function startHttpServer(port = Number(process.env.PORT ?? 8787)) {
   const httpServer = createServer(async (req, res) => {
@@ -41,7 +47,7 @@ export function startHttpServer(port = Number(process.env.PORT ?? 8787)) {
     ) {
       res.setHeader("Access-Control-Allow-Origin", "*");
       res.setHeader("Access-Control-Expose-Headers", "Mcp-Session-Id, MCP-Protocol-Version");
-      const server = createNoetherServer(widgetHtml);
+      const server = createNoetherServer(widgets);
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
         enableJsonResponse: true,

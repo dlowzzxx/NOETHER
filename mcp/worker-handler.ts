@@ -1,7 +1,7 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/cfworker";
 
-import { createNoetherServer } from "./server.ts";
+import { createNoetherServer, type NoetherWidgetBundle } from "./server.ts";
 
 export const MAX_MCP_BODY_BYTES = 64 * 1024;
 export const MAX_MCP_BATCH_ITEMS = 4;
@@ -64,7 +64,7 @@ async function validateTransportEnvelope(request: Request): Promise<Response | n
 
 export async function handleNoetherMcpRequest(
   request: Request,
-  widgetHtml: string,
+  widgets: NoetherWidgetBundle,
 ): Promise<Response> {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
@@ -73,7 +73,7 @@ export async function handleNoetherMcpRequest(
   const rejected = await validateTransportEnvelope(request);
   if (rejected) return rejected;
 
-  const server = createNoetherServer(widgetHtml, {
+  const server = createNoetherServer(widgets, {
     jsonSchemaValidator: new CfWorkerJsonSchemaValidator(),
   });
   const transport = new WebStandardStreamableHTTPServerTransport({

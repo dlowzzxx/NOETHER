@@ -11,8 +11,16 @@ import {
   MAX_MCP_BODY_BYTES,
   handleNoetherMcpRequest,
 } from "../worker-handler.ts";
+import type { NoetherWidgetBundle } from "../server.ts";
 
 const question = "Why can a sealed bottle change shape after a mountain-to-coast drive?";
+
+function loadWidgets(): NoetherWidgetBundle {
+  return {
+    legacyLedgerHtml: readFileSync(new URL("../../app/worker/noether-widget.html", import.meta.url), "utf8"),
+    questionMapHtml: readFileSync(new URL("../../app/worker/question-map-widget.html", import.meta.url), "utf8"),
+  };
+}
 
 function sourceAnchor(quote: string) {
   const start = question.indexOf(quote);
@@ -93,9 +101,9 @@ function assertConservativeConnectorSchema(value: unknown, path = "schema"): voi
   }
 }
 
-test("MCP v0.3.1 advertises five read-only tools and guarantees an activity path", async () => {
-  const widgetHtml = readFileSync(new URL("../../app/worker/noether-widget.html", import.meta.url), "utf8");
-  const server = createNoetherServer(widgetHtml);
+test("MCP v0.3.2 advertises five read-only tools and a branch-card fallback", async () => {
+  const widgets = loadWidgets();
+  const server = createNoetherServer(widgets);
   const client = new Client({ name: "noether-test-client", version: "0.2.0" });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
@@ -111,7 +119,12 @@ test("MCP v0.3.1 advertises five read-only tools and guarantees an activity path
       assert.equal(tool.annotations?.openWorldHint, false);
       assert.ok(tool.outputSchema, `${tool.name} must advertise an exact output schema`);
       assert.equal((tool.outputSchema as { additionalProperties?: boolean }).additionalProperties, false);
-      assert.equal((tool._meta as { ui?: unknown } | undefined)?.ui, undefined, "legacy widget must not attach to new tools");
+      const ui = (tool._meta as { ui?: { resourceUri?: string } } | undefined)?.ui;
+      if (tool.name === "map_question") {
+        assert.equal(ui?.resourceUri, "ui://noether/question-map-v1.html");
+      } else {
+        assert.equal(ui, undefined, "only map_question may attach the branch-card widget");
+      }
       assertConservativeConnectorSchema(tool.inputSchema, `${tool.name}.inputSchema`);
       assertConservativeConnectorSchema(tool.outputSchema, `${tool.name}.outputSchema`);
     }
@@ -127,14 +140,26 @@ test("MCP v0.3.1 advertises five read-only tools and guarantees an activity path
     assert.match(probeTool?.description ?? "", /PLAY THIS/);
     assert.doesNotMatch(tools.tools.map((tool) => tool.description).join(" "), /unsupported/i);
 
-    // The resource can remain for transport compatibility but is not referenced by a new tool.
+    // The legacy resource remains unreferenced; the versioned branch-card resource is attached only to map_question.
     const resources = await client.listResources();
-    assert.equal(resources.resources.length, 1);
-    assert.equal(resources.resources[0]?.uri, "ui://noether/hypothesis-ledger.html");
+    assert.deepEqual(resources.resources.map((resource) => resource.uri), [
+      "ui://noether/hypothesis-ledger.html",
+      "ui://noether/question-map-v1.html",
+    ]);
+    const branchCards = await client.readResource({ uri: "ui://noether/question-map-v1.html" });
+    assert.equal(branchCards.contents[0]?.mimeType, "text/html;profile=mcp-app");
+    assert.match((branchCards.contents[0] as { text?: string }).text ?? "", /THIS IS WHAT I MEAN/);
+    assert.match((branchCards.contents[0] as { text?: string }).text ?? "", /sendFollowUpMessage/);
 
     const result = await client.callTool({ name: "map_question", arguments: mapArguments() });
     assert.equal(result.isError, undefined);
     assert.equal((result.structuredContent as { stage?: string } | undefined)?.stage, "question_mapped");
+    const content = result.content as Array<{ type: string; text?: string }> | undefined;
+    const fallback = content?.[0]?.type === "text" ? content[0].text ?? "" : "";
+    assert.match(fallback, /YOUR QUESTION, COMPRESSED INTO DIFFERENT MEANINGS/);
+    assert.match(fallback, /Outside pressure changed during descent/);
+    assert.match(fallback, /Temperature may not have stayed fixed/);
+    assert.match(fallback, /no world has been chosen/i);
 
     const probeBranch = mapArguments().branches[1]!;
     const probeResult = await client.callTool({
@@ -183,7 +208,7 @@ test("MCP v0.3.1 advertises five read-only tools and guarantees an activity path
 });
 
 test("Web Standard Worker transport initializes and bounds request bodies", async () => {
-  const widgetHtml = readFileSync(new URL("../../app/worker/noether-widget.html", import.meta.url), "utf8");
+  const widgets = loadWidgets();
   const initialize = await handleNoetherMcpRequest(new Request("https://noether.test/mcp", {
     method: "POST",
     headers: {
@@ -201,7 +226,7 @@ test("Web Standard Worker transport initializes and bounds request bodies", asyn
         clientInfo: { name: "worker-test", version: "0.2.0" },
       },
     }),
-  }), widgetHtml);
+  }), widgets);
   assert.equal(initialize.status, 200);
   assert.equal(initialize.headers.get("access-control-allow-origin"), "*");
   const initialized = await initialize.json() as { result?: { protocolVersion?: string } };
@@ -211,7 +236,7 @@ test("Web Standard Worker transport initializes and bounds request bodies", asyn
     method: "POST",
     headers: { "content-type": "application/json" },
     body: "x".repeat(MAX_MCP_BODY_BYTES + 1),
-  }), widgetHtml);
+  }), widgets);
   assert.equal(oversized.status, 413);
   assert.match(await oversized.text(), /64 KiB/);
 
@@ -223,7 +248,7 @@ test("Web Standard Worker transport initializes and bounds request bodies", asyn
       id: index + 1,
       method: "ping",
     }))),
-  }), widgetHtml);
+  }), widgets);
   assert.equal(oversizedBatch.status, 413);
   assert.match(await oversizedBatch.text(), /limited to four messages/);
 });

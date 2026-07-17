@@ -26,7 +26,14 @@ import {
   mapQuestionWireOutputShape,
 } from "./src/wire-schemas.ts";
 
-const WIDGET_URI = "ui://noether/hypothesis-ledger.html";
+const LEGACY_WIDGET_URI = "ui://noether/hypothesis-ledger.html";
+const QUESTION_MAP_WIDGET_URI = "ui://noether/question-map-v1.html";
+const WIDGET_DOMAIN = "https://noether-intuition-lab.aanisakrasniqi.chatgpt.site";
+
+export interface NoetherWidgetBundle {
+  legacyLedgerHtml: string;
+  questionMapHtml: string;
+}
 
 const commonAnnotations = {
   readOnlyHint: true,
@@ -42,12 +49,29 @@ function success(result: Record<string, unknown>, message: string) {
   };
 }
 
+function questionMapFallback(result: ReturnType<typeof mapQuestion>): string {
+  const branches = result.branches.map((branch, index) => {
+    const route = branch.execution.status === "adapter_candidate"
+      ? "checked world ready"
+      : "bounded Learning Probe next";
+    return `${index + 1}. ${branch.label}\n   ${branch.detail}\n   What separates it: ${branch.distinguishingClaim}\n   Next: ${route}.`;
+  });
+  return [
+    "YOUR QUESTION, COMPRESSED INTO DIFFERENT MEANINGS",
+    `“${result.source.text}”`,
+    "",
+    ...branches,
+    "",
+    "None is the answer and no world has been chosen. Ask the learner which numbered meaning they intended, or whether they want to add their own. Stop before starting an activity.",
+  ].join("\n");
+}
+
 export function createNoetherServer(
-  widgetHtml: string,
+  widgets: NoetherWidgetBundle,
   options: ConstructorParameters<typeof McpServer>[1] = {},
 ): McpServer {
   const server = new McpServer(
-    { name: "noether-curiosity-companion", version: "0.3.1" },
+    { name: "noether-curiosity-companion", version: "0.3.2" },
     {
       ...options,
       instructions:
@@ -61,19 +85,51 @@ export function createNoetherServer(
   registerAppResource(
     server,
     "Legacy NOETHER hypothesis ledger (unreferenced)",
-    WIDGET_URI,
+    LEGACY_WIDGET_URI,
     {},
     async () => ({
       contents: [
         {
-          uri: WIDGET_URI,
+          uri: LEGACY_WIDGET_URI,
           mimeType: RESOURCE_MIME_TYPE,
-          text: widgetHtml,
+          text: widgets.legacyLedgerHtml,
           _meta: {
             ui: {
               prefersBorder: false,
               csp: { connectDomains: [], resourceDomains: [] },
             },
+          },
+        },
+      ],
+    }),
+  );
+
+  registerAppResource(
+    server,
+    "NOETHER question-map branch cards",
+    QUESTION_MAP_WIDGET_URI,
+    {},
+    async () => ({
+      contents: [
+        {
+          uri: QUESTION_MAP_WIDGET_URI,
+          mimeType: RESOURCE_MIME_TYPE,
+          text: widgets.questionMapHtml,
+          _meta: {
+            ui: {
+              prefersBorder: false,
+              domain: WIDGET_DOMAIN,
+              csp: { connectDomains: [], resourceDomains: [] },
+            },
+            "openai/widgetDescription":
+              "An interactive map of materially different meanings in the learner's question. The learner—not the model—chooses which branch becomes an activity.",
+            "openai/widgetPrefersBorder": false,
+            "openai/widgetCSP": {
+              connect_domains: [],
+              resource_domains: [],
+              redirect_domains: [],
+            },
+            "openai/widgetDomain": WIDGET_DOMAIN,
           },
         },
       ],
@@ -91,16 +147,16 @@ export function createNoetherServer(
       outputSchema: mapQuestionWireOutputShape,
       annotations: commonAnnotations,
       _meta: {
+        ui: { resourceUri: QUESTION_MAP_WIDGET_URI, visibility: ["model", "app"] },
+        "openai/outputTemplate": QUESTION_MAP_WIDGET_URI,
         "openai/toolInvocation/invoking": "Mapping source-anchored possibilities…",
         "openai/toolInvocation/invoked": "Question branches ready for learner review.",
       },
     },
     async (args) => {
       try {
-        return success(
-          mapQuestion(args),
-          "I mapped competing source-anchored branches. Stop now: show them plainly and ask which one the learner means. Do not start an activity yet.",
-        );
+        const result = mapQuestion(args);
+        return success(result, questionMapFallback(result));
       } catch (error) {
         return toToolError(error);
       }
