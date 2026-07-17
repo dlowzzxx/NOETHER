@@ -1,7 +1,7 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **RESET-3 ACTIVE; THE FIRST LOCAL VERTICAL SLICE IS READY FOR OWNER USE.** `SCHEMA-3`,
-`LOOP-3`, `ARTEMIS-LIVE-1`, and `PINN-LIVE-1` are implemented locally and await the human
+Status: **RESET-3 ACTIVE; THE FIRST LOCAL VERTICAL SLICE AND ARTEMIS-LIVE-2 ARE READY FOR OWNER USE.** `SCHEMA-3`,
+`LOOP-3`, `ARTEMIS-LIVE-1/2`, and `PINN-LIVE-1` are implemented locally and await the human
 `OWNER-VERTICAL-3` gate. Reviews 035/036 are adjudicated in `CURIOSITY-ENGINE.md` Section 0 and
 DECISIONS [050]. The public museum, RESET-0, and unamended RESET-2 DAGs are working
 rejected-prototype/history only; no public replacement has occurred.
@@ -105,7 +105,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
 
 ### Depth after useful play exists
 
-- [ ] **ARTEMIS-LIVE-2 — Full guided/custom parity + NASA lane** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **ARTEMIS-LIVE-2 — Full guided/custom parity + NASA lane** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** ARTEMIS-LIVE-1.
   - **AC:** all 12 scoped beats; ignition delay 0–180 min; Δv 0–3,200 m/s; nominal/±5 m/s preview;
     prediction only for a recorded branch; live outcome/reset/retry; camera tutorial; separate pinned

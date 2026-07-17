@@ -70,18 +70,21 @@ test("the route is a continuously integrated game rather than a precomputed char
   assert.match(canvas, /VELOCITY/);
 });
 
-test("the learner starts every mission branch deliberately and motion preferences do not disable controls", async () => {
-  const [lab, css] = await Promise.all([
+test("the learner starts every mission branch deliberately and motion preferences preserve scientific trails", async () => {
+  const [lab, canvas, css] = await Promise.all([
     readFile(labUrl, "utf8"),
+    readFile(canvasUrl, "utf8"),
     readFile(cssUrl, "utf8"),
   ]);
 
   assert.match(lab, /const \[playing, setPlaying\] = useState\(false\)/);
-  assert.match(lab, /setCamera\(createMissionCamera\(nextRuntime\.state\)\);\s*setPlaying\(false\)/u);
+  assert.match(lab, /setCamera\(createMissionCamera\(nextRuntime\.state\)\);\s*setAutoCamera\(true\);\s*setPlaying\(false\)/u);
   assert.match(lab, /onClick=\{\(\) => setPlaying\(\(current\) => !current\)\}/);
   assert.match(lab, /onClick=\{stepOnce\}/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.doesNotMatch(lab, /reducedMotion\s*\?\s*false\s*:\s*playing/u);
+  assert.match(canvas, /trail is scientific state/i);
+  assert.doesNotMatch(canvas, /!reducedMotion\s*&&\s*runtime\.trail/u);
 });
 
 test("mission announcements are phase-scoped and both drawers are real modal dialogs", async () => {
@@ -121,6 +124,9 @@ test("the live camera supports pointer, touch, wheel, keyboard, follow, fit, and
   assert.match(lab, /Earth/);
   assert.match(lab, /Moon/);
   assert.match(lab, /Fit/);
+  assert.match(lab, /guidedCameraTarget\(runtime\.phase\)/);
+  assert.match(lab, /const \[autoCamera, setAutoCamera\] = useState\(true\)/);
+  assert.match(lab, /setAutoCamera\(false\)/);
 });
 
 test("NASA evidence remains a separate scoped same-origin reference lane", async () => {

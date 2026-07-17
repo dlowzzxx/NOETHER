@@ -3,9 +3,11 @@ import test from "node:test";
 
 import {
   GUIDED_PHASE_COPY,
+  GUIDED_PHASE_ORDER,
   GUIDED_MISSION_TIMES,
   advanceGuidedMission,
   createGuidedMissionRuntime,
+  guidedPhaseOrdinal,
   interpolateGuidedMissionState,
   stepGuidedMission,
 } from "../lib/mission/live-runtime.ts";
@@ -122,4 +124,12 @@ test("learner-facing burn phases explain PRM and TLI in plain language", () => {
   assert.match(GUIDED_PHASE_COPY.PRM_BURN.why, /perigee raise maneuver \(PRM\)/u);
   assert.equal(GUIDED_PHASE_COPY.TLI_COUNTDOWN.title, "Moon-transfer burn countdown");
   assert.match(GUIDED_PHASE_COPY.TLI_COUNTDOWN.why, /trans-lunar injection \(TLI\)/u);
+});
+
+test("presentation phase numbers follow phases rather than event count", () => {
+  assert.equal(GUIDED_PHASE_ORDER.length, 11);
+  assert.equal(new Set(GUIDED_PHASE_ORDER).size, GUIDED_PHASE_ORDER.length);
+  GUIDED_PHASE_ORDER.forEach((phase, index) => {
+    assert.equal(guidedPhaseOrdinal(phase), index + 1);
+  });
 });

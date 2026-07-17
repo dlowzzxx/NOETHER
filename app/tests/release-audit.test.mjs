@@ -107,7 +107,9 @@ test("literal product links resolve only to shipped routes and in-page anchors",
     ...source.matchAll(/(?:href|nextHref)\s*=\s*["'`]([^"'`]+)["'`]/gu),
     ...source.matchAll(/\bhref\s*:\s*["'`]([^"'`]+)["'`]/gu),
   ].map((match) => match[1]);
-  const shippedRoutes = new Set(["/", "/cosmos", "/lab", "/conservation", "/mission", "/museum", "/orbit"]);
+  const shippedRoutes = new Set([
+    "/", "/cosmos", "/lab", "/conservation", "/mission", "/mission/custom", "/museum", "/orbit",
+  ]);
 
   assert.ok(literalLinks.length >= 14, "Expected the complete museum route surface to be audited.");
   for (const href of literalLinks) {

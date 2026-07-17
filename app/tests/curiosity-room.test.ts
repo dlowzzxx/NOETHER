@@ -75,6 +75,7 @@ test("arbitrary questions keep an honest learner-authored branch path", async ()
   const [root, map] = await Promise.all([readFile(rootUrl, "utf8"), readFile(mapUrl, "utf8")]);
   assert.match(map, /Add my own branch/);
   assert.match(map, /Add in my words/);
+  assert.match(map, /validated live GPT configuration/);
   assert.match(root, /type: "capture_source"/);
   assert.match(root, /actor: "learner"/);
   assert.match(root, /NOETHER has not treated it as an AI claim or a measured result/);
@@ -86,7 +87,10 @@ test("Moon and prior-PINN examples expose honestly labeled checked-in world bran
   assert.match(root, /nodeId === "mission-branch"/);
   assert.match(root, /nodeId === "orbit-branch"/);
   assert.match(root, /actor: "source"/);
-  assert.match(root, /router\.push\(launch\.config\.adapterId === "mission\.v1" \? "\/mission" : "\/orbit"\)/);
+  assert.match(root, /router\.push\(`\/mission\/custom\?\$\{parameters\.toString\(\)\}`\)/);
+  assert.match(root, /nominalDeltaVMps \+ launch\.config\.deltaVBranchMps/);
+  assert.match(root, /source: nodeId/);
+  assert.match(root, /router\.push\("\/orbit"\)/);
   assert.match(map, /CHECKED-IN WORLD BRANCH/);
   assert.match(map, /Open checked-in Artemis world/);
   assert.match(map, /Open checked-in Orbit Lab/);

@@ -96,6 +96,11 @@ export function ConstellationMap({ state, selectedNodeId, onSelect, onPlay, onAd
           {selected.id !== "question-root" && selected.kind !== "measurement" && <button type="button" disabled={selected.rejected} onClick={() => onReject(selected.id)}>{selected.rejected ? "Rejected" : "Reject"}</button>}
         </div>
         {canPlay && <p className={styles.nodeHint}>This checked-in branch opens a bounded world. Deterministic code owns its equations.</p>}
+        {!canPlay && selected.id.startsWith("learner-branch-") && !selected.rejected && (
+          <p className={styles.nodeHint}>
+            Your branch stays on the map. It needs a checked-in world adapter or a validated live GPT configuration before NOETHER can run it.
+          </p>
+        )}
       </aside>}
     </section>
   );

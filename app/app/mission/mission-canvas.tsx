@@ -273,7 +273,9 @@ export function MissionCanvas({
         context.restore();
       }
 
-      if (!reducedMotion && runtime.trail.length > 1) {
+      // The trail is scientific state, not decorative motion. Reduced-motion mode
+      // keeps this static evidence while the parent controls whether model time advances.
+      if (runtime.trail.length > 1) {
         context.save();
         context.strokeStyle = `${mint}99`;
         context.lineWidth = 1.4;

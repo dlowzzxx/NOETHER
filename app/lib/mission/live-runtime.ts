@@ -121,6 +121,24 @@ export const GUIDED_MISSION_TIMES = Object.freeze({
     + (12 * 86_400),
 });
 
+export const GUIDED_PHASE_ORDER: readonly GuidedMissionPhase[] = Object.freeze([
+  "PARKING_ORBIT",
+  "PRM_COUNTDOWN",
+  "PRM_BURN",
+  "HIGH_EARTH_COAST",
+  "TLI_COUNTDOWN",
+  "TLI_BURN",
+  "OUTBOUND",
+  "LUNAR_SPHERE_ENTRY",
+  "FLYBY",
+  "TRANS_EARTH",
+  "REENTRY_APPROACH",
+]);
+
+export function guidedPhaseOrdinal(phase: GuidedMissionPhase): number {
+  return GUIDED_PHASE_ORDER.indexOf(phase) + 1;
+}
+
 export const GUIDED_PHASE_COPY: Readonly<Record<GuidedMissionPhase, Readonly<{
   title: string;
   prompt: string;

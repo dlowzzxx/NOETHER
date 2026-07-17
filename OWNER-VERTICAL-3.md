@@ -54,6 +54,10 @@ master, not automatic scientific authority.
 | Phase pacing and event consequence | | | |
 | Telemetry and force/velocity/thrust feedback | | | |
 | Nominal and ±5 m/s branches | | | |
+| Guided / Build a Flight switch is discoverable | | | |
+| Custom ignition and Δv controls feel consequential | | | |
+| Prediction receipt → three futures → exact flight is understandable | | | |
+| Custom retry makes changing exactly one variable easy | | | |
 | WHY explanation and model limits | | | |
 | NASA reference lane is clearly separate evidence | | | |
 | Desire to replay | | | |
@@ -64,12 +68,14 @@ mission was already running?
 
 Answer: ____________________
 
-Known LIVE-1 parity gaps to judge, not hide:
+LIVE-2 repairs now under human judgment, not pre-passed:
 
-- the original custom ignition-delay/Δv sandbox is not yet restored;
-- the original showed nominal/+5/−5 future trails together; LIVE-1 restarts one branch at a time;
-- some original teaching/spectacle panels were removed rather than silently laundering weak claims,
-  rights-sensitive media, or false splashdown certainty.
+- `/mission/custom` restores ignition-delay and Δv play, but the OWNER must decide whether its
+  prediction receipt and evidence pacing are clearer and more replayable than the original;
+- the exact sealed plan and its −5/+5 neighbours are now drawn together, while the guided route
+  retains restartable branches for teaching beats;
+- some original teaching/spectacle panels remain deliberately absent rather than laundering weak
+  claims, rights-sensitive media, or false splashdown certainty.
 
 Agency or spectacle from the original that must return in ARTEMIS-LIVE-2:
 

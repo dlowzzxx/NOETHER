@@ -1621,7 +1621,7 @@ Files: mission guided/custom runtime, session, canvas, routes/styles/tests; Curi
 Next: preserve this buildable checkpoint, freeze PINN-H-3 before any training outcome exists, and
   continue independent Reset-3 work while the OWNER performs the side-by-side human gate.
 
-## [052] 2026-07-16 — OWNER + TEMPORARY ORCHESTRATOR (Fable) — Design-system decision; additive-only law
+## [055] 2026-07-16 — OWNER + TEMPORARY ORCHESTRATOR (Fable) — Design-system decision; additive-only law
 Status: BINDING ON RESET-3 UI WORK. Full rationale + repo audit in reviews/039 §2b.
 OWNER order (verbatim, binding): "dont delete anything though." Nothing in this decision removes,
   migrates, cleans, or tidies any existing file, room, route, or stylesheet. Additive only. Dead or

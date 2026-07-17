@@ -1,7 +1,7 @@
 # CURIOSITY-ENGINE.md — NOETHER product reset 3
 
-Status: **RESET-3 ACTIVE; FIRST LOCAL QUESTION→MAP→WORLD→MEASUREMENT SLICE AND GPT-3 TOOL
-SKELETON IMPLEMENTED.**
+Status: **RESET-3 ACTIVE; FIRST LOCAL QUESTION→MAP→WORLD→MEASUREMENT SLICE, GPT-3 TOOL
+SKELETON, AND ARTEMIS-LIVE-2 IMPLEMENTED.**
 `OWNER-VERTICAL-3` and naive-human comprehension remain open; no public replacement or RC claim
 has been made.
 
@@ -345,6 +345,12 @@ substitute for that comparison.
 
 The existing typed physics, profile, NASA parser/data, prediction boundary, and tests are reused.
 The current precomputed chart renderer is replaced rather than cosmetically expanded.
+
+**Local implementation checkpoint (2026-07-16):** `/mission` now supplies the complete guided lane
+and `/mission/custom` supplies the learner-authored Flight Forge: strict Curiosity-Map parameters,
+an immutable plan/prediction receipt, explicitly authorized −5/exact/+5 preview, live execution of
+the exact sealed plan, and one-variable retry. This is implementation readiness only; camera feel,
+pacing, clarity, consequence, and desire to replay remain open in `OWNER-VERTICAL-3.md`.
 
 ## 9. Neural Orbit Lab / PINN parity and upgrade contract
 

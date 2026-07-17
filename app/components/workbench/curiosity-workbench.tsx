@@ -217,7 +217,16 @@ export function CuriosityWorkbench() {
       setPressureConfig(launch.config); setSurface("world"); setPhase("exploring");
       return;
     }
-    router.push(launch.config.adapterId === "mission.v1" ? "/mission" : "/orbit");
+    if (launch.config.adapterId === "mission.v1") {
+      const parameters = new URLSearchParams({
+        ignition: String(launch.config.ignitionOffsetMinutes),
+        dv: String(launch.config.nominalDeltaVMps + launch.config.deltaVBranchMps),
+        source: nodeId,
+      });
+      router.push(`/mission/custom?${parameters.toString()}`);
+      return;
+    }
+    router.push("/orbit");
   };
   const openExperiment = () => {
     experimentTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;

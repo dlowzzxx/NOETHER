@@ -6,9 +6,11 @@ import Link from "next/link";
 import {
   GUIDED_BRANCHES,
   GUIDED_PHASE_COPY,
+  GUIDED_PHASE_ORDER,
   NASA_ARTEMIS_II_SOURCE,
   advanceGuidedMission,
   createGuidedMissionRuntime,
+  guidedPhaseOrdinal,
   createMissionCamera,
   deriveMissionTelemetry,
   formatMissionClock,
@@ -24,6 +26,7 @@ import type {
   MissionCameraState,
   MissionCameraTarget,
 } from "@/lib/mission/index.ts";
+import { guidedCameraTarget } from "@/lib/mission/camera-director.ts";
 import { MissionCanvas } from "./mission-canvas";
 import styles from "./mission.module.css";
 
@@ -173,6 +176,7 @@ export function MissionLab() {
   const [camera, setCamera] = useState<MissionCameraState>(() => (
     createMissionCamera(createGuidedMissionRuntime().state)
   ));
+  const [autoCamera, setAutoCamera] = useState(true);
   const [activeDrawer, setActiveDrawer] = useState<DrawerId | null>(null);
   const [referenceStatus, setReferenceStatus] = useState<ReferenceStatus>("idle");
   const [nasaReference, setNasaReference] = useState<CompactNasaReference | null>(null);
@@ -182,6 +186,9 @@ export function MissionLab() {
   const warpRef = useRef(warp);
   const reducedMotion = useReducedMotion();
   const runtime = flight.runtime;
+  const directedCamera = autoCamera
+    ? { ...camera, target: guidedCameraTarget(runtime.phase) }
+    : camera;
   const isPlaying = playing && runtime.status === "RUNNING";
   const drawerOpen = activeDrawer !== null;
   const closeDrawer = () => setActiveDrawer(null);
@@ -237,6 +244,7 @@ export function MissionLab() {
     const nextRuntime = createGuidedMissionRuntime(branchId);
     setFlight({ runtime: nextRuntime, caughtUp: true });
     setCamera(createMissionCamera(nextRuntime.state));
+    setAutoCamera(true);
     setPlaying(false);
   };
 
@@ -323,7 +331,13 @@ export function MissionLab() {
   } : null;
 
   const chooseCamera = (target: Exclude<MissionCameraTarget, "free">) => {
+    setAutoCamera(false);
     setCamera((current) => ({ ...current, target }));
+  };
+
+  const changeCameraManually = (nextCamera: MissionCameraState) => {
+    setAutoCamera(false);
+    setCamera(nextCamera);
   };
 
   const openReference = () => {
@@ -344,7 +358,7 @@ export function MissionLab() {
           <span>ARTEMIS LIVE</span>
         </Link>
         <div className={styles.phaseReadout}>
-          <span>PHASE {Math.min(11, runtime.events.length)} / 11</span>
+          <span>PHASE {guidedPhaseOrdinal(runtime.phase)} / {GUIDED_PHASE_ORDER.length}</span>
           <b>{phaseCopy.title}</b>
         </div>
         <output className={styles.clock} aria-label="Mission model time">
@@ -366,14 +380,18 @@ export function MissionLab() {
         >
           NASA DATA
         </button>
+        <Link className={styles.guidedCustomLink} href="/mission/custom">
+          <span className={styles.desktopModeLabel}>BUILD A FLIGHT</span>
+          <span className={styles.mobileModeLabel}>BUILD</span>
+        </Link>
       </header>
 
       <section className={styles.worldStage} aria-label="Live Artemis educational mission">
         <MissionCanvas
           runtime={runtime}
-          camera={camera}
+          camera={directedCamera}
           reducedMotion={reducedMotion}
-          onCameraChange={setCamera}
+          onCameraChange={changeCameraManually}
         />
 
         <section className={styles.phaseCard}>
@@ -402,11 +420,18 @@ export function MissionLab() {
 
         <nav className={styles.cameraControls} aria-label="Mission camera">
           <span>CAMERA</span>
+          <button
+            type="button"
+            aria-pressed={autoCamera}
+            onClick={() => setAutoCamera(true)}
+          >
+            Auto
+          </button>
           {CAMERA_TARGETS.map((target) => (
             <button
               key={target.id}
               type="button"
-              aria-pressed={camera.target === target.id}
+              aria-pressed={!autoCamera && camera.target === target.id}
               onClick={() => chooseCamera(target.id)}
             >
               {target.label}
