@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
 import { armCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
+import { startVisibilitySafeLoop } from "@/lib/qa/visibility-safe-loop";
 import styles from "./orbit-case-story.module.css";
 
 const DURATION_MS = 11_000;
@@ -177,10 +178,9 @@ export function OrbitCaseStory({
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
-    let frame = 0;
     let previous = performance.now();
     const paint = (now: number) => {
-      const delta = document.hidden || !playing || reducedMotion ? 0 : Math.min(80, Math.max(0, now - previous));
+      const delta = !playing || reducedMotion ? 0 : Math.min(80, Math.max(0, now - previous));
       previous = now;
       elapsedRef.current = Math.min(DURATION_MS, elapsedRef.current + delta);
       const progress = reducedMotion ? 1 : elapsedRef.current / DURATION_MS;
@@ -202,10 +202,8 @@ export function OrbitCaseStory({
         setComplete(true);
         setPlaying(false);
       }
-      frame = requestAnimationFrame(paint);
     };
-    frame = requestAnimationFrame(paint);
-    return () => cancelAnimationFrame(frame);
+    return startVisibilitySafeLoop(paint);
   }, [beat, complete, playing, reducedMotion, run]);
 
   const beatCopy = [

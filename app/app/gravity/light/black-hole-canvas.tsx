@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { LightRayTrace } from "@/lib/gravity";
 import { armCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
+import { startVisibilitySafeLoop } from "@/lib/qa/visibility-safe-loop";
 
 interface Props {
   readonly scene: number;
@@ -517,13 +518,12 @@ export function BlackHoleCanvas({
     if (!canvas) return;
     const context = canvas.getContext("2d");
     if (!context) return;
-    let frame = 0;
 
     const paint = (now: number) => {
       const previous = lastFrameRef.current ?? now;
       const delta = Math.min(80, Math.max(0, now - previous));
       lastFrameRef.current = now;
-      if (!paused && !reducedMotion && !document.hidden) {
+      if (!paused && !reducedMotion) {
         sceneElapsedRef.current += delta;
         if (scene === 6) traceElapsedRef.current += delta;
       }
@@ -570,10 +570,8 @@ export function BlackHoleCanvas({
         text(context, "CAPTURED", 122, height - 42, COLORS.vermilion, "left", 13);
       }
 
-      frame = window.requestAnimationFrame(paint);
     };
-    frame = window.requestAnimationFrame(paint);
-    return () => window.cancelAnimationFrame(frame);
+    return startVisibilitySafeLoop(paint);
   }, [aimImpactParameterRs, inclinationDeg, paused, reducedMotion, scene, showLabels, traces]);
 
   return <canvas ref={canvasRef} aria-hidden="true" />;

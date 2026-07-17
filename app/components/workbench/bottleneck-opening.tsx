@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "re
 import { CANVAS_EASING, drawStateGlow } from "@/lib/design/canvas-kit";
 import { DESIGN_COLORS, DESIGN_CSS_VARIABLES, withAlpha } from "@/lib/design/tokens";
 import { armCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
+import { startVisibilitySafeLoop } from "@/lib/qa/visibility-safe-loop";
 import styles from "./bottleneck-opening.module.css";
 
 const PHASES = [
@@ -461,9 +462,7 @@ export function BottleneckOpening({ onEnter, onContinueCourse }: BottleneckOpeni
     if (!canvas || !context) return;
     let width = 1;
     let height = 1;
-    let frame = 0;
     let last = performance.now();
-    let active = true;
 
     const resize = () => {
       const rectangle = canvas.getBoundingClientRect();
@@ -478,8 +477,6 @@ export function BottleneckOpening({ onEnter, onContinueCourse }: BottleneckOpeni
     };
 
     const tick = (now: number) => {
-      frame = 0;
-      if (!active || document.hidden) return;
       const delta = Math.min(80, Math.max(0, now - last));
       last = now;
       const currentPhase = phaseRef.current;
@@ -495,29 +492,14 @@ export function BottleneckOpening({ onEnter, onContinueCourse }: BottleneckOpeni
       }
       const activeDefinition = PHASES[phaseRef.current];
       drawScene(context, width, height, now, phaseRef.current, clamp(elapsedRef.current / activeDefinition.durationMs));
-      frame = requestAnimationFrame(tick);
     };
-
-    const start = () => {
-      if (!active || document.hidden || frame) return;
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    };
-    const stop = () => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-    };
-    const onVisibility = () => document.hidden ? stop() : start();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
     resize();
-    document.addEventListener("visibilitychange", onVisibility);
-    start();
+    const stopLoop = startVisibilitySafeLoop(tick);
     return () => {
-      active = false;
-      stop();
+      stopLoop();
       observer.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 

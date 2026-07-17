@@ -5,6 +5,7 @@ import test from "node:test";
 const labUrl = new URL("../app/gravity/cannonball-lab.tsx", import.meta.url);
 const canvasUrl = new URL("../app/gravity/cannonball-canvas.tsx", import.meta.url);
 const cssUrl = new URL("../app/gravity/gravity.module.css", import.meta.url);
+const visibilityLoopUrl = new URL("../lib/qa/visibility-safe-loop.ts", import.meta.url);
 const pageUrl = new URL("../app/gravity/page.tsx", import.meta.url);
 const workbenchUrl = new URL("../components/workbench/curiosity-workbench.tsx", import.meta.url);
 
@@ -42,8 +43,15 @@ test("mass, radius, pull vectors, and numerical audit are earned after the first
 });
 
 test("the world states its regime boundary and preserves reduced-motion and hidden-tab control", async () => {
-  const [lab, css] = await Promise.all([readFile(labUrl, "utf8"), readFile(cssUrl, "utf8")]);
-  assert.match(lab, /document\.hidden/);
+  const [lab, css, visibilityLoop] = await Promise.all([
+    readFile(labUrl, "utf8"),
+    readFile(cssUrl, "utf8"),
+    readFile(visibilityLoopUrl, "utf8"),
+  ]);
+  assert.match(lab, /startVisibilitySafeLoop/);
+  assert.match(visibilityLoop, /document\.hidden/);
+  assert.match(visibilityLoop, /setTimeout/);
+  assert.match(visibilityLoop, /visibilitychange/);
   assert.match(lab, /prefers-reduced-motion: reduce/);
   assert.match(lab, />STEP<\/button>/);
   assert.match(lab, />SHOW RESULT<\/button>/);

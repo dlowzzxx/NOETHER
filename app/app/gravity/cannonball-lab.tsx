@@ -5,6 +5,7 @@ import Link from "next/link";
 import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
 import { CourseRail } from "@/components/course/course-rail";
 import { CompletionFork } from "@/components/course/completion-fork";
+import { startVisibilitySafeLoop } from "@/lib/qa/visibility-safe-loop";
 import {
   CANNONBALL_LIMITS,
   CANNONBALL_SCHEMA,
@@ -60,10 +61,9 @@ export function CannonballLab() {
 
   useEffect(() => {
     if (!playing || !trace) return;
-    let frame = 0;
     let previous = performance.now();
     const tick = (now: number) => {
-      const elapsed = document.hidden ? 0 : Math.min(50, now - previous);
+      const elapsed = Math.min(50, now - previous);
       previous = now;
       const next = Math.min(1, progressRef.current + elapsed / ANIMATION_MS[trace.outcome]);
       progressRef.current = next;
@@ -72,15 +72,8 @@ export function CannonballLab() {
         setPlaying(false);
         return;
       }
-      frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
-    const resetClock = () => { previous = performance.now(); };
-    document.addEventListener("visibilitychange", resetClock);
-    return () => {
-      cancelAnimationFrame(frame);
-      document.removeEventListener("visibilitychange", resetClock);
-    };
+    return startVisibilitySafeLoop(tick);
   }, [playing, trace]);
 
   const fire = useCallback(() => {

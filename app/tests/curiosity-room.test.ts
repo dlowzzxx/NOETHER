@@ -46,8 +46,7 @@ test("every direct course visit opens the honest Bottleneck cinema while explici
   assert.match(opening, /Apply any question in the Question Lab — ChatGPT app/);
   assert.match(opening, /ACT I RECEIPT · YOU NOW KNOW/);
   assert.match(opening, /durationMs: 19_000/);
-  assert.match(opening, /document\.hidden/);
-  assert.match(opening, /visibilitychange/);
+  assert.match(opening, /startVisibilitySafeLoop/);
   assert.match(opening, /prefers-reduced-motion: reduce/);
   assert.match(opening, /reducedMotion \? "NEXT SCENE"/);
   assert.match(openingCss, /min-height:\s*44px/);
