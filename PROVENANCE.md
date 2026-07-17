@@ -145,6 +145,11 @@ classification: pending; symmetric STRUCTURED_ADVANTAGE / BASELINE_ADVANTAGE rul
 limitations: synthetic altered central force; planar nondimensional data; no real-gravity discovery,
   SympNet, exact-conservation, N-body, or relativity claim.
 preregistration normalized sha256: 72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d
+source manifest sha256: ce9370277c5a6c5ccfdbcdf97635443de53ef2d59fd5e31c686c7ac74099a8c9
+dataset manifest sha256: a6d5e366551c56f0553b4c3cf191728b0d39bd7a8fe0bf56e3557a1bb6168c27
+dataset materialization: 2026-07-17, bundled Python 3.12.13 + NumPy 2.3.5 CPU float64;
+  nine hashed artifacts (five static splits, 26 frozen rollout ICs, and identical per-seed batch
+  schedules shared by both architectures). No Torch/model/checkpoint/evaluation/export existed.
 ```
 
 ## 4. NASA data/media rules

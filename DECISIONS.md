@@ -1861,3 +1861,23 @@ Files: `app/training/pinn-h3/*`, preregistration verifier/test, package test man
 PROVENANCE.md, DECISIONS.md.
 Next: checkpoint this pre-outcome state, then materialize the deterministic data. Installing the
 frozen CPU-only Torch dependency remains an explicit OWNER-authorized environment action.
+
+## [064] 2026-07-17 — CORE-CODEX-01 — PINN-H-3 deterministic data stage materialized
+Status: DATA READY / NO MODEL OUTCOME EXISTS
+After commit `9ab2b29` sealed the protocol and commit `725e5b2` forced stable LF source bytes, the
+bundled frozen runtime (Python 3.12.13, NumPy 2.3.5, CPU float64) generated the five exact static
+splits, 26 rollout initial conditions, and three per-seed 4,000×512 batch-index schedules. Both
+architectures must consume the same schedule for a given seed. The dataset manifest is
+`a6d5e366551c56f0553b4c3cf191728b0d39bd7a8fe0bf56e3557a1bb6168c27`; its source manifest is
+`ce9370277c5a6c5ccfdbcdf97635443de53ef2d59fd5e31c686c7ac74099a8c9` and every one of nine data
+artifacts has an exact length and SHA-256.
+
+The preregistration guard was corrected outside the frozen scientific source set: deterministic
+`.npz` data is not a model outcome. It now permits the frozen data stage while still refusing any
+checkpoint, evaluation, raw result, or export. The guard and dataset-manifest verification both
+pass. No Torch dependency was installed; no training, checkpoint, metric, winner, or classification
+exists.
+Files: `app/training/pinn-h3/artifacts/pinn-h3.v1/{source,dataset}-manifest.json`, datasets,
+batch schedules; preregistration verifier; TASKS.md, PROVENANCE.md, DECISIONS.md.
+Next: obtain OWNER authorization for the pinned CPU-only Torch 2.7.0 environment, then execute all
+six frozen model/seed runs without tuning or selective reruns.

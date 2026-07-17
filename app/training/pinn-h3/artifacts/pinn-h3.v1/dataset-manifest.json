@@ -1,0 +1,110 @@
+{
+  "artifacts": [
+    {
+      "byte_length": 461090,
+      "relative_path": "datasets/train.npz",
+      "sha256": "fa93befae0d1a4c17d6aa516fe3ee600414c124cb268023ba9c9e497c134a18f"
+    },
+    {
+      "byte_length": 117026,
+      "relative_path": "datasets/validation.npz",
+      "sha256": "9a1a1d2c69b254b1e978ae98588949bcbe2ad2aa72903c388004a96bb9440fc2"
+    },
+    {
+      "byte_length": 231714,
+      "relative_path": "datasets/id_test.npz",
+      "sha256": "18c3b97d95e48d52c645f85a47604707bc716656afbec6a567eb2c7c38d02f68"
+    },
+    {
+      "byte_length": 231714,
+      "relative_path": "datasets/inner_ood_test.npz",
+      "sha256": "874453ca06744660a55692c3a517b89a7a2a09ef92748cbb19c2d3bc67b97abc"
+    },
+    {
+      "byte_length": 231714,
+      "relative_path": "datasets/outer_ood_test.npz",
+      "sha256": "0134a42d9935b774de6ae850b339d7528b6aa09eaccf4ed354d820fc595eaf36"
+    },
+    {
+      "byte_length": 9226,
+      "relative_path": "datasets/rollout-initial-conditions.json",
+      "sha256": "bdae363e405d62c338d1741939e34b9d9b6e05b74a5984ffc412906d87a4aedf"
+    },
+    {
+      "byte_length": 16384268,
+      "relative_path": "batch-schedules/seed-0017.npz",
+      "sha256": "98c1f93e95db34ce8d7d37e834ac4a2af4c6911fd45fd4acb444a03ccb85b8ad"
+    },
+    {
+      "byte_length": 16384268,
+      "relative_path": "batch-schedules/seed-0029.npz",
+      "sha256": "33013d5378c8fd361e89b2ae3e43c4a3492af0a5586bef9960ef111255243f90"
+    },
+    {
+      "byte_length": 16384268,
+      "relative_path": "batch-schedules/seed-0043.npz",
+      "sha256": "f54a4bbed5fb6e6b838f47da6c746461c06569784f125d97d8ad651dc2bf7a66"
+    }
+  ],
+  "created_utc": "2026-07-17T13:41:54.951895Z",
+  "device": "cpu",
+  "dtype": "float64",
+  "manifest_sha256": "a6d5e366551c56f0553b4c3cf191728b0d39bd7a8fe0bf56e3557a1bb6168c27",
+  "model_id": null,
+  "model_seed": null,
+  "model_seeds_for_batch_schedules": [
+    17,
+    29,
+    43
+  ],
+  "numpy_version": "2.3.5",
+  "preregistration_sha256": "72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d",
+  "python_version": "3.12.13",
+  "sampler": "four-dimensional Latin hypercube with NumPy PCG64; one independent permutation and one uniform within-stratum jitter per dimension",
+  "schema_version": "pinn-h3.dataset-manifest.v1",
+  "source_manifest_sha256": "ce9370277c5a6c5ccfdbcdf97635443de53ef2d59fd5e31c686c7ac74099a8c9",
+  "split_definitions": {
+    "id_test": {
+      "count": 2048,
+      "radius": [
+        0.6,
+        1.6
+      ],
+      "seed": 1603
+    },
+    "inner_ood_test": {
+      "count": 2048,
+      "radius": [
+        0.42,
+        0.58
+      ],
+      "seed": 1604
+    },
+    "outer_ood_test": {
+      "count": 2048,
+      "radius": [
+        1.65,
+        2.0
+      ],
+      "seed": 1605
+    },
+    "train": {
+      "count": 4096,
+      "radius": [
+        0.6,
+        1.6
+      ],
+      "seed": 1601
+    },
+    "validation": {
+      "count": 1024,
+      "radius": [
+        0.6,
+        1.6
+      ],
+      "seed": 1602
+    }
+  },
+  "torch_version": null,
+  "training_step": null
+}

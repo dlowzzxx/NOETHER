@@ -269,21 +269,21 @@ export function verifyPinnH3Preregistration() {
     }
   });
 
-  check("no result artifacts exist", () => {
-    const artifactRoot = join(protocolRoot, "artifacts", "pinn-h3.v1");
-    assert.equal(existsSync(artifactRoot), false, "preregistration must not contain an artifact root");
-    const forbidden = walkFiles(protocolRoot).filter((path) =>
-      /\.(pt|pth|npz|npy|onnx)$/i.test(path)
-      || /raw-results\.json$|evaluation-manifest\.json$|export-manifest\.json$/i.test(path)
-    );
-    assert.deepEqual(forbidden.map((path) => relative(protocolRoot, path)), []);
+  const outcomeArtifacts = walkFiles(protocolRoot).filter((path) => {
+    const artifactPath = relative(protocolRoot, path).replaceAll("\\", "/");
+    return /^artifacts\/pinn-h3\.v1\/(?:checkpoints|evaluation|exports)\//u.test(artifactPath)
+      || /\.(?:pt|pth|onnx)$/iu.test(artifactPath)
+      || /(?:raw-results|evaluation-manifest|export-manifest)\.json$/iu.test(artifactPath);
+  });
+  check("no checkpoint, evaluation, or export outcomes exist", () => {
+    assert.deepEqual(outcomeArtifacts.map((path) => relative(protocolRoot, path)), []);
   });
 
   return {
     preregistrationSha256: protocol.integrity.preregistration_sha256,
     checks,
     checkCount: checks.length,
-    resultArtifactsPresent: false,
+    resultArtifactsPresent: outcomeArtifacts.length > 0,
   };
 }
 
@@ -291,5 +291,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const report = verifyPinnH3Preregistration();
   console.log(`PINN-H-3 preregistration verified: ${report.checkCount}/${report.checkCount} checks`);
   console.log(`preregistration_sha256=${report.preregistrationSha256}`);
-  console.log("No data, checkpoint, evaluation, or export artifacts exist.");
+  console.log("No checkpoint, evaluation, or export outcomes exist. Frozen data artifacts may exist.");
 }
