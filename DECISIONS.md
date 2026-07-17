@@ -1836,3 +1836,28 @@ Files: Gravity engine/route/canvas/CSS/tests; question matcher/map/workbench/fea
 test and package manifest; TASKS.md, CURIOSITY-ENGINE.md, DECISIONS.md.
 Next: resume PINN-H-3 from the preserved preregistered tree, then close the real GPT-3/H4a trace;
 do not add another disconnected mode before those novelty pillars are lit.
+
+## [063] 2026-07-17 — CORE-CODEX-01 — PINN-H-3 protocol frozen before data or outcomes
+Status: PREREGISTRATION SEALED / TRAINING AND RESULTS DO NOT YET EXIST
+The fair model comparison is now executable and cryptographically frozen at normalized SHA-256
+`72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d`. Nineteen independent
+protocol checks bind the exact synthetic law, architectures, parameter counts, Latin-hypercube
+splits, three model seeds, shared batch schedules, optimizer, checkpoints, ID/OOD rollouts,
+reference convergence, metrics, event boundaries, symmetric classifier, runtime, source files,
+and artifact manifests. Every non-self scientific source has an exact raw-file SHA-256.
+
+The structured lane represents `Hθ(q,p)=|p|²/2-1/r+ΔVθ(r)` with a scalar radial MLP and derives its
+force by differentiation. The 4-parameter-smaller baseline receives the same states, exact labels,
+batches, optimizer, schedule, and KDK-style rollout but predicts a direct two-component correction.
+It is not required to lose and is not called Hamiltonian or symplectic. Classification can be
+STRUCTURED_ADVANTAGE, BASELINE_ADVANTAGE, or NON_DISCRIMINATING under a mirrored all-three-metrics,
+two-of-three-seeds rule.
+
+Evidence at freeze: bundled Python 3.12.13 and NumPy 2.3.5 preflight match; Torch is absent and no
+install was attempted. Six Python sources compile without execution. The preregistration verifier
+passes 19/19 and asserts the artifact root and every result/checkpoint/export extension are absent.
+No dataset, batch schedule, checkpoint, weight, metric, classification, or browser model exists yet.
+Files: `app/training/pinn-h3/*`, preregistration verifier/test, package test manifest, TASKS.md,
+PROVENANCE.md, DECISIONS.md.
+Next: checkpoint this pre-outcome state, then materialize the deterministic data. Installing the
+frozen CPU-only Torch dependency remains an explicit OWNER-authorized environment action.

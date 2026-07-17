@@ -163,6 +163,9 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
 
 - [ ] **PINN-H-3 — Fair Hamiltonian learner comparison** `[CORE-CODEX-01 / EXEC-ENGINE]`
   - **Depends:** PINN-LIVE-1 and training-runtime preflight.
+  - **Frozen protocol:** `pinn-h3.preregistration.v1` at normalized SHA-256
+    `72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d`; 19/19
+    pre-outcome checks pass; no dataset/checkpoint/evaluation/export existed at freeze.
   - **AC:** preregister architecture/data/splits/domain/metrics before result inspection;
     `H(q,p)=|p|²/2+Vθ(r)` with Hamilton's equations and kick-drift-kick rollout; >=3 visible seeds;
     fair same-data unstructured baseline not required to fail; exported hashed weights/checkpoints;

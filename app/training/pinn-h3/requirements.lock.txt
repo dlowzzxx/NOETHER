@@ -1,0 +1,8 @@
+# Intentionally unhashed exact pins. Package hashes were not available at preregistration;
+# inventing hashes would be false provenance. The PyTorch CPU wheel index is primary; PyPI is the
+# fallback for NumPy. No package-artifact hashes were available, so none are claimed here; later
+# run manifests record the exact imported versions/build while source and generated files are hashed.
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
+numpy==2.3.5
+torch==2.7.0

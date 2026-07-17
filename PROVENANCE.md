@@ -118,6 +118,35 @@ Stage 2 creates new Build Week results only if its training command, seed, data 
 definition, metrics, hardware/runtime, and output hashes are preserved. “Hamiltonian,” “symplectic,”
 or “SympNet” is not used as a vibe; the implementation must earn the term.
 
+### PINN-H-3 preregistration ledger (frozen before outcomes)
+
+```text
+model/training definition: structured 1-32-32-1 tanh scalar radial correction-potential MLP
+  (1,153 parameters) versus 2-31-31-2 tanh direct Cartesian acceleration-correction baseline
+  (1,149 parameters); same inverse-square base, exact correction labels, Adam schedule, and KDK-style
+  rollout schedule. Only the structured lane derives force from Hθ(q,p)=|p|²/2-1/r+ΔVθ(r).
+training data and split: deterministic four-dimensional Latin hypercube; 4,096 train, 1,024
+  validation, 2,048 ID test, 2,048 inner-OOD, 2,048 outer-OOD; exact radii and sampler seeds frozen
+  in app/training/pinn-h3/preregistration.v1.json.
+seeds: model seeds 17, 29, 43; split seeds 1601–1605.
+command: deferred bounded commands in app/training/pinn-h3/README.md; no command had produced data or
+  outcomes when the protocol was frozen.
+runtime/hardware: frozen Python 3.12.13, NumPy 2.3.5, Torch 2.7.0 CPU-only, float64, one thread.
+weights/checkpoint hashes: pending authorized preregistered run; every fixed/best checkpoint must be
+  recorded in its training manifest.
+reference and baseline: synthetic target a*(q)=-q/||q||^3.1; target KDK references at 2π/32768 and
+  2π/65536; parameter-matched unstructured baseline is not required to fail.
+held-out metrics: pending; force/potential, 1/5/20-period position, target-energy envelope, angular
+  momentum drift, event status, and reference convergence are frozen before result inspection.
+browser transformation/inference: pending post-evaluation JSON export; scientific classification
+  remains NumPy/Torch CPU float64 and requires 1e-12 evaluator equivalence.
+classification: pending; symmetric STRUCTURED_ADVANTAGE / BASELINE_ADVANTAGE rule, otherwise
+  NON_DISCRIMINATING.
+limitations: synthetic altered central force; planar nondimensional data; no real-gravity discovery,
+  SympNet, exact-conservation, N-body, or relativity claim.
+preregistration normalized sha256: 72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d
+```
+
 ## 4. NASA data/media rules
 
 NASA says the published Artemis II ephemeris may be used in physics models, visualizations, and
