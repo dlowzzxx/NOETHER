@@ -111,6 +111,11 @@
   min-height: 0;
 }
 
+.instrumentGuide { padding: 16px; border-bottom: 1px solid var(--orbit-rule); background: #101a20; }
+.instrumentGuide span { color: var(--orbit-learner); font-family: var(--mono); font-size: 14px; letter-spacing: .06em; }
+.instrumentGuide b { display: block; margin: 8px 0 5px; font-size: 18px; line-height: 1.2; }
+.instrumentGuide p { margin: 0; color: var(--orbit-muted); font-size: 15px; line-height: 1.45; }
+
 .lab[data-started="false"] .instrument { grid-template-columns: minmax(0, 1fr); }
 
 .worldPane {

@@ -79,6 +79,7 @@
 .resultCard b:last-child { color: var(--engine); text-align: right; }
 .resultCard i { color: var(--learner); font-style: normal; }
 .resultCard p { margin: 8px 0 0; color: var(--duel-muted); font-size: 9px; line-height: 1.4; }
+.resultCard > a { display: grid; place-items: center; min-height: 52px; margin-top: 12px; padding: 8px 12px; color: var(--duel-bg); background: var(--engine); font-family: var(--mono); font-size: 16px; font-weight: 750; text-align: center; text-decoration: none; }
 
 .laneReadout { position: absolute; z-index: 15; top: 20px; right: 22px; display: grid; gap: 7px; width: 420px; }
 .laneReadout article { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--duel-rule); border-left: 3px solid; background: rgb(3 7 10 / 94%); }

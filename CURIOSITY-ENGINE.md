@@ -708,3 +708,22 @@ Reviewers must attack this plan, not reopen the rejected museum:
 
 No “good trajectory” verdict is accepted without walking the proposed first-run and comparing the
 new Artemis/PINN against the originals.
+
+## 18. Owner-first-touch amendment — automatic course, simple Case, bounded Mirror
+
+The product now opens as a course by default rather than remembering that a previous visit skipped
+the cinema. Act I names the failure mode—one fluent line can be a lossy reconstruction—and hands the
+learner directly to Cannonball, where prediction and measurement become the response. Act III is an
+eleven-second autoplaying saved-artifact audit before any orbit cockpit. Act IV is a three-step
+experiment with one action per step: inspect structure, compress to one sentence, rebuild and diff.
+
+The Keyhole is first because it states the problem the remaining acts solve. The Detector teaches a
+response, the Case shows the cost of trusting an answer sheet, and the Mirror applies the same test
+to the learner's own compressed thought. Direct links and `?free=1` keep every room explorable; the
+sequence is guidance, not a lock.
+
+Owner-observed ambiguity outranks feature preservation. The old dense Mirror audit and Case control
+panel remain available only as advanced evidence, never as the first job. The June case's required
+retell is: the model appeared wrong because its reference path was physically impossible—1,463 km
+off and 3,197 km inside Earth—while the corrected model was about 1 km off. The lesson is that a
+score is only as trustworthy as its answer sheet.

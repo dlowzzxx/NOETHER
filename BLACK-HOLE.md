@@ -75,3 +75,17 @@ Passing numerical and source-inspection tests establishes implementation evidenc
 not accepted as education until the OWNER or a naive learner can state, without prompting, at least
 one distinction among horizon, shadow, accretion light, and Hawking radiation and can bracket the
 capture edge with the instrument.
+
+## Animation and evidence clock contract
+
+- Entering a scene resets that scene's visible-time clock. Pausing freezes it; replay starts at zero.
+- The one-way-door photons move along their changing causal cones; the pair cartoon visibly sends
+  one member inward and one outward; the CMB scene shows incoming background light and only a rare
+  outgoing Hawking speck.
+- The long-goodbye curve is drawn progressively, the visual mass shrinks as the idealized endpoint
+  approaches, and the terminal burst is labeled `FINAL FLASH · PREDICTED, NOT OBSERVED`.
+- Entering Light Bender auto-fires three progressively drawn demonstrations. Pressing FIRE starts a
+  separate trace clock, preserves completed earlier trails, and advances one luminous head along the
+  newly computed path.
+- `prefers-reduced-motion` replaces those transitions with complete, readable final diagrams; it
+  does not omit the path, curve, status, or evidence label.

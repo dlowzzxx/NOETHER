@@ -1,5 +1,14 @@
 # NOETHER Curiosity Engine companion (MCP)
 
+## Use it in ChatGPT
+
+1. Open a **new** ChatGPT conversation and enable the NOETHER connector from the Apps/Tools menu.
+2. Start with: **“Use NOETHER to map this question. Show me the different meanings and stop before choosing a world: …”**
+3. ChatGPT should show two or more branches and ask which one you mean. Choose one in your next message.
+4. Only then ask it to validate a matching playable world. Questions outside the three checked-in worlds stay useful, but NOETHER must say what experiment is missing instead of silently routing you to orbit.
+
+The connector is not a separate chatbot or a login bridge. GPT runs in ChatGPT; these four tools give it NOETHER’s source, choice, and deterministic-authority rules.
+
 This directory is an isolated, stateless ChatGPT Apps SDK companion for NOETHER. It lets the model already hosting the ChatGPT conversation propose typed semantic artifacts, while NOETHER's existing validators and deterministic physics engine retain authority over what is executable and what the evidence says.
 
 It does **not** use an OpenAI API key, impersonate a ChatGPT browser session, read cookies, or relay a Plus account into a standalone site. Host-model selection and entitlement live in ChatGPT, outside this server.

@@ -413,6 +413,7 @@ export function LawDuelLab({ onOpenCaseFile }: { readonly onOpenCaseFile: () => 
         <span>YOUR EXPECTATION VS THIS PREVIEW</span>
         <div><b>{prediction ? predictionLabel(prediction) : "NO PREDICTION"}</b><i aria-hidden="true">→</i><b>{observation ? predictionLabel(observation) : "—"}</b></div>
         <p>{prediction === observation ? "The preview matched your committed expectation." : "The preview changed the expected outcome."} This sentence records a comparison; it is not a praise badge.</p>
+        <Link href="/?mode=mirror&course=1">CONTINUE · POINT THE KEYHOLE AT A THOUGHT →</Link>
       </aside>}
 
       {result && <section className={styles.laneReadout} data-complete={complete}>

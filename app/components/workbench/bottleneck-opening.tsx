@@ -391,10 +391,10 @@ function drawScene(
 
 interface BottleneckOpeningProps {
   readonly onEnter: () => void;
-  readonly onMirror: () => void;
+  readonly onContinueCourse: () => void;
 }
 
-export function BottleneckOpening({ onEnter, onMirror }: BottleneckOpeningProps) {
+export function BottleneckOpening({ onEnter, onContinueCourse }: BottleneckOpeningProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const skipRef = useRef<HTMLButtonElement>(null);
   const phaseRef = useRef(0);
@@ -553,7 +553,7 @@ export function BottleneckOpening({ onEnter, onMirror }: BottleneckOpeningProps)
     <nav className={styles.controls} aria-label="Bottleneck playback">
       {!reducedMotion && <button type="button" onClick={togglePause}>{paused ? "PLAY" : "PAUSE"}</button>}
       <button type="button" onClick={advance}>{isFinal ? "REPLAY" : reducedMotion ? "NEXT SCENE" : "SKIP TO NEXT"}</button>
-      <button ref={skipRef} type="button" className={styles.skip} onClick={onEnter}>SKIP · ENTER NOETHER</button>
+      <button ref={skipRef} type="button" className={styles.skip} onClick={onContinueCourse}>SKIP CINEMA · START THE COURSE</button>
     </nav>
 
     <ol className={styles.phaseRail} aria-label="Six-scene progress">
@@ -564,11 +564,11 @@ export function BottleneckOpening({ onEnter, onMirror }: BottleneckOpeningProps)
 
     {isFinal && <section className={styles.finalActions} aria-label="Continue into NOETHER">
       <span>ACT I RECEIPT · YOU NOW KNOW</span>
-      <h2>What would a one-sentence answer erase from your question?</h2>
-      <p>A fluent reconstruction can differ from the structure it claims to summarize. Confidence is not a preservation test.</p>
+      <h2>An answer is a reconstruction—not a copy of a thought.</h2>
+      <p>Now test the reflex that catches a bad reconstruction: predict first, then let a world answer.</p>
       <div>
-        <button type="button" onClick={onEnter}>ENTER THE WORKBENCH</button>
-        <button type="button" className={styles.mirrorAction} onClick={onMirror}>BRING MY THOUGHT TO THE MIRROR →</button>
+        <button type="button" onClick={onEnter}>FREE PLAY · ASK MY OWN QUESTION</button>
+        <button type="button" className={styles.mirrorAction} onClick={onContinueCourse}>CONTINUE · FIRE THE CANNONBALL →</button>
       </div>
     </section>}
 

@@ -75,9 +75,18 @@ export function BlackHoleLab() {
   const [inclinationDeg, setInclinationDeg] = useState(72);
   const [showLabels, setShowLabels] = useState(true);
   const [impactParameterRs, setImpactParameterRs] = useState(3.4);
-  const [traces, setTraces] = useState<readonly LightRayTrace[]>(() => [simulateSchwarzschildLightRay(3.4)]);
+  const [traces, setTraces] = useState<readonly LightRayTrace[]>([]);
   const reducedMotion = useReducedMotion();
   const definition = SCENES[scene]!;
+  const demoTraces = useMemo<readonly LightRayTrace[]>(() => [
+    simulateSchwarzschildLightRay(2.2),
+    simulateSchwarzschildLightRay(2.62),
+    simulateSchwarzschildLightRay(4.2),
+  ], []);
+  const displayTraces = useMemo(
+    () => scene === 6 ? [...demoTraces, ...traces] : traces,
+    [demoTraces, scene, traces],
+  );
 
   useEffect(() => {
     if (paused || reducedMotion || !Number.isFinite(definition.durationMs)) return;
@@ -108,7 +117,15 @@ export function BlackHoleLab() {
     </header>
 
     <section className={styles.stage}>
-      <BlackHoleCanvas scene={scene} inclinationDeg={inclinationDeg} showLabels={showLabels} traces={traces} reducedMotion={reducedMotion} />
+      <BlackHoleCanvas
+        scene={scene}
+        inclinationDeg={inclinationDeg}
+        showLabels={showLabels}
+        traces={displayTraces}
+        reducedMotion={reducedMotion}
+        paused={paused}
+        aimImpactParameterRs={impactParameterRs}
+      />
 
       <article className={styles.lesson} aria-live="polite" aria-atomic="true">
         <span>{String(scene + 1).padStart(2, "0")} / {String(SCENES.length).padStart(2, "0")} · {definition.truth}</span>
@@ -143,8 +160,10 @@ export function BlackHoleLab() {
         <label><span>YOUR AIM · b / rₛ</span><output>{impactParameterRs.toFixed(2)}</output>
           <input type="range" min="0.6" max="6" step="0.01" value={impactParameterRs} onChange={(event) => setImpactParameterRs(Number(event.target.value))} /></label>
         <button type="button" onClick={fire}>FIRE LIGHT</button>
-        <p data-outcome={latest?.outcome}>{latest ? `${latest.impactParameterRs.toFixed(2)} rₛ → ${latest.outcome.toUpperCase()}` : "Aim and fire."}</p>
+        <p data-outcome={latest?.outcome}>{latest ? `${latest.impactParameterRs.toFixed(2)} rₛ → ${latest.outcome.toUpperCase()}` : "Three demo beams fire first. Your shot is next."}</p>
       </section>}
+
+      {scene === 6 && traces.length > 0 && !bracketed && <Link className={styles.continueCase} href="/orbit">CONTINUE · OPEN CASE FILE №1</Link>}
 
       {scene === 6 && bracketed && <aside className={styles.blackHoleReceipt}>
         <span>ACT II · RELATIVITY RECEIPT</span>

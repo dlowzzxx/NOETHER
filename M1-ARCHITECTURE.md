@@ -148,3 +148,16 @@ For the official Apps/MCP path also preserve GPT-5.6 Sol visibly selected and th
 conversation. For the optional API path instead preserve response id, exact model id, token usage,
 latency, and cost. Provenance labels are distinct: `HOSTED LIVE`, `RECORDED HOSTED LIVE`, `API LIVE`,
 `RECORDED API LIVE`, and `CANONICAL PLANNING FIXTURE`.
+
+## ChatGPT companion conversation boundary
+
+The connector is a tool provider inside ChatGPT, not a second NOETHER website. A new learner
+question has a mandatory two-turn boundary:
+
+1. ChatGPT calls `map_question` only, presents the materially different readings, and stops.
+2. The learner explicitly chooses, edits, rejects, or adds one reading.
+3. Only then may ChatGPT call `configure_world` for a matching checked-in adapter.
+
+No server instruction, tool description, or result may imply that the existence of `orbit.v1`
+makes orbit the default. An unsupported reading remains useful and names the missing experiment.
+The public site stays deterministic; ChatGPT is the conversational host for this path.

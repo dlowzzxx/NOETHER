@@ -56,6 +56,16 @@ not used for a deterministic reset. Naive-human wording wins over internal symme
     answers. Pin/edit/reject belong to a later `CURATE MY MAP` disclosure.
 11. **Every teaching act pays off.** A promise precedes the action; a plain-language receipt follows
     the measurement. Receipts name only what the learner actually caused or compared.
+12. **Course means motion and handoff.** A first visit starts Act I automatically; each act has one
+    dominant continuation into the next act. “Automatic” never means an unskippable lock: pause,
+    skip, replay, and Free Play remain visible.
+13. **Time starts when the learner can see it.** Scene clocks reset on scene entry and instrument
+    clocks reset on FIRE. A trail grows behind a moving head; it never appears as a completed answer.
+    Re-entering a scene replays its causal motion. Reduced motion renders the same final information
+    as a stable diagram.
+14. **Machinery is earned.** Case-file controls, graph curation, complete diffs, equations, and audit
+    tables stay behind an explicit Advanced disclosure until the learner has seen the story or made
+    the first measurement.
 
 ## World mappings
 

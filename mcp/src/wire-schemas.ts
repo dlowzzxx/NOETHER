@@ -190,7 +190,7 @@ export const mapQuestionWireOutputShape = {
   source: sourceDocument(),
   questionNode: questionNode(),
   branches: z.array(branchNode()).min(2).max(6),
-  learnerActionRequired: z.enum(["review_edit_pin_or_reject_branches"]),
+  learnerActionRequired: z.enum(["choose_one_branch_or_add_their_own_before_any_world"]),
   authorityNotice: z.string(),
 };
 

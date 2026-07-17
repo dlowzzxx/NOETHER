@@ -43,7 +43,11 @@ test("evidence status, reduced motion, and readable controls survive the spectac
   ]);
   assert.match(labSource, /DERIVED · NOT YET MEASURED/);
   assert.match(labSource, /prefers-reduced-motion: reduce/);
-  assert.match(canvasSource, /reducedMotion \? 4_000/);
+  assert.match(canvasSource, /reducedMotion \? 12_000/);
+  assert.match(canvasSource, /drawCausalCones\(context, centerX, centerY, horizonPx, elapsed\)/);
+  assert.match(canvasSource, /drawCmbFlow\(context, centerX, centerY, horizonPx, elapsed\)/);
+  assert.match(canvasSource, /FINAL FLASH · PREDICTED, NOT OBSERVED/);
+  assert.match(canvasSource, /traceElapsedRef\.current = 0/);
   assert.match(styleSource, /\.sceneRail button[^}]*font-size: 16px/);
   assert.match(styleSource, /\.benderControls button[^}]*font-size: 20px/);
   assert.doesNotMatch(styleSource, /backdrop-filter|(?:linear|radial|conic)-gradient\s*\(/i);

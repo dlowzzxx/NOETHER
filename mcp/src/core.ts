@@ -144,9 +144,9 @@ export function mapQuestion(rawInput: unknown) {
     source: input.source,
     questionNode: input.questionNode,
     branches: input.branches,
-    learnerActionRequired: "review_edit_pin_or_reject_branches",
+    learnerActionRequired: "choose_one_branch_or_add_their_own_before_any_world",
     authorityNotice:
-      "These branches are source-anchored proposals. Unsupported branches stay visible with the experiment NOETHER is missing; the learner may edit, pin, or reject every branch.",
+      "STOP HERE. Present these source-anchored branches in plain language and ask the learner to choose, edit, reject, or add one. Do not configure or open any world until the learner explicitly chooses a branch in a later message. Unsupported branches stay visible with the experiment NOETHER is missing.",
   });
 }
 

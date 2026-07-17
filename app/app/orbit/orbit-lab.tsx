@@ -23,6 +23,7 @@ import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
 import { CourseRail } from "@/components/course/course-rail";
 import { OrbitWorld } from "./orbit-world";
 import { LawDuelLab } from "./law-duel-lab";
+import { OrbitCaseStory } from "./orbit-case-story";
 import styles from "./orbit.module.css";
 
 const DEFAULT_OVERLAYS: OrbitOverlays = {
@@ -38,42 +39,7 @@ function OrbitCaseIntro({ onInvestigate, onDuel }: {
   readonly onInvestigate: () => void;
   readonly onDuel: () => void;
 }) {
-  return <main className={styles.caseIntro} style={DESIGN_CSS_VARIABLES}>
-    <section className={styles.caseStory}>
-      <span>ACT III · CASE FILE №1 · THIS ACTUALLY HAPPENED</span>
-      <h1>The AI looked wrong.<br /><b>The answer sheet was worse.</b></h1>
-      <p>In June, an orbit AI went viral. This week we audited the saved artifacts. The “correct” reference path cut <strong>3,197 km inside Earth</strong> and missed the true path by <strong>1,463 km</strong>. The corrected model endpoint was off by about <strong>1 km</strong>.</p>
-      <blockquote>The student was fine. The answer sheet was wrong.</blockquote>
-      <p className={styles.casePurpose}>Every internal check could look respectable while the physical domain was impossible. Only comparing the test itself against reality caught the broken authority.</p>
-      <div className={styles.caseIntroActions}>
-        <button type="button" onClick={onInvestigate}>INVESTIGATE THE CASE</button>
-        <button type="button" onClick={onDuel}>SKIP TO THE LAW DUEL</button>
-      </div>
-    </section>
-    <figure className={styles.caseDiagram}>
-      <svg viewBox="0 0 760 560" role="img" aria-labelledby="case-diagram-title case-diagram-desc">
-        <title id="case-diagram-title">Broken Earth benchmark compared with the corrected orbit</title>
-        <desc id="case-diagram-desc">A red reference path crosses deep inside Earth while the corrected lime path remains near the paper-trusted orbit outside the planet.</desc>
-        <defs>
-          <radialGradient id="earth-glow"><stop offset="0" stopColor="#163847" /><stop offset="1" stopColor="#07141a" /></radialGradient>
-          <filter id="soft-glow"><feGaussianBlur stdDeviation="6" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-        </defs>
-        <circle cx="380" cy="300" r="156" fill="url(#earth-glow)" stroke="#7192ff" strokeWidth="3" />
-        <path d="M224 300 A156 156 0 0 1 536 300" fill="none" stroke="#335e70" strokeWidth="2" />
-        <path d="M150 122 C 640 62, 660 428, 180 472 C 70 410, 86 205, 150 122" fill="none" stroke="#d7f542" strokeWidth="4" filter="url(#soft-glow)" />
-        <path d="M158 142 C 610 80, 530 312, 380 304 C 220 296, 118 352, 158 142" fill="none" stroke="#ff715b" strokeWidth="5" strokeDasharray="12 10" />
-        <circle cx="380" cy="304" r="9" fill="#ff715b" />
-        <line x1="380" y1="304" x2="580" y2="390" stroke="#ff715b" strokeWidth="2" />
-        <text x="592" y="390" fill="#ff715b" fontSize="20">REFERENCE PATH</text>
-        <text x="592" y="418" fill="#ffb0a4" fontSize="17">3,197 km underground</text>
-        <line x1="565" y1="128" x2="650" y2="86" stroke="#d7f542" strokeWidth="2" />
-        <text x="414" y="56" fill="#d7f542" fontSize="20">CORRECTED MODEL · ~1 km endpoint miss</text>
-        <text x="380" y="294" fill="#f2eee4" fontSize="18" textAnchor="middle">EARTH</text>
-        <text x="380" y="324" fill="#8fa0ab" fontSize="15" textAnchor="middle">A satellite cannot orbit here.</text>
-      </svg>
-      <figcaption><span className={styles.referenceKey}>BROKEN “ANSWER”</span><span className={styles.modelKey}>CORRECTED MODEL</span><span>DIAGRAM · SAVED-ARTIFACT AUDIT</span></figcaption>
-    </figure>
-  </main>;
+  return <OrbitCaseStory onContinue={onDuel} onOpenInstrument={onInvestigate} />;
 }
 
 function cloneState(state: OrbitState): OrbitState {
@@ -365,6 +331,11 @@ function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
         </div>
 
         {experimentStarted && <aside className={styles.controlPanel} aria-label="Experiment controls and evidence">
+          <section className={styles.instrumentGuide}>
+            <span>ADVANCED FORENSIC INSTRUMENT</span>
+            <b>This panel changes the launch or attacks the answer sheet.</b>
+            <p>You do not need it to finish the course. Use 01–03 to inspect the old orbit model; use 04 to deliberately break or restore the reference calculation.</p>
+          </section>
           <details className={styles.controlSection}>
             <summary className={styles.sectionHeading}><span>01</span><b>Choose another launch</b></summary>
             <label className={styles.selectLabel}>

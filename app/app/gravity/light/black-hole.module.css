@@ -109,6 +109,8 @@
 .temperatureCard i { position: absolute; right: 0; bottom: 0; left: 0; height: calc(var(--level) * 90px); background: #405ba7; opacity: .72; }
 .temperatureCard > div:nth-child(2) i { background: #a94842; }
 .temperatureCard > p { grid-column: 1 / -1; margin: 0; color: var(--paper-muted); font-family: var(--mono); font-size: 14px; text-align: center; }
+.lab[data-scene="3"] .temperatureCard i { transform-origin: bottom; animation: temperature-rise 1.4s cubic-bezier(.2,.8,.2,1) both; }
+.lab[data-scene="3"] .temperatureCard > div:nth-child(2) i { animation-delay: .35s; }
 
 .evidenceLedger { display: grid; gap: 0; width: min(620px, calc(100% - 360px)); }
 .evidenceLedger > div { display: grid; grid-template-columns: 1fr auto; gap: 20px; padding: 13px 6px; border-bottom: 1px solid #2a3640; }
@@ -117,6 +119,10 @@
 .evidenceLedger span { font-family: var(--mono); font-size: 15px; }
 .evidenceLedger span[data-status="measured"] { color: var(--engine); }
 .evidenceLedger span[data-status="derived"] { color: var(--vermilion); }
+.lab[data-scene="5"] .evidenceLedger > div { animation: evidence-stamp .55s ease-out both; }
+.lab[data-scene="5"] .evidenceLedger > div:nth-child(2) { animation-delay: .8s; }
+.lab[data-scene="5"] .evidenceLedger > div:nth-child(3) { animation-delay: 1.6s; }
+.lab[data-scene="5"] .evidenceLedger > div:nth-child(4) { animation-delay: 2.4s; }
 
 .inclination {
   position: absolute;
@@ -160,6 +166,26 @@
 .blackHoleReceipt p { margin: 0 0 14px; color: #c3d0d5; font-size: 16px; line-height: 1.45; }
 .blackHoleReceipt a { display: grid; place-items: center; min-height: 54px; color: #11171b; background: var(--engine); font-family: var(--mono); font-size: 16px; font-weight: 750; text-decoration: none; }
 
+.continueCase {
+  position: absolute;
+  z-index: 19;
+  right: 312px;
+  bottom: 100px;
+  display: grid;
+  place-items: center;
+  min-height: 58px;
+  padding: 0 24px;
+  color: #11171b;
+  background: var(--engine);
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+@keyframes temperature-rise { from { transform: scaleY(0); opacity: .15; } to { transform: scaleY(1); opacity: .72; } }
+@keyframes evidence-stamp { from { transform: translateX(22px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
 @media (max-width: 1100px) {
   .lesson { width: min(560px, calc(100% - 310px)); }
   .lesson h1 { font-size: 48px; }
@@ -192,6 +218,7 @@
   .benderControls { top: 720px; right: 12px; bottom: auto; left: 12px; grid-template-columns: 1fr; }
   .benderControls button { min-height: 62px; border: 0; border-block: 1px solid #2a3640; }
   .blackHoleReceipt { top: 930px; right: 12px; bottom: auto; width: calc(100% - 24px); }
+  .continueCase { top: 930px; right: 12px; bottom: auto; left: 12px; }
   .playback { right: 12px; bottom: 18px; left: 12px; }
   .playback button { flex: 1; }
 }

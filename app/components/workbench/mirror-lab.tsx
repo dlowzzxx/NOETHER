@@ -22,20 +22,13 @@ interface MirrorRun {
   readonly mode: "prepared_fixture" | "local_rule";
 }
 
-function actorLabel(actor: string): string {
-  if (actor === "learner") return "YOUR WORDS";
-  if (actor === "gpt") return "AI SUGGESTION";
-  if (actor === "engine") return "SIMULATION / RULE";
-  return "NAMED SOURCE";
-}
-
 function findingLabel(kind: MirrorFinding["kind"]): string {
   switch (kind) {
     case "missing": return "LOST";
     case "merged": return "MERGED";
     case "reversed": return "REVERSED";
-    case "invented_node": return "INVENTED NODE";
-    case "invented_edge": return "INVENTED EDGE";
+    case "invented_node": return "INVENTED";
+    case "invented_edge": return "INVENTED RELATION";
   }
 }
 
@@ -55,7 +48,6 @@ export function MirrorLab({
   const [phase, setPhase] = useState<MirrorPhase>("ready");
   const [sentence, setSentence] = useState(experiment.sentence);
   const [run, setRun] = useState<MirrorRun | null>(null);
-  const [meaningChanging, setMeaningChanging] = useState<ReadonlySet<string>>(() => new Set());
 
   const reconstruct = () => {
     const normalizedSentence = sentence.trim();
@@ -71,104 +63,104 @@ export function MirrorLab({
       findings: mirrorFindings(graph, reconstruction, diff),
       mode: usesPreparedPass ? "prepared_fixture" : "local_rule",
     });
-    setMeaningChanging(new Set());
     setPhase("diff");
   };
 
-  const toggleMeaning = (id: string) => setMeaningChanging((current) => {
-    const next = new Set(current);
-    if (next.has(id)) next.delete(id); else next.add(id);
-    return next;
-  });
+  const resetToSentence = () => {
+    setRun(null);
+    setPhase("compressed");
+  };
 
   const mergedOriginalCount = run?.diff.mergedGroups
     .reduce((total, group) => total + group.originalNodeIds.length, 0) ?? 0;
+  const changedCount = run
+    ? run.diff.missingNodeIds.length
+      + run.diff.reversedEdgeIds.length
+      + run.diff.inventedNodeIds.length
+      + run.diff.inventedEdgeIds.length
+      + mergedOriginalCount
+    : 0;
 
   return <section className={styles.mirror} data-phase={phase} aria-labelledby="mirror-title">
     <header className={styles.header}>
-      <div><span>THE MIRROR · COMPRESSION-LOSS EXPERIMENT</span><h1 id="mirror-title">What survives one sentence?</h1></div>
-      <p>{question}</p>
-      <button type="button" onClick={onBackToMap}>BACK TO MY MAP</button>
+      <div>
+        <span>ACT IV · THE MIRROR</span>
+        <h1 id="mirror-title">Can one sentence carry the whole thought?</h1>
+        <p>Compress it. Rebuild it without the original. Then compare the relationships—not the confidence.</p>
+      </div>
+      <button type="button" onClick={onBackToMap}>EXIT TO MY QUESTION</button>
     </header>
 
-    <div className={styles.stage}>
-      <section className={styles.original} aria-label="Original learner map">
-        <header><span>01 · BEFORE</span><b>YOUR MAP</b><small>{originalNodes.length} active nodes · {Object.keys(graph.edges).length} relations</small></header>
-        <div className={styles.nodeCloud}>
-          {originalNodes.map((node) => <article key={node.id} data-actor={node.actor}>
-            <small>{actorLabel(node.actor)}</small><p>{node.label}</p>
-          </article>)}
-        </div>
-      </section>
+    <ol className={styles.steps} aria-label="Mirror experiment steps">
+      <li data-active={phase === "ready"} data-done={phase !== "ready"}><span>1</span><b>THE THOUGHT</b></li>
+      <li data-active={phase === "compressed"} data-done={phase === "diff"}><span>2</span><b>ONE SENTENCE</b></li>
+      <li data-active={phase === "diff"}><span>3</span><b>THE DIFFERENCE</b></li>
+    </ol>
 
-      <section className={styles.bottleneck} aria-label="One sentence bottleneck">
-        <div className={styles.slit} aria-hidden="true"><i /><span>1-D</span></div>
-        <header><span>02 · BOTTLENECK</span><b>ONE SENTENCE</b></header>
-        {phase === "ready" ? <div className={styles.sealedSentence}>
-          <p>The sentence is still sealed. Start the compression to expose exactly what gets a place in the line.</p>
-          <button type="button" onClick={() => setPhase("compressed")}>FORCE THIS MAP THROUGH ONE SENTENCE →</button>
-        </div> : <div className={styles.sentenceEditor}>
-          <label htmlFor="mirror-sentence">The entire map, forced into one line</label>
-          <textarea id="mirror-sentence" rows={5} maxLength={480} value={sentence}
-            onChange={(event) => { setSentence(event.target.value); setRun(null); setPhase("compressed"); }} />
-          <div><span>{sentence.length} / 480</span><button type="button" onClick={reconstruct} disabled={!sentence.trim()}>RECONSTRUCT FROM THIS SENTENCE →</button></div>
-          <p>{sentence === experiment.sentence ? experiment.disclosure : "You edited the bottleneck. Reconstruction now uses transparent local clause rules—not AI."}</p>
-        </div>}
-      </section>
-
-      <section className={styles.rebuilt} aria-label="Reconstructed map and deterministic diff">
-        <header><span>03 · AFTER</span><b>WHAT CAME BACK</b><small>{run ? `${run.reconstruction.nodes.length} nodes · ${run.reconstruction.edges.length} relations` : "sealed until reconstruction"}</small></header>
-        {!run ? <div className={styles.emptyRebuild} aria-hidden="true"><i /><i /><i /><p>NO STRUCTURE YET</p></div> : <>
-          <div className={styles.rebuiltNodes}>
-            {run.reconstruction.nodes.map((node) => {
-              const invented = run.diff.inventedNodeIds.includes(node.id);
-              const merged = run.diff.mergedGroups.some((group) => group.reconstructedNodeId === node.id);
-              return <article key={node.id} data-invented={invented} data-merged={merged}>
-                <small>{invented ? "NEVER IN YOUR MAP" : merged ? "MULTIPLE IDEAS COLLAPSED HERE" : "RECONSTRUCTED"}</small>
-                <p>{node.label}</p>
-              </article>;
-            })}
-          </div>
-          <ol className={styles.rebuiltEdges} aria-label="Reconstructed relations">
-            {run.reconstruction.edges.map((edge) => {
-              const from = run.reconstruction.nodes.find((node) => node.id === edge.fromNodeId)?.label;
-              const to = run.reconstruction.nodes.find((node) => node.id === edge.toNodeId)?.label;
-              return <li key={edge.id} data-invented={run.diff.inventedEdgeIds.includes(edge.id)}>{from} <b>→</b> {to}</li>;
-            })}
-          </ol>
-        </>}
-      </section>
-    </div>
-
-    {run && <section className={styles.diff} aria-live="polite" aria-atomic="true">
-      <header>
-        <div><span>DETERMINISTIC LEXICAL / EDGE DIFF</span><h2>The sentence did not preserve the map.</h2></div>
-        <dl>
-          <div data-kind="survived"><dt>{run.diff.preservedNodeIds.length}</dt><dd>SURVIVED</dd></div>
-          <div data-kind="merged"><dt>{mergedOriginalCount}→{run.diff.mergedGroups.length}</dt><dd>MERGED</dd></div>
-          <div data-kind="missing"><dt>{run.diff.missingNodeIds.length}</dt><dd>LOST</dd></div>
-          <div data-kind="reversed"><dt>{run.diff.reversedEdgeIds.length}</dt><dd>REVERSED</dd></div>
-          <div data-kind="invented"><dt>{run.diff.inventedNodeIds.length + run.diff.inventedEdgeIds.length}</dt><dd>INVENTED</dd></div>
-        </dl>
-      </header>
-      <div className={styles.findingGrid}>
-        {run.findings.length === 0 ? <p>No difference crossed this lexical audit&apos;s thresholds.</p> : run.findings.map((finding) => <article key={finding.id} data-kind={finding.kind} data-marked={meaningChanging.has(finding.id)}>
-          <span>{findingLabel(finding.kind)}</span><h3>{finding.title}</h3><p>{finding.detail}</p>
-          <button type="button" aria-pressed={meaningChanging.has(finding.id)} onClick={() => toggleMeaning(finding.id)}>
-            {meaningChanging.has(finding.id) ? "MARKED · THIS CHANGED MY MEANING" : "THIS CHANGED WHAT I MEANT"}
-          </button>
-        </article>)}
+    {phase === "ready" && <main className={styles.focusStage}>
+      <span>START WITH THE STRUCTURE</span>
+      <blockquote>{question}</blockquote>
+      <p>This thought currently contains <b>{originalNodes.length} ideas</b> and <b>{Object.keys(graph.edges).length} named relationships</b>. The next step forces all of them through one line.</p>
+      <div className={styles.ideaPreview} aria-label="A sample of ideas in the thought map">
+        {originalNodes.slice(0, 4).map((node) => <span key={node.id}>{node.label}</span>)}
       </div>
-      <aside className={styles.mirrorReceipt}>
+      <button type="button" onClick={() => setPhase("compressed")}>COMPRESS IT TO ONE SENTENCE →</button>
+    </main>}
+
+    {phase === "compressed" && <main className={styles.focusStage}>
+      <span>THE ONE-DIMENSIONAL KEYHOLE</span>
+      <blockquote className={styles.sentence}>{sentence}</blockquote>
+      <p>This sounds complete. The rebuild gets only this line—never the original map.</p>
+      <button type="button" onClick={reconstruct} disabled={!sentence.trim()}>REBUILD FROM THE LINE →</button>
+      <details className={styles.editDisclosure}>
+        <summary>Advanced · edit the sentence before rebuilding</summary>
+        <label htmlFor="mirror-sentence">The entire map, forced into one sentence</label>
+        <textarea id="mirror-sentence" rows={4} maxLength={480} value={sentence} onChange={(event) => setSentence(event.target.value)} />
+        <small>{sentence === experiment.sentence ? experiment.disclosure : "Edited by you. Reconstruction uses transparent local clause rules—not AI."}</small>
+      </details>
+    </main>}
+
+    {phase === "diff" && run && <main className={styles.resultStage} aria-live="polite">
+      <header>
+        <span>THE SENTENCE SOUNDED WHOLE. THE RELATIONSHIPS WERE NOT.</span>
+        <h2>{changedCount === 0 ? "This audit found no flagged change." : `${changedCount} pieces changed in this reconstruction.`}</h2>
+        <p>This is a deterministic word-and-edge comparison. It can miss synonyms; it cannot decide what matters to you.</p>
+      </header>
+
+      <dl className={styles.scoreRow}>
+        <div><dt>{run.diff.preservedNodeIds.length}</dt><dd>SURVIVED</dd></div>
+        <div><dt>{mergedOriginalCount}→{run.diff.mergedGroups.length}</dt><dd>MERGED</dd></div>
+        <div><dt>{run.diff.missingNodeIds.length}</dt><dd>LOST</dd></div>
+        <div><dt>{run.diff.inventedNodeIds.length + run.diff.inventedEdgeIds.length}</dt><dd>INVENTED</dd></div>
+      </dl>
+
+      <section className={styles.findings} aria-label="Most important reconstruction differences">
+        {run.findings.length === 0
+          ? <p>No difference crossed this literal audit’s thresholds. That is a bounded result, not proof that meaning was preserved.</p>
+          : run.findings.slice(0, 4).map((finding) => <article key={finding.id}>
+            <span>{findingLabel(finding.kind)}</span><h3>{finding.title}</h3><p>{finding.detail}</p>
+          </article>)}
+      </section>
+
+      <aside className={styles.receipt}>
         <span>ACT IV RECEIPT · YOU NOW KNOW</span>
         <b>A fluent sentence can preserve words while changing relationships.</b>
-        <p>The computed diff can flag losses, merges, reversals, and inventions. You—not the model—decide which ones changed your meaning.</p>
+        <p>The machine can flag losses, merges, reversals, and inventions. You—not the model—decide which ones changed your meaning.</p>
       </aside>
+
+      <details className={styles.auditDisclosure}>
+        <summary>Advanced · inspect the complete before/after audit</summary>
+        <div>
+          <section><h3>BEFORE · {originalNodes.length} IDEAS</h3><ul>{originalNodes.map((node) => <li key={node.id}>{node.label}</li>)}</ul></section>
+          <section><h3>AFTER · {run.reconstruction.nodes.length} IDEAS</h3><ul>{run.reconstruction.nodes.map((node) => <li key={node.id}>{node.label}</li>)}</ul></section>
+        </div>
+        <p>Run mode: {run.mode === "prepared_fixture" ? "prepared disclosed reconstruction" : "transparent local clause rules"}. This does not prove a causal theory of Transformer hallucination.</p>
+      </details>
+
       <footer>
-        <p><b>{meaningChanging.size}</b> differences marked meaning-changing by you. NOETHER does not decide that threshold.</p>
-        <p>This measures this reconstruction under a literal lexical/edge audit. It does not prove why a Transformer hallucinates, and synonyms can look falsely missing.</p>
-        <div><button type="button" onClick={() => { setRun(null); setMeaningChanging(new Set()); setPhase("compressed"); }}>EDIT THE SENTENCE · RUN AGAIN</button><button type="button" onClick={onBackToMap}>RETURN TO MY MAP</button></div>
+        <button type="button" onClick={resetToSentence}>EDIT THE SENTENCE · TRY AGAIN</button>
+        <button type="button" onClick={onBackToMap}>ASK A DIFFERENT QUESTION</button>
       </footer>
-    </section>}
+    </main>}
   </section>;
 }

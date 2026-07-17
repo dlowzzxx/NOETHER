@@ -112,7 +112,7 @@ export const mapQuestionOutputShape = {
   source: sourceDocumentSchema,
   questionNode: questionNodeSchema,
   branches: z.array(branchNodeSchema).min(2).max(6),
-  learnerActionRequired: z.literal("review_edit_pin_or_reject_branches"),
+  learnerActionRequired: z.literal("choose_one_branch_or_add_their_own_before_any_world"),
   authorityNotice: z.string(),
 };
 

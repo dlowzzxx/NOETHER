@@ -15,7 +15,7 @@ const ACTS: readonly Readonly<{
   { id: "keyhole", number: "I", title: "The Keyhole", promise: "See what compression can lose", href: "/" },
   { id: "detector", number: "II", title: "The Detector", promise: "Change one thing and measure", href: "/gravity" },
   { id: "case", number: "III", title: "The Case", promise: "Catch a broken answer sheet", href: "/orbit" },
-  { id: "mirror", number: "IV", title: "The Mirror", promise: "Test your own thought", href: "/?mode=mirror" },
+  { id: "mirror", number: "IV", title: "The Mirror", promise: "Test your own thought", href: "/?mode=mirror&course=1" },
 ] as const;
 
 export function CourseRail({ active }: { readonly active: CourseAct }) {
@@ -30,6 +30,6 @@ export function CourseRail({ active }: { readonly active: CourseAct }) {
         </Link>
       </li>)}
     </ol>
-    <Link className={styles.freePlay} href="/mission">Free play</Link>
+    <Link className={styles.freePlay} href="/?free=1">Free play</Link>
   </nav>;
 }

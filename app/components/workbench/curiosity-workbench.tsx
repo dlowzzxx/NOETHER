@@ -26,7 +26,6 @@ const BOTTLE_QUESTION = "Why can a sealed bottle change shape after a mountain-t
 const MOON_QUESTION = "Can five metres per second change a journey around the Moon?";
 const PINN_QUESTION = "Did this neural network learn gravity, or memorize one orbit?";
 const SEAL_ALTITUDE_M = 2_500;
-const BOTTLENECK_OPENING_KEY = "noether.opening.bottleneck.v1";
 const ROOT_TUTORIAL_KEY = "noether.tutorial.root.v1";
 const EXAMPLES = [
   { short: "A sealed bottle after a drive", full: BOTTLE_QUESTION },
@@ -238,10 +237,14 @@ export function CuriosityWorkbench() {
     let cancelled = false;
     let nextOpening: "visible" | "hidden" = "visible";
     let nextGuide: 0 | null = 0;
+    let mirrorMode = false;
+    let preparedMirrorCourse = false;
     try {
-      if (window.localStorage.getItem(BOTTLENECK_OPENING_KEY) === "seen") nextOpening = "hidden";
       if (window.localStorage.getItem(ROOT_TUTORIAL_KEY) === "dismissed") nextGuide = null;
-      if (new URLSearchParams(window.location.search).get("mode") === "mirror") {
+      const parameters = new URLSearchParams(window.location.search);
+      mirrorMode = parameters.get("mode") === "mirror";
+      preparedMirrorCourse = mirrorMode && parameters.get("course") === "1";
+      if (mirrorMode || parameters.get("free") === "1") {
         nextOpening = "hidden";
         nextGuide = null;
       }
@@ -252,7 +255,17 @@ export function CuriosityWorkbench() {
       if (cancelled) return;
       setOpeningState(nextOpening);
       setRootGuideStep(nextGuide);
-      if (new URLSearchParams(window.location.search).get("mode") === "mirror") setMirrorIntent(true);
+      if (preparedMirrorCourse) {
+        const preparedGraph = buildQuestionMap(BOTTLE_QUESTION);
+        setQuestionDraft(BOTTLE_QUESTION);
+        setQuestion(BOTTLE_QUESTION);
+        setGraph(preparedGraph);
+        setSelectedNodeId(firstRunnableNodeId(preparedGraph));
+        setSurface("mirror");
+        setPhase("mapped");
+      } else if (mirrorMode) {
+        setMirrorIntent(true);
+      }
     });
     return () => { cancelled = true; };
   }, []);
@@ -335,27 +348,12 @@ export function CuriosityWorkbench() {
     router.push(nodeId === "keyword-cannonball-branch" ? "/gravity" : "/orbit");
   };
 
-  const rememberOpening = () => {
-    try {
-      window.localStorage.setItem(BOTTLENECK_OPENING_KEY, "seen");
-    } catch {
-      // The opening can still be skipped for this session when storage is unavailable.
-    }
-    setOpeningState("hidden");
-  };
-
   const enterWorkbench = () => {
-    rememberOpening();
+    setOpeningState("hidden");
     setMirrorIntent(false);
   };
 
-  const enterMirror = () => {
-    rememberOpening();
-    setSurface("world");
-    setPhase("free");
-    setQuestionDraft("");
-    setMirrorIntent(true);
-  };
+  const continueCourse = () => router.push("/gravity");
 
   function dismissRootGuide() {
     try {
@@ -436,7 +434,7 @@ export function CuriosityWorkbench() {
   };
 
   if (openingState === "checking") return <main className={styles.openingCheck} aria-label="Opening NOETHER" />;
-  if (openingState === "visible") return <BottleneckOpening onEnter={enterWorkbench} onMirror={enterMirror} />;
+  if (openingState === "visible") return <BottleneckOpening onEnter={enterWorkbench} onContinueCourse={continueCourse} />;
 
   return <main className={styles.workbench} style={DESIGN_CSS_VARIABLES} data-surface={surface} data-phase={phase}>
     <CourseRail active={surface === "mirror" || mirrorIntent ? "mirror" : "keyhole"} />
@@ -461,6 +459,11 @@ export function CuriosityWorkbench() {
       <details className={styles.exampleDrawer}><summary>Need a prepared question instead?</summary>
         <div className={styles.exampleSparks} aria-label="Worked examples with prepared maps">{EXAMPLES.map((example) =>
           <button key={example.short} type="button" title={example.full} onClick={() => chooseExample(example.full)}><i /><span><small>PREPARED MAP</small>{example.short}</span></button>)}</div>
+      </details>
+      <details className={styles.connectorHelp}>
+        <summary>Using the NOETHER connector inside ChatGPT</summary>
+        <p>Enable NOETHER from ChatGPT’s Apps/Tools menu. Ask it to <b>map</b> your question and stop. Choose a branch in your next message; only then should it configure a world.</p>
+        <code>Use NOETHER to map this question. Show me the different meanings and stop before choosing a world: …</code>
       </details>
       {rootGuideStep !== null ? <aside className={styles.rootGuide} aria-live="polite">
         <p>{rootGuideStep === 0 ? "Move your amber velocity arrow—or start typing. Either path is valid." : "Turn the question into a map. Nothing has answered it yet."}</p>

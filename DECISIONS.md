@@ -2096,3 +2096,38 @@ The deployed route and scientific implementation remain bounded by [069]. Public
 not OWNER satisfaction, comprehension, naive-learner evidence, a hosted GPT-5.6 trace, RC, or a win
 claim. Next: OWNER creates the connector at the same `/api/noether` URL, then uses the course without
 briefing before any further feature promotion.
+
+## [071] 2026-07-17 — CORE-CODEX-01 — Owner-first-touch failures repaired at their causes
+Status: LOCAL RELEASE CANDIDATE / EXACT DEPLOYMENT AND OWNER RE-WALK OPEN
+
+The OWNER created the ChatGPT connector but found that a new question did not create a useful pause:
+the conversation continued into orbit. The OWNER also found that the default Keyhole could remain
+suppressed by earlier local storage, the black-hole scenes and fired light looked paused or already
+complete, the Case exposed an unexplained instrument, and the Mirror was unusable. These are product
+failures; the existence of passing tests and good hidden machinery does not mitigate them.
+
+The repair removes the persistent cold-open suppression: `/` always starts the Keyhole and only an
+explicit Free Play route bypasses it. Its final action now continues to Cannonball. The black-hole
+Canvas has independent scene and trace clocks: causal photons, pair separation, CMB intake, the
+evaporation curve and labeled predicted flash, the auto-demo beams, and learner-fired rays all move
+after they become visible. Reduced motion receives completed diagrams. The computed geodesics and
+scientific evidence boundaries remain unchanged.
+
+`/orbit` now opens an eleven-second autoplaying visual audit that shows the broken red path entering
+Earth, the 3,197 km impossibility stamp, and the corrected ~1 km path before offering the law duel or
+advanced forensic controls. The Mirror is reduced to one task and one dominant action per step;
+complete before/after data and editing remain under Advanced. The course path is now Keyhole →
+Cannonball/Detector → Case → Mirror, with direct routes and Free Play always available.
+
+The MCP server advances to 0.3.0 and repeats the conversation state machine in server instructions,
+tool descriptions, and the `map_question` result: map a new question, present branches, STOP, wait
+for an explicit later learner choice, and never default to orbit. The connector is ChatGPT's tool
+surface, not a live-AI feature inside the deterministic public page.
+
+Capable-browser inspection confirmed visible movement in the one-way-door photons and pair split,
+the progressive red evaporation curve and predicted final flash, progressive demo and learner light
+traces, the automatic Case story/receipt, and the rebuilt Mirror's complete two-action path without
+overlap. The full application suite passes 200/200, the MCP suite passes 12/12, both TypeScript
+checks pass, ESLint passes, and the production build succeeds. Exact commit, push, Sites release,
+public MCP 0.3.0 check, and OWNER acceptance remain the close sequence. No new mode is promoted
+before that sequence.

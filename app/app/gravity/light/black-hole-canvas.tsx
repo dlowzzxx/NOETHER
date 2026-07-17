@@ -9,6 +9,8 @@ interface Props {
   readonly showLabels: boolean;
   readonly traces: readonly LightRayTrace[];
   readonly reducedMotion: boolean;
+  readonly paused: boolean;
+  readonly aimImpactParameterRs: number;
 }
 
 const COLORS = {
@@ -36,9 +38,15 @@ const DISK_PARTICLES = Array.from({ length: 720 }, (_, index) => ({
 }));
 
 const PAIRS = Array.from({ length: 90 }, (_, index) => ({
-  radius: 1.15 + ((index * 53) % 89) / 88 * 2.7,
+  radius: 1.03 + ((index * 53) % 89) / 88 * .34,
   angle: ((index * 149) % 360) * Math.PI / 180,
   phase: ((index * 31) % 100) / 100 * Math.PI * 2,
+  speed: .72 + ((index * 19) % 17) / 17 * .7,
+}));
+
+const FLASH_RAYS = Array.from({ length: 54 }, (_, index) => ({
+  angle: index / 54 * Math.PI * 2 + ((index * 17) % 13) * .015,
+  reach: .55 + ((index * 29) % 23) / 23 * .7,
 }));
 
 function clamp(value: number, minimum: number, maximum: number): number {
@@ -199,26 +207,78 @@ function drawAccretionSystem(
   }
 }
 
+function drawHorizonDiagram(
+  context: CanvasRenderingContext2D,
+  centerX: number,
+  centerY: number,
+  horizonPx: number,
+  time: number,
+) {
+  const breathing = 1 + Math.sin(time * .0012) * .015;
+  const veil = context.createRadialGradient(
+    centerX,
+    centerY,
+    horizonPx * .35,
+    centerX,
+    centerY,
+    horizonPx * 3.4,
+  );
+  veil.addColorStop(0, "rgba(0,0,0,1)");
+  veil.addColorStop(.42, "rgba(0,0,0,.96)");
+  veil.addColorStop(1, "rgba(0,0,0,0)");
+  context.fillStyle = veil;
+  context.beginPath();
+  context.arc(centerX, centerY, horizonPx * 3.4, 0, Math.PI * 2);
+  context.fill();
+
+  context.fillStyle = "#000";
+  context.beginPath();
+  context.arc(centerX, centerY, horizonPx * breathing, 0, Math.PI * 2);
+  context.fill();
+  context.strokeStyle = "rgba(143,160,171,.82)";
+  context.lineWidth = 1.2;
+  context.stroke();
+
+  context.strokeStyle = `rgba(240,201,106,${.38 + .18 * Math.sin(time * .0016)})`;
+  context.setLineDash([3, 6]);
+  context.beginPath();
+  context.arc(centerX, centerY, horizonPx * 1.5, 0, Math.PI * 2);
+  context.stroke();
+  context.setLineDash([]);
+}
+
 function drawCausalCones(
   context: CanvasRenderingContext2D,
   centerX: number,
   centerY: number,
   horizonPx: number,
+  time: number,
 ) {
+  const teachingReveal = clamp(time / 5_500, 0, 1);
   for (let index = 0; index < 5; index += 1) {
     const radius = horizonPx * (4.3 - index * .68);
     const x = centerX + radius;
     const inward = clamp(horizonPx / radius, .12, 1);
-    const tilt = Math.PI - inward * 1.2;
+    const tiltAmount = inward * 1.2 * (.28 + .72 * teachingReveal);
+    const tilt = Math.PI - tiltAmount;
     const opening = .62 - inward * .32;
     context.strokeStyle = radius < horizonPx * 1.3 ? COLORS.vermilion : index > 2 ? COLORS.amber : COLORS.paper;
     context.lineWidth = 2;
     for (const sign of [-1, 1]) {
-      const angle = tilt + sign * opening;
+      const angle = tilt + sign * opening + Math.sin(time * .0014 + index) * .025;
+      const rayLength = horizonPx * 1.3;
+      const endX = x + Math.cos(angle) * rayLength;
+      const endY = centerY + Math.sin(angle) * rayLength;
       context.beginPath();
       context.moveTo(x, centerY);
-      context.lineTo(x + Math.cos(angle) * horizonPx * 1.3, centerY + Math.sin(angle) * horizonPx * 1.3);
+      context.lineTo(endX, endY);
       context.stroke();
+
+      const travel = (time * .00034 + index * .17 + (sign > 0 ? .11 : .61)) % 1;
+      context.fillStyle = radius < horizonPx * 1.3 ? COLORS.vermilion : COLORS.paper;
+      context.beginPath();
+      context.arc(x + (endX - x) * travel, centerY + (endY - centerY) * travel, 2.2, 0, Math.PI * 2);
+      context.fill();
     }
     context.fillStyle = COLORS.paper;
     context.beginPath();
@@ -235,27 +295,69 @@ function drawPairs(
   time: number,
 ) {
   for (const pair of PAIRS) {
-    const life = .5 + .5 * Math.sin(time * .0018 + pair.phase);
-    if (life < .46) continue;
-    const radius = pair.radius * horizonPx;
-    const x = centerX + Math.cos(pair.angle) * radius;
-    const y = centerY + Math.sin(pair.angle) * radius;
-    context.fillStyle = `rgba(240,201,106,${life * .7})`;
-    context.fillRect(x - 4, y, 3, 3);
-    context.fillStyle = `rgba(113,146,255,${life * .7})`;
-    context.fillRect(x + 4, y, 3, 3);
+    const cycle = (time * .00028 * pair.speed + pair.phase / (Math.PI * 2)) % 1;
+    const fade = Math.sin(cycle * Math.PI);
+    if (fade < .16) continue;
+    const inwardRadius = Math.max(.4, pair.radius - cycle * .72) * horizonPx;
+    const outwardRadius = (pair.radius + cycle * 2.5) * horizonPx;
+    const inwardX = centerX + Math.cos(pair.angle) * inwardRadius;
+    const inwardY = centerY + Math.sin(pair.angle) * inwardRadius;
+    const outwardX = centerX + Math.cos(pair.angle) * outwardRadius;
+    const outwardY = centerY + Math.sin(pair.angle) * outwardRadius;
+
+    context.strokeStyle = `rgba(143,160,171,${fade * .22})`;
+    context.lineWidth = 1;
+    context.beginPath();
+    context.moveTo(inwardX, inwardY);
+    context.lineTo(outwardX, outwardY);
+    context.stroke();
+    context.fillStyle = `rgba(255,113,91,${fade * .82})`;
+    context.beginPath();
+    context.arc(inwardX, inwardY, 2.2, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = `rgba(215,245,66,${fade * .82})`;
+    context.beginPath();
+    context.arc(outwardX, outwardY, 2.2, 0, Math.PI * 2);
+    context.fill();
   }
+}
+
+function drawCmbFlow(
+  context: CanvasRenderingContext2D,
+  centerX: number,
+  centerY: number,
+  horizonPx: number,
+  time: number,
+) {
+  for (let index = 0; index < 18; index += 1) {
+    const angle = index / 18 * Math.PI * 2 + time * .000035;
+    const travel = (time * .00013 + index / 18) % 1;
+    const radius = horizonPx * (5.7 - 4.5 * travel);
+    const alpha = clamp(1 - Math.max(0, travel - .78) / .22, 0, 1);
+    context.fillStyle = `rgba(113,146,255,${.22 + alpha * .58})`;
+    context.beginPath();
+    context.arc(centerX + Math.cos(angle) * radius, centerY + Math.sin(angle) * radius, 1.7 + travel * 1.2, 0, Math.PI * 2);
+    context.fill();
+  }
+  const outgoingTravel = (time * .000045) % 1;
+  const outgoingRadius = horizonPx * (1.08 + outgoingTravel * 3.5);
+  context.fillStyle = `rgba(240,201,106,${.75 * Math.sin(outgoingTravel * Math.PI)})`;
+  context.beginPath();
+  context.arc(centerX - outgoingRadius, centerY - outgoingRadius * .24, 2, 0, Math.PI * 2);
+  context.fill();
 }
 
 function drawEvaporationCurve(
   context: CanvasRenderingContext2D,
   width: number,
   height: number,
+  time: number,
 ) {
   const left = width * .16;
   const top = height * .2;
   const curveWidth = width * .58;
   const curveHeight = height * .48;
+  const progress = clamp(time / 11_500, 0, 1);
   context.strokeStyle = "rgba(143,160,171,.42)";
   context.lineWidth = 1;
   context.beginPath();
@@ -266,18 +368,64 @@ function drawEvaporationCurve(
   context.strokeStyle = COLORS.vermilion;
   context.lineWidth = 3;
   context.beginPath();
-  for (let index = 0; index <= 220; index += 1) {
+  const endIndex = Math.max(2, Math.floor(220 * progress));
+  let finalX = left;
+  let finalY = top;
+  for (let index = 0; index <= endIndex; index += 1) {
     const t = index / 220;
     const mass = Math.pow(Math.max(0, 1 - Math.pow(t, 6)), 1 / 3);
     const x = left + t * curveWidth;
     const y = top + (1 - mass) * curveHeight;
     if (index === 0) context.moveTo(x, y);
     else context.lineTo(x, y);
+    finalX = x;
+    finalY = y;
   }
   context.stroke();
+  context.fillStyle = COLORS.vermilion;
+  context.beginPath();
+  context.arc(finalX, finalY, 4, 0, Math.PI * 2);
+  context.fill();
   text(context, "MASS", left - 8, top - 16, COLORS.muted, "left", 12);
   text(context, "TIME (LOG) → ~10⁶⁷ YEARS", left + curveWidth / 2, top + curveHeight + 30, COLORS.muted, "center", 12);
   text(context, "SMALLER → HOTTER → FASTER", left + curveWidth * .72, top + curveHeight * .32, COLORS.amber, "center", 14);
+
+  const mass = Math.pow(Math.max(0, 1 - Math.pow(progress, 6)), 1 / 3);
+  const holeX = width * .80;
+  const holeY = height * .39;
+  const holeRadius = Math.max(2, Math.min(width, height) * .085 * mass);
+  const heat = clamp((1 / Math.max(.035, mass) - 1) / 18, 0, 1);
+  const glow = context.createRadialGradient(holeX, holeY, holeRadius, holeX, holeY, holeRadius + 34 + heat * 120);
+  glow.addColorStop(0, `rgba(255,239,190,${.22 + heat * .72})`);
+  glow.addColorStop(.3, `rgba(255,113,91,${heat * .34})`);
+  glow.addColorStop(1, "rgba(255,113,91,0)");
+  context.fillStyle = glow;
+  context.beginPath();
+  context.arc(holeX, holeY, holeRadius + 34 + heat * 120, 0, Math.PI * 2);
+  context.fill();
+  context.fillStyle = "#000";
+  context.beginPath();
+  context.arc(holeX, holeY, holeRadius, 0, Math.PI * 2);
+  context.fill();
+
+  if (progress > .92) {
+    const flash = clamp((progress - .92) / .08, 0, 1);
+    context.save();
+    context.translate(holeX, holeY);
+    context.strokeStyle = `rgba(255,239,190,${.9 * (1 - flash * .45)})`;
+    for (const ray of FLASH_RAYS) {
+      const inner = 8 + flash * 12;
+      const outer = 26 + flash * Math.min(width, height) * .34 * ray.reach;
+      context.beginPath();
+      context.moveTo(Math.cos(ray.angle) * inner, Math.sin(ray.angle) * inner);
+      context.lineTo(Math.cos(ray.angle) * outer, Math.sin(ray.angle) * outer);
+      context.stroke();
+    }
+    context.restore();
+    context.fillStyle = `rgba(255,255,238,${.15 * Math.sin(flash * Math.PI)})`;
+    context.fillRect(0, 0, width, height);
+    text(context, "FINAL FLASH · PREDICTED, NOT OBSERVED", holeX, holeY + Math.min(width, height) * .25, COLORS.amber, "center", 13);
+  }
 }
 
 function drawTraces(
@@ -288,15 +436,32 @@ function drawTraces(
   centerY: number,
   traces: readonly LightRayTrace[],
   time: number,
+  aimImpactParameterRs: number,
 ) {
   const scale = Math.min(width / 104, height / 66);
+  const aimY = centerY - aimImpactParameterRs * 2 * scale;
+  context.strokeStyle = "rgba(240,201,106,.56)";
+  context.setLineDash([5, 6]);
+  context.beginPath();
+  context.moveTo(0, aimY);
+  context.lineTo(Math.min(centerX * .44, 170), aimY);
+  context.stroke();
+  context.setLineDash([]);
+  text(context, "YOUR AIM", 20, aimY - 9, COLORS.amber, "left", 11);
+
   for (let traceIndex = 0; traceIndex < traces.length; traceIndex += 1) {
     const trace = traces[traceIndex]!;
-    const reveal = clamp((time * .00022 - traceIndex * .12), .08, 1);
+    const isDemoSequence = traces.length <= 3;
+    const isLatest = traceIndex === traces.length - 1;
+    const reveal = isDemoSequence
+      ? clamp((time - traceIndex * 1_050) / 2_700, .02, 1)
+      : isLatest
+        ? clamp(time / 2_900, .02, 1)
+        : 1;
     const end = Math.max(2, Math.floor(trace.points.length * reveal));
     context.strokeStyle = trace.outcome === "captured" ? COLORS.vermilion : COLORS.lime;
-    context.globalAlpha = traceIndex === traces.length - 1 ? .98 : .48;
-    context.lineWidth = traceIndex === traces.length - 1 ? 2.5 : 1.4;
+    context.globalAlpha = isLatest ? .98 : .48;
+    context.lineWidth = isLatest ? 2.5 : 1.4;
     context.beginPath();
     for (let index = 0; index < end; index += 1) {
       const point = trace.points[index]!;
@@ -306,15 +471,40 @@ function drawTraces(
       else context.lineTo(x, y);
     }
     context.stroke();
+    const head = trace.points[Math.min(end - 1, trace.points.length - 1)];
+    if (head && reveal < 1) {
+      context.fillStyle = COLORS.paper;
+      context.beginPath();
+      context.arc(centerX + head.xM * scale, centerY + head.yM * scale, 3.2, 0, Math.PI * 2);
+      context.fill();
+    }
     context.globalAlpha = 1;
   }
 }
 
-export function BlackHoleCanvas({ scene, inclinationDeg, showLabels, traces, reducedMotion }: Props) {
+export function BlackHoleCanvas({
+  scene,
+  inclinationDeg,
+  showLabels,
+  traces,
+  reducedMotion,
+  paused,
+  aimImpactParameterRs,
+}: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const sceneStartedRef = useRef(0);
+  const sceneElapsedRef = useRef(0);
+  const traceElapsedRef = useRef(0);
+  const lastFrameRef = useRef<number | null>(null);
 
-  useEffect(() => { sceneStartedRef.current = performance.now(); }, [scene]);
+  useEffect(() => {
+    sceneElapsedRef.current = 0;
+    lastFrameRef.current = null;
+    if (scene === 6) traceElapsedRef.current = 0;
+  }, [scene]);
+
+  useEffect(() => {
+    traceElapsedRef.current = 0;
+  }, [traces]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -324,6 +514,13 @@ export function BlackHoleCanvas({ scene, inclinationDeg, showLabels, traces, red
     let frame = 0;
 
     const paint = (now: number) => {
+      const previous = lastFrameRef.current ?? now;
+      const delta = Math.min(80, Math.max(0, now - previous));
+      lastFrameRef.current = now;
+      if (!paused && !reducedMotion && !document.hidden) {
+        sceneElapsedRef.current += delta;
+        if (scene === 6) traceElapsedRef.current += delta;
+      }
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const pixelWidth = Math.max(1, Math.round(rect.width * dpr));
@@ -335,7 +532,8 @@ export function BlackHoleCanvas({ scene, inclinationDeg, showLabels, traces, red
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       const width = rect.width;
       const height = rect.height;
-      const elapsed = reducedMotion ? 4_000 : now - sceneStartedRef.current;
+      const elapsed = reducedMotion ? 12_000 : sceneElapsedRef.current;
+      const traceElapsed = reducedMotion ? 12_000 : traceElapsedRef.current;
       const centerX = width * (scene === 4 ? .76 : .57);
       const centerY = height * .49;
       const rayScale = Math.min(width / 104, height / 66);
@@ -343,13 +541,18 @@ export function BlackHoleCanvas({ scene, inclinationDeg, showLabels, traces, red
 
       context.fillStyle = "#030609";
       context.fillRect(0, 0, width, height);
-      drawStars(context, width, height, centerX, centerY, horizonPx, now);
-      drawAccretionSystem(context, width, height, centerX, centerY, horizonPx, inclinationDeg, now, showLabels && scene === 1);
+      drawStars(context, width, height, centerX, centerY, horizonPx, elapsed);
+      if (scene === 1 || scene === 5) {
+        drawAccretionSystem(context, width, height, centerX, centerY, horizonPx, inclinationDeg, elapsed, showLabels && scene === 1);
+      } else if (scene !== 4) {
+        drawHorizonDiagram(context, centerX, centerY, horizonPx, elapsed);
+      }
 
-      if (scene === 0) drawCausalCones(context, centerX, centerY, horizonPx);
-      if (scene === 2) drawPairs(context, centerX, centerY, horizonPx, now);
-      if (scene === 4) drawEvaporationCurve(context, width, height);
-      if (scene === 6) drawTraces(context, width, height, centerX, centerY, traces, elapsed);
+      if (scene === 0) drawCausalCones(context, centerX, centerY, horizonPx, elapsed);
+      if (scene === 2) drawPairs(context, centerX, centerY, horizonPx, elapsed);
+      if (scene === 3) drawCmbFlow(context, centerX, centerY, horizonPx, elapsed);
+      if (scene === 4) drawEvaporationCurve(context, width, height, elapsed);
+      if (scene === 6) drawTraces(context, width, height, centerX, centerY, traces, traceElapsed, aimImpactParameterRs);
 
       if (showLabels && scene === 0 && width > 700) {
         text(context, "FUTURES STILL OPEN", centerX + horizonPx * 4.2, centerY + 34, COLORS.muted, "center", 12);
@@ -365,7 +568,7 @@ export function BlackHoleCanvas({ scene, inclinationDeg, showLabels, traces, red
     };
     frame = window.requestAnimationFrame(paint);
     return () => window.cancelAnimationFrame(frame);
-  }, [inclinationDeg, reducedMotion, scene, showLabels, traces]);
+  }, [aimImpactParameterRs, inclinationDeg, paused, reducedMotion, scene, showLabels, traces]);
 
   return <canvas ref={canvasRef} aria-hidden="true" />;
 }

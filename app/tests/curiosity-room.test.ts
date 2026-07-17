@@ -24,21 +24,22 @@ test("root states the learning job before offering course or learner question", 
   assert.doesNotMatch(source, /MuseumShell|RoomThresholds|START THE GUIDED TOUR|confidence/i);
 });
 
-test("first visit opens the honest Bottleneck cinema and permanently exposes replay", async () => {
+test("every direct course visit opens the honest Bottleneck cinema while explicit free play bypasses it", async () => {
   const [root, opening, openingCss] = await Promise.all([
     readFile(rootUrl, "utf8"),
     readFile(openingUrl, "utf8"),
     readFile(openingCssUrl, "utf8"),
   ]);
-  assert.match(root, /BOTTLENECK_OPENING_KEY/);
-  assert.match(root, /<BottleneckOpening onEnter=\{enterWorkbench\} onMirror=\{enterMirror\}/);
+  assert.doesNotMatch(root, /BOTTLENECK_OPENING_KEY/);
+  assert.match(root, /parameters\.get\("free"\) === "1"/);
+  assert.match(root, /<BottleneckOpening onEnter=\{enterWorkbench\} onContinueCourse=\{continueCourse\}/);
   assert.match(root, /▶ Replay the Keyhole/);
-  assert.match(root, /window\.localStorage\.setItem\(BOTTLENECK_OPENING_KEY, "seen"\)/);
+  assert.match(root, /const continueCourse = \(\) => router\.push\("\/gravity"\)/);
   assert.match(opening, /A model's internal vectors use thousands of dimensions per token—not eleven/);
   assert.match(opening, /No literal valleys\. No gravity wells\./);
   assert.match(opening, /This opening is choreography, not a measurement/);
-  assert.match(opening, /SKIP · ENTER NOETHER/);
-  assert.match(opening, /BRING MY THOUGHT TO THE MIRROR/);
+  assert.match(opening, /SKIP CINEMA · START THE COURSE/);
+  assert.match(opening, /CONTINUE · FIRE THE CANNONBALL/);
   assert.match(opening, /ACT I RECEIPT · YOU NOW KNOW/);
   assert.match(opening, /durationMs: 19_000/);
   assert.match(opening, /document\.hidden/);
@@ -49,7 +50,7 @@ test("first visit opens the honest Bottleneck cinema and permanently exposes rep
   assert.doesNotMatch(opening, /string theory explains|transformers are black holes/i);
 });
 
-test("the Bottleneck handoff opens a real Mirror experiment instead of another trailer", async () => {
+test("the course Mirror is a one-action-per-beat experiment with advanced detail disclosed", async () => {
   const [root, mirror, mirrorCss] = await Promise.all([
     readFile(rootUrl, "utf8"),
     readFile(mirrorUrl, "utf8"),
@@ -58,15 +59,15 @@ test("the Bottleneck handoff opens a real Mirror experiment instead of another t
   assert.match(root, /openMirrorAfterMap \? "mirror" : "map"/);
   assert.match(root, /<MirrorLab/);
   assert.match(root, />Mirror<\/button>/);
-  assert.match(mirror, /FORCE THIS MAP THROUGH ONE SENTENCE/);
-  assert.match(mirror, /RECONSTRUCT FROM THIS SENTENCE/);
+  assert.match(mirror, /COMPRESS IT TO ONE SENTENCE/);
+  assert.match(mirror, /REBUILD FROM THE LINE/);
   assert.match(mirror, /computeMirrorDiff\(graph, reconstruction\)/);
   assert.match(mirror, /mirrorFindings\(graph, reconstruction, diff\)/);
-  assert.match(mirror, /THIS CHANGED WHAT I MEANT/);
-  assert.match(mirror, /Prepared two-pass teaching fixture|experiment\.disclosure/);
+  assert.match(mirror, /Advanced · inspect the complete before\/after audit/);
+  assert.match(mirror, /experiment\.disclosure/);
   assert.match(mirror, /transparent local clause rules/);
-  assert.match(mirror, /does not prove why a Transformer hallucinates/);
-  assert.match(mirrorCss, /min-height:\s*44px|padding:\s*0 12px/);
+  assert.match(mirror, /does not prove a causal theory of Transformer hallucination/);
+  assert.match(mirrorCss, /min-height:\s*52px/);
   assert.doesNotMatch(mirror, /black hole|gravity well|string theory|AGI mechanism/i);
 });
 

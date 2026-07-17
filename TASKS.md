@@ -1,10 +1,10 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **MAJOR UPDATE 2 IS PUBLIC; H4a AND HUMAN RELEASE GATES ARE AUTHORITATIVE.** The four-act
-course, question→world spine, Bottleneck/Mirror, Cannonball, One-Way Sky, playable Artemis,
-June-first PINN-H-3 law duel, and conservative four-tool GPT-3 wire schemas are deployed in Sites
-version 7 from commit `e418498`. `OWNER-COURSE-2`, naive-learner comprehension, H4a, H5, video, and
-RC remain open.
+Status: **OWNER-FIRST-TOUCH REPAIR IS LOCAL; H4a AND HUMAN RELEASE GATES ARE AUTHORITATIVE.** The
+OWNER created the connector and found that its conversational order, the automatic course, the
+black-hole motion, the Case, and the Mirror were still failing in use. `OWNER-REPAIR-3` addresses
+those observations; it is not public or accepted until its exact commit is deployed and re-walked.
+Naive-learner comprehension, H4a, H5, video, and RC remain open.
 
 ## Major Update 2 — THE COURSE (authoritative after reviews 040/042)
 
@@ -17,11 +17,14 @@ means implementation evidence exists, not that the OWNER has learned from or acc
   - **AC:** no advertised `$ref`, `const`, combinator, tuple-items, or exclusive-minimum construct;
     the same four tools remain; handlers re-parse every request through the strict canonical
     schemas; recursive schema-shape tests, MCP behavior tests, and typecheck pass.
-- [ ] **W0-OWNER — Create the connector and capture H4a** `[H:OWNER]`
+- [ ] **W0-OWNER — Use the connector and capture H4a** `[H:OWNER]`
   - **Depends:** W0-WIRE deployed publicly.
-  - **AC:** connector creation succeeds at `/api/noether`; all four tools are visible; GPT-5.6 Sol
-    completes the source-safe map→bridge→configure→challenge trace. A reachable endpoint or local
-    schema scan is not this evidence.
+  - **Current evidence:** connector creation succeeded, but an arbitrary question silently continued
+    into orbit. That is a failed conversation contract, not H4a.
+  - **AC:** all four tools are visible; for a new question GPT-5.6 Sol calls only `map_question`,
+    shows the branches, and stops. Only an explicit later learner choice may call `configure_world`.
+    The source-safe map→choice→configure→measure→challenge trace then completes. A reachable
+    endpoint, local schema scan, or auto-selected orbit is not this evidence.
 - [R] **W1-COURSE — Make the learning sequence legible** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **AC:** persistent I KEYHOLE / II DETECTOR / III CASE / IV MIRROR rail plus Free Play; root states
     the learner job; interactive text is at least 16px and dominant actions at least 20px; Bottleneck
@@ -44,6 +47,17 @@ means implementation evidence exists, not that the OWNER has learned from or acc
     visualization that distinguishes shadow, horizon scale, photon paths, and the Schwarzschild ISCO;
     learner-fired Schwarzschild null-geodesic paths bracket the analytic capture edge; reduced-motion
     and readable-control contracts; no radiative-transfer or observed-Hawking claim.
+- [R] **OWNER-REPAIR-3 — Repair the product by the OWNER's actual first touch**
+  `[CORE-CODEX-01 / EXEC-PRODUCT + EXEC-ENGINE]`
+  - **AC:** `/` always plays the Keyhole unless Free Play is explicitly requested, then hands off to
+    Cannonball; every time-based black-hole scene visibly evolves; the evaporation curve reaches its
+    labeled predicted flash; every light trace draws from a moving head after FIRE; `/orbit`
+    auto-plays the June audit before exposing the forensic panel; Mirror presents exactly one action
+    at a time without overlap; the MCP server advertises and returns an explicit stop-before-world
+    boundary with no orbit default. Reduced motion exposes complete static states rather than hiding
+    meaning.
+  - **Evidence boundary:** focused app tests, MCP tests, typechecks, lint, build, and capable-browser
+    motion snapshots may make this `[R]`; only the OWNER re-walk can accept it.
 - [ ] **OWNER-COURSE-2 — Outcome gate** `[H:OWNER]`
   - **Depends:** exact Major Update 2 deployment.
   - **AC:** without a briefing, OWNER can state the product's one-sentence job, retell the June case,

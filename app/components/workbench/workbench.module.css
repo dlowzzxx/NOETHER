@@ -54,6 +54,10 @@
 .exampleSparks small { color: var(--ai); font-family: var(--mono); font-size: 7px; letter-spacing: .06em; }
 .exampleDrawer { margin-top: 12px; }
 .exampleDrawer > summary { min-height: 44px; padding: 12px 0; color: var(--muted); cursor: pointer; font-size: 16px; }
+.connectorHelp { margin-top: 4px; }
+.connectorHelp > summary { min-height: 44px; padding: 12px 0; color: var(--ai); cursor: pointer; font-size: 16px; }
+.connectorHelp p { margin: 0 0 10px; color: var(--muted); font-size: 16px; line-height: 1.45; }
+.connectorHelp code { display: block; padding: 12px; border-left: 3px solid var(--ai); color: var(--paper); background: var(--field-raised); font-size: 15px; line-height: 1.4; white-space: normal; }
 .questionDock > p { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
 .questionDock[data-mirror="true"] { border-color: var(--human); }
 .questionDock .mirrorPrimer { max-width: 560px; margin: -3px 0 14px; color: #d4c18c; font-size: 12px; line-height: 1.45; }

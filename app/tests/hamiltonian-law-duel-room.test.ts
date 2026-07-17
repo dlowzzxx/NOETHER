@@ -3,18 +3,29 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const wrapperUrl = new URL("../app/orbit/orbit-lab.tsx", import.meta.url);
+const caseStoryUrl = new URL("../app/orbit/orbit-case-story.tsx", import.meta.url);
 const labUrl = new URL("../app/orbit/law-duel-lab.tsx", import.meta.url);
 const canvasUrl = new URL("../app/orbit/law-duel-canvas.tsx", import.meta.url);
 const cssUrl = new URL("../app/orbit/law-duel.module.css", import.meta.url);
 const manifestUrl = new URL("../public/data/pinn-h3/manifest.v1.json", import.meta.url);
 
 test("Orbit opens on the June origin case before the live law duel", async () => {
-  const wrapper = await readFile(wrapperUrl, "utf8");
+  const [wrapper, story] = await Promise.all([readFile(wrapperUrl, "utf8"), readFile(caseStoryUrl, "utf8")]);
   assert.match(wrapper, /useState<"intro" \| "duel" \| "case-file">\("intro"\)/);
   assert.match(wrapper, /<OrbitCaseIntro/);
+  assert.match(wrapper, /<OrbitCaseStory onContinue=\{onDuel\} onOpenInstrument=\{onInvestigate\}/);
   assert.match(wrapper, /<LawDuelLab onOpenCaseFile=/);
   assert.match(wrapper, /<OrbitCaseFile onBack=/);
   assert.match(wrapper, /Return to law duel/);
+  assert.match(story, /The AI looked wrong/);
+  assert.match(story, /The answer sheet was worse/);
+  assert.match(story, /3,197 KM INSIDE EARTH/);
+  assert.match(story, /1,463 km/);
+  assert.match(story, /about 1 km/);
+  assert.match(story, /const DURATION_MS = 11_000/);
+  assert.match(story, /requestAnimationFrame\(paint\)/);
+  assert.match(story, /CONTINUE · RUN THE LAW DUEL/);
+  assert.match(story, /ADVANCED · OPEN THE FORENSIC INSTRUMENT/);
 });
 
 test("the duel asks for a learner prediction before running the same launch through both weights", async () => {

@@ -176,7 +176,7 @@ test("map_question returns materially distinct branches and preserves unsupporte
   assert.ok(unsupported);
   assert.equal(unsupported.execution.status, "unsupported_useful");
   assert.equal(unsupported.execution.missingExperiment.name, "Bottle wall relaxation test");
-  assert.equal(result.learnerActionRequired, "review_edit_pin_or_reject_branches");
+  assert.equal(result.learnerActionRequired, "choose_one_branch_or_add_their_own_before_any_world");
 });
 
 test("map_question rejects an exact quote with mismatched offsets", () => {

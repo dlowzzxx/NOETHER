@@ -115,6 +115,12 @@ test("MCP advertises exactly the four Reset-3 tools with read-only closed-world 
       assertConservativeConnectorSchema(tool.inputSchema, `${tool.name}.inputSchema`);
       assertConservativeConnectorSchema(tool.outputSchema, `${tool.name}.outputSchema`);
     }
+    const mapTool = tools.tools.find((tool) => tool.name === "map_question");
+    const worldTool = tools.tools.find((tool) => tool.name === "configure_world");
+    assert.match(mapTool?.description ?? "", /STOP so the learner can choose/);
+    assert.match(mapTool?.description ?? "", /default to orbit/);
+    assert.match(worldTool?.description ?? "", /explicitly chose one mapped branch in a later message/);
+    assert.match(worldTool?.description ?? "", /never default to orbit/i);
 
     // The resource can remain for transport compatibility but is not referenced by a new tool.
     const resources = await client.listResources();
