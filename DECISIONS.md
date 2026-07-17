@@ -1976,3 +1976,29 @@ model API spend. H4-DECISION-3 and H4a-3 remain OWNER gates until Developer Mode
 is connected to the exact `/api/noether` URL, GPT-5.6 Sol is visibly selected, and the source-safe
 map/bridge/configure/public-world/challenge trace is captured. Public transport evidence alone is
 not a hosted-model trace and does not certify usefulness or RC status.
+
+## [067] 2026-07-17 — OWNER + TEMPORARY ORCHESTRATOR (Fable) — Major Update 2 ordered: THE COURSE
+Status: ORDER ISSUED / IMPLEMENTATION NOT STARTED
+The OWNER played the completed 9158587 build and reported "i didnt learn anything from it.
+honestly." — filed as S0, the primary outcome variable of an education product reading zero
+despite 194/194 tests. OWNER granted "FULL PERMISSION TO ORCHESTRATE ANOTHER MAJOR MAJOR
+UPDATE" (sequencing + acceptance criteria only; CORE-CODEX-01 remains sole implementer).
+Root cause (measured on the deployed site, not inferred): mechanics without pedagogy — no
+promises, sequence, payoffs, or receipts — and the constitution shown before the magic
+(provenance/curation machinery foregrounded at minute zero). Primary navigation measured at
+9px; 18 of 19 root interactive elements under 16px; ~20 decisions after typing one question;
+zero announcements of the June case on any default path.
+The order: reviews/040-fable-elite-orchestration.md — the product becomes a four-act COURSE
+(I THE KEYHOLE / II THE DETECTOR / III THE CASE / IV THE MIRROR + FREE PLAY) with receipt
+cards, legibility law (clickable ≥16px, one primary verb ≥20px per screen), course-map
+navigation, June teaser on root, branch cards reframed as the live keyhole (one verb; curation
+behind post-measurement disclosure; owner-authorized hide-not-delete fallback), Act III order
+flip (case file before duel), CINEMA-2 "THE BOUNDARY" (holography, honestly labeled), and the
+Devpost problem statement (AI-literacy reflex: predict → measure → diff). Waves W1 (spine +
+legibility, uncuttable) → W2 (course mode + keyhole live) → W3 (wow). Cut line is the only
+expression of time pressure; refusal classes unchanged from [039]. Additive law intact with
+one owner-authorized demotion exception. Honesty clauses unchanged: receipts state only what
+was demonstrated; no satisfaction or win promises.
+Files: reviews/040-fable-elite-orchestration.md; DECISIONS.md.
+Next: CORE-CODEX-01 executes W1 on quota return; OWNER runs Developer-Mode H4a trace tonight
+(H4-DECISION-3 due Jul-19 EOD), sends one bottle-defect sentence, recruits the naive learner.
