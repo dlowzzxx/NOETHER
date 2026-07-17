@@ -89,6 +89,29 @@ try {
   assert.equal(batchResponse.status, 413, batchText);
   assert.match(batchText, /limited to four messages/);
 
+  const initializeResponse = await fetch(`${origin}/mcp`, {
+    method: "POST",
+    headers: {
+      accept: "application/json, text/event-stream",
+      "content-type": "application/json",
+      "mcp-protocol-version": "2025-06-18",
+    },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-06-18",
+        capabilities: {},
+        clientInfo: { name: "noether-production-smoke", version: "0.2.0" },
+      },
+    }),
+  });
+  const initializeText = await initializeResponse.text();
+  assert.equal(initializeResponse.status, 200, initializeText);
+  const initialized = JSON.parse(initializeText);
+  assert.equal(initialized.result?.serverInfo?.name, "noether-curiosity-companion");
+
   const pageResponse = await fetch(`${origin}/`);
   assert.equal(pageResponse.status, 200);
   assert.match(pageResponse.headers.get("content-type") ?? "", /^text\/html\b/i);
