@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
-import { armCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
+import { armCanvasMotionGate, recordCanvasMotionFrame } from "@/lib/qa/canvas-motion-gate";
 import { startVisibilitySafeLoop } from "@/lib/qa/visibility-safe-loop";
 import styles from "./orbit-case-story.module.css";
 
@@ -196,6 +196,7 @@ export function OrbitCaseStory({
       }
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       drawStory(context, width, height, progress);
+      recordCanvasMotionFrame(canvas);
       const nextBeat = progress < .33 ? 0 : progress < .62 ? 1 : progress < .9 ? 2 : 3;
       if (nextBeat !== beat) setBeat(nextBeat);
       if (progress >= 1 && !complete) {

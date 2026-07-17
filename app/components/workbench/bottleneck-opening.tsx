@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { CANVAS_EASING, drawStateGlow } from "@/lib/design/canvas-kit";
 import { DESIGN_COLORS, DESIGN_CSS_VARIABLES, withAlpha } from "@/lib/design/tokens";
-import { armCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
+import { armCanvasMotionGate, recordCanvasMotionFrame } from "@/lib/qa/canvas-motion-gate";
 import { startVisibilitySafeLoop } from "@/lib/qa/visibility-safe-loop";
 import styles from "./bottleneck-opening.module.css";
 
@@ -492,6 +492,7 @@ export function BottleneckOpening({ onEnter, onContinueCourse }: BottleneckOpeni
       }
       const activeDefinition = PHASES[phaseRef.current];
       drawScene(context, width, height, now, phaseRef.current, clamp(elapsedRef.current / activeDefinition.durationMs));
+      recordCanvasMotionFrame(canvas);
     };
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);

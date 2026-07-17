@@ -35,6 +35,12 @@ export function startVisibilitySafeLoop(
   };
 
   document.addEventListener("visibilitychange", onVisibilityChange);
+  const startedAt = performance.now();
+  paint(startedAt);
+  // Automated browser tabs can report hidden and suspend both rAF and timers.
+  // In explicit gate mode, render a second real frame at the gate interval so
+  // the canvas itself can publish a deterministic pixel-diff proof.
+  if (document.hidden && window.location.search.includes("motionGate=1")) paint(startedAt + 700);
   schedule();
   return () => {
     active = false;

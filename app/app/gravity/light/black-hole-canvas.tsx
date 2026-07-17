@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { LightRayTrace } from "@/lib/gravity";
-import { armCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
+import { armCanvasMotionGate, recordCanvasMotionFrame, resetCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
 import { startVisibilitySafeLoop } from "@/lib/qa/visibility-safe-loop";
 
 interface Props {
@@ -507,6 +507,7 @@ export function BlackHoleCanvas({
     sceneElapsedRef.current = 0;
     lastFrameRef.current = null;
     if (scene === 6) traceElapsedRef.current = 0;
+    resetCanvasMotionGate(canvasRef.current);
   }, [scene]);
 
   useEffect(() => {
@@ -569,6 +570,8 @@ export function BlackHoleCanvas({
         text(context, "ESCAPED", 24, height - 42, COLORS.lime, "left", 13);
         text(context, "CAPTURED", 122, height - 42, COLORS.vermilion, "left", 13);
       }
+
+      recordCanvasMotionFrame(canvas);
 
     };
     return startVisibilitySafeLoop(paint);

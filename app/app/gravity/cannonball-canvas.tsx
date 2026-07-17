@@ -3,7 +3,7 @@
 import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from "react";
 import { drawStateGlow, drawTrailWithDepth, drawVectorArrow } from "@/lib/design/canvas-kit";
 import { DESIGN_COLORS, withAlpha } from "@/lib/design/tokens";
-import { armCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
+import { armCanvasMotionGate, recordCanvasMotionFrame } from "@/lib/qa/canvas-motion-gate";
 import {
   CANNONBALL_LIMITS,
   type CannonballConfig,
@@ -176,6 +176,7 @@ export function CannonballCanvas(props: CanvasProps) {
       context.beginPath();
       context.arc(aimEnd.x, aimEnd.y, 6, 0, Math.PI * 2);
       context.fill();
+      recordCanvasMotionFrame(canvas);
     };
 
     drawRef.current = draw;
