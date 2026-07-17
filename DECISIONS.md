@@ -1909,3 +1909,37 @@ Evidence: `app/training/pinn-h3/artifacts/pinn-h3.v1/RUN-EVIDENCE.md`, all check
 export manifests and bound artifacts, and the unchanged frozen source hash recorded there.
 Next: expose only the provenance-bound best models and full per-seed result ledger in the Orbit Lab;
 make the learner launch the same unseen orbit into both models before revealing which one fails.
+
+## [066] 2026-07-17 — CORE-CODEX-01 — PINN-H-3 becomes a live learner-authored law duel
+Status: LOCAL IMPLEMENTATION READY / OWNER EXPERIENCE NOT INFERRED
+`/orbit` now opens on one plain question instead of the dense forensic cockpit: did the network learn
+a law, or learn the examples? The learner drags one amber launch point (with exact slider
+equivalents), commits which learner will remain bounded, and runs the same state through the scalar-
+potential learner and the parameter-matched direct-vector baseline. A pale target path measures both;
+lime/vermilion paths, event stops, position RMSE, target-energy envelope, and angular-momentum drift
+come from client-side evaluation of the shipped weights, not a pre-rendered trace.
+
+The three-period JavaScript Number animation is labeled a browser preview. The sealed 20-period CPU-
+float64 report remains numerically dominant and exposes all seeds, all 144 classified model/launch
+runs plus 12 numerical controls, null primaries caused by escapes, ID/inner-OOD/outer-OOD force and
+potential metrics, and the complete raw result. The June broken-benchmark instrument is preserved as
+an explicit CASE FILE №1 origin story
+with a return path; it is no longer the default Orbit screen.
+
+After the first run, the learner earns seed selection and lazy replay of all 36 real fixed/best JSON
+checkpoint exports (0/250/1000/2000/4000/best). No stage is reconstructed. Changing launch, seed, or
+checkpoint creates a fresh experiment and clears the prediction; once weights run, the committed
+prediction cannot be edited. Runtime bundle manifest:
+`909525a26c0e86291244a6c8efb459711942979f5e780822b640e4068cd222b3`.
+
+Evidence: the complete 194/194 application suite, TypeScript, ESLint, and the production build pass;
+all three
+best-weight seeds reproduce the preregistered outer-OOD direction in browser inference (structured
+finite, baseline escape). This is source, numerical, and build evidence—not visual/usability
+certification. No public deployment, GPT/API call, Developer Mode, credential, or submission action
+occurred.
+Files: browser-bundle generator/runtime data; Hamiltonian validator/evaluator/integrator; Law Duel
+canvas/component/CSS/tests; Orbit wrapper/case return; TASKS.md, CURIOSITY-ENGINE.md,
+PINN-REVIVAL.md, PROVENANCE.md, DECISIONS.md.
+Next: close the official hosted GPT-5.6 trace (H4a) against the now-live question→world spine; do not
+add another disconnected room before that trace exists.

@@ -108,7 +108,7 @@ test("literal product links resolve only to shipped routes and in-page anchors",
     ...source.matchAll(/\bhref\s*:\s*["'`]([^"'`]+)["'`]/gu),
   ].map((match) => match[1]);
   const shippedRoutes = new Set([
-    "/", "/cosmos", "/lab", "/conservation", "/mission", "/mission/custom", "/museum", "/orbit",
+    "/", "/cosmos", "/lab", "/conservation", "/gravity", "/mission", "/mission/custom", "/museum", "/orbit",
   ]);
 
   assert.ok(literalLinks.length >= 14, "Expected the complete museum route surface to be audited.");
@@ -119,6 +119,11 @@ test("literal product links resolve only to shipped routes and in-page anchors",
       continue;
     }
     const url = new URL(href, "https://noether.local");
+    if (url.pathname.startsWith("/data/")) {
+      const asset = path.join(APP_ROOT, "public", url.pathname.slice(1));
+      await assert.doesNotReject(() => stat(asset), `Missing shipped evidence asset: ${href}`);
+      continue;
+    }
     assert.ok(shippedRoutes.has(url.pathname), `Unshipped internal route: ${href}`);
   }
 });

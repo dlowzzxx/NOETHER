@@ -175,3 +175,18 @@ the mode is not called SympNet unless that compositional architecture actually e
 
 Stage 2 is the first depth cut. Full paper reproduction, live browser training, general N-body/
 relativity, and claims linking Hamiltonian learning to AGI are outside Build Week.
+
+### Stage 2 execution record — 2026-07-17
+
+The protocol was frozen at normalized SHA-256
+`72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d`, then executed once for
+structured and baseline lanes at seeds 17/29/43. The symmetric classifier returned
+`STRUCTURED_ADVANTAGE`; every structured rollout remained finite through 20 periods, while every
+baseline seed escaped on 6/24 launches under the preregistered no-drop policy. Training,
+evaluation, exporter recovery, checkpoint, and result hashes are preserved in
+`app/training/pinn-h3/artifacts/pinn-h3.v1/RUN-EVIDENCE.md`.
+
+`/orbit` now runs the six best weights in-browser for a direct three-period learner-authored launch
+and lazily replays every real fixed checkpoint. That JavaScript Number preview is explicitly not the
+scientific classifier; the full CPU-float64 20-period evidence remains visible per seed. The public
+bundle is manifest `909525a26c0e86291244a6c8efb459711942979f5e780822b640e4068cd222b3`.

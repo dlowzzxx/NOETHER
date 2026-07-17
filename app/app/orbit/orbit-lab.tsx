@@ -21,6 +21,7 @@ import {
 } from "@/lib/orbit";
 import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
 import { OrbitWorld } from "./orbit-world";
+import { LawDuelLab } from "./law-duel-lab";
 import styles from "./orbit.module.css";
 
 const DEFAULT_OVERLAYS: OrbitOverlays = {
@@ -52,7 +53,7 @@ function normalizedToKm(value: number | null, scenario: OrbitScenarioPack): numb
   return value === null ? null : value * scenario.semiMajorAxisM / 1000;
 }
 
-export function OrbitLab() {
+function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
   const [priorModel, setPriorModel] = useState<FixedPinnExport | null>(null);
   const [priorLoadError, setPriorLoadError] = useState<string | null>(null);
   const [scenarioId, setScenarioId] = useState(BROKEN_EARTH_CASE_SCENARIO.id);
@@ -242,8 +243,11 @@ export function OrbitLab() {
           <b>NOETHER</b><span>Curiosity Engine</span>
         </Link>
         <div className={styles.routeTitle}><span>CASE FILE №1</span><b>Catch the broken benchmark</b></div>
-        <div className={styles.statusPill} data-status={!experimentStarted ? "sealed" : physicalDomain === "exterior" ? "good" : "danger"}>
-          {!experimentStarted ? "CASE SEALED" : physicalDomain === "exterior" ? "ABOVE EARTH" : "CROSSES EARTH"}
+        <div className={styles.caseActions}>
+          <button type="button" onClick={onBack}>Return to law duel</button>
+          <div className={styles.statusPill} data-status={!experimentStarted ? "sealed" : physicalDomain === "exterior" ? "good" : "danger"}>
+            {!experimentStarted ? "CASE SEALED" : physicalDomain === "exterior" ? "ABOVE EARTH" : "CROSSES EARTH"}
+          </div>
         </div>
       </header>
 
@@ -487,4 +491,11 @@ export function OrbitLab() {
       </section>
     </main>
   );
+}
+
+export function OrbitLab() {
+  const [surface, setSurface] = useState<"duel" | "case-file">("duel");
+  return surface === "duel"
+    ? <LawDuelLab onOpenCaseFile={() => setSurface("case-file")} />
+    : <OrbitCaseFile onBack={() => setSurface("duel")} />;
 }

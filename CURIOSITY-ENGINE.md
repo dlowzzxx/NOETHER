@@ -400,27 +400,28 @@ pacing, clarity, consequence, and desire to replay remain open in `OWNER-VERTICA
 
 ## 9. Neural Orbit Lab / PINN parity and upgrade contract
 
-`/conservation` becomes **Neural Orbit Lab**. Its first question is:
+`/orbit` is the **Neural Orbit Lab**. Its first question is:
 
 > **Did the AI learn gravity, or memorize one movie?**
 
-The lab restores the valuable prior interactions and adds a real Build Week model comparison:
+The default surface is now **LAW DUEL**, a real Build Week model comparison. The dense June
+forensics instrument remains reachable as **CASE FILE №1**, the origin story rather than the first
+screen. The implemented interaction is:
 
-1. scenario selector for circular, elliptical, high-eccentricity, held-out, and valid OOD cases;
-2. play/pause/scrub and camera/follow controls;
-3. visible collocation/training-domain overlay and error vectors;
-4. stage replay using actual saved checkpoints/exports, never reconstructed “training” theater;
-5. draggable initial position and velocity;
-6. three simultaneous lanes:
-   - analytic/numerical physics reference;
-   - prior direct `t → state` PINN;
-   - new Hamiltonian/symplectic law learner;
-7. immediate orbit, radial phase portrait, position-error, energy, and angular-momentum feedback;
-8. **BREAK THE BENCHMARK** control that deliberately selects a coarse or physically invalid
-   reference and makes the blame assignment visibly flip;
-9. exact in-domain/held-out/OOD and measured/reconstructed labels;
-10. no false claim that low loss, one good trajectory, or a symplectic integrator proves a learned
-    law.
+1. drag one amber launch point, or use exact radius/angle/speed keyboard controls;
+2. commit which learner will remain bounded before either learned path is revealed;
+3. run the exact same launch through three simultaneous lanes: synthetic target, scalar-potential
+   law learner, and parameter-matched direct-vector baseline;
+4. see position error, target-energy envelope, angular-momentum drift, and explicit domain-stop
+   events as paths unfold;
+5. after the first run, replay seeds 17/29/43 and every real saved stage (0/250/1000/2000/4000/best)
+   on demand—never a reconstructed training animation;
+6. open the sealed all-seed 20-period report, including null primaries when any rollout escaped,
+   every held-out/inner-OOD/outer-OOD force and potential metric, and the complete raw JSON;
+7. enter CASE FILE №1 for the prior direct `t → state` PINN, draggable launch/camera, learned movie,
+   coarse-reference sabotage, Earth-domain invalidity, and the founder's June benchmark story;
+8. no false claim that low loss, one good trajectory, a scalar Hamiltonian, or a symplectic
+   integrator proves a learned physical law.
 
 The Hamiltonian lane is core, not “future depth.” It must have:
 
@@ -431,7 +432,7 @@ The Hamiltonian lane is core, not “future depth.” It must have:
 - a preregistered same-data unstructured baseline chosen before results are inspected;
 - held-out initial-condition evaluation;
 - long-horizon position error, energy envelope, and angular-momentum drift;
-- browser inference and a replay of real checkpoints;
+- browser inference and a replay of all 36 real fixed/best checkpoint exports;
 - truthful runtime/hardware disclosure.
 
 All seeds are reported individually. The OOD control changes domain labels and shows measured model
@@ -441,6 +442,12 @@ product reports `NON_DISCRIMINATING` and explains what stronger experiment would
 
 It is called Hamiltonian or symplectic only if the implementation earns those names. Full browser
 training and GPU are optional; reproducible offline training plus browser inference is sufficient.
+
+Implementation evidence: the preregistered comparison returned `STRUCTURED_ADVANTAGE`; all 72
+structured seed/launch rollouts stayed finite and the baseline escaped on 18/72 under the frozen
+no-drop policy. The product calls the first lane a scalar-law learner and says exactly that it learns
+`ΔV(r)` inside `Hθ`; it does not call the network a SympNet or claim exact conservation. This is
+implementation readiness, not an OWNER or naive-learner experiential verdict.
 
 ## 10. GPT-5.6 role and MCP reset
 

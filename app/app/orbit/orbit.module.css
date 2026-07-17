@@ -56,8 +56,11 @@
 .routeTitle span { color: var(--orbit-muted); }
 .routeTitle b { color: var(--orbit-reference); font-weight: 500; }
 
+.caseActions { display: flex; align-items: center; justify-self: end; min-width: 0; }
+.caseActions > button { min-height: 44px; padding: 0 12px; border: 0; border-left: 1px solid var(--orbit-rule); color: var(--orbit-learner); background: transparent; font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
+.caseActions > button:hover, .caseActions > button:focus-visible { color: var(--orbit-bg); background: var(--orbit-learner); }
+
 .statusPill {
-  justify-self: end;
   margin-right: 14px;
   padding: 7px 9px;
   border: 1px solid #3a5963;

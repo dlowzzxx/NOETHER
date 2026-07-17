@@ -14,7 +14,7 @@ async function render(pathname = "/") {
   );
 }
 
-test("server-renders the Curiosity Engine with immediate touch and no preloaded evidence", async () => {
+test("server-renders the first-visit Bottleneck gate before the Curiosity Engine and no evidence", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
@@ -23,11 +23,9 @@ test("server-renders the Curiosity Engine with immediate touch and no preloaded 
   assert.match(html, /<title>NOETHER[^<]*Curiosity Engine<\/title>/i);
   assert.match(html, /property="og:image" content="https:\/\/noether-intuition-lab\.aanisakrasniqi\.chatgpt\.site\/og\.png"/i);
   assert.match(html, /name="twitter:card" content="summary_large_image"/i);
-  assert.match(html, /What are you wondering\?/);
-  assert.match(html, /Living orbit scratch world/);
-  assert.match(html, /DRAG THE CYAN ARROW/);
-  assert.match(html, /Map this question/);
-  assert.match(html, /A sealed bottle after a drive/);
+  assert.match(html, /aria-label="Opening NOETHER"/);
+  assert.match(html, /CuriosityWorkbench/);
+  assert.doesNotMatch(html, /What are you wondering\?|Living orbit scratch world|DRAG THE CYAN ARROW|Map this question/);
   assert.doesNotMatch(html, /data-frozen-learner-source=""/);
   assert.doesNotMatch(html, /Position RMSE|20\.2°|NON-DISCRIMINATING|DISCRIMINATING · ABOVE/);
   assert.doesNotMatch(html, /Your site is taking shape|Codex is working|react-loading-skeleton|codex-preview/i);
@@ -73,17 +71,17 @@ test("Conservation server-renders suspicion before any corrected metric", async 
   assert.doesNotMatch(html, /7\.076|1463\.753|MODEL FAILURE \/ QUARANTINED|MEAN POSITION ERROR|MAX ENERGY DRIFT/);
 });
 
-test("Mission server-renders a live playable state with scoped model telemetry", async () => {
+test("Mission server-renders one live model and earns telemetry only after launch", async () => {
   const response = await render("/mission");
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<title>Artemis Live[^<]*NOETHER<\/title>/i);
   assert.match(html, /Live interactive Earth–Moon mission world/);
   assert.match(html, /Parking orbit/);
-  assert.match(html, /MODEL TELEMETRY/);
-  assert.match(html, /RESTART WITH A MOON-TRANSFER BURN/);
-  assert.match(html, /−5 m\/s/);
-  assert.match(html, /STEP/);
+  assert.match(html, /ONE OBJECT · ONE LIVE MODEL/);
+  assert.match(html, /BEGIN THE MISSION · 1×/);
+  assert.match(html, /One live model · starts at 1×/);
+  assert.doesNotMatch(html, /MODEL TELEMETRY|RESTART WITH A MOON-TRANSFER BURN|−5 m\/s/);
   assert.match(html, /Planar educational Earth–Moon point-mass model/);
   assert.doesNotMatch(html, /actual live mission|certified splashdown/i);
 });
