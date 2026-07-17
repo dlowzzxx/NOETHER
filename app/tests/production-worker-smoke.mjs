@@ -97,7 +97,7 @@ try {
     ["/lab", "AI can answer a different question than the one in your head."],
     ["/cosmos", "Three semantic seeds sealed until release"],
     ["/conservation", "No measured result exists in this initial view."],
-    ["/mission", "No trajectory, outcome, or NASA reference is present before commitment."],
+    ["/mission", "ONE OBJECT · ONE LIVE MODEL"],
   ];
   for (const [pathname, marker] of routeContracts) {
     const routeResponse = await fetch(`${origin}${pathname}`);
