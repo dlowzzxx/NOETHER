@@ -4,6 +4,7 @@ import { existsSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const origin = process.env.NOETHER_SMOKE_ORIGIN ?? "http://127.0.0.1:8787";
+const mcpEndpoint = `${origin}/api/noether`;
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 const obsoleteGeneratedState = fileURLToPath(new URL("../dist/server/.wrangler", import.meta.url));
 const runtimeConfigPath = fileURLToPath(new URL("../wrangler.runtime.json", import.meta.url));
@@ -76,7 +77,7 @@ try {
     assert.ok(ready, `Production Worker did not become ready.\n${output.slice(-4_000)}`);
   }
 
-  const batchResponse = await fetch(`${origin}/mcp`, {
+  const batchResponse = await fetch(mcpEndpoint, {
     method: "POST",
     headers: {
       accept: "application/json, text/event-stream",
@@ -89,7 +90,7 @@ try {
   assert.equal(batchResponse.status, 413, batchText);
   assert.match(batchText, /limited to four messages/);
 
-  const initializeResponse = await fetch(`${origin}/mcp`, {
+  const initializeResponse = await fetch(mcpEndpoint, {
     method: "POST",
     headers: {
       accept: "application/json, text/event-stream",

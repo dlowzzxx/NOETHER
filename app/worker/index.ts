@@ -34,7 +34,12 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === "/mcp" || url.pathname.startsWith("/mcp/")) {
+    if (
+      url.pathname === "/api/noether" ||
+      url.pathname.startsWith("/api/noether/") ||
+      url.pathname === "/mcp" ||
+      url.pathname.startsWith("/mcp/")
+    ) {
       return handleNoetherMcpRequest(request, noetherWidgetHtml);
     }
 
