@@ -2225,3 +2225,27 @@ the Windows-local server under its URL policy; no alternate browser or policy wo
 Therefore GATE M and GATE L remain explicitly open until this exact W4 source is committed, pushed,
 published to the already approved public Sites project, and inspected there. Nothing is presented
 to the OWNER before those gates pass.
+
+## [074] 2026-07-18 — CORE-CODEX-01 — W4 public-green; W5.1 ray-traced finale live
+Status: W4 CLOSED / W5.1 LIVE / OWNER GATE O STILL LOCKED
+
+W4 was published and tested on the actual Sites runtime rather than inferred from source. A real
+failure appeared: requestAnimationFrame-only lessons froze in background-tab conditions. One
+visibility-safe wall-clock loop now drives the Keyhole, Cannonball flight, black-hole lesson, and
+June case; a query-gated pixel probe uses the exact GATE M hash without charging normal learners.
+The hosted results are green: all seven original black-hole scenes publish distinct frame hashes,
+the June case auto-plays, the Keyhole auto-starts and hands off to Cannonball, every inspected
+interactive label computes to at least 16px, and each first view exposes exactly one marked primary
+course path plus Free Play. The application suite passes 200/200; MCP passes 15/15; both typechecks,
+ESLint, build, and the 10-question never-dead-end matrix pass.
+
+W5.1 then shipped as scene 8, **THE REAL THING**, on Sites version 13 from commit `8434507`.
+Unlike the preceding illustrative accretion scene, it progressively integrates one Schwarzschild
+null geodesic per pixel, classifies capture/sky/thin-disk hits, applies g^4 Doppler plus gravitational
+shift with display compression, animates deterministic differential rotation, and exposes Edge-on,
+Gargantua, Above, and exposure controls. Its labels explicitly state Schwarzschild-not-Kerr,
+thin-disk ISCO scope, procedural sky, and that every final pixel is integrated rather than painted.
+The public scene streams non-identical pixels on arrival, rebuilds when tilt changes, preserves a
+static reduced-motion path, includes hidden-tab and zero-viewport guards, has under16=0 with one
+primary handoff plus Free Play, and emits a 26.1 KiB route chunk—well below the 256 KiB limit.
+W5.2 is now the active dependency; W5.3 remains forbidden until this live checkpoint, now satisfied.

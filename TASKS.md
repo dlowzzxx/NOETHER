@@ -1,9 +1,9 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **WAKE ORDER W4 IS IMPLEMENTED AND AWAITS PUBLIC GATES M/L; OWNER TOUCH REMAINS LOCKED.**
-The source now advertises MCP 0.3.1 with five tools and a never-dead-end activity contract. The
-application and MCP suites, both typechecks, lint, and the production build are green. The existing
-Sites version 8 still runs the preceding product/MCP 0.3.0 until the W4 staging deployment below.
+Status: **W4 IS PUBLIC-GREEN; W5.1 IS LIVE; OWNER GATE O REMAINS LOCKED.**
+Sites version 13 runs MCP 0.3.1, the never-dead-end activity contract, the readable four-act course,
+and the ray-traced eighth black-hole scene. Public Gates M/L and the complete app/MCP suites are
+green. W5.2 is the active dependency; no OWNER walkthrough occurs before the ordered work completes.
 
 ## FINAL ROAD — reviews 043/044 and DECISIONS [069]/[070]
 
@@ -25,13 +25,13 @@ Sites version 8 still runs the preceding product/MCP 0.3.0 until the W4 staging 
 - [R] **W4.6 MIRROR-4** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - Mirror opens with the owner's bottle as a 15-second disclosed worked example, then presents one
     handoff verb: **NOW YOURS**. A later failed GATE O demotes it to ADVANCED without deleting it.
-- [ ] **W4.4 GATE M + GATE L** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **W4.4 GATE M + GATE L** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** exact W4 commit published to the existing staging URL because local navigation is
     unavailable to the capable-browser surface; this is a browser constraint, not a product pass.
   - **AC:** motion pixel-diff on all black-hole scenes, Case auto-play, Keyhole auto-start and
     Cannonball handoff; zero visible interactive labels below 16px; one primary course action plus
     Free Play on first view. OWNER receives no link or walkthrough before both gates and tests pass.
-- [ ] **W5.1 THE REAL THING** `[CORE-CODEX-01 / EXEC-ENGINE + EXEC-PRODUCT]`
+- [R] **W5.1 THE REAL THING** `[CORE-CODEX-01 / EXEC-ENGINE + EXEC-PRODUCT]`
   - Port `reviews/assets/043-gargantua-probe.html` as scene 8 after Light Bender, preserving the
     honesty labels, bake narration, tilt presets, still/reduced-motion path, hidden-tab and zero-
     viewport guards, ≤256 KiB client budget, and disk-streaming GATE M. This is the last W5 cut.
