@@ -202,7 +202,14 @@ The learner pins or rejects the bridge. The session ends with a replayable rabbi
 
 ## 5. First-run experience
 
-The root route is a full-screen workbench, not a landing page. Before the learner types anything, a
+The first-ever root visit opens with **THE BOTTLENECK**, the accepted high-dimensional thought →
+one-dimensional token stream → partial reconstruction scene. It is an explicitly staged example,
+not a measurement or a claim that string theory explains Transformers. It auto-plays, can be
+skipped at every frame, becomes manual step-through under reduced motion, does no work in hidden
+tabs, and never repeats automatically after local dismissal. **▶ THE BOTTLENECK** remains in the
+header for replay. Its final action enters a focused Mirror intake rather than ending on a trailer.
+
+After that skippable cold open, the root route is a full-screen workbench, not a landing page. Before the learner types anything, a
 small orbital state is already moving and its velocity handle can be dragged. The compact question
 prompt remains immediately available. A learner may **touch first or type first**.
 
@@ -228,14 +235,16 @@ compare the movie the old AI could actually replay. Storage rejection never bloc
 This avoids both a dead canvas and a first-screen cockpit without silently advancing a learner's
 experiment.
 
-The root first-run tutorial lasts at most 25 seconds and requires three actions:
+The root guide is a compact, optional three-action path:
 
-1. choose or type a question;
-2. expand or connect one node;
-3. enter and change one world.
+1. move the living orbit's velocity arrow or begin typing;
+2. turn the learner's exact words into a map;
+3. use **PLAY THIS** to enter a world that can test one branch.
 
 No mandatory paragraph precedes interaction. Help and exact science live behind **WHY?** and
-**SOURCE**. The learner can skip the tutorial and can enter Artemis or the Neural Orbit Lab directly.
+**SOURCE**. Dismissal is remembered when local storage is available; storage rejection does not
+block the session. The learner can skip in one action and can enter Artemis or the Neural Orbit Lab
+directly.
 
 ### Typed-question honesty contract (QUESTION-3)
 

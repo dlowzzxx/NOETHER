@@ -6,6 +6,8 @@ const rootUrl = new URL("../components/workbench/curiosity-workbench.tsx", impor
 const orbitUrl = new URL("../components/workbench/living-orbit.tsx", import.meta.url);
 const mapUrl = new URL("../components/workbench/constellation-map.tsx", import.meta.url);
 const pressureUrl = new URL("../components/workbench/pressure-world.tsx", import.meta.url);
+const openingUrl = new URL("../components/workbench/bottleneck-opening.tsx", import.meta.url);
+const openingCssUrl = new URL("../components/workbench/bottleneck-opening.module.css", import.meta.url);
 const cssUrl = new URL("../components/workbench/workbench.module.css", import.meta.url);
 
 test("root begins with touch and question, not a museum lobby or prediction toll", async () => {
@@ -15,6 +17,42 @@ test("root begins with touch and question, not a museum lobby or prediction toll
   assert.match(source, /A half-formed ‘why\?’ is enough/);
   assert.match(source, /Drag the cyan arrow—or ask a question\. No lesson gate\./);
   assert.doesNotMatch(source, /MuseumShell|RoomThresholds|START THE GUIDED TOUR|confidence/i);
+});
+
+test("first visit opens the honest Bottleneck cinema and permanently exposes replay", async () => {
+  const [root, opening, openingCss] = await Promise.all([
+    readFile(rootUrl, "utf8"),
+    readFile(openingUrl, "utf8"),
+    readFile(openingCssUrl, "utf8"),
+  ]);
+  assert.match(root, /BOTTLENECK_OPENING_KEY/);
+  assert.match(root, /<BottleneckOpening onEnter=\{enterWorkbench\} onMirror=\{enterMirror\}/);
+  assert.match(root, /▶ The Bottleneck/);
+  assert.match(root, /window\.localStorage\.setItem\(BOTTLENECK_OPENING_KEY, "seen"\)/);
+  assert.match(opening, /A model's internal vectors use thousands of dimensions per token—not eleven/);
+  assert.match(opening, /No literal valleys\. No gravity wells\./);
+  assert.match(opening, /This opening is choreography, not a measurement/);
+  assert.match(opening, /SKIP · ENTER NOETHER/);
+  assert.match(opening, /BRING MY THOUGHT TO THE MIRROR/);
+  assert.match(opening, /document\.hidden/);
+  assert.match(opening, /visibilitychange/);
+  assert.match(opening, /prefers-reduced-motion: reduce/);
+  assert.match(opening, /reducedMotion \? "NEXT SCENE"/);
+  assert.match(openingCss, /min-height:\s*44px/);
+  assert.doesNotMatch(opening, /string theory explains|transformers are black holes/i);
+});
+
+test("root guide is three performed actions, skippable, remembered, and storage-optional", async () => {
+  const [root, orbit] = await Promise.all([readFile(rootUrl, "utf8"), readFile(orbitUrl, "utf8")]);
+  assert.match(root, /ROOT_TUTORIAL_KEY/);
+  assert.match(root, /GUIDED START · \$\{rootGuideStep \+ 1\} \/ 3/);
+  assert.match(root, /Move the cyan velocity arrow—or start typing/);
+  assert.match(root, /Turn the question into a map/);
+  assert.match(root, /Choose a branch with PLAY THIS/);
+  assert.match(root, /SKIP GUIDE · FREE PLAY/);
+  assert.match(root, /window\.localStorage\.setItem\(ROOT_TUTORIAL_KEY, "dismissed"\)/);
+  assert.match(root, /catch \{[\s\S]*Guidance never depends on storage availability/);
+  assert.match(orbit, /onInteract\?\.\(\)/);
 });
 
 test("bottle fixture executes question to map to configured world to measured lineage", async () => {

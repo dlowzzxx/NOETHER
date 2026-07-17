@@ -96,7 +96,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
   - **AC:** mission visibly moves at 1× or presents one unmissable Play action; Orbit and pressure
     open manipulable; document-hidden behavior remains idle; reduced motion retains step controls.
 
-- [ ] **TUTORIAL-3 — Three-action optional orientation** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **TUTORIAL-3 — Three-action optional orientation** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** STAGE-3 and ALIVE-3.
   - **AC:** object → camera → one causal action; skippable in one action; dismissal remembered;
     never blocks free play; ordinary learner language only.
@@ -107,7 +107,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     1,463 km, placed periapsis 3,197 km inside Earth, while the model appeared to conserve energy;
     the learner's job is to catch which authority lied, not admire an orbit dashboard.
 
-- [ ] **OPENING-3 — Productize THE BOTTLENECK as the first-visit cold open** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **OPENING-3 — Productize THE BOTTLENECK as the first-visit cold open** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** TUTORIAL-3 and STORY-3.
   - **AC:** first visit auto-plays the high-dimensional thought → token bottleneck → reconstruction
     sequence; skip always visible; replay is permanent; dismissal stored locally; reduced motion is

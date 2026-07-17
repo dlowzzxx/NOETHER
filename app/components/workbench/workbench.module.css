@@ -5,14 +5,16 @@
   display: grid; grid-template-rows: 52px minmax(0, 1fr); width: 100vw; min-height: 100vh;
   min-height: 100svh; overflow: hidden; color: #f2eee4; background: var(--field);
 }
+.openingCheck { width: 100vw; min-height: 100vh; min-height: 100svh; background: #04060c; }
 .workbenchHeader { position: relative; z-index: 50; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; min-width: 0; border-bottom: 1px solid var(--rule); background: #071014; }
 .wordmark { display: flex; align-items: baseline; gap: 12px; padding: 0 20px; color: #f2eee4; background: transparent; }
 .wordmark b { font-size: 17px; font-weight: 900; letter-spacing: .16em; }
 .wordmark span { color: var(--muted); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
 .currentQuestion { margin: 0; padding: 0 18px; overflow: hidden; color: #dce5e8; font-size: 13px; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 .workbenchHeader nav { display: flex; align-self: stretch; }
-.workbenchHeader nav a { display: grid; place-items: center; min-width: 104px; min-height: 44px; padding: 0 14px; border-left: 1px solid var(--rule); color: var(--muted); font-family: var(--mono); font-size: 9px; text-decoration: none; text-transform: uppercase; }
-.workbenchHeader nav a:hover { color: var(--field); background: var(--ai); }
+.workbenchHeader nav a, .workbenchHeader nav button { display: grid; place-items: center; min-width: 104px; min-height: 44px; padding: 0 14px; border-left: 1px solid var(--rule); color: var(--muted); background: transparent; font-family: var(--mono); font-size: 9px; text-decoration: none; text-transform: uppercase; }
+.workbenchHeader nav a:hover, .workbenchHeader nav button:hover { color: var(--field); background: var(--ai); }
+.workbenchHeader nav .replayOpening { color: var(--measure); }
 .freeStage, .surfaceStage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 
 .orbitStage { position: absolute; inset: 0; overflow: hidden; background: var(--field); touch-action: none; }
@@ -43,6 +45,16 @@
 .exampleSparks span { display: grid; gap: 3px; }
 .exampleSparks small { color: var(--ai); font-family: var(--mono); font-size: 7px; letter-spacing: .06em; }
 .questionDock > p { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+.questionDock[data-mirror="true"] { border-color: var(--human); }
+.questionDock .mirrorPrimer { max-width: 560px; margin: -3px 0 14px; color: #d4c18c; font-size: 12px; line-height: 1.45; }
+.rootGuide { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.rootGuide p { margin: 0; color: #cbd8dc; font-size: 11px; }
+.rootGuide button, .mapGuide button { min-height: 44px; padding: 0 12px; border: 1px solid var(--human); color: var(--human); background: transparent; font-family: var(--mono); font-size: 8px; }
+.mapGuide { position: absolute; top: 18px; left: 28px; z-index: 30; display: grid; gap: 7px; width: min(430px, calc(100% - var(--inspector-width) - 60px)); padding: 14px; border: 1px solid var(--human); background: rgba(7, 16, 20, .96); }
+.mapGuide span { color: var(--human); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+.mapGuide b { font-size: 18px; font-weight: 520; }
+.mapGuide p { margin: 0; color: var(--muted); font-size: 11px; }
+.mapGuide button { justify-self: start; }
 
 .mapStage { position: absolute; inset: 0 0 58px; overflow: hidden; background: var(--field); }
 .surfaceIntro { position: absolute; top: 20px; left: 28px; z-index: 5; width: min(590px, calc(100% - var(--inspector-width) - 48px)); }
@@ -162,13 +174,14 @@
   .wordmark { grid-area: wordmark; align-self: stretch; }
   .wordmark span { display: none; }
   .currentQuestion { grid-area: question; }
-  .workbenchHeader nav { grid-area: nav; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+  .workbenchHeader nav { grid-area: nav; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
   .workbenchHeader nav a { min-width: 0; min-height: 44px; border-left: 0; border-right: 1px solid var(--rule); }
   .currentQuestion { text-align: right; font-size: 11px; }
   .questionDock { top: 16px; left: 14px; width: calc(100vw - 28px); padding: 16px; }
   .questionDock h1 { font-size: 34px; }
   .questionInput { grid-template-columns: 1fr; }
   .questionInput button { min-height: 52px; }
+  .rootGuide { grid-template-columns: 1fr; }
   .exampleSparks { display: grid; grid-template-columns: 1fr; }
   .orbitControls { right: 12px; bottom: 12px; left: 12px; display: grid; grid-template-columns: repeat(3, 1fr); }
   .orbitControls > button { width: 100%; padding: 0 8px; }
@@ -177,6 +190,7 @@
   .orbitHint, .orbitQuestion { display: none; }
   .mapStage { overflow-y: auto; }
   .surfaceIntro { position: relative; top: auto; left: auto; width: auto; padding: 18px; }
+  .mapGuide { position: relative; top: auto; left: auto; width: auto; margin: 12px 14px 0; }
   .branchComposer { grid-template-columns: 1fr 1fr; }
   .branchComposer label, .branchComposer input { grid-column: 1 / -1; }
   .constellationField { position: relative; inset: auto; display: grid; gap: 10px; min-height: auto; padding: 12px 14px 280px; overflow: visible; }

@@ -1725,3 +1725,31 @@ Files: Orbit scenario/Lab/World/CSS/tests; guided Mission Lab/CSS/tests; TASKS.m
 CURIOSITY-ENGINE.md, INTERACTION.md, DECISIONS.md.
 Next: productize the accepted 037 Bottleneck probe as the first-visit root cold open, finish the root
 three-beat guide, and keep Mirror one action from the final frame.
+
+## [059] 2026-07-17 — CORE-CODEX-01 — OPENING-3 and TUTORIAL-3 implemented as product behavior
+Status: LOCAL IMPLEMENTATION READY / MIRROR MEASUREMENT REMAINS NEXT
+The accepted `reviews/assets/037-bottleneck-probe.html` is now a CSP-clean React/canvas instrument,
+not an iframe or copied page. A first visit auto-plays six truthful scenes: relational thought,
+attention, serialization, reconstruction, and a staged diff. Copy explicitly rejects literal AI
+valleys/gravity wells, states that token vectors use thousands rather than eleven dimensions, and
+labels the sequence choreography rather than measurement. The final action enters a focused learner-
+thought intake; a permanent **▶ The Bottleneck** header action replays it.
+
+The opening stores dismissal locally when available, always exposes Skip, cancels its animation loop
+while the document is hidden, supports canvas click/keyboard phase changes, and becomes manual scene
+stepping under reduced motion. Storage rejection preserves a skippable session.
+
+TUTORIAL-3 is now complete across the live surfaces. Root guides three performed actions—touch/type,
+map, PLAY THIS—without disabling free play. Mission guides begin/camera/pause. Orbit guides open the
+case/test the test/compare the learned movie. Every guide has one-action Skip and optional remembered
+dismissal. `LivingOrbit` reports direct manipulation to the root guide without changing its physics.
+
+Evidence: 24/24 focused curiosity contract/room/matcher tests, TypeScript, and ESLint pass before the
+checkpoint build. Tests assert first-visit/replay/storage boundaries, truthful captions, hidden-tab
+idle, reduced-motion stepping, the three root actions, and continued direct orbit access. No browser-
+backend verdict, public deployment, API/model call, credential, Developer Mode, dependency install,
+or submission action occurred.
+Files: Bottleneck opening component/CSS; Curiosity Workbench/CSS; Living Orbit; curiosity tests;
+TASKS.md, CURIOSITY-ENGINE.md, DECISIONS.md.
+Next: JUICE-3's shared authorship tokens/canvas grammar, then make the Mirror compute a real diff on
+the learner's map rather than leaving the opening as a beautiful claim.

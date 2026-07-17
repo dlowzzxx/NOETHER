@@ -31,7 +31,13 @@ function previewOrbit(initial: OrbitState): OrbitState[] {
   return samples;
 }
 
-export function LivingOrbit({ compact = false }: { readonly compact?: boolean }) {
+export function LivingOrbit({
+  compact = false,
+  onInteract,
+}: {
+  readonly compact?: boolean;
+  readonly onInteract?: () => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stateRef = useRef<OrbitState>({ ...INITIAL });
   const trailRef = useRef<OrbitState[]>([{ ...INITIAL }]);
@@ -72,8 +78,9 @@ export function LivingOrbit({ compact = false }: { readonly compact?: boolean })
     setSpeed(Math.hypot(boundedVx, boundedVy));
     setSemanticVelocity({ vx: boundedVx, vy: boundedVy });
     setTouched(true);
+    onInteract?.();
     updateRunning(false);
-  }, [updateRunning]);
+  }, [onInteract, updateRunning]);
 
   const nudgeVelocity = useCallback((dx: number, dy: number) => {
     const current = stateRef.current;

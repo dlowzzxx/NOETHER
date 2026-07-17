@@ -10,6 +10,7 @@ import {
   type PressureMeasurement, type PressureWorldConfig, type WorldProposal,
 } from "@/lib/curiosity";
 import { ConstellationMap } from "./constellation-map";
+import { BottleneckOpening } from "./bottleneck-opening";
 import { LivingOrbit } from "./living-orbit";
 import { PressureWorld } from "./pressure-world";
 import styles from "./workbench.module.css";
@@ -22,6 +23,8 @@ const BOTTLE_QUESTION = "Why can a sealed bottle change shape after a mountain-t
 const MOON_QUESTION = "Can five metres per second change a journey around the Moon?";
 const PINN_QUESTION = "Did this neural network learn gravity, or memorize one orbit?";
 const SEAL_ALTITUDE_M = 2_500;
+const BOTTLENECK_OPENING_KEY = "noether.opening.bottleneck.v1";
+const ROOT_TUTORIAL_KEY = "noether.tutorial.root.v1";
 const EXAMPLES = [
   { short: "A sealed bottle after a drive", full: BOTTLE_QUESTION },
   { short: "Five metres per second at the Moon", full: MOON_QUESTION },
@@ -191,6 +194,7 @@ export function CuriosityWorkbench() {
   const router = useRouter();
   const experimentSheetRef = useRef<HTMLElement>(null);
   const firstPredictionRef = useRef<HTMLInputElement>(null);
+  const questionInputRef = useRef<HTMLTextAreaElement>(null);
   const experimentTriggerRef = useRef<HTMLElement | null>(null);
   const [surface, setSurface] = useState<Surface>("world");
   const [phase, setPhase] = useState<Phase>("free");
@@ -202,7 +206,34 @@ export function CuriosityWorkbench() {
   const [pressureRun, setPressureRun] = useState<PressureRunLineage | null>(null);
   const [prediction, setPrediction] = useState<Prediction | null>(null);
   const [reported, setReported] = useState<RecordedPressureExperiment | null>(null);
+  const [openingState, setOpeningState] = useState<"checking" | "visible" | "hidden">("checking");
+  const [rootGuideStep, setRootGuideStep] = useState<0 | 1 | 2 | null>(null);
+  const [mirrorIntent, setMirrorIntent] = useState(false);
   const liveMeasurement = useMemo(() => pressureConfig ? measurePressureWorld(pressureConfig) : null, [pressureConfig]);
+
+  useEffect(() => {
+    let cancelled = false;
+    let nextOpening: "visible" | "hidden" = "visible";
+    let nextGuide: 0 | null = 0;
+    try {
+      if (window.localStorage.getItem(BOTTLENECK_OPENING_KEY) === "seen") nextOpening = "hidden";
+      if (window.localStorage.getItem(ROOT_TUTORIAL_KEY) === "dismissed") nextGuide = null;
+    } catch {
+      // Storage is optional. First-run experiences remain skippable in this session.
+    }
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setOpeningState(nextOpening);
+      setRootGuideStep(nextGuide);
+    });
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    if (!mirrorIntent || openingState !== "hidden") return;
+    const frame = requestAnimationFrame(() => questionInputRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [mirrorIntent, openingState]);
 
   useEffect(() => {
     if (phase !== "experiment") return;
@@ -215,6 +246,7 @@ export function CuriosityWorkbench() {
     if (!nextQuestion) return;
     const nextGraph = buildQuestionMap(nextQuestion);
     setQuestion(nextQuestion); setGraph(nextGraph); setSelectedNodeId(firstRunnableNodeId(nextGraph)); setSurface("map"); setPhase("mapped");
+    setRootGuideStep((current) => current === null ? null : 2);
   };
   const mutateGraph = (input: OperationInput) => setGraph((current) => current ? append(current, input) : current);
   const addLearnerBranch = (branchText: string) => {
@@ -256,6 +288,7 @@ export function CuriosityWorkbench() {
     const runId = `${nodeId}-run-${graph.operations.length + 1}`;
     const next = append(graph, { type: "open_world", actor: "learner", runId, sourceNodeId: nodeId, proposal });
     setGraph(next);
+    dismissRootGuide();
     if (launch.config.adapterId === "pressure.v1") {
       setPressureConfig(launch.config); setPressureRun({ runId, sourceNodeId: nodeId }); setSurface("world"); setPhase("exploring");
       return;
@@ -270,6 +303,47 @@ export function CuriosityWorkbench() {
       return;
     }
     router.push("/orbit");
+  };
+
+  const rememberOpening = () => {
+    try {
+      window.localStorage.setItem(BOTTLENECK_OPENING_KEY, "seen");
+    } catch {
+      // The opening can still be skipped for this session when storage is unavailable.
+    }
+    setOpeningState("hidden");
+  };
+
+  const enterWorkbench = () => {
+    rememberOpening();
+    setMirrorIntent(false);
+  };
+
+  const enterMirror = () => {
+    rememberOpening();
+    setSurface("world");
+    setPhase("free");
+    setQuestionDraft("");
+    setMirrorIntent(true);
+  };
+
+  function dismissRootGuide() {
+    try {
+      window.localStorage.setItem(ROOT_TUTORIAL_KEY, "dismissed");
+    } catch {
+      // Guidance never depends on storage availability.
+    }
+    setRootGuideStep(null);
+  }
+
+  const touchRootObject = () => setRootGuideStep((current) => current === 0 ? 1 : current);
+  const changeQuestionDraft = (value: string) => {
+    setQuestionDraft(value);
+    if (value.trim()) setRootGuideStep((current) => current === 0 ? 1 : current);
+  };
+  const chooseExample = (value: string) => {
+    setQuestionDraft(value);
+    setRootGuideStep((current) => current === 0 ? 1 : current);
   };
   const openExperiment = () => {
     experimentTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -331,24 +405,37 @@ export function CuriosityWorkbench() {
     setGraph(next); setSelectedNodeId(resultNodeId); setSurface("map"); setPhase("mapped");
   };
 
+  if (openingState === "checking") return <main className={styles.openingCheck} aria-label="Opening NOETHER" />;
+  if (openingState === "visible") return <BottleneckOpening onEnter={enterWorkbench} onMirror={enterMirror} />;
+
   return <main className={styles.workbench} data-surface={surface} data-phase={phase}>
     <header className={styles.workbenchHeader}>
       <button type="button" className={styles.wordmark} onClick={() => { setSurface("world"); setPhase("free"); }}><b>NOETHER</b><span>THE CURIOSITY ENGINE</span></button>
       {question && <p className={styles.currentQuestion}>{question}</p>}
-      <nav aria-label="World shortcuts"><Link href="/mission">Fly Artemis</Link><Link href="/orbit">Orbit Lab</Link></nav>
+      <nav aria-label="World shortcuts"><button type="button" className={styles.replayOpening} onClick={() => setOpeningState("visible")}>▶ The Bottleneck</button><Link href="/mission">Fly Artemis</Link><Link href="/orbit">Orbit Lab</Link></nav>
     </header>
 
-    {phase === "free" && <section className={styles.freeStage}><LivingOrbit /><div className={styles.questionDock}>
-      <span>START ANYWHERE</span><h1>What are you wondering?</h1>
-      <div className={styles.questionInput}><textarea value={questionDraft} onChange={(event) => setQuestionDraft(event.target.value)}
-        placeholder="A half-formed ‘why?’ is enough." rows={2} aria-label="Your question" />
-        <button type="button" onClick={mapQuestion} disabled={!questionDraft.trim()}>Map this question</button></div>
+    {phase === "free" && <section className={styles.freeStage}><LivingOrbit onInteract={touchRootObject} /><div className={styles.questionDock} data-mirror={mirrorIntent}>
+      <span>{mirrorIntent ? "THE MIRROR · START WITH THE STRUCTURE" : rootGuideStep === null ? "START ANYWHERE" : `GUIDED START · ${rootGuideStep + 1} / 3`}</span>
+      <h1>{mirrorIntent ? "What must not be flattened?" : rootGuideStep === 1 ? "Now give the change a question." : "What are you wondering?"}</h1>
+      {mirrorIntent && <p className={styles.mirrorPrimer}>Write the thought in your own words. First NOETHER preserves its branches; then the Mirror can test what a one-sentence reconstruction loses.</p>}
+      <div className={styles.questionInput}><textarea ref={questionInputRef} value={questionDraft} onChange={(event) => changeQuestionDraft(event.target.value)}
+        placeholder={mirrorIntent ? "The relationships I refuse to lose are…" : "A half-formed ‘why?’ is enough."} rows={2} aria-label="Your question" />
+        <button type="button" onClick={mapQuestion} disabled={!questionDraft.trim()}>{mirrorIntent ? "Build my thought map" : "Map this question"}</button></div>
       <div className={styles.exampleSparks} aria-label="Worked examples with prepared maps">{EXAMPLES.map((example) =>
-        <button key={example.short} type="button" title={example.full} onClick={() => setQuestionDraft(example.full)}><i /><span><small>WORKED EXAMPLE · PREPARED MAP</small>{example.short}</span></button>)}</div>
-      <p>Drag the cyan arrow—or ask a question. No lesson gate.</p>
+        <button key={example.short} type="button" title={example.full} onClick={() => chooseExample(example.full)}><i /><span><small>WORKED EXAMPLE · PREPARED MAP</small>{example.short}</span></button>)}</div>
+      {rootGuideStep !== null ? <aside className={styles.rootGuide} aria-live="polite">
+        <p>{rootGuideStep === 0 ? "Move the cyan velocity arrow—or start typing. Either path is valid." : "Turn the question into a map. Nothing has answered it yet."}</p>
+        <button type="button" onClick={dismissRootGuide}>SKIP GUIDE · FREE PLAY</button>
+      </aside> : <p>Drag the cyan arrow—or ask a question. No lesson gate.</p>}
     </div></section>}
 
     {phase !== "free" && <div className={styles.surfaceStage}>
+      {surface === "map" && rootGuideStep === 2 && <aside className={styles.mapGuide} aria-live="polite">
+        <span>GUIDED START · 3 / 3</span><b>Choose a branch with PLAY THIS.</b>
+        <p>That opens the world which can actually test it. Or skip and edit the map freely.</p>
+        <button type="button" onClick={dismissRootGuide}>SKIP GUIDE · EXPLORE MAP</button>
+      </aside>}
       {surface === "map" && graph && <ConstellationMap state={graph} selectedNodeId={selectedNodeId} onSelect={setSelectedNodeId}
         onPlay={openSelectedWorld} onAddBranch={addLearnerBranch}
         onPin={(nodeId) => mutateGraph({ type: "pin", actor: "learner", nodeId })}
