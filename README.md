@@ -1,4 +1,4 @@
-# NOETHER — The Curiosity Engine
+# NOETHER — Compression breaks information. Measurement catches the breaks.
 
 > **Reset-3 is implemented and public, but it is not yet OWNER- or naive-human accepted and is not a
 > release candidate.** Sites version 6 serves the living Curiosity Engine, playable guided/custom
@@ -6,8 +6,8 @@
 > law duel. Its official MCP transport is reachable; the genuine ChatGPT-hosted GPT-5.6 Sol trace,
 > human observations, video, and submission remain open.
 
-> **Replacement promise:** Turn a question into a map you can think through and a world you can
-> touch.
+> **Course promise:** See what a linear answer can lose, learn how measurement catches the break,
+> investigate a real broken answer sheet, then turn the detector on your own thought.
 
 ## Current public build
 
@@ -16,10 +16,12 @@
 - Product contract: [`CURIOSITY-ENGINE.md`](CURIOSITY-ENGINE.md)
 - Exact owner/H4a sequence: [`OWNER-RUNBOOK.md`](OWNER-RUNBOOK.md)
 
-The root begins with touch and a learner-authored question—not a room list. It preserves the question
-as a source-anchored constellation, lets the learner keep/edit/reject branches, and opens supported
-pressure, mission, and orbit branches as deterministic worlds. GPT proposes meanings, bridges, and
-bounded configurations; it never owns equations, measurements, evidence, or truth verdicts.
+The product now exposes one visible four-act course: **I The Keyhole → II The Detector → III The
+Case → IV The Mirror**, with Free Play always available. The root preserves a learner-authored
+question as a source-anchored constellation; the Detector includes Cannonball, pressure, Artemis,
+and The One-Way Sky; the Case opens on the founder's June broken-benchmark story; the Mirror computes
+a structural diff. GPT proposes meanings, bridges, and bounded configurations; it never owns
+equations, measurements, evidence, or truth verdicts.
 
 ## Historical rejected prototype below
 
@@ -111,8 +113,9 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-The app routes are `/` (Curiosity Engine), `/mission` (Artemis LIVE-1), `/orbit` (Neural Orbit Lab),
-`/museum` (the preserved rejected museum), `/cosmos`, `/lab`, and `/conservation`.
+The app routes are `/` (Keyhole/question/Mirror), `/gravity` (Cannonball), `/gravity/light` (The
+One-Way Sky and Light Bender), `/mission` (Artemis Free Play), `/orbit` (June Case and Neural Orbit
+Lab), `/museum` (the preserved rejected museum), `/cosmos`, `/lab`, and `/conservation`.
 
 To run the isolated MCP companion:
 

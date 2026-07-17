@@ -10,9 +10,16 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  padding-top: 76px;
   color: var(--paper);
   background: var(--duel-bg);
 }
+
+.lab button,
+.lab a { font-size: 16px; }
+.lab .fireButton { font-size: 20px; }
+
+@media (max-width: 760px) { .lab { padding-top: 72px; } }
 
 .topbar {
   position: relative;

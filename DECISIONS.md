@@ -2027,3 +2027,50 @@ Files: reviews/042-fable-040-addendum.md; reviews/assets/042-onewaysky-probe.htm
 reviews/assets/037-bottleneck-probe.html; DECISIONS.md.
 Next: Sol executes W0 immediately on wake, then W1 per [067]; OWNER retries connector after W0,
 pastes Grok 041, answers the bottle one-liner.
+
+## [069] 2026-07-17 — CORE-CODEX-01 — Fable 040/042 executed as Major Update 2
+Status: LOCAL IMPLEMENTATION READY / OWNER COURSE + HOSTED GPT GATES OPEN
+
+The OWNER's “I didn't learn anything” result remains the controlling S0; this implementation does
+not overrule it with test evidence. Fable's W0→W1→W3 order was executed without adding an unrelated
+mode. A persistent four-act rail now states the product: I THE KEYHOLE, II THE DETECTOR, III THE
+CASE, IV THE MIRROR, plus unblocked Free Play. The root states the learner job before controls;
+interactive copy is enlarged; Bottleneck scenes use the slower 69-second pacing law; Cannonball,
+June/Orbit, Mirror, and relativity each end in a scoped “YOU NOW KNOW” receipt.
+
+The question map no longer opens as a curation database. The prepared bottle question compresses to
+three large testable readings with one verb each; each reading changes a real pressure-world input.
+Pin/edit/reject remain intact but unlock behind `CURATE MY MAP` only after a measurement. Arbitrary
+questions retain the honest learner-authored branch and local non-AI routing boundaries.
+
+`/orbit` now opens on the June origin story before either cockpit: the broken reference went 3,197
+km inside Earth and missed by 1,463 km while the corrected model was ~1 km off. The product states the
+point directly: the student was fine; the answer sheet was wrong. OWNER retelling remains a hard
+acceptance gate.
+
+The One-Way Sky productizes the accepted 042 direction as seven paced scenes and a playable Light
+Bender. Its code-native accretion system distinguishes the apparent capture shadow (~2.598 r_s),
+event-horizon scale (r_s), near-critical paths, and the Schwarzschild thin-disk ISCO (3 r_s). It is
+visibly labeled an approximation, not radiative transfer. The bounded deterministic instrument
+integrates Schwarzschild null-geodesic path shapes and brackets the analytic capture edge between
+2.590 and 2.605 r_s. The Hawking pair cartoon is labeled heuristic, and astrophysical Hawking glow
+is labeled derived/not measured. `BLACK-HOLE.md` freezes the scientific and provenance boundary.
+
+The MCP server now advertises a conservative wire-schema layer with no `$ref`, `const`, schema
+combinators, tuple `items`, or exclusive minima. Runtime handlers still re-parse inputs with the
+unchanged strict canonical schemas; compatibility did not loosen authority. Connector creation is
+not claimed until the new endpoint is deployed and the OWNER retries it.
+
+Evidence: production build exposes `/gravity/light`; application suite 200/200; MCP suite 12/12;
+application and MCP TypeScript pass; application ESLint passes; recursive wire-schema tests reject
+all known incompatible keywords; capture-edge numerical tests and scientific source-inspection tests
+pass. This is mechanical/scientific implementation evidence, not visual satisfaction, comprehension,
+H4a, naive-learner, video, or release-candidate evidence.
+
+Files: course rail; root/branch/Bottleneck/Mirror/Cannonball/Orbit/mission staging; One-Way Sky route,
+Canvas, geodesic engine, tests; MCP wire schemas/server/tests; BLACK-HOLE.md and the Major Update 2
+brain amendments.
+
+Next: commit and publish this exact build; verify the public tool list carries the conservative
+schemas; OWNER retries connector creation, then uses the course unbriefed and reports what one receipt
+means. THE BOUNDARY (holography + honest M-theory cameo) stays queued until OWNER-COURSE-2 and H4a.

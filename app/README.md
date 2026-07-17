@@ -1,19 +1,22 @@
 # NOETHER app
 
-This directory contains the standalone web museum and the production Worker that mounts the official
-MCP companion at `/mcp`. For the product story, architecture, room map, evidence boundaries, and
+This directory contains the standalone four-act Curiosity Engine and the production Worker that
+mounts the official MCP companion at `/api/noether` (`/mcp` remains a local compatibility alias).
+For the product story, architecture, room map, evidence boundaries, and
 provenance, start with the repository [README](../README.md).
 
-NOETHER preserves an unfinished physical intuition, exposes competing meanings, locks the learner's
-prediction before evidence, runs deterministic experiments, and records exactly how the learner's
-belief changed. The current routes are `/`, `/cosmos`, `/lab`, `/conservation`, and `/mission`.
+NOETHER preserves an unfinished physical intuition, exposes competing meanings, runs deterministic
+experiments, and records exactly what compression lost. The current course routes are `/` (Keyhole
+and Mirror), `/gravity` plus `/gravity/light` (Detector), and `/orbit` (Case), with `/mission` as
+Free Play. Historical fixed exhibits remain reachable at `/museum`, `/cosmos`, `/lab`, and
+`/conservation`.
 
 The standalone instrument runs the checked-in canonical planning fixture. It makes no live model
 call, needs no secret, and uses no account or persistence layer. GPT-authored fixture content,
 learner-owned commitments, and deterministic engine evidence remain visibly distinct throughout the
 five-act loop.
 
-The same Worker now also exposes the official NOETHER Apps SDK/MCP companion at `/mcp`. ChatGPT
+The same Worker exposes the official NOETHER Apps SDK/MCP companion at `/api/noether`. ChatGPT
 hosts the selected model; the companion accepts no OpenAI key or ChatGPT credential and keeps all
 numerical evidence in the deterministic engine.
 
@@ -49,5 +52,7 @@ smoke on Windows for the pinned vinext version.
 - The Intuition Lab compiler remains central-force mechanics only, with two frozen experiments.
 - COSMOS is explicitly a structural analogy, not a measured Transformer loss landscape.
 - Mission and Conservation use fixed scoped models/evidence; neither is a general simulator.
+- The One-Way Sky's accretion image is a code-native visual approximation, not radiative transfer;
+  its Light Bender integrates bounded Schwarzschild null-geodesic path shapes.
 - No persistence, authentication, database, or hidden network dependency.
 - Numerical coherence is reported separately from agreement with the named synthetic reference.

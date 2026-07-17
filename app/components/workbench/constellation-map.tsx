@@ -34,12 +34,18 @@ export function ConstellationMap({ state, selectedNodeId, onSelect, onPlay, onAd
   const selected = selectedNodeId ? state.nodes[selectedNodeId] : null;
   const nodes = Object.values(state.nodes);
   const hasOnlyQuestion = nodes.length === 1 && Boolean(state.nodes["question-root"]);
+  const curationUnlocked = nodes.some((node) => node.kind === "measurement");
+  const doorNodes = nodes.filter((node) => node.id !== "question-root"
+    && node.kind !== "measurement"
+    && node.kind !== "open_question"
+    && node.sourceNodeIds.includes("question-root")).slice(0, 3);
   const hasKeywordMatches = nodes.some((node) => node.id.startsWith("keyword-"));
   const isKeywordMatch = Boolean(selected?.id.startsWith("keyword-"));
-  const canPlay = Boolean(selected && [
-    "pressure-branch", "mission-branch", "orbit-branch", "keyword-pressure-branch",
+  const runnableIds = [
+    "pressure-branch", "temperature-branch", "sealed-assumption", "mission-branch", "orbit-branch", "keyword-pressure-branch",
     "keyword-cannonball-branch", "keyword-mission-branch", "keyword-orbit-branch", "keyword-orbit-model-branch",
-  ].includes(selected.id) && !selected.rejected);
+  ];
+  const canPlay = Boolean(selected && runnableIds.includes(selected.id) && !selected.rejected);
   const playLabel = selected?.id === "mission-branch"
     ? "Open checked-in Artemis world"
     : selected?.id === "keyword-cannonball-branch"
@@ -50,7 +56,11 @@ export function ConstellationMap({ state, selectedNodeId, onSelect, onPlay, onAd
       ? "Open checked-in Orbit Lab"
       : selected?.id === "keyword-orbit-branch" || selected?.id === "keyword-orbit-model-branch"
         ? "Play this orbit experiment"
-      : "Play this pressure branch";
+      : selected?.id === "temperature-branch"
+        ? "Play the temperature change"
+        : selected?.id === "sealed-assumption"
+          ? "Test what a leak changes"
+          : "Play this pressure change";
   const submitBranch = () => {
     const text = branchDraft.trim();
     if (!text) return;
@@ -66,7 +76,7 @@ export function ConstellationMap({ state, selectedNodeId, onSelect, onPlay, onAd
           ? <><h2>No prepared branch matched this question.</h2><p>GPT-5.6 proposes branches when NOETHER runs inside ChatGPT. This local app has no live model, so it will not pretend. Author the first branch here.</p></>
           : hasKeywordMatches
             ? <p>These playable suggestions came from explicit words in your question. No model generated or interpreted them.</p>
-            : <p>This is a worked example with a prepared map. Choose a branch, change it, reject it, or play its checked-in world.</p>}
+            : <p>Your question has been compressed three ways. One may not be what you meant. That is the point: test one before curating the map.</p>}
         {!composing
           ? <button type="button" className={styles.addBranchButton} data-spotlight={hasOnlyQuestion} onClick={() => setComposing(true)}>Add my own branch</button>
           : <form className={styles.branchComposer} onSubmit={(event) => { event.preventDefault(); submitBranch(); }}>
@@ -77,6 +87,24 @@ export function ConstellationMap({ state, selectedNodeId, onSelect, onPlay, onAd
             <button type="button" onClick={() => { setComposing(false); setBranchDraft(""); }}>Cancel</button>
           </form>}
       </header>
+      {!hasOnlyQuestion && !curationUnlocked && <div className={styles.branchDoors} aria-label="Three testable readings of your question">
+        {doorNodes.map((node, index) => {
+          const runnable = runnableIds.includes(node.id) && !node.rejected;
+          return <article key={node.id} data-actor={node.actor}>
+            <span>DOOR {index + 1} · {node.id.startsWith("keyword-") ? "KEYWORD MATCH · NOT AI" : TYPE_LABEL[node.kind]}</span>
+            <h2>{node.label}</h2>
+            <p>{node.detail}</p>
+            {runnable
+              ? <button type="button" onClick={() => onPlay(node.id)}>PLAY THIS</button>
+              : <button type="button" onClick={() => onSelect(node.id)}>KEEP THIS QUESTION</button>}
+          </article>;
+        })}
+      </div>}
+
+      {!hasOnlyQuestion && !curationUnlocked && <p className={styles.curationLock}>Pin, edit, and reject unlock after your first measurement—when those decisions mean something.</p>}
+
+      {curationUnlocked && <details className={styles.curateMap}>
+        <summary>CURATE MY MAP · PIN, EDIT, OR REJECT</summary>
       <div className={styles.constellationField}>
         <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
           {Object.values(state.edges).map((edge) => {
@@ -119,6 +147,7 @@ export function ConstellationMap({ state, selectedNodeId, onSelect, onPlay, onAd
           </p>
         )}
       </aside>}
+      </details>}
     </section>
   );
 }

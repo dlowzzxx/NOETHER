@@ -10,6 +10,10 @@ provenance, equations, and advanced metrics are available after the learner acts
 plainest context-specific label a naive learner understands; consistency comes from behavior, not
 jargon.
 
+The course wrapper adds one navigation promise without turning rooms into slides: **I KEYHOLE → II
+DETECTOR → III CASE → IV MIRROR**, with Free Play always available. A learner may enter any act
+directly. Progress is communicated by earned receipts, never by locking later routes.
+
 ## Internal verb set
 
 | Verb | Product meaning | Typical learner-facing labels |
@@ -47,6 +51,11 @@ not used for a deterministic reset. Naive-human wording wins over internal symme
 9. **Guides demonstrate actions, not prose.** First-visit guidance has three causal beats, a visible
    one-action skip, remembered dismissal when storage is available, and no lock on free play.
    Storage failure silently falls back to a usable session rather than blocking the world.
+10. **Branches are doors before they are records.** Before the first measurement, show no more than
+    three readings with one action each. Explain that they are compressed interpretations, not
+    answers. Pin/edit/reject belong to a later `CURATE MY MAP` disclosure.
+11. **Every teaching act pays off.** A promise precedes the action; a plain-language receipt follows
+    the measurement. Receipts name only what the learner actually caused or compared.
 
 ## World mappings
 
@@ -57,6 +66,7 @@ not used for a deterministic reset. Naive-human wording wins over internal symme
 | Artemis | move camera, follow Orion, then choose/execute a burn | fly → observe → retry |
 | Neural Orbit Lab | drag initial position/velocity and launch | predict/draw arc → race models → inspect domain |
 | Newton Cannonball | aim and fire at a chosen speed/mass | predict pull → fire → discover orbit/escape |
+| The One-Way Sky | advance one scene, then aim and fire light | label model status → bracket escape/capture → earn relativity receipt |
 
 ## Acceptance
 

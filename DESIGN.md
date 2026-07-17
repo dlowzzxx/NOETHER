@@ -4,6 +4,22 @@
 
 Status: **AUTHORITATIVE WITH `CURIOSITY-ENGINE.md`; MUSEUM COMPOSITION BELOW IS HISTORICAL.**
 
+### Major Update 2 legibility law
+
+- A persistent four-act rail makes the course and the location of Orbit/June visible from every core
+  room; Free Play remains a peer destination, not a hidden escape hatch.
+- Interactive labels are at least 16px. The single dominant action on a teaching screen is at least
+  20px with a 54px minimum target. Metadata may be smaller only when it is not interactive.
+- A teaching act exposes one promise, one causal action, one payoff, and one receipt. Controls that
+  do not help the first measurement are earned afterward.
+- Question branches first render as at most three large doors with one verb. Curation controls are
+  preserved behind a post-measurement disclosure.
+- Cinematic scenes never force reading speed: caption scenes target at least 10.5 seconds, manual
+  advance is permanent, and reduced motion becomes manual progression.
+- Scientific spectacle carries a visible model boundary inside the scene. In The One-Way Sky the
+  DOM UI stays flat; the code-native canvas may use light and depth to depict the phenomenon, while
+  copy distinguishes visual approximation, computed geodesic, heuristic, derivation, and observation.
+
 The public prototype's dominant black field, giant serif headlines, room list, text forms, and
 prewritten Director are rejected. The new visual center is always a draggable constellation or a
 live world. The interface should feel like a serious physics game with a thinking surface attached.

@@ -1,5 +1,28 @@
 # EDUCATION.md — NOETHER learning contract
 
+## Major Update 2 learning spine — promise, action, payoff, receipt
+
+The OWNER's first unbriefed outcome on the prior build was “I didn't learn anything.” That result is
+an S0 for an education product and supersedes route/test completeness as a release signal. The repair
+is a four-act course around one reusable AI-literacy reflex:
+
+| Act | Promise | Learner action | Receipt boundary |
+|---|---|---|---|
+| I — The Keyhole | see what linear compression can lose | watch/step through thought → sentence → reconstruction | fluent reconstruction can differ from the structure it summarizes |
+| II — The Detector | change one thing and measure | fire Cannonball/light, test bottle, or fly Artemis | a changed path or reading is evidence only for the named model and control |
+| III — The Case | catch a broken answer sheet | investigate the June reference, then run the law duel | internal coherence does not certify the benchmark |
+| IV — The Mirror | test the learner's own thought | compare a source map with a sentence-only reconstruction | preserved words do not guarantee preserved relationships |
+
+Receipts are not badges and never claim mastery. Each states one relationship the learner directly
+observed. The vertical acceptance gate is behavioral: without briefing, the learner must perform one
+measurement and restate one receipt in their own words. The OWNER must also retell the June case;
+otherwise its copy and staging remain unfinished.
+
+The black-hole sequence teaches evidence labeling as content: accretion light is not the hole,
+the shadow is larger than the horizon, the pair-splitting picture is a heuristic rather than the
+derivation, and astrophysical Hawking radiation remains predicted rather than observed. It is not
+used as a metaphorical mechanism for AI hallucination.
+
 ## Reset-3 learning amendment — exploration before instruction
 
 Status: **AUTHORITATIVE WITH `CURIOSITY-ENGINE.md`; THE MUSEUM SEQUENCE BELOW IS HISTORICAL.**

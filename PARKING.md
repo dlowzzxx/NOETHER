@@ -8,9 +8,10 @@ action, reuse path, evidence/provenance, cost, and the core gate after which it 
 
 | Candidate | Why it is interesting | Entry gate / constraint |
 |---|---|---|
+| The Boundary (holography + M-theory cinema) | contrast ordinary lossy linear serialization with boundary encoding that can preserve information only because physics supplies extraordinary structure | after OWNER-COURSE-2 and H4a; M-theory's 11 dimensions are a labeled physics cameo, never a claim about Transformer mechanism; primary sources and manual pacing required |
 | Solar Brake | remove kinetic energy and watch an orbit drop | ships with GRAVITY-3A only if it is a small pack on the same tested orbit adapter |
 | Compactness Lab | shrink a body at fixed mass and compare radius with Schwarzschild radius | after INTEGRATE-3; separately sourced GR model; thought experiment ≠ stellar evolution |
-| Photon Playground | impact-parameter-controlled Schwarzschild light paths and lensing | after RC-critical core; validate equations/table before shader spectacle |
+| Photon Playground | **PROMOTED as W3-ONE-WAY-SKY**: impact-parameter-controlled Schwarzschild light paths and lensing | shipped implementation must pass OWNER-COURSE-2; no further shader/radiative-transfer expansion before that gate |
 | Tidal crossing | compare horizon-scale tidal gradients across black-hole masses | after photon/compactness model; source and regime labels required |
 | Stellar-remnant explorer | examine how real stellar outcomes depend on more than one mass slider | needs sourced model for core mass, composition, mass loss, rotation, and uncertainty |
 | Supernova | visually compelling collapse/explosion | no simulated claim without a real simplified hydro/transport model; illustration must say illustration |

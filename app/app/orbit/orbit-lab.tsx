@@ -20,6 +20,7 @@ import {
   type ReferenceBundle,
 } from "@/lib/orbit";
 import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
+import { CourseRail } from "@/components/course/course-rail";
 import { OrbitWorld } from "./orbit-world";
 import { LawDuelLab } from "./law-duel-lab";
 import styles from "./orbit.module.css";
@@ -32,6 +33,48 @@ const DEFAULT_OVERLAYS: OrbitOverlays = {
   learnerArc: true,
 };
 const ORBIT_TUTORIAL_KEY = "noether.tutorial.orbit.v1";
+
+function OrbitCaseIntro({ onInvestigate, onDuel }: {
+  readonly onInvestigate: () => void;
+  readonly onDuel: () => void;
+}) {
+  return <main className={styles.caseIntro} style={DESIGN_CSS_VARIABLES}>
+    <section className={styles.caseStory}>
+      <span>ACT III · CASE FILE №1 · THIS ACTUALLY HAPPENED</span>
+      <h1>The AI looked wrong.<br /><b>The answer sheet was worse.</b></h1>
+      <p>In June, an orbit AI went viral. This week we audited the saved artifacts. The “correct” reference path cut <strong>3,197 km inside Earth</strong> and missed the true path by <strong>1,463 km</strong>. The corrected model endpoint was off by about <strong>1 km</strong>.</p>
+      <blockquote>The student was fine. The answer sheet was wrong.</blockquote>
+      <p className={styles.casePurpose}>Every internal check could look respectable while the physical domain was impossible. Only comparing the test itself against reality caught the broken authority.</p>
+      <div className={styles.caseIntroActions}>
+        <button type="button" onClick={onInvestigate}>INVESTIGATE THE CASE</button>
+        <button type="button" onClick={onDuel}>SKIP TO THE LAW DUEL</button>
+      </div>
+    </section>
+    <figure className={styles.caseDiagram}>
+      <svg viewBox="0 0 760 560" role="img" aria-labelledby="case-diagram-title case-diagram-desc">
+        <title id="case-diagram-title">Broken Earth benchmark compared with the corrected orbit</title>
+        <desc id="case-diagram-desc">A red reference path crosses deep inside Earth while the corrected lime path remains near the paper-trusted orbit outside the planet.</desc>
+        <defs>
+          <radialGradient id="earth-glow"><stop offset="0" stopColor="#163847" /><stop offset="1" stopColor="#07141a" /></radialGradient>
+          <filter id="soft-glow"><feGaussianBlur stdDeviation="6" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        </defs>
+        <circle cx="380" cy="300" r="156" fill="url(#earth-glow)" stroke="#7192ff" strokeWidth="3" />
+        <path d="M224 300 A156 156 0 0 1 536 300" fill="none" stroke="#335e70" strokeWidth="2" />
+        <path d="M150 122 C 640 62, 660 428, 180 472 C 70 410, 86 205, 150 122" fill="none" stroke="#d7f542" strokeWidth="4" filter="url(#soft-glow)" />
+        <path d="M158 142 C 610 80, 530 312, 380 304 C 220 296, 118 352, 158 142" fill="none" stroke="#ff715b" strokeWidth="5" strokeDasharray="12 10" />
+        <circle cx="380" cy="304" r="9" fill="#ff715b" />
+        <line x1="380" y1="304" x2="580" y2="390" stroke="#ff715b" strokeWidth="2" />
+        <text x="592" y="390" fill="#ff715b" fontSize="20">REFERENCE PATH</text>
+        <text x="592" y="418" fill="#ffb0a4" fontSize="17">3,197 km underground</text>
+        <line x1="565" y1="128" x2="650" y2="86" stroke="#d7f542" strokeWidth="2" />
+        <text x="414" y="56" fill="#d7f542" fontSize="20">CORRECTED MODEL · ~1 km endpoint miss</text>
+        <text x="380" y="294" fill="#f2eee4" fontSize="18" textAnchor="middle">EARTH</text>
+        <text x="380" y="324" fill="#8fa0ab" fontSize="15" textAnchor="middle">A satellite cannot orbit here.</text>
+      </svg>
+      <figcaption><span className={styles.referenceKey}>BROKEN “ANSWER”</span><span className={styles.modelKey}>CORRECTED MODEL</span><span>DIAGRAM · SAVED-ARTIFACT AUDIT</span></figcaption>
+    </figure>
+  </main>;
+}
 
 function cloneState(state: OrbitState): OrbitState {
   return { x: state.x, y: state.y, vx: state.vx, vy: state.vy };
@@ -351,6 +394,7 @@ function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
             <span>THE BROKEN LINK</span>
             <b>REFERENCE GEOMETRY INVALID</b>
             <p>The June artifact’s coarse reference ended 1,463.753 km from the analytic orbit and placed periapsis 3,197.18 km below Earth’s surface. The corrected saved-model endpoint miss was 1.012 km. Those are audit results from the saved artifacts—not a live model score on this unsupported launch.</p>
+            <div><span>ACT III RECEIPT · YOU NOW KNOW</span><b>A test can be internally precise and physically impossible.</b><p>Audit the answer sheet before using it to judge the learner.</p></div>
           </section>}
 
           <details className={styles.metricDefinitions}>
@@ -494,8 +538,13 @@ function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
 }
 
 export function OrbitLab() {
-  const [surface, setSurface] = useState<"duel" | "case-file">("duel");
-  return surface === "duel"
-    ? <LawDuelLab onOpenCaseFile={() => setSurface("case-file")} />
-    : <OrbitCaseFile onBack={() => setSurface("duel")} />;
+  const [surface, setSurface] = useState<"intro" | "duel" | "case-file">("intro");
+  return <>
+    <CourseRail active="case" />
+    {surface === "intro"
+      ? <OrbitCaseIntro onInvestigate={() => setSurface("case-file")} onDuel={() => setSurface("duel")} />
+      : surface === "duel"
+        ? <LawDuelLab onOpenCaseFile={() => setSurface("case-file")} />
+        : <OrbitCaseFile onBack={() => setSurface("duel")} />}
+  </>;
 }

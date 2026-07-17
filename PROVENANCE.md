@@ -352,3 +352,23 @@ limitations: altered planar nondimensional central force; no discovered gravity,
   SympNet, N-body, relativity, or observational claim. Three-period browser previews use JavaScript
   Number inference and do not replace the sealed CPU-float64 20-period classification.
 ```
+
+## 8. Build Week One-Way Sky runtime
+
+```text
+runtime source:
+  app/app/gravity/light/*
+  app/lib/gravity/light-bending.ts
+  app/components/course/*
+owner/author: OWNER direction + Fable orchestration/probes + CORE-CODEX-01 implementation
+created: 2026-07-17 during Build Week
+classification: project-authored code-native illustration + deterministic educational instrument
+third-party assets: none; no copied image, shader, texture, simulation code, or audio
+computed result: bounded Schwarzschild null-geodesic spatial shape in G=c=M=1
+visual approximation: accretion particles, colors, qualitative Doppler asymmetry, far-side warp,
+  starfield lensing, and inclination; explicitly not radiative transfer
+analytic check: b_crit=(3 sqrt(3)/2) r_s; captured at 2.590 r_s and escaped at 2.605 r_s
+limitations: non-rotating Schwarzschild hole; no Kerr spin, plasma, spectra, polarization,
+  coordinate-time result, backreaction, endpoint physics, or observed Hawking-radiation claim
+scientific contract and sources: BLACK-HOLE.md
+```

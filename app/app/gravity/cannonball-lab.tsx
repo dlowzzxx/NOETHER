@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
+import { CourseRail } from "@/components/course/course-rail";
 import {
   CANNONBALL_LIMITS,
   CANNONBALL_SCHEMA,
@@ -147,6 +148,7 @@ export function CannonballLab() {
   }, [fire, reset, shots]);
 
   return <main className={styles.lab} style={DESIGN_CSS_VARIABLES} data-fired={shots > 0}>
+    <CourseRail active="detector" />
     <header className={styles.topbar}>
       <Link href="/" className={styles.wordmark}><b>NOETHER</b><span>THE CURIOSITY ENGINE</span></Link>
       <div className={styles.routeTitle}><span>PLAYABLE WORLD</span><b>NEWTON&apos;S CANNONBALL</b></div>
@@ -171,6 +173,12 @@ export function CannonballLab() {
           <div><dt>ESCAPE HERE</dt><dd>{trace.escapeSpeed.toFixed(3)} = √2 × circular</dd></div>
           <div><dt>PULL NOW</dt><dd>{liveAcceleration?.toFixed(3) ?? "—"} force per unit mass</dd></div></dl>
         <p>At the same position, changing launch speed does not change gravitational acceleration. It changes how far the object travels while falling.</p>
+        {complete && <div className={styles.actReceipt}>
+          <span>ACT II RECEIPT · YOU NOW KNOW</span>
+          <b>Orbit is falling while the world curves away.</b>
+          <p>Speed changed the path—not the gravitational pull at that same position.</p>
+          <Link href="/gravity/light">CONTINUE · BEND LIGHT</Link>
+        </div>}
       </aside>}
 
       <div className={styles.legend} aria-label="Visual authorship legend"><span><i data-lane="learner" />YOUR LAUNCH</span><span><i data-lane="engine" />COMPUTED PATH / PULL</span></div>

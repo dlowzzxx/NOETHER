@@ -10,6 +10,7 @@ import {
   type PressureMeasurement, type PressureWorldConfig, type WorldProposal,
 } from "@/lib/curiosity";
 import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
+import { CourseRail } from "@/components/course/course-rail";
 import { ConstellationMap } from "./constellation-map";
 import { BottleneckOpening } from "./bottleneck-opening";
 import { LivingOrbit } from "./living-orbit";
@@ -131,17 +132,14 @@ function buildQuestionMap(question: string): ConstellationState {
     { id: "temperature-branch", kind: "possible_mechanism", actor: "gpt", label: "The gas inside may have changed temperature.",
       detail: "Temperature can change gas pressure even without changing altitude.",
       sourceAnchors: [exactAnchor(question, "change shape")], sourceNodeIds: ["question-root"] },
-    { id: "wall-branch", kind: "possible_mechanism", actor: "gpt", label: "The bottle walls respond to a pressure difference.",
-      detail: "Pressure loading and wall stiffness are different parts of the explanation.",
-      sourceAnchors: [exactAnchor(question, "bottle")], sourceNodeIds: ["question-root"] },
     { id: "sealed-assumption", kind: "assumption", actor: "gpt", label: "The bottle stayed sealed.",
       detail: "If air leaked, inside pressure could equalize without squeezing the walls.",
-      sourceAnchors: [exactAnchor(question, "sealed")], sourceNodeIds: ["question-root", "pressure-branch"] },
+      sourceAnchors: [exactAnchor(question, "sealed")], sourceNodeIds: ["question-root"] },
   ];
   for (const node of branches) state = addNode(state, node);
   const links = [
     ["question-root", "pressure-branch", "suggests"], ["question-root", "temperature-branch", "suggests"],
-    ["question-root", "wall-branch", "suggests"], ["sealed-assumption", "pressure-branch", "tests"],
+    ["question-root", "sealed-assumption", "suggests"],
   ] as const;
   for (const [fromNodeId, toNodeId, relation] of links) state = append(state, { type: "connect", actor: "gpt",
     edge: { id: `edge-${fromNodeId}-${toNodeId}`, fromNodeId, toNodeId, relation } });
@@ -152,6 +150,29 @@ function pressureProposal(altitudeM: number, sourceNodeId = "pressure-branch"): 
   return { schemaVersion: WORLD_PROPOSAL_SCHEMA, adapterId: "pressure.v1", basePackId: "bottle-mountain-drive.v1",
     patch: { altitudeM }, sourceNodeIds: [sourceNodeId],
     rationale: "The learner selected the altitude/pressure branch; deterministic code owns the gas-law pack." };
+}
+
+function pressureProposalForNode(nodeId: string): WorldProposal | null {
+  if (nodeId === "pressure-branch" || nodeId === "keyword-pressure-branch") {
+    return pressureProposal(1_800, nodeId);
+  }
+  if (nodeId === "temperature-branch") return {
+    schemaVersion: WORLD_PROPOSAL_SCHEMA,
+    adapterId: "pressure.v1",
+    basePackId: "bottle-mountain-drive.v1",
+    patch: { gasTemperatureK: 315 },
+    sourceNodeIds: [nodeId],
+    rationale: "The learner selected temperature as the variable to change; deterministic code owns the gas-law pack.",
+  };
+  if (nodeId === "sealed-assumption") return {
+    schemaVersion: WORLD_PROPOSAL_SCHEMA,
+    adapterId: "pressure.v1",
+    basePackId: "bottle-mountain-drive.v1",
+    patch: { sealed: false },
+    sourceNodeIds: [nodeId],
+    rationale: "The learner selected the sealed-state assumption; deterministic code owns the gas-law pack.",
+  };
+  return null;
 }
 
 function supportedProposal(nodeId: string): WorldProposal | null {
@@ -176,7 +197,7 @@ function supportedProposal(nodeId: string): WorldProposal | null {
 
 function firstRunnableNodeId(graph: ConstellationState): string {
   return Object.keys(graph.nodes).find((nodeId) =>
-    nodeId === "pressure-branch" || nodeId === "keyword-pressure-branch" || supportedProposal(nodeId),
+    pressureProposalForNode(nodeId) || supportedProposal(nodeId),
   ) ?? "question-root";
 }
 
@@ -220,6 +241,10 @@ export function CuriosityWorkbench() {
     try {
       if (window.localStorage.getItem(BOTTLENECK_OPENING_KEY) === "seen") nextOpening = "hidden";
       if (window.localStorage.getItem(ROOT_TUTORIAL_KEY) === "dismissed") nextGuide = null;
+      if (new URLSearchParams(window.location.search).get("mode") === "mirror") {
+        nextOpening = "hidden";
+        nextGuide = null;
+      }
     } catch {
       // Storage is optional. First-run experiences remain skippable in this session.
     }
@@ -227,6 +252,7 @@ export function CuriosityWorkbench() {
       if (cancelled) return;
       setOpeningState(nextOpening);
       setRootGuideStep(nextGuide);
+      if (new URLSearchParams(window.location.search).get("mode") === "mirror") setMirrorIntent(true);
     });
     return () => { cancelled = true; };
   }, []);
@@ -286,9 +312,7 @@ export function CuriosityWorkbench() {
   };
   const openSelectedWorld = (nodeId: string) => {
     if (!graph) return;
-    const proposal = nodeId === "pressure-branch" || nodeId === "keyword-pressure-branch"
-      ? pressureProposal(1_800, nodeId)
-      : supportedProposal(nodeId);
+    const proposal = pressureProposalForNode(nodeId) ?? supportedProposal(nodeId);
     if (!proposal) return;
     const launch = compileWorldProposal(proposal, graph);
     const runId = `${nodeId}-run-${graph.operations.length + 1}`;
@@ -415,21 +439,29 @@ export function CuriosityWorkbench() {
   if (openingState === "visible") return <BottleneckOpening onEnter={enterWorkbench} onMirror={enterMirror} />;
 
   return <main className={styles.workbench} style={DESIGN_CSS_VARIABLES} data-surface={surface} data-phase={phase}>
+    <CourseRail active={surface === "mirror" || mirrorIntent ? "mirror" : "keyhole"} />
     <header className={styles.workbenchHeader}>
       <button type="button" className={styles.wordmark} onClick={() => { setSurface("world"); setPhase("free"); }}><b>NOETHER</b><span>THE CURIOSITY ENGINE</span></button>
       {question && <p className={styles.currentQuestion}>{question}</p>}
-      <nav aria-label="World shortcuts"><button type="button" className={styles.replayOpening} onClick={() => setOpeningState("visible")}>▶ The Bottleneck</button><Link href="/gravity">Cannonball</Link><Link href="/mission">Fly Artemis</Link><Link href="/orbit">Orbit Lab</Link></nav>
+      <nav aria-label="Opening controls"><button type="button" className={styles.replayOpening} onClick={() => setOpeningState("visible")}>▶ Replay the Keyhole</button></nav>
     </header>
 
     {phase === "free" && <section className={styles.freeStage}><LivingOrbit onInteract={touchRootObject} /><div className={styles.questionDock} data-mirror={mirrorIntent}>
-      <span>{mirrorIntent ? "THE MIRROR · START WITH THE STRUCTURE" : rootGuideStep === null ? "START ANYWHERE" : `GUIDED START · ${rootGuideStep + 1} / 3`}</span>
-      <h1>{mirrorIntent ? "What must not be flattened?" : rootGuideStep === 1 ? "Now give the change a question." : "What are you wondering?"}</h1>
+      <span>{mirrorIntent ? "ACT IV · THE MIRROR" : rootGuideStep === null ? "ONE SKILL · FOUR ACTS" : `GUIDED START · ${rootGuideStep + 1} / 3`}</span>
+      <h1>{mirrorIntent ? "What must not be flattened?" : rootGuideStep === 1 ? "Now give the change a question." : "Turn a hunch into something you can test."}</h1>
+      {!mirrorIntent && !questionDraft.trim() && <div className={styles.coursePromise}>
+        <p>AI can answer before you have finished thinking. NOETHER preserves the alternatives, makes you predict, then lets deterministic worlds do the arguing.</p>
+        <div><Link href="/gravity">CONTINUE THE COURSE · FIRE ONE SHOT</Link><button type="button" onClick={() => questionInputRef.current?.focus()}>USE MY OWN QUESTION</button></div>
+      </div>}
       {mirrorIntent && <p className={styles.mirrorPrimer}>Write the thought in your own words. First NOETHER preserves its branches; then the Mirror can test what a one-sentence reconstruction loses.</p>}
+      <label className={styles.questionLabel} htmlFor="learner-question">{mirrorIntent ? "The thought I refuse to flatten" : "Or start with your own question"}</label>
       <div className={styles.questionInput}><textarea ref={questionInputRef} value={questionDraft} onChange={(event) => changeQuestionDraft(event.target.value)}
-        placeholder={mirrorIntent ? "The relationships I refuse to lose are…" : "A half-formed ‘why?’ is enough."} rows={2} aria-label="Your question" />
+        id="learner-question" placeholder={mirrorIntent ? "The relationships I refuse to lose are…" : "A half-formed ‘why?’ is enough."} rows={2} aria-label="Your question" />
         <button type="button" onClick={mapQuestion} disabled={!questionDraft.trim()}>{mirrorIntent ? "Build my thought map" : "Map this question"}</button></div>
-      <div className={styles.exampleSparks} aria-label="Worked examples with prepared maps">{EXAMPLES.map((example) =>
-        <button key={example.short} type="button" title={example.full} onClick={() => chooseExample(example.full)}><i /><span><small>WORKED EXAMPLE · PREPARED MAP</small>{example.short}</span></button>)}</div>
+      <details className={styles.exampleDrawer}><summary>Need a prepared question instead?</summary>
+        <div className={styles.exampleSparks} aria-label="Worked examples with prepared maps">{EXAMPLES.map((example) =>
+          <button key={example.short} type="button" title={example.full} onClick={() => chooseExample(example.full)}><i /><span><small>PREPARED MAP</small>{example.short}</span></button>)}</div>
+      </details>
       {rootGuideStep !== null ? <aside className={styles.rootGuide} aria-live="polite">
         <p>{rootGuideStep === 0 ? "Move your amber velocity arrow—or start typing. Either path is valid." : "Turn the question into a map. Nothing has answered it yet."}</p>
         <button type="button" onClick={dismissRootGuide}>SKIP GUIDE · FREE PLAY</button>

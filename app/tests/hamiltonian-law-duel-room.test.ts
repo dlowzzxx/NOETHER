@@ -8,9 +8,10 @@ const canvasUrl = new URL("../app/orbit/law-duel-canvas.tsx", import.meta.url);
 const cssUrl = new URL("../app/orbit/law-duel.module.css", import.meta.url);
 const manifestUrl = new URL("../public/data/pinn-h3/manifest.v1.json", import.meta.url);
 
-test("Orbit opens on the live law duel and keeps June as an explicit origin case", async () => {
+test("Orbit opens on the June origin case before the live law duel", async () => {
   const wrapper = await readFile(wrapperUrl, "utf8");
-  assert.match(wrapper, /useState<"duel" \| "case-file">\("duel"\)/);
+  assert.match(wrapper, /useState<"intro" \| "duel" \| "case-file">\("intro"\)/);
+  assert.match(wrapper, /<OrbitCaseIntro/);
   assert.match(wrapper, /<LawDuelLab onOpenCaseFile=/);
   assert.match(wrapper, /<OrbitCaseFile onBack=/);
   assert.match(wrapper, /Return to law duel/);

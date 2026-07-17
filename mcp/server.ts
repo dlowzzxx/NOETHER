@@ -13,15 +13,15 @@ import {
   toToolError,
 } from "./src/core.ts";
 import {
-  bridgeConceptsInputShape,
-  bridgeConceptsOutputShape,
-  challengeClaimInputShape,
-  challengeClaimOutputShape,
-  configureWorldInputShape,
-  configureWorldOutputShape,
-  mapQuestionInputShape,
-  mapQuestionOutputShape,
-} from "./src/schemas.ts";
+  bridgeConceptsWireInputShape,
+  bridgeConceptsWireOutputShape,
+  challengeClaimWireInputShape,
+  challengeClaimWireOutputShape,
+  configureWorldWireInputShape,
+  configureWorldWireOutputShape,
+  mapQuestionWireInputShape,
+  mapQuestionWireOutputShape,
+} from "./src/wire-schemas.ts";
 
 const WIDGET_URI = "ui://noether/hypothesis-ledger.html";
 
@@ -84,8 +84,8 @@ export function createNoetherServer(
       title: "Map a question into competing branches",
       description:
         "Propose two to six materially different graph branches for one learner-authored question. Every question and branch node must carry exact source quote/start/end anchors. Branch types and distinguishing claims must differ. A branch that cannot run in pressure.v1, mission.v1, or orbit.v1 must remain visible as unsupported_useful and name the missing experiment and needed measurement. Do not choose a branch, fabricate support, answer the question, or issue a truth verdict.",
-      inputSchema: mapQuestionInputShape,
-      outputSchema: mapQuestionOutputShape,
+      inputSchema: mapQuestionWireInputShape,
+      outputSchema: mapQuestionWireOutputShape,
       annotations: commonAnnotations,
       _meta: {
         "openai/toolInvocation/invoking": "Mapping source-anchored possibilities…",
@@ -111,8 +111,8 @@ export function createNoetherServer(
       title: "Bridge two concepts without hiding the break",
       description:
         "Propose a bounded analogy between two exact source-grounded concepts. Return the shared structure, the point where transfer breaks, and a named discriminator with two separating outcomes. Reuse the exact anchors from both concepts in sharedStructure and preserve lineage in the discriminator. Do not call the analogy true, explanatory, or proven.",
-      inputSchema: bridgeConceptsInputShape,
-      outputSchema: bridgeConceptsOutputShape,
+      inputSchema: bridgeConceptsWireInputShape,
+      outputSchema: bridgeConceptsWireOutputShape,
       annotations: commonAnnotations,
       _meta: {
         "openai/toolInvocation/invoking": "Testing where the analogy holds and breaks…",
@@ -138,8 +138,8 @@ export function createNoetherServer(
       title: "Validate a bounded world configuration",
       description:
         "Select exactly one checked-in adapter/base-pack pair—pressure.v1/bottle-mountain-drive.v1, mission.v1/artemis-free-return.v1, or orbit.v1/kepler-launch.v1—and propose only its allowlisted nonempty patch plus known active source node ids and a rationale. The deterministic validator rejects unknown/rejected lineage, cross-family fields, extra fields, unsafe ranges, and patches that make no material change. Moon mass is not an allowlisted mission field. This tool returns the proposal and changed-field names only: no generated law, equation, code, threshold, trajectory, evidence, or verdict.",
-      inputSchema: configureWorldInputShape,
-      outputSchema: configureWorldOutputShape,
+      inputSchema: configureWorldWireInputShape,
+      outputSchema: configureWorldWireOutputShape,
       annotations: commonAnnotations,
       _meta: {
         "openai/toolInvocation/invoking": "Checking the bounded world patch…",
@@ -165,8 +165,8 @@ export function createNoetherServer(
       title: "Separate a claim into source, inference, and speculation",
       description:
         "Challenge one source-anchored claim by explicitly separating exact source items, inferences that cite those items, and speculations that cite those inferences. Propose one named next test with what changes, what is measured, and how different observations discriminate. Preserve the claim's lineage and do not return a truth, correctness, pass/fail, confirmation, or debunking verdict.",
-      inputSchema: challengeClaimInputShape,
-      outputSchema: challengeClaimOutputShape,
+      inputSchema: challengeClaimWireInputShape,
+      outputSchema: challengeClaimWireOutputShape,
       annotations: commonAnnotations,
       _meta: {
         "openai/toolInvocation/invoking": "Separating source, inference, and speculation…",

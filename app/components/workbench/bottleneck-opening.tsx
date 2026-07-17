@@ -8,27 +8,27 @@ import styles from "./bottleneck-opening.module.css";
 const PHASES = [
   {
     title: "A THOUGHT",
-    durationMs: 6_200,
+    durationMs: 13_000,
     caption: "A thought is structure: many relations can be present at once. A model's internal vectors use thousands of dimensions per token—not eleven, and not a little landscape inside its head.",
   },
   {
     title: "ATTENTION",
-    durationMs: 5_400,
+    durationMs: 10_500,
     caption: "Attention lets each token weight other tokens by relevance. No literal valleys. No gravity wells. A changing web of weighted relationships is already strange enough.",
   },
   {
     title: "THE BOTTLENECK",
-    durationMs: 10_800,
+    durationMs: 19_000,
     caption: "To reach a screen, the structure becomes a sequence: one token after another. Order is forced. Simultaneity disappears. Watch relations snap as the thought crosses the slit.",
   },
   {
     title: "RECONSTRUCTION",
-    durationMs: 6_600,
+    durationMs: 12_500,
     caption: "A reader—human or model—rebuilds a possible thought from the sentence alone. Fluently. Confidently. Partially.",
   },
   {
     title: "THE DIFF",
-    durationMs: 7_200,
+    durationMs: 14_000,
     caption: "In this staged example: 3 concepts survived, 4 merged into 2, 7 were lost, and 2 were invented. Compression loss plus confident reconstruction is one honest ingredient of hallucination.",
   },
   {
@@ -563,8 +563,9 @@ export function BottleneckOpening({ onEnter, onMirror }: BottleneckOpeningProps)
     </ol>
 
     {isFinal && <section className={styles.finalActions} aria-label="Continue into NOETHER">
-      <span>THE TRAILER ENDS. YOUR THOUGHT BEGINS.</span>
+      <span>ACT I RECEIPT · YOU NOW KNOW</span>
       <h2>What would a one-sentence answer erase from your question?</h2>
+      <p>A fluent reconstruction can differ from the structure it claims to summarize. Confidence is not a preservation test.</p>
       <div>
         <button type="button" onClick={onEnter}>ENTER THE WORKBENCH</button>
         <button type="button" className={styles.mirrorAction} onClick={onMirror}>BRING MY THOUGHT TO THE MIRROR →</button>

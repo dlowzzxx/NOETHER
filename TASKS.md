@@ -5,6 +5,50 @@ question→map→world spine, first-touch repairs, Bottleneck/Mirror, Cannonball
 preregistered PINN-H-3 law duel, and four-tool GPT-3 server are deployed in Sites version 6 from
 commit `9158587`. `OWNER-VERTICAL-3`, naive-learner comprehension, H4a, H5, video, and RC remain open.
 
+## Major Update 2 — THE COURSE (authoritative after reviews 040/042)
+
+The OWNER's unbriefed verdict—“I didn't learn anything”—is the release-blocking outcome, regardless
+of mechanical test count. This queue implements Fable's orchestration in dependency order; `[R]`
+means implementation evidence exists, not that the OWNER has learned from or accepted it.
+
+- [R] **W0-WIRE — Advertise ChatGPT-conservative MCP wire schemas without weakening execution**
+  `[CORE-CODEX-01 / EXEC-ENGINE]`
+  - **AC:** no advertised `$ref`, `const`, combinator, tuple-items, or exclusive-minimum construct;
+    the same four tools remain; handlers re-parse every request through the strict canonical
+    schemas; recursive schema-shape tests, MCP behavior tests, and typecheck pass.
+- [ ] **W0-OWNER — Create the connector and capture H4a** `[H:OWNER]`
+  - **Depends:** W0-WIRE deployed publicly.
+  - **AC:** connector creation succeeds at `/api/noether`; all four tools are visible; GPT-5.6 Sol
+    completes the source-safe map→bridge→configure→challenge trace. A reachable endpoint or local
+    schema scan is not this evidence.
+- [R] **W1-COURSE — Make the learning sequence legible** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **AC:** persistent I KEYHOLE / II DETECTOR / III CASE / IV MIRROR rail plus Free Play; root states
+    the learner job; interactive text is at least 16px and dominant actions at least 20px; Bottleneck
+    pacing is learner-readable; every act earns a plain “YOU NOW KNOW” receipt.
+- [R] **W1-DOORS — Turn branch bureaucracy into three testable readings**
+  `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **AC:** a prepared question produces at most three large doors with one verb each; copy explains
+    that compression can change meaning; pin/edit/reject remain available only after a first
+    measurement under an explicit curation disclosure; arbitrary questions never imply nonexistent
+    AI output.
+- [R] **W1-JUNE — Put the founder's broken-answer-sheet case before the law duel**
+  `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **AC:** `/orbit` first states 3,197 km inside Earth, 1,463 km reference miss, and ~1 km corrected
+    model error in plain language, then offers one investigation action. RC remains blocked until the
+    OWNER can retell the point unprompted.
+- [R] **W3-ONE-WAY-SKY — Productize the black-hole lesson and Light Bender**
+  `[CORE-CODEX-01 / EXEC-ENGINE + EXEC-PRODUCT]`
+  - **Depends:** W1 implementation exists.
+  - **AC:** seven paced scenes; explicit illustration/derivation/observation labels; an accretion
+    visualization that distinguishes shadow, horizon scale, photon paths, and the Schwarzschild ISCO;
+    learner-fired Schwarzschild null-geodesic paths bracket the analytic capture edge; reduced-motion
+    and readable-control contracts; no radiative-transfer or observed-Hawking claim.
+- [ ] **OWNER-COURSE-2 — Outcome gate** `[H:OWNER]`
+  - **Depends:** exact Major Update 2 deployment.
+  - **AC:** without a briefing, OWNER can state the product's one-sentence job, retell the June case,
+    complete one measurement, and state one receipt in their own words. Any “still confusing” result
+    reopens the affected act and cannot be overruled by tests.
+
 Historical superseded status: **OWNER PRODUCT RESET WAS READY FOR EXECUTION AFTER `/goal`.** Review 030 restores Artemis, PINN,
 COSMOS, and black-hole spectacle inside one coherent museum; reviews 028/029 supply the Director and
 legibility grammar. The prior Luna loop established mechanical/audit health but did not disprove the

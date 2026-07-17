@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const route = new URL("../app/gravity/light/page.tsx", import.meta.url);
+const lab = new URL("../app/gravity/light/black-hole-lab.tsx", import.meta.url);
+const canvas = new URL("../app/gravity/light/black-hole-canvas.tsx", import.meta.url);
+const css = new URL("../app/gravity/light/black-hole.module.css", import.meta.url);
+
+test("The One-Way Sky is a real route with a paced seven-scene lesson and a learner receipt", async () => {
+  const [routeSource, labSource] = await Promise.all([
+    readFile(route, "utf8"),
+    readFile(lab, "utf8"),
+  ]);
+  assert.match(routeSource, /<BlackHoleLab \/>/);
+  assert.match(labSource, /THE ONE-WAY DOOR/);
+  assert.match(labSource, /THE WARPED DISK/);
+  assert.match(labSource, /KEEP THE LABELS STRAIGHT/);
+  assert.match(labSource, /THE LIGHT BENDER/);
+  assert.match(labSource, /ACT II · RELATIVITY RECEIPT/);
+  assert.match(labSource, /durationMs: 19_000/);
+});
+
+test("the room separates an illustrative accretion image from computed Schwarzschild light paths", async () => {
+  const [labSource, canvasSource] = await Promise.all([
+    readFile(lab, "utf8"),
+    readFile(canvas, "utf8"),
+  ]);
+  assert.match(labSource, /REAL-TIME VISUAL APPROXIMATION · NOT RADIATIVE TRANSFER/);
+  assert.match(labSource, /HEURISTIC PICTURE · NOT THE DERIVATION/);
+  assert.match(labSource, /simulateSchwarzschildLightRay\(impactParameterRs\)/);
+  assert.match(labSource, /The accretion image is an approximation; these beam paths are computed/);
+  assert.match(canvasSource, /DISK INNER EDGE · ISCO = 3 rₛ/);
+  assert.match(canvasSource, /CAPTURE SHADOW · bcrit ≈ 2\.60 rₛ/);
+  assert.match(canvasSource, /HORIZON SCALE · rₛ \(NOT DIRECTLY VISIBLE\)/);
+});
+
+test("evidence status, reduced motion, and readable controls survive the spectacle", async () => {
+  const [labSource, canvasSource, styleSource] = await Promise.all([
+    readFile(lab, "utf8"),
+    readFile(canvas, "utf8"),
+    readFile(css, "utf8"),
+  ]);
+  assert.match(labSource, /DERIVED · NOT YET MEASURED/);
+  assert.match(labSource, /prefers-reduced-motion: reduce/);
+  assert.match(canvasSource, /reducedMotion \? 4_000/);
+  assert.match(styleSource, /\.sceneRail button[^}]*font-size: 16px/);
+  assert.match(styleSource, /\.benderControls button[^}]*font-size: 20px/);
+  assert.doesNotMatch(styleSource, /backdrop-filter|(?:linear|radial|conic)-gradient\s*\(/i);
+});

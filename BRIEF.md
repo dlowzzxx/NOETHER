@@ -4,6 +4,29 @@
 
 Status: **RESET-3 IMPLEMENTED AND PUBLIC; H4a, OWNER/LEARNER ACCEPTANCE, VIDEO, AND SUBMISSION OPEN.**
 
+### Major Update 2 — the course is the product
+
+The current organizing sentence is:
+
+> **Compression breaks information. Measurement catches the breaks.**
+
+NOETHER now teaches that claim as four linked acts rather than exposing a toolbox at once:
+**I THE KEYHOLE** shows a structured thought forced through a linear sentence; **II THE DETECTOR**
+lets the learner change one thing and measure a consequence; **III THE CASE** opens with the real
+June broken-answer-sheet story before any law-duel cockpit; **IV THE MIRROR** computes what a sentence
+lost, merged, or invented relative to the learner's map. Each act ends with a narrowly worded receipt
+of what the learner actually demonstrated. Free Play remains directly available.
+
+The black-hole lesson is an Act II physics detector, not an explanation of Transformer internals and
+not an “AI hallucination black hole.” Its accretion image is an explicitly labeled real-time visual
+approximation; its fired light paths are deterministic Schwarzschild null-geodesic shapes. The
+product still makes no claim that string theory, holography, event horizons, or geometry literally
+explain model hallucination.
+
+This implementation is not accepted merely because it builds. Release remains blocked until the
+OWNER can use the exact deployment without briefing, retell the June case, and state at least one
+receipt in their own words.
+
 The public “Museum of Testable Answers” is a technically working but OWNER-rejected prototype. Its
 engines, evidence, tests, and provenance remain valuable; its room-tour product model does not.
 `CURIOSITY-ENGINE.md` is the current authority.

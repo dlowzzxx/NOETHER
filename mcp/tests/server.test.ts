@@ -68,6 +68,31 @@ function mapArguments() {
   };
 }
 
+const connectorRejectedKeywords = new Set([
+  "$ref",
+  "const",
+  "anyOf",
+  "oneOf",
+  "allOf",
+  "exclusiveMinimum",
+  "exclusiveMaximum",
+]);
+
+function assertConservativeConnectorSchema(value: unknown, path = "schema"): void {
+  if (!value || typeof value !== "object") return;
+  if (Array.isArray(value)) {
+    value.forEach((entry, index) => assertConservativeConnectorSchema(entry, `${path}[${index}]`));
+    return;
+  }
+  for (const [key, child] of Object.entries(value)) {
+    assert.equal(connectorRejectedKeywords.has(key), false, `${path}.${key} is not connector-safe`);
+    if (key === "items") {
+      assert.equal(Array.isArray(child), false, `${path}.items must use one uniform item schema`);
+    }
+    assertConservativeConnectorSchema(child, `${path}.${key}`);
+  }
+}
+
 test("MCP advertises exactly the four Reset-3 tools with read-only closed-world annotations", async () => {
   const widgetHtml = readFileSync(new URL("../../app/worker/noether-widget.html", import.meta.url), "utf8");
   const server = createNoetherServer(widgetHtml);
@@ -87,6 +112,8 @@ test("MCP advertises exactly the four Reset-3 tools with read-only closed-world 
       assert.ok(tool.outputSchema, `${tool.name} must advertise an exact output schema`);
       assert.equal((tool.outputSchema as { additionalProperties?: boolean }).additionalProperties, false);
       assert.equal((tool._meta as { ui?: unknown } | undefined)?.ui, undefined, "legacy widget must not attach to new tools");
+      assertConservativeConnectorSchema(tool.inputSchema, `${tool.name}.inputSchema`);
+      assertConservativeConnectorSchema(tool.outputSchema, `${tool.name}.outputSchema`);
     }
 
     // The resource can remain for transport compatibility but is not referenced by a new tool.

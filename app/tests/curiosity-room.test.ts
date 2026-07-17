@@ -12,10 +12,13 @@ const mirrorUrl = new URL("../components/workbench/mirror-lab.tsx", import.meta.
 const mirrorCssUrl = new URL("../components/workbench/mirror-lab.module.css", import.meta.url);
 const cssUrl = new URL("../components/workbench/workbench.module.css", import.meta.url);
 
-test("root begins with touch and question, not a museum lobby or prediction toll", async () => {
+test("root states the learning job before offering course or learner question", async () => {
   const source = await readFile(rootUrl, "utf8");
   assert.match(source, /<LivingOrbit/);
-  assert.match(source, /What are you wondering\?/);
+  assert.match(source, /Turn a hunch into something you can test\./);
+  assert.match(source, /AI can answer before you have finished thinking/);
+  assert.match(source, /CONTINUE THE COURSE · FIRE ONE SHOT/);
+  assert.match(source, /USE MY OWN QUESTION/);
   assert.match(source, /A half-formed ‘why\?’ is enough/);
   assert.match(source, /Drag your amber arrow—or ask a question\. No lesson gate\./);
   assert.doesNotMatch(source, /MuseumShell|RoomThresholds|START THE GUIDED TOUR|confidence/i);
@@ -29,13 +32,15 @@ test("first visit opens the honest Bottleneck cinema and permanently exposes rep
   ]);
   assert.match(root, /BOTTLENECK_OPENING_KEY/);
   assert.match(root, /<BottleneckOpening onEnter=\{enterWorkbench\} onMirror=\{enterMirror\}/);
-  assert.match(root, /▶ The Bottleneck/);
+  assert.match(root, /▶ Replay the Keyhole/);
   assert.match(root, /window\.localStorage\.setItem\(BOTTLENECK_OPENING_KEY, "seen"\)/);
   assert.match(opening, /A model's internal vectors use thousands of dimensions per token—not eleven/);
   assert.match(opening, /No literal valleys\. No gravity wells\./);
   assert.match(opening, /This opening is choreography, not a measurement/);
   assert.match(opening, /SKIP · ENTER NOETHER/);
   assert.match(opening, /BRING MY THOUGHT TO THE MIRROR/);
+  assert.match(opening, /ACT I RECEIPT · YOU NOW KNOW/);
+  assert.match(opening, /durationMs: 19_000/);
   assert.match(opening, /document\.hidden/);
   assert.match(opening, /visibilitychange/);
   assert.match(opening, /prefers-reduced-motion: reduce/);
@@ -83,7 +88,7 @@ test("bottle fixture executes question to map to configured world to measured li
   assert.match(source, /Why can a sealed bottle change shape after a mountain-to-coast drive\?/);
   assert.match(source, /compileWorldProposal\(proposal, graph\)/);
   assert.match(source, /type: "open_world"/);
-  assert.match(source, /nodeId === "pressure-branch" \|\| nodeId === "keyword-pressure-branch"/);
+  assert.match(source, /pressureProposalForNode\(nodeId\)/);
   assert.match(source, /sourceNodeId: nodeId/);
   assert.match(source, /type: "record_result"/);
   assert.match(source, /sourceNodeIds: \[pressureRun\.sourceNodeId\]/);
@@ -119,11 +124,14 @@ test("living orbit offers direct pointer and equivalent controls", async () => {
   assert.match(source, /prefers-reduced-motion: reduce/);
 });
 
-test("map nodes remain semantic buttons and expose edit, pin, reject, and PLAY THIS", async () => {
+test("map first shows plain branch doors and delays curation until a measurement", async () => {
   const source = await readFile(mapUrl, "utf8");
   assert.match(source, /className=\{styles\.constellationNode\}/);
   assert.match(source, /<button type="button"/);
-  assert.match(source, /Play this pressure branch/);
+  assert.match(source, /className=\{styles\.branchDoors\}/);
+  assert.match(source, />PLAY THIS</);
+  assert.match(source, /curationUnlocked/);
+  assert.match(source, /Pin, edit, and reject unlock after your first measurement/);
   assert.match(source, />Edit</);
   assert.match(source, /selected\.rejected \? "Rejected" : "Reject"/);
   assert.match(source, /SIMULATION RESULT/);
@@ -165,7 +173,7 @@ test("local keyword matches are labeled non-AI and open real checked-in worlds",
 test("fixture buttons disclose that their maps are prepared worked examples", async () => {
   const source = await readFile(rootUrl, "utf8");
   assert.match(source, /Worked examples with prepared maps/);
-  assert.match(source, /WORKED EXAMPLE · PREPARED MAP/);
+  assert.match(source, /PREPARED MAP/);
 });
 
 test("Moon and prior-PINN examples expose honestly labeled checked-in world branches", async () => {

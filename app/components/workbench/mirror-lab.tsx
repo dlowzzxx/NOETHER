@@ -159,6 +159,11 @@ export function MirrorLab({
           </button>
         </article>)}
       </div>
+      <aside className={styles.mirrorReceipt}>
+        <span>ACT IV RECEIPT · YOU NOW KNOW</span>
+        <b>A fluent sentence can preserve words while changing relationships.</b>
+        <p>The computed diff can flag losses, merges, reversals, and inventions. You—not the model—decide which ones changed your meaning.</p>
+      </aside>
       <footer>
         <p><b>{meaningChanging.size}</b> differences marked meaning-changing by you. NOETHER does not decide that threshold.</p>
         <p>This measures this reconstruction under a literal lexical/edge audit. It does not prove why a Transformer hallucinates, and synonyms can look falsely missing.</p>

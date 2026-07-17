@@ -13,9 +13,40 @@
   height: 100svh;
   min-width: 0;
   overflow: hidden;
+  padding-top: 76px;
   color: #eff7f8;
   background: var(--orbit-bg);
 }
+
+.caseIntro {
+  display: grid;
+  grid-template-columns: minmax(360px, .85fr) minmax(520px, 1.15fr);
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  padding-top: 76px;
+  overflow: hidden;
+  color: var(--paper);
+  background: radial-gradient(circle at 72% 45%, #10242d 0, #050a0d 48%, #030608 100%);
+}
+
+.caseStory { align-self: center; padding: clamp(34px, 5vw, 82px); }
+.caseStory > span { color: var(--learner); font-family: var(--mono); font-size: 16px; letter-spacing: .07em; }
+.caseStory h1 { margin: 18px 0 24px; font-family: var(--serif); font-size: clamp(46px, 5vw, 78px); font-weight: 390; letter-spacing: -.045em; line-height: .92; }
+.caseStory h1 b { color: var(--vermilion); font-weight: 520; }
+.caseStory > p { max-width: 700px; margin: 0 0 18px; color: #c6d3d7; font-size: 18px; line-height: 1.55; }
+.caseStory strong { color: var(--paper); }
+.caseStory blockquote { margin: 26px 0; padding: 18px 0 18px 22px; border-left: 4px solid var(--vermilion); color: var(--paper); font-family: var(--serif); font-size: clamp(25px, 2.4vw, 38px); }
+.caseStory .casePurpose { color: var(--orbit-muted); font-size: 16px; }
+.caseIntroActions { display: grid; grid-template-columns: 1.2fr .8fr; gap: 10px; margin-top: 28px; }
+.caseIntroActions button { min-height: 66px; padding: 12px 18px; border: 1px solid var(--learner); color: var(--orbit-bg); background: var(--learner); font-family: var(--mono); font-size: 20px; font-weight: 750; }
+.caseIntroActions button + button { color: var(--paper); background: transparent; font-size: 16px; }
+.caseDiagram { align-self: center; min-width: 0; margin: 0; padding: 30px; }
+.caseDiagram svg { display: block; width: 100%; max-height: 68vh; }
+.caseDiagram figcaption { display: flex; justify-content: center; gap: 24px; color: var(--orbit-muted); font-family: var(--mono); font-size: 14px; }
+.caseDiagram figcaption span::before { display: inline-block; width: 24px; height: 3px; margin: 0 8px 3px 0; content: ""; background: var(--orbit-muted); }
+.caseDiagram figcaption .referenceKey::before { background: var(--vermilion); }
+.caseDiagram figcaption .modelKey::before { background: var(--engine); }
 
 .topbar {
   position: relative;
@@ -334,6 +365,10 @@ details:not([open]) > .sectionHeading { margin-bottom: 0; }
 .caseVerdict span { color: var(--vermilion); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
 .caseVerdict b { color: #ffd5d7; font-size: 15px; }
 .caseVerdict p { margin: 0; color: #ceb7ba; font-size: 10px; line-height: 1.45; }
+.caseVerdict > div { display: grid; gap: 5px; margin-top: 8px; padding-top: 10px; border-top: 1px solid #563138; }
+.caseVerdict > div span { color: var(--learner); font-size: 13px; }
+.caseVerdict > div b { color: var(--paper); font-size: 17px; }
+.caseVerdict > div p { font-size: 14px; }
 
 .metricDefinitions summary,
 .preciseControls summary,
@@ -390,6 +425,14 @@ details:not([open]) > .sectionHeading { margin-bottom: 0; }
 }
 
 @media (max-width: 760px) {
+  .lab { padding-top: 72px; }
+  .caseIntro { display: block; height: auto; min-height: 100svh; padding-top: 72px; overflow-y: auto; }
+  .caseStory { padding: 32px 20px 12px; }
+  .caseStory h1 { font-size: 46px; }
+  .caseStory > p { font-size: 17px; }
+  .caseIntroActions { grid-template-columns: 1fr; }
+  .caseDiagram { padding: 6px 12px 30px; }
+  .caseDiagram figcaption { flex-wrap: wrap; gap: 8px 16px; font-size: 12px; }
   .lab { display: block; width: 100%; height: auto; min-height: 100svh; overflow-y: auto; }
   .topbar { position: sticky; top: 0; grid-template-columns: 1fr auto; height: 52px; }
   .routeTitle { display: none; }
@@ -444,3 +487,7 @@ details:not([open]) > .sectionHeading { margin-bottom: 0; }
   .lab *::before,
   .lab *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+.lab button,
+.lab a { font-size: 16px; }
+.lab .launchButton { font-size: 20px; }

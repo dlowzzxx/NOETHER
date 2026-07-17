@@ -1,0 +1,201 @@
+.lab {
+  display: grid;
+  grid-template-rows: 60px minmax(0, 1fr);
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  padding-top: 76px;
+  overflow: hidden;
+  color: var(--paper);
+  background: #030609;
+}
+
+.topbar {
+  position: relative;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
+  align-items: stretch;
+  border-bottom: 1px solid #2a3640;
+  background: rgb(4 8 12 / 98%);
+}
+
+.back,
+.topbar > button {
+  display: grid;
+  place-items: center;
+  padding: 0 20px;
+  color: var(--paper-muted);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.back { justify-self: start; }
+.topbar > div { display: flex; align-items: center; gap: 12px; padding: 0 24px; border-inline: 1px solid #2a3640; font-family: var(--mono); }
+.topbar > div span { color: var(--learner); font-size: 14px; }
+.topbar > div b { font-size: 18px; letter-spacing: .08em; }
+.topbar > button { justify-self: end; min-width: 170px; border-left: 1px solid #2a3640; }
+.topbar a:hover, .topbar button:hover { color: #11171b; background: var(--learner); }
+
+.stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.stage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+.lesson {
+  position: absolute;
+  z-index: 10;
+  top: 28px;
+  left: 30px;
+  width: min(650px, calc(100% - 360px));
+  padding: 22px 24px;
+  border-left: 4px solid var(--learner);
+  background: #05090d;
+}
+
+.lesson > span,
+.diskLegend > span,
+.temperatureCard span,
+.blackHoleReceipt > span { color: var(--learner); font-family: var(--mono); font-size: 14px; letter-spacing: .05em; }
+.lesson h1 { margin: 10px 0 9px; font-family: var(--serif); font-size: clamp(38px, 4.2vw, 70px); font-weight: 390; letter-spacing: -.045em; line-height: .92; }
+.lesson p { max-width: 620px; margin: 0; color: #c3d0d5; font-size: 18px; line-height: 1.5; }
+
+.sceneRail {
+  position: absolute;
+  z-index: 14;
+  top: 24px;
+  right: 20px;
+  display: grid;
+  width: 274px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #2a3640;
+  background: #05090d;
+  list-style: none;
+}
+.sceneRail li { border-bottom: 1px solid #2a3640; }
+.sceneRail li:last-child { border-bottom: 0; }
+.sceneRail button { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; width: 100%; min-height: 48px; padding: 6px 12px; color: #91a4ad; background: transparent; font-family: var(--mono); font-size: 16px; text-align: left; }
+.sceneRail button span { color: #60737c; }
+.sceneRail li[data-current="true"] button { color: #11171b; background: var(--learner); }
+.sceneRail li[data-current="true"] button span { color: #11171b; }
+.sceneRail li[data-complete="true"] button { color: var(--paper); }
+
+.playback { position: absolute; z-index: 16; right: 20px; bottom: 18px; display: flex; border: 1px solid #2a3640; background: #05090d; }
+.playback button { min-width: 132px; min-height: 54px; padding: 0 16px; border-right: 1px solid #2a3640; color: var(--paper); background: transparent; font-family: var(--mono); font-size: 16px; }
+.playback button:last-child { border-right: 0; color: #11171b; background: var(--learner); font-size: 18px; font-weight: 750; }
+
+.diskLegend,
+.temperatureCard,
+.evidenceLedger {
+  position: absolute;
+  z-index: 12;
+  left: 30px;
+  bottom: 28px;
+  width: min(520px, calc(100% - 360px));
+  padding: 18px 20px;
+  border: 1px solid #2a3640;
+  background: #05090d;
+}
+.diskLegend dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 0 0; }
+.diskLegend dl div { padding: 10px; border-left: 1px solid #2a3640; }
+.diskLegend dl div:first-child { border-left: 0; }
+.diskLegend dt { color: var(--paper); font-family: var(--mono); font-size: 13px; }
+.diskLegend dd { margin: 6px 0 0; color: var(--paper-muted); font-size: 15px; line-height: 1.3; }
+
+.temperatureCard { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(560px, calc(100% - 360px)); }
+.temperatureCard > div { position: relative; display: grid; grid-template-rows: auto auto 90px; gap: 7px; min-height: 150px; padding: 12px; border: 1px solid #2a3640; overflow: hidden; }
+.temperatureCard b { font-family: var(--mono); font-size: 22px; }
+.temperatureCard i { position: absolute; right: 0; bottom: 0; left: 0; height: calc(var(--level) * 90px); background: #405ba7; opacity: .72; }
+.temperatureCard > div:nth-child(2) i { background: #a94842; }
+.temperatureCard > p { grid-column: 1 / -1; margin: 0; color: var(--paper-muted); font-family: var(--mono); font-size: 14px; text-align: center; }
+
+.evidenceLedger { display: grid; gap: 0; width: min(620px, calc(100% - 360px)); }
+.evidenceLedger > div { display: grid; grid-template-columns: 1fr auto; gap: 20px; padding: 13px 6px; border-bottom: 1px solid #2a3640; }
+.evidenceLedger > div:last-child { border-bottom: 0; }
+.evidenceLedger b { font-size: 16px; }
+.evidenceLedger span { font-family: var(--mono); font-size: 15px; }
+.evidenceLedger span[data-status="measured"] { color: var(--engine); }
+.evidenceLedger span[data-status="derived"] { color: var(--vermilion); }
+
+.inclination {
+  position: absolute;
+  z-index: 14;
+  right: 312px;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 16px;
+  width: 310px;
+  min-height: 68px;
+  padding: 12px 15px;
+  border: 1px solid #2a3640;
+  background: #05090d;
+}
+.inclination span, .benderControls span { color: var(--learner); font-family: var(--mono); font-size: 14px; }
+.inclination output, .benderControls output { justify-self: end; font-family: var(--mono); font-size: 16px; }
+.inclination input { grid-column: 1 / -1; width: 100%; accent-color: var(--learner); }
+
+.benderControls {
+  position: absolute;
+  z-index: 18;
+  right: 312px;
+  bottom: 18px;
+  left: 30px;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) auto minmax(180px, auto);
+  align-items: stretch;
+  border: 1px solid #2a3640;
+  background: #05090d;
+}
+.benderControls label { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 13px 16px; }
+.benderControls input { grid-column: 1 / -1; width: 100%; accent-color: var(--learner); }
+.benderControls button { min-width: 170px; border-inline: 1px solid #2a3640; color: #11171b; background: var(--learner); font-family: var(--mono); font-size: 20px; font-weight: 750; }
+.benderControls > p { display: grid; place-items: center; margin: 0; padding: 10px 16px; color: var(--paper-muted); font-family: var(--mono); font-size: 16px; text-align: center; }
+.benderControls > p[data-outcome="escaped"] { color: var(--engine); }
+.benderControls > p[data-outcome="captured"] { color: var(--vermilion); }
+
+.blackHoleReceipt { position: absolute; z-index: 20; right: 312px; bottom: 100px; width: min(530px, calc(100% - 360px)); padding: 20px 22px; border: 1px solid var(--learner); background: #05090d; }
+.blackHoleReceipt b { display: block; margin: 8px 0; font-family: var(--serif); font-size: 30px; font-weight: 430; }
+.blackHoleReceipt p { margin: 0 0 14px; color: #c3d0d5; font-size: 16px; line-height: 1.45; }
+.blackHoleReceipt a { display: grid; place-items: center; min-height: 54px; color: #11171b; background: var(--engine); font-family: var(--mono); font-size: 16px; font-weight: 750; text-decoration: none; }
+
+@media (max-width: 1100px) {
+  .lesson { width: min(560px, calc(100% - 310px)); }
+  .lesson h1 { font-size: 48px; }
+  .sceneRail { width: 250px; }
+  .diskLegend, .temperatureCard, .evidenceLedger { width: calc(100% - 300px); }
+  .inclination, .benderControls { right: 270px; }
+  .blackHoleReceipt { right: 270px; }
+}
+
+@media (max-width: 760px) {
+  .lab { display: block; height: auto; min-height: 100svh; padding-top: 72px; overflow-y: auto; }
+  .topbar { position: sticky; top: 72px; z-index: 50; grid-template-columns: 1fr auto; height: 58px; }
+  .topbar > div { display: none; }
+  .topbar > button { min-width: 130px; padding-inline: 10px; }
+  .stage { min-height: 1180px; overflow: hidden; }
+  .stage > canvas { height: 680px; }
+  .lesson { top: 14px; left: 12px; width: calc(100% - 24px); padding: 17px; }
+  .lesson h1 { font-size: 40px; }
+  .lesson p { font-size: 17px; }
+  .sceneRail { top: 300px; right: 12px; left: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); width: auto; }
+  .sceneRail li { border-right: 1px solid #2a3640; }
+  .sceneRail button { min-height: 54px; font-size: 16px; }
+  .diskLegend, .temperatureCard, .evidenceLedger { top: 720px; bottom: auto; left: 12px; width: calc(100% - 24px); }
+  .diskLegend dl { grid-template-columns: 1fr; }
+  .diskLegend dl div { border-top: 1px solid #2a3640; border-left: 0; }
+  .temperatureCard { grid-template-columns: 1fr; }
+  .temperatureCard > p { grid-column: 1; }
+  .evidenceLedger > div { grid-template-columns: 1fr; gap: 5px; }
+  .inclination { top: 690px; right: 12px; bottom: auto; left: 12px; width: auto; }
+  .benderControls { top: 720px; right: 12px; bottom: auto; left: 12px; grid-template-columns: 1fr; }
+  .benderControls button { min-height: 62px; border: 0; border-block: 1px solid #2a3640; }
+  .blackHoleReceipt { top: 930px; right: 12px; bottom: auto; width: calc(100% - 24px); }
+  .playback { right: 12px; bottom: 18px; left: 12px; }
+  .playback button { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab *, .lab *::before, .lab *::after { animation: none !important; transition: none !important; }
+}
