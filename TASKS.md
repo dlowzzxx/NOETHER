@@ -1,7 +1,7 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **RESET-3 ACTIVE; THE FIRST LOCAL VERTICAL SLICE AND ARTEMIS-LIVE-2 ARE READY FOR OWNER USE.** `SCHEMA-3`,
-`LOOP-3`, `ARTEMIS-LIVE-1/2`, and `PINN-LIVE-1` are implemented locally and await the human
+Status: **RESET-3 ACTIVE; QUESTION-3 IS LOCALLY READY AND THE OWNER-FIRST-TOUCH REPAIR QUEUE IS AUTHORITATIVE.** `SCHEMA-3`,
+`LOOP-3`, `ARTEMIS-LIVE-1/2`, `PINN-LIVE-1`, and `QUESTION-3` are implemented locally and await the human
 `OWNER-VERTICAL-3` gate. Reviews 035/036 are adjudicated in `CURIOSITY-ENGINE.md` Section 0 and
 DECISIONS [050]. The public museum, RESET-0, and unamended RESET-2 DAGs are working
 rejected-prototype/history only; no public replacement has occurred.
@@ -29,6 +29,10 @@ GPT-3 endpoint skeleton ──→ H4-DECISION-3[OWNER route choice by Jul-19 EOD
 
 LOOP-3 + ARTEMIS-LIVE-1 + PINN-LIVE-1
   └─→ OWNER-VERTICAL-3[OWNER parity walk + one naive learner; no Luna]
+
+OWNER first-touch findings 037/038/039
+  └─→ QUESTION-3 → STAGE-3 + ALIVE-3 → TUTORIAL-3 + STORY-3
+        └─→ OPENING-3 + JUICE-3 → MIRROR-3 + GRAVITY-3A
 
 OWNER-VERTICAL-3 + tested orbit adapter ──→ GRAVITY-3A
 GPT-3 + LOOP-3 ──→ MIRROR-3
@@ -70,6 +74,52 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     materially changes a validated pack; measurement returns to the same lineage; MAP/WORLD/EVIDENCE
     progressive disclosure; frozen altitude-to-coast bottle journey passes end to end; first action
     <=5 s; supported node→world <=2 actions; natural labels follow `INTERACTION.md`; no API required.
+
+### Owner-first-touch repair queue — reviews 037/038/039 override feature multiplication
+
+- [R] **QUESTION-3 — Make every typed question produce an honest next action** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** LOOP-3 and the OWNER's exact dead-question reproduction.
+  - **AC:** zero branches never receives branch-selection instructions; local mode states that live
+    GPT-5.6 branching exists inside ChatGPT; **Add my own branch** is the single spotlight action;
+    deterministic keyword routing is visibly labeled **NOT AI**; fixtures say **prepared map**;
+    `Why does the moon not fall into the earth?` resolves to immediately playable Orbit Lab and
+    Flight Forge doors; pressure-keyword runs preserve their own source/run lineage through result.
+
+- [ ] **STAGE-3 — Progressive disclosure in every live room** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** QUESTION-3.
+  - **AC:** first state shows one object, one action, and at most one contextual hint; Orbit sections
+    01–04 and advanced telemetry stay collapsed until earned; no first-screen cockpit; Radix may be
+    added only as unstyled accessible primitives under DECISIONS [055].
+
+- [ ] **ALIVE-3 — Rooms open in a live, causally legible state** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** QUESTION-3; may run with STAGE-3.
+  - **AC:** mission visibly moves at 1× or presents one unmissable Play action; Orbit and pressure
+    open manipulable; document-hidden behavior remains idle; reduced motion retains step controls.
+
+- [ ] **TUTORIAL-3 — Three-action optional orientation** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** STAGE-3 and ALIVE-3.
+  - **AC:** object → camera → one causal action; skippable in one action; dismissal remembered;
+    never blocks free play; ordinary learner language only.
+
+- [ ] **STORY-3 — Put the June discovery on the Orbit Lab door** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** STAGE-3.
+  - **AC:** CASE FILE №1 opens with the actual disclosed finding: a benchmark reference was off by
+    1,463 km, placed periapsis 3,197 km inside Earth, while the model appeared to conserve energy;
+    the learner's job is to catch which authority lied, not admire an orbit dashboard.
+
+- [ ] **OPENING-3 — Productize THE BOTTLENECK as the first-visit cold open** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - **Depends:** TUTORIAL-3 and STORY-3.
+  - **AC:** first visit auto-plays the high-dimensional thought → token bottleneck → reconstruction
+    sequence; skip always visible; replay is permanent; dismissal stored locally; reduced motion is
+    manual step-through; hidden tabs do no work; final frame enters the live workbench with Mirror
+    one action away; no claim that string theory explains Transformers.
+
+- [ ] **JUICE-3 — Raise the product to the accepted probes' interaction bar** `[CORE-CODEX-01 / EXEC-DESIGN]`
+  - **Depends:** STAGE-3, ALIVE-3, OPENING-3.
+  - **AC:** code-native motion carries causality; learner amber, GPT blue, engine lime, and
+    contradiction vermilion carry authorship; a persistent token bridge links graph and worlds;
+    no theme package or copied third-party shell; the bottle's one-object/one-action/earned-reveal
+    grammar is applied rather than merely recolored.
 
 ### Playable long poles
 
@@ -128,14 +178,14 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     fixture path remains free; hosted trace shows meaningful question→parameter patch, not mode pick.
 
 - [ ] **GRAVITY-3A — Newton's Cannonball** `[CORE-CODEX-01 / EXEC-PRODUCT]`
-  - **Depends:** OWNER-VERTICAL-3 and tested orbit adapter.
+  - **Depends:** JUICE-3 and tested orbit adapter; OWNER explicitly promoted the accepted 039 probe.
   - **AC:** direct aim/fire; central mass/radius/speed controls; acceleration/force/path feedback;
     discovers orbit-as-falling, circular/escape thresholds after play; explicit weak-field/
     nonrelativistic boundary; no horizon/photon/GR claim. Solar Brake may join only as a bounded
     same-engine scenario; compactness/photon/remnant/supernova stay in PARKING.md.
 
 - [ ] **MIRROR-3 — Minimum compression-loss experiment** `[CORE-CODEX-01 / EXEC-PRODUCT]`
-  - **Depends:** LOOP-3 and GPT-3.
+  - **Depends:** LOOP-3, OPENING-3, and JUICE-3; live GPT execution remains gated by GPT-3/H4a.
   - **AC:** fixture/live graph → one sentence → reconstruction → deterministic missing/merged/
     reversed/invented-edge diff; learner marks meaning-changing loss; no valley/gravity/string/AGI
     mechanism claim. Full adversarial game is parked.

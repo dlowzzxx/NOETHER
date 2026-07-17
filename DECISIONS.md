@@ -1660,3 +1660,25 @@ Audit (RAN, source-only, dist excluded): 28 tokens / 940 var() uses; raw hex —
 Scope: Nothing here jumps the queue. Signature + bridge ride inside JUICE-3; Radix rides inside
   STAGE-3. QUESTION-3 (S1) still goes first.
 Files: reviews/039-fable-orchestration-order.md (§2b), DECISIONS.md. No product files touched.
+
+## [056] 2026-07-17 — CORE-CODEX-01 — QUESTION-3 dead-input path repaired
+Status: LOCAL IMPLEMENTATION READY / OWNER EXPERIENCE NOT INFERRED
+Owner reproduction: a custom question froze correctly but produced zero branches, while the UI still
+  instructed the learner to select one. The local product silently depended on prepared fixtures and
+  failed to disclose that live GPT branching exists only through the ChatGPT/MCP route.
+Decision: local arbitrary input now has exactly two honest outcomes. A deliberately narrow,
+  deterministic keyword matcher routes explicit words to already checked-in worlds and labels every
+  suggestion **KEYWORD MATCH · NOT AI**. If nothing matches, the product displays the exact model
+  boundary and spotlights **Add my own branch**. Prepared fixtures disclose **prepared map**.
+Acceptance result: the exact sentence `Why does the moon not fall into the earth?` deterministically
+  resolves to playable Orbit Lab and Flight Forge nodes, with the first runnable node selected.
+  Unsupported questions receive no fabricated interpretation. Keyword-routed pressure experiments
+  now preserve their dynamic run/source lineage through the measured-result operation; the former
+  hard-coded prepared-fixture lineage was removed.
+Machine evidence: 22/22 focused curiosity/contract tests pass; TypeScript, ESLint, and the production
+  build pass. No public deployment, API call, credential, Developer Mode change,
+  or submission action occurred.
+Files: app/lib/curiosity/local-world-matcher.ts, Curiosity Workbench/Constellation Map/CSS, curiosity
+  tests/package script, TASKS.md, CURIOSITY-ENGINE.md, INTERACTION.md, DECISIONS.md.
+Next: close the buildable QUESTION-3 checkpoint, then execute STAGE-3 + ALIVE-3 without reopening the
+  product direction.

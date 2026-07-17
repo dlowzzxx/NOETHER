@@ -38,14 +38,18 @@
 .questionInput button { min-width: 142px; padding: 0 16px; color: var(--field); background: var(--human); font-family: var(--mono); font-size: 10px; font-weight: 700; text-transform: uppercase; }
 .questionInput button:disabled { color: #68767c; background: #27363d; }
 .exampleSparks { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 12px; }
-.exampleSparks button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 11px; border: 1px solid var(--rule); color: #c2cdd1; background: transparent; font-size: 11px; }
+.exampleSparks button { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 7px 11px; border: 1px solid var(--rule); color: #c2cdd1; background: transparent; font-size: 11px; text-align: left; }
 .exampleSparks i { width: 6px; height: 6px; border-radius: 50%; background: var(--ai); }
+.exampleSparks span { display: grid; gap: 3px; }
+.exampleSparks small { color: var(--ai); font-family: var(--mono); font-size: 7px; letter-spacing: .06em; }
 .questionDock > p { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
 
 .mapStage { position: absolute; inset: 0 0 58px; overflow: hidden; background: var(--field); }
 .surfaceIntro { position: absolute; top: 20px; left: 28px; z-index: 5; width: min(590px, calc(100% - var(--inspector-width) - 48px)); }
 .surfaceIntro p { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+.surfaceIntro h2 { max-width: 540px; margin: 8px 0 0; font-size: clamp(22px, 2.5vw, 34px); font-weight: 540; line-height: 1; }
 .addBranchButton { min-height: 44px; margin-top: 10px; padding: 0 14px; border: 1px solid var(--human); color: var(--human); background: transparent; font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
+.addBranchButton[data-spotlight="true"] { color: var(--field); background: var(--human); font-weight: 800; }
 .branchComposer { display: grid; grid-template-columns: auto minmax(150px, 1fr) auto auto; align-items: center; gap: 6px; margin-top: 10px; }
 .branchComposer label { color: var(--human); font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
 .branchComposer input { min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--rule); color: #f2eee4; background: var(--field-raised); }

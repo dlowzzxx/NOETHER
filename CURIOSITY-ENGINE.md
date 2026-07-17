@@ -223,6 +223,20 @@ The first-run tutorial lasts at most 25 seconds and requires three actions:
 No mandatory paragraph precedes interaction. Help and exact science live behind **WHY?** and
 **SOURCE**. The learner can skip the tutorial and can enter Artemis or the Neural Orbit Lab directly.
 
+### Typed-question honesty contract (QUESTION-3)
+
+The local app never implies that a model ran when it did not. Prepared examples are visibly labeled
+**WORKED EXAMPLE · PREPARED MAP**. For any other question, a small deterministic matcher may route
+literal keywords to already checked-in pressure, mission, or orbit worlds; every such node says
+**KEYWORD MATCH · NOT AI**. The matcher chooses a door only. It does not generate an explanation,
+infer meaning, write physics, or produce evidence.
+
+If no checked-in world matches, the map contains the learner's exact question and one spotlighted
+action: **ADD MY OWN BRANCH**. It says plainly that GPT-5.6 proposes branches when NOETHER is running
+inside ChatGPT and that the local app has no live model. It never says “select a branch” when zero
+branches exist. When a playable local match does exist, the first runnable node is selected so the
+next action is visible without graph literacy.
+
 The public fixture tutorial derives from a generic mountain-to-coast sealed-bottle observation. It
 demonstrates the OWNER's recurring causal-zoom pattern without copying private chat transcripts or
 private place details into git. A simple ideal-gas/pressure-difference model may show particles,

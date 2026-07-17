@@ -40,6 +40,10 @@ not used for a deterministic reset. Naive-human wording wins over internal symme
    that can be replayed.
 7. **Equivalent access.** Pointer, touch, and keyboard reach every core action; simulation state has
    an adjacent semantic text representation. Reduced motion removes decoration, not causality.
+8. **Zero-state honesty.** Never instruct the learner to select, connect, or play an object that does
+   not exist. Prepared maps, deterministic keyword routing, live GPT output, learner text, and engine
+   measurements are visibly distinct. When no executable branch exists, spotlight one authoring
+   action and state the capability boundary in plain language.
 
 ## World mappings
 

@@ -22,10 +22,10 @@ test("bottle fixture executes question to map to configured world to measured li
   assert.match(source, /Why can a sealed bottle change shape after a mountain-to-coast drive\?/);
   assert.match(source, /compileWorldProposal\(proposal, graph\)/);
   assert.match(source, /type: "open_world"/);
-  assert.match(source, /nodeId === "pressure-branch" \? pressureProposal/);
+  assert.match(source, /nodeId === "pressure-branch" \|\| nodeId === "keyword-pressure-branch"/);
   assert.match(source, /sourceNodeId: nodeId/);
   assert.match(source, /type: "record_result"/);
-  assert.match(source, /sourceNodeIds: \["pressure-branch"\]/);
+  assert.match(source, /sourceNodeIds: \[pressureRun\.sourceNodeId\]/);
   assert.match(source, /How stiff were the bottle walls\?/);
   assert.match(source, /Bottle-wall stiffness and exact deformation remain unmodeled/);
 });
@@ -76,16 +76,40 @@ test("arbitrary questions keep an honest learner-authored branch path", async ()
   assert.match(map, /Add my own branch/);
   assert.match(map, /Add in my words/);
   assert.match(map, /validated live GPT configuration/);
+  assert.match(map, /No prepared branch matched this question/);
+  assert.match(map, /GPT-5\.6 proposes branches when NOETHER runs inside ChatGPT/);
+  assert.match(map, /This local app has no live model, so it will not pretend/);
+  assert.match(map, /data-spotlight=\{hasOnlyQuestion\}/);
   assert.match(root, /type: "capture_source"/);
   assert.match(root, /actor: "learner"/);
   assert.match(root, /NOETHER has not treated it as an AI claim or a measured result/);
+});
+
+test("local keyword matches are labeled non-AI and open real checked-in worlds", async () => {
+  const [root, map] = await Promise.all([readFile(rootUrl, "utf8"), readFile(mapUrl, "utf8")]);
+  assert.match(root, /suggestLocalWorlds\(question\)/);
+  assert.match(root, /actor: "engine"/);
+  assert.match(root, /keyword-pressure-branch/);
+  assert.match(root, /keyword-mission-branch/);
+  assert.match(root, /keyword-orbit-model-branch/);
+  assert.match(root, /firstRunnableNodeId\(nextGraph\)/);
+  assert.match(map, /LOCAL KEYWORD MATCH · NOT AI/);
+  assert.match(map, /No model generated or interpreted them/);
+  assert.match(map, /Play this Moon-flight experiment/);
+  assert.match(map, /Play this orbit experiment/);
+});
+
+test("fixture buttons disclose that their maps are prepared worked examples", async () => {
+  const source = await readFile(rootUrl, "utf8");
+  assert.match(source, /Worked examples with prepared maps/);
+  assert.match(source, /WORKED EXAMPLE · PREPARED MAP/);
 });
 
 test("Moon and prior-PINN examples expose honestly labeled checked-in world branches", async () => {
   const [root, map] = await Promise.all([readFile(rootUrl, "utf8"), readFile(mapUrl, "utf8")]);
   assert.match(root, /isMission \? "mission-branch" : "orbit-branch"/);
   assert.match(root, /nodeId === "mission-branch"/);
-  assert.match(root, /nodeId === "orbit-branch"/);
+  assert.match(root, /"orbit-branch", "keyword-orbit-branch", "keyword-orbit-model-branch"/);
   assert.match(root, /actor: "source"/);
   assert.match(root, /router\.push\(`\/mission\/custom\?\$\{parameters\.toString\(\)\}`\)/);
   assert.match(root, /nominalDeltaVMps \+ launch\.config\.deltaVBranchMps/);

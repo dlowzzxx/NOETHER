@@ -6,8 +6,9 @@ import styles from "./workbench.module.css";
 
 const POSITIONS: Readonly<Record<string, readonly [number, number]>> = {
   "question-root": [14, 50], "pressure-branch": [40, 25], "temperature-branch": [40, 50],
-  "wall-branch": [40, 75], "sealed-assumption": [62, 14], "pressure-result": [70, 28],
-  "wall-open-question": [88, 28],
+  "wall-branch": [40, 75], "sealed-assumption": [62, 14], "keyword-orbit-branch": [42, 30],
+  "keyword-orbit-model-branch": [42, 30], "keyword-mission-branch": [42, 68],
+  "keyword-pressure-branch": [42, 50],
 };
 
 const TYPE_LABEL: Readonly<Record<ConstellationNode["kind"], string>> = {
@@ -32,11 +33,21 @@ export function ConstellationMap({ state, selectedNodeId, onSelect, onPlay, onAd
   const [branchDraft, setBranchDraft] = useState("");
   const selected = selectedNodeId ? state.nodes[selectedNodeId] : null;
   const nodes = Object.values(state.nodes);
-  const canPlay = Boolean(selected && ["pressure-branch", "mission-branch", "orbit-branch"].includes(selected.id) && !selected.rejected);
+  const hasOnlyQuestion = nodes.length === 1 && Boolean(state.nodes["question-root"]);
+  const hasKeywordMatches = nodes.some((node) => node.id.startsWith("keyword-"));
+  const isKeywordMatch = Boolean(selected?.id.startsWith("keyword-"));
+  const canPlay = Boolean(selected && [
+    "pressure-branch", "mission-branch", "orbit-branch", "keyword-pressure-branch",
+    "keyword-mission-branch", "keyword-orbit-branch", "keyword-orbit-model-branch",
+  ].includes(selected.id) && !selected.rejected);
   const playLabel = selected?.id === "mission-branch"
     ? "Open checked-in Artemis world"
+    : selected?.id === "keyword-mission-branch"
+      ? "Play this Moon-flight experiment"
     : selected?.id === "orbit-branch"
       ? "Open checked-in Orbit Lab"
+      : selected?.id === "keyword-orbit-branch" || selected?.id === "keyword-orbit-model-branch"
+        ? "Play this orbit experiment"
       : "Play this pressure branch";
   const submitBranch = () => {
     const text = branchDraft.trim();
@@ -48,10 +59,14 @@ export function ConstellationMap({ state, selectedNodeId, onSelect, onPlay, onAd
   return (
     <section className={styles.mapStage} aria-label="Your thought constellation">
       <header className={styles.surfaceIntro}>
-        <span>YOUR QUESTION, KEPT INTACT</span>
-        <p>Select a branch. Change it, reject it, or turn the testable one into a world.</p>
+        <span>{hasKeywordMatches ? "LOCAL KEYWORD MATCH · NOT AI" : "YOUR QUESTION, KEPT INTACT"}</span>
+        {hasOnlyQuestion
+          ? <><h2>No prepared branch matched this question.</h2><p>GPT-5.6 proposes branches when NOETHER runs inside ChatGPT. This local app has no live model, so it will not pretend. Author the first branch here.</p></>
+          : hasKeywordMatches
+            ? <p>These playable suggestions came from explicit words in your question. No model generated or interpreted them.</p>
+            : <p>This is a worked example with a prepared map. Choose a branch, change it, reject it, or play its checked-in world.</p>}
         {!composing
-          ? <button type="button" className={styles.addBranchButton} onClick={() => setComposing(true)}>Add my own branch</button>
+          ? <button type="button" className={styles.addBranchButton} data-spotlight={hasOnlyQuestion} onClick={() => setComposing(true)}>Add my own branch</button>
           : <form className={styles.branchComposer} onSubmit={(event) => { event.preventDefault(); submitBranch(); }}>
             <label htmlFor="learner-branch">My branch</label>
             <input id="learner-branch" value={branchDraft} maxLength={120} autoFocus
@@ -77,13 +92,13 @@ export function ConstellationMap({ state, selectedNodeId, onSelect, onPlay, onAd
             aria-pressed={selectedNodeId === node.id}
             aria-label={`${TYPE_LABEL[node.kind]}: ${node.label}. ${node.pinned ? "Pinned. " : ""}${node.rejected ? "Rejected." : "Active."}`}
             onClick={() => onSelect(node.id)}>
-            <small>{TYPE_LABEL[node.kind]}</small><span>{node.label}</span>{node.pinned && <em>PINNED</em>}
+            <small>{node.id.startsWith("keyword-") ? "KEYWORD MATCH · NOT AI" : TYPE_LABEL[node.kind]}</small><span>{node.label}</span>{node.pinned && <em>PINNED</em>}
             {node.rejected && <em>REJECTED</em>}
           </button>;
         })}
       </div>
       {selected && <aside className={styles.nodeInspector} aria-label="Selected thought">
-        <div><span>{selected.actor === "learner" ? "YOUR WORDS" : selected.actor === "engine" ? "SIMULATION" : selected.actor === "source" ? "CHECKED-IN WORLD BRANCH" : "CHECKED-IN AI EXAMPLE"}</span>
+        <div><span>{isKeywordMatch ? "DETERMINISTIC KEYWORD MATCH · NOT AI" : selected.actor === "learner" ? "YOUR WORDS" : selected.actor === "engine" ? "SIMULATION" : selected.actor === "source" ? "CHECKED-IN WORLD BRANCH" : "CHECKED-IN AI EXAMPLE"}</span>
           <h2>{selected.label}</h2><p>{selected.detail}</p></div>
         <p className={styles.nodeStatus} role="status">Selected · {selected.pinned ? "pinned" : "not pinned"} · {selected.rejected ? "rejected" : "active"}</p>
         <div className={styles.nodeActions}>
@@ -95,7 +110,7 @@ export function ConstellationMap({ state, selectedNodeId, onSelect, onPlay, onAd
           }} disabled={selected.rejected}>Edit</button>
           {selected.id !== "question-root" && selected.kind !== "measurement" && <button type="button" disabled={selected.rejected} onClick={() => onReject(selected.id)}>{selected.rejected ? "Rejected" : "Reject"}</button>}
         </div>
-        {canPlay && <p className={styles.nodeHint}>This checked-in branch opens a bounded world. Deterministic code owns its equations.</p>}
+        {canPlay && <p className={styles.nodeHint}>{isKeywordMatch ? "The matcher only chose a door. Deterministic code owns the experiment and its equations." : "This checked-in branch opens a bounded world. Deterministic code owns its equations."}</p>}
         {!canPlay && selected.id.startsWith("learner-branch-") && !selected.rejected && (
           <p className={styles.nodeHint}>
             Your branch stays on the map. It needs a checked-in world adapter or a validated live GPT configuration before NOETHER can run it.

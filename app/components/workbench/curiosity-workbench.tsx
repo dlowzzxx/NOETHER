@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   CONSTELLATION_SCHEMA, WORLD_PROPOSAL_SCHEMA, applyConstellationOperation, compileWorldProposal,
-  createConstellation, measurePressureWorld, standardAtmospherePressure,
+  createConstellation, measurePressureWorld, standardAtmospherePressure, suggestLocalWorlds,
   type ConstellationNodeInput, type ConstellationOperation, type ConstellationState,
   type PressureMeasurement, type PressureWorldConfig, type WorldProposal,
 } from "@/lib/curiosity";
@@ -33,6 +33,11 @@ interface RecordedPressureExperiment {
   readonly prediction: Prediction;
   readonly altitudeM: number;
   readonly initialOutsidePressurePa: number;
+}
+
+interface PressureRunLineage {
+  readonly runId: string;
+  readonly sourceNodeId: string;
 }
 
 type OperationInput = ConstellationOperation extends infer Operation
@@ -84,7 +89,36 @@ function buildQuestionMap(question: string): ConstellationState {
     });
     return state;
   }
-  if (question !== BOTTLE_QUESTION) return state;
+  if (question !== BOTTLE_QUESTION) {
+    const suggestions = suggestLocalWorlds(question);
+    for (const suggestion of suggestions) {
+      state = addNode(state, {
+        id: suggestion.nodeId,
+        kind: "testable_consequence",
+        actor: "engine",
+        label: suggestion.label,
+        detail: suggestion.detail,
+        sourceAnchors: [{
+          sourceId: "learner-question",
+          quote: suggestion.matchedQuote,
+          start: suggestion.matchStart,
+          end: suggestion.matchEnd,
+        }],
+        sourceNodeIds: ["question-root"],
+      });
+      state = append(state, {
+        type: "connect",
+        actor: "engine",
+        edge: {
+          id: `edge-question-${suggestion.nodeId}`,
+          fromNodeId: "question-root",
+          toNodeId: suggestion.nodeId,
+          relation: "tests",
+        },
+      });
+    }
+    return state;
+  }
   const branches: readonly ConstellationNodeInput[] = [
     { id: "pressure-branch", kind: "testable_consequence", actor: "gpt", label: "Outside air pressure increased on the way down.",
       detail: "If the bottle stayed sealed, descending changes the pressure pushing on its walls.",
@@ -109,14 +143,14 @@ function buildQuestionMap(question: string): ConstellationState {
   return state;
 }
 
-function pressureProposal(altitudeM: number): WorldProposal {
+function pressureProposal(altitudeM: number, sourceNodeId = "pressure-branch"): WorldProposal {
   return { schemaVersion: WORLD_PROPOSAL_SCHEMA, adapterId: "pressure.v1", basePackId: "bottle-mountain-drive.v1",
-    patch: { altitudeM }, sourceNodeIds: ["pressure-branch"],
+    patch: { altitudeM }, sourceNodeIds: [sourceNodeId],
     rationale: "The learner selected the altitude/pressure branch; deterministic code owns the gas-law pack." };
 }
 
 function supportedProposal(nodeId: string): WorldProposal | null {
-  if (nodeId === "mission-branch") return {
+  if (nodeId === "mission-branch" || nodeId === "keyword-mission-branch") return {
     schemaVersion: WORLD_PROPOSAL_SCHEMA,
     adapterId: "mission.v1",
     basePackId: "artemis-free-return.v1",
@@ -124,7 +158,7 @@ function supportedProposal(nodeId: string): WorldProposal | null {
     sourceNodeIds: [nodeId],
     rationale: "The learner selected the checked-in five-metres-per-second Artemis branch.",
   };
-  if (nodeId === "orbit-branch") return {
+  if (["orbit-branch", "keyword-orbit-branch", "keyword-orbit-model-branch"].includes(nodeId)) return {
     schemaVersion: WORLD_PROPOSAL_SCHEMA,
     adapterId: "orbit.v1",
     basePackId: "kepler-launch.v1",
@@ -133,6 +167,12 @@ function supportedProposal(nodeId: string): WorldProposal | null {
     rationale: "The learner selected the checked-in prior-PINN generalization test.",
   };
   return null;
+}
+
+function firstRunnableNodeId(graph: ConstellationState): string {
+  return Object.keys(graph.nodes).find((nodeId) =>
+    nodeId === "pressure-branch" || nodeId === "keyword-pressure-branch" || supportedProposal(nodeId),
+  ) ?? "question-root";
 }
 
 function pressureChangeWords(deltaPa: number): { direction: string; amount: string } {
@@ -159,6 +199,7 @@ export function CuriosityWorkbench() {
   const [graph, setGraph] = useState<ConstellationState | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [pressureConfig, setPressureConfig] = useState<PressureWorldConfig | null>(null);
+  const [pressureRun, setPressureRun] = useState<PressureRunLineage | null>(null);
   const [prediction, setPrediction] = useState<Prediction | null>(null);
   const [reported, setReported] = useState<RecordedPressureExperiment | null>(null);
   const liveMeasurement = useMemo(() => pressureConfig ? measurePressureWorld(pressureConfig) : null, [pressureConfig]);
@@ -173,7 +214,7 @@ export function CuriosityWorkbench() {
     const nextQuestion = questionDraft.trim();
     if (!nextQuestion) return;
     const nextGraph = buildQuestionMap(nextQuestion);
-    setQuestion(nextQuestion); setGraph(nextGraph); setSelectedNodeId("question-root"); setSurface("map"); setPhase("mapped");
+    setQuestion(nextQuestion); setGraph(nextGraph); setSelectedNodeId(firstRunnableNodeId(nextGraph)); setSurface("map"); setPhase("mapped");
   };
   const mutateGraph = (input: OperationInput) => setGraph((current) => current ? append(current, input) : current);
   const addLearnerBranch = (branchText: string) => {
@@ -207,14 +248,16 @@ export function CuriosityWorkbench() {
   };
   const openSelectedWorld = (nodeId: string) => {
     if (!graph) return;
-    const proposal = nodeId === "pressure-branch" ? pressureProposal(1_800) : supportedProposal(nodeId);
+    const proposal = nodeId === "pressure-branch" || nodeId === "keyword-pressure-branch"
+      ? pressureProposal(1_800, nodeId)
+      : supportedProposal(nodeId);
     if (!proposal) return;
     const launch = compileWorldProposal(proposal, graph);
-    const runId = nodeId === "pressure-branch" ? "bottle-run-1" : `${nodeId}-run-1`;
+    const runId = `${nodeId}-run-${graph.operations.length + 1}`;
     const next = append(graph, { type: "open_world", actor: "learner", runId, sourceNodeId: nodeId, proposal });
     setGraph(next);
     if (launch.config.adapterId === "pressure.v1") {
-      setPressureConfig(launch.config); setSurface("world"); setPhase("exploring");
+      setPressureConfig(launch.config); setPressureRun({ runId, sourceNodeId: nodeId }); setSurface("world"); setPhase("exploring");
       return;
     }
     if (launch.config.adapterId === "mission.v1") {
@@ -267,22 +310,25 @@ export function CuriosityWorkbench() {
     setSurface("evidence"); setPhase("reported");
   };
   const addResultToMap = () => {
-    if (!graph || !reported) return;
+    if (!graph || !reported || !pressureRun) return;
     const outsideDeltaPa = reported.measurement.ambientPressurePa - reported.initialOutsidePressurePa;
     const observed = pressureChangeWords(outsideDeltaPa);
     const loading = Math.abs(reported.measurement.drivingPressurePa) / 1_000;
     const loadingDirection = reported.measurement.drivingPressurePa >= 0 ? "above" : "below";
-    let next = append(graph, { type: "record_result", actor: "engine", runId: "bottle-run-1",
-      sourceNodeIds: ["pressure-branch"], node: { id: "pressure-result", kind: "measurement", actor: "engine",
+    const resultNodeId = `pressure-result-${graph.operations.length + 1}`;
+    const wallQuestionNodeId = `wall-open-question-${graph.operations.length + 2}`;
+    let next = append(graph, { type: "record_result", actor: "engine", runId: pressureRun.runId,
+      sourceNodeIds: [pressureRun.sourceNodeId], node: { id: resultNodeId, kind: "measurement", actor: "engine",
         label: `Outside pressure ${observed.direction}: ${(reported.initialOutsidePressurePa / 1_000).toFixed(1)} → ${(reported.measurement.ambientPressurePa / 1_000).toFixed(1)} kPa.`,
         detail: `${predictionWords(reported.prediction)}. Separately, final outside pressure was ${loading.toFixed(1)} kPa ${loadingDirection} the fixed-volume sealed gas. Bottle-wall stiffness and exact deformation remain unmodeled.`,
-        sourceAnchors: [], sourceNodeIds: ["pressure-branch"] } });
-    next = addNode(next, { id: "wall-open-question", kind: "open_question", actor: "gpt", label: "How stiff were the bottle walls?",
+        sourceAnchors: [], sourceNodeIds: [pressureRun.sourceNodeId] } });
+    const wallQuestionSources = graph.nodes["wall-branch"] ? [resultNodeId, "wall-branch"] : [resultNodeId];
+    next = addNode(next, { id: wallQuestionNodeId, kind: "open_question", actor: "gpt", label: "How stiff were the bottle walls?",
       detail: "The pressure model measured loading. A wall-material model would be needed to predict exact shape.",
-      sourceAnchors: [], sourceNodeIds: ["pressure-result", "wall-branch"] });
-    next = append(next, { type: "connect", actor: "engine", edge: { id: "edge-pressure-result", fromNodeId: "pressure-branch", toNodeId: "pressure-result", relation: "measures" } });
-    next = append(next, { type: "connect", actor: "gpt", edge: { id: "edge-wall-question", fromNodeId: "pressure-result", toNodeId: "wall-open-question", relation: "suggests" } });
-    setGraph(next); setSelectedNodeId("pressure-result"); setSurface("map"); setPhase("mapped");
+      sourceAnchors: [], sourceNodeIds: wallQuestionSources });
+    next = append(next, { type: "connect", actor: "engine", edge: { id: `edge-${resultNodeId}`, fromNodeId: pressureRun.sourceNodeId, toNodeId: resultNodeId, relation: "measures" } });
+    next = append(next, { type: "connect", actor: "gpt", edge: { id: `edge-${wallQuestionNodeId}`, fromNodeId: resultNodeId, toNodeId: wallQuestionNodeId, relation: "suggests" } });
+    setGraph(next); setSelectedNodeId(resultNodeId); setSurface("map"); setPhase("mapped");
   };
 
   return <main className={styles.workbench} data-surface={surface} data-phase={phase}>
@@ -297,8 +343,8 @@ export function CuriosityWorkbench() {
       <div className={styles.questionInput}><textarea value={questionDraft} onChange={(event) => setQuestionDraft(event.target.value)}
         placeholder="A half-formed ‘why?’ is enough." rows={2} aria-label="Your question" />
         <button type="button" onClick={mapQuestion} disabled={!questionDraft.trim()}>Map this question</button></div>
-      <div className={styles.exampleSparks} aria-label="Example questions">{EXAMPLES.map((example) =>
-        <button key={example.short} type="button" title={example.full} onClick={() => setQuestionDraft(example.full)}><i />{example.short}</button>)}</div>
+      <div className={styles.exampleSparks} aria-label="Worked examples with prepared maps">{EXAMPLES.map((example) =>
+        <button key={example.short} type="button" title={example.full} onClick={() => setQuestionDraft(example.full)}><i /><span><small>WORKED EXAMPLE · PREPARED MAP</small>{example.short}</span></button>)}</div>
       <p>Drag the cyan arrow—or ask a question. No lesson gate.</p>
     </div></section>}
 
