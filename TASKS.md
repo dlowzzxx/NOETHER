@@ -184,7 +184,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     nonrelativistic boundary; no horizon/photon/GR claim. Solar Brake may join only as a bounded
     same-engine scenario; compactness/photon/remnant/supernova stay in PARKING.md.
 
-- [ ] **MIRROR-3 — Minimum compression-loss experiment** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **MIRROR-3 — Minimum compression-loss experiment** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** LOOP-3, OPENING-3, and JUICE-3; live GPT execution remains gated by GPT-3/H4a.
   - **AC:** fixture/live graph → one sentence → reconstruction → deterministic missing/merged/
     reversed/invented-edge diff; learner marks meaning-changing loss; no valley/gravity/string/AGI

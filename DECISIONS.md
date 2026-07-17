@@ -1778,3 +1778,29 @@ Files: design tokens/canvas kit/tests; all live canvas consumers; Workbench/Orbi
 Mission/Orbit/Workbench roots; package test manifest; TASKS.md, DESIGN.md, DECISIONS.md.
 Next: MIRROR-3 must compute a deterministic diff on a real learner-owned map. The cinematic opening
 is not allowed to stand in for that measurement.
+
+## [061] 2026-07-17 — CORE-CODEX-01 — MIRROR-3 turns the Bottleneck promise into an experiment
+Status: LOCAL IMPLEMENTATION READY / LIVE GPT TWO-PASS TRACE REMAINS GPT-3/H4a
+The opening's final action now preserves the learner's question as a constellation and opens a
+fourth workbench surface: **Mirror**. The learner forces the active graph through one editable
+sentence, reconstructs a graph from only that sentence, sees a deterministic lexical/edge diff,
+and personally marks which losses changed the intended meaning. The app reports missing nodes and
+relations, merged ideas, reversed relations, and invented nodes/relations rather than presenting
+the cinematic as evidence.
+
+The sealed-bottle worked example is explicitly a prepared two-pass teaching fixture. Any edit or
+arbitrary graph uses bounded, transparent local compression/clause rules and is labeled **not AI**;
+live GPT-5.6 execution remains gated behind the official GPT-3/H4a route. GPT will be allowed to
+propose the compressed sentence and reconstruction, but it will not own the diff or the learner's
+meaning-changing verdict. The surface explicitly rejects black-hole, gravity-well, string-theory,
+loss-landscape, and AGI-mechanism claims.
+
+Evidence: 17/17 focused Mirror/workbench source checks, TypeScript, ESLint, and a production build
+pass. Engine tests cover prepared loss/merge/reversal/invention, arbitrary disclosed local rules,
+480-character bounding, unknown edge endpoints, and deterministic replay. This is implementation
+evidence, not an OWNER usefulness or visual verdict. No public deployment, API/model call,
+credential, Developer Mode, dependency installation, or submission action occurred.
+Files: Mirror engine/component/CSS/tests; Curiosity Workbench/features/export/test manifest;
+TASKS.md, CURIOSITY-ENGINE.md, DECISIONS.md.
+Next: productize the accepted playable Newton's Cannonball probe as GRAVITY-3A, using the same
+tested orbit boundary and the one-object/one-action/earned-reveal grammar.

@@ -8,6 +8,8 @@ const mapUrl = new URL("../components/workbench/constellation-map.tsx", import.m
 const pressureUrl = new URL("../components/workbench/pressure-world.tsx", import.meta.url);
 const openingUrl = new URL("../components/workbench/bottleneck-opening.tsx", import.meta.url);
 const openingCssUrl = new URL("../components/workbench/bottleneck-opening.module.css", import.meta.url);
+const mirrorUrl = new URL("../components/workbench/mirror-lab.tsx", import.meta.url);
+const mirrorCssUrl = new URL("../components/workbench/mirror-lab.module.css", import.meta.url);
 const cssUrl = new URL("../components/workbench/workbench.module.css", import.meta.url);
 
 test("root begins with touch and question, not a museum lobby or prediction toll", async () => {
@@ -40,6 +42,27 @@ test("first visit opens the honest Bottleneck cinema and permanently exposes rep
   assert.match(opening, /reducedMotion \? "NEXT SCENE"/);
   assert.match(openingCss, /min-height:\s*44px/);
   assert.doesNotMatch(opening, /string theory explains|transformers are black holes/i);
+});
+
+test("the Bottleneck handoff opens a real Mirror experiment instead of another trailer", async () => {
+  const [root, mirror, mirrorCss] = await Promise.all([
+    readFile(rootUrl, "utf8"),
+    readFile(mirrorUrl, "utf8"),
+    readFile(mirrorCssUrl, "utf8"),
+  ]);
+  assert.match(root, /openMirrorAfterMap \? "mirror" : "map"/);
+  assert.match(root, /<MirrorLab/);
+  assert.match(root, />Mirror<\/button>/);
+  assert.match(mirror, /FORCE THIS MAP THROUGH ONE SENTENCE/);
+  assert.match(mirror, /RECONSTRUCT FROM THIS SENTENCE/);
+  assert.match(mirror, /computeMirrorDiff\(graph, reconstruction\)/);
+  assert.match(mirror, /mirrorFindings\(graph, reconstruction, diff\)/);
+  assert.match(mirror, /THIS CHANGED WHAT I MEANT/);
+  assert.match(mirror, /Prepared two-pass teaching fixture|experiment\.disclosure/);
+  assert.match(mirror, /transparent local clause rules/);
+  assert.match(mirror, /does not prove why a Transformer hallucinates/);
+  assert.match(mirrorCss, /min-height:\s*44px|padding:\s*0 12px/);
+  assert.doesNotMatch(mirror, /black hole|gravity well|string theory|AGI mechanism/i);
 });
 
 test("root guide is three performed actions, skippable, remembered, and storage-optional", async () => {

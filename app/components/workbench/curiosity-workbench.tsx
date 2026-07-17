@@ -13,10 +13,11 @@ import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
 import { ConstellationMap } from "./constellation-map";
 import { BottleneckOpening } from "./bottleneck-opening";
 import { LivingOrbit } from "./living-orbit";
+import { MirrorLab } from "./mirror-lab";
 import { PressureWorld } from "./pressure-world";
 import styles from "./workbench.module.css";
 
-type Surface = "map" | "world" | "evidence";
+type Surface = "map" | "world" | "mirror" | "evidence";
 type Phase = "free" | "mapped" | "exploring" | "experiment" | "reported";
 type Prediction = "increase" | "decrease" | "stay close";
 
@@ -246,7 +247,11 @@ export function CuriosityWorkbench() {
     const nextQuestion = questionDraft.trim();
     if (!nextQuestion) return;
     const nextGraph = buildQuestionMap(nextQuestion);
-    setQuestion(nextQuestion); setGraph(nextGraph); setSelectedNodeId(firstRunnableNodeId(nextGraph)); setSurface("map"); setPhase("mapped");
+    const openMirrorAfterMap = mirrorIntent;
+    setQuestion(nextQuestion); setGraph(nextGraph); setSelectedNodeId(firstRunnableNodeId(nextGraph));
+    setSurface(openMirrorAfterMap ? "mirror" : "map"); setPhase("mapped");
+    if (openMirrorAfterMap) dismissRootGuide();
+    setMirrorIntent(false);
     setRootGuideStep((current) => current === null ? null : 2);
   };
   const mutateGraph = (input: OperationInput) => setGraph((current) => current ? append(current, input) : current);
@@ -442,6 +447,8 @@ export function CuriosityWorkbench() {
         onPin={(nodeId) => mutateGraph({ type: "pin", actor: "learner", nodeId })}
         onReject={(nodeId) => mutateGraph({ type: "reject", actor: "learner", nodeId })}
         onEdit={(nodeId, label, detail) => mutateGraph({ type: "edit", actor: "learner", nodeId, label, detail })} />}
+      {surface === "mirror" && graph && question && <MirrorLab key={`${question}:${graph.operations.length}`} graph={graph}
+        question={question} onBackToMap={() => setSurface("map")} />}
       {surface === "world" && pressureConfig && liveMeasurement && <PressureWorld config={pressureConfig} measurement={liveMeasurement}
         onAltitudeChange={(altitudeM) => setPressureConfig((current) => current ? { ...current, altitudeM, ambientPressurePa: standardAtmospherePressure(altitudeM) } : current)}
         onBackToMap={() => setSurface("map")} onRecord={openExperiment} />}
@@ -482,6 +489,7 @@ export function CuriosityWorkbench() {
     {phase !== "free" && <nav className={styles.surfaceSwitcher} aria-label="Workbench surfaces">
       <button type="button" data-current={surface === "map"} onClick={() => setSurface("map")} disabled={!graph}>Map</button>
       <button type="button" data-current={surface === "world"} onClick={() => setSurface("world")}>World</button>
+      <button type="button" data-current={surface === "mirror"} onClick={() => setSurface("mirror")} disabled={!graph}>Mirror</button>
       <button type="button" data-current={surface === "evidence"} onClick={() => reported && setSurface("evidence")} disabled={!reported}>Evidence</button>
     </nav>}
   </main>;

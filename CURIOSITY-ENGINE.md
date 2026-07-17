@@ -328,6 +328,15 @@ This demonstrates that linear language can lose simultaneous structure. It does 
 Transformer mechanism, string-theory equivalence, loss landscape, gravitational attractor, or AGI
 theory.
 
+The local product now executes this loop on the learner-owned constellation. The prepared bottle
+example supplies a disclosed two-pass teaching fixture; arbitrary maps use transparent local
+compression and clause-reconstruction rules and say plainly that they are not AI. In both cases,
+typed deterministic code computes the node/edge alignment, missing and merged concepts, reversed
+and missing relations, and invented nodes/relations. The learner can edit the bottleneck sentence,
+rerun the reconstruction, and mark which measured differences changed their intended meaning.
+The hosted GPT-5.6 two-pass route remains part of GPT-3/H4a and may replace only the disclosed
+reconstruction proposal—never the deterministic diff or the learner's meaning judgment.
+
 ### Adversarial mirror
 
 The learner may challenge an AI-generated node. GPT must distinguish:

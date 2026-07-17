@@ -5,7 +5,7 @@ export const CURIOSITY_FEATURES = Object.freeze({
   pinnLive1: true,
   gptTools: false,
   newtonCannonball: false,
-  aiMirror: false,
+  aiMirror: true,
 });
 
 export type CuriosityFeature = keyof typeof CURIOSITY_FEATURES;

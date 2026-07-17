@@ -168,7 +168,7 @@
 .experimentSheet input { position: absolute; opacity: 0; }
 .experimentSheet > div { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; }
 .experimentSheet > div button { border: 1px solid var(--rule); background: transparent; font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
-.surfaceSwitcher { position: absolute; right: 0; bottom: 0; left: 0; z-index: 60; display: grid; grid-template-columns: repeat(3, 1fr); height: 58px; border-top: 1px solid var(--rule); background: #071014; }
+.surfaceSwitcher { position: absolute; right: 0; bottom: 0; left: 0; z-index: 60; display: grid; grid-template-columns: repeat(4, 1fr); height: 58px; border-top: 1px solid var(--rule); background: #071014; }
 .surfaceSwitcher button { border-right: 1px solid var(--rule); color: var(--muted); background: transparent; font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
 .surfaceSwitcher button[data-current="true"] { color: var(--field); background: var(--human); }
 .surfaceSwitcher button:disabled { opacity: .32; }
