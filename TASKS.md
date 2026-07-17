@@ -1,10 +1,10 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **OWNER-FIRST-TOUCH REPAIR IS LOCAL; H4a AND HUMAN RELEASE GATES ARE AUTHORITATIVE.** The
-OWNER created the connector and found that its conversational order, the automatic course, the
-black-hole motion, the Case, and the Mirror were still failing in use. `OWNER-REPAIR-3` addresses
-those observations; it is not public or accepted until its exact commit is deployed and re-walked.
-Naive-learner comprehension, H4a, H5, video, and RC remain open.
+Status: **OWNER-FIRST-TOUCH REPAIR IS PUBLIC; H4a AND HUMAN RELEASE GATES ARE AUTHORITATIVE.** Sites
+version 8 runs exact product commit `f70b5e6`; public initialize and `tools/list` report MCP 0.3.0
+with the stop-before-world/no-orbit-default contract. `OWNER-REPAIR-3` remains implementation
+evidence, not acceptance. OWNER re-walk, naive-learner comprehension, H4a, H5, video, and RC remain
+open.
 
 ## Major Update 2 — THE COURSE (authoritative after reviews 040/042)
 

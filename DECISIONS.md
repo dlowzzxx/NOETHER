@@ -2131,3 +2131,24 @@ overlap. The full application suite passes 200/200, the MCP suite passes 12/12, 
 checks pass, ESLint passes, and the production build succeeds. Exact commit, push, Sites release,
 public MCP 0.3.0 check, and OWNER acceptance remain the close sequence. No new mode is promoted
 before that sequence.
+
+## [072] 2026-07-17 — CORE-CODEX-01 — Owner-first-touch repair published as Sites version 8
+Status: PUBLIC IMPLEMENTATION READY / OWNER COURSE + HOSTED GPT TRACE OPEN
+
+The OWNER pushed commit `f70b5e6fe11b5719205a0af5f3382a0e2ba3f9ba`. That exact validated
+source was pushed to the existing Sites repository, packaged from its successful production build,
+saved as Sites version 8, and published at
+<https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>.
+
+A public protocol 2025-06-18 initialize request returned HTTP 200 with server
+`noether-curiosity-companion` version 0.3.0 and the explicit map → present branches → STOP → later
+learner choice state machine. A separate public `tools/list` request returned HTTP 200 and exactly
+`map_question`, `bridge_concepts`, `configure_world`, and `challenge_claim`; the published
+`map_question` description forbids any other NOETHER tool in the same turn, and the published
+`configure_world` description forbids inferred choices and an orbit default.
+
+This closes deployment and public transport evidence only. It does not prove that ChatGPT obeys the
+tool order in the OWNER's connector, that the OWNER understands the course, or that H4a is complete.
+Next: refresh the existing connector if ChatGPT cached the old tool metadata, start a new ChatGPT
+conversation with NOETHER enabled, ask it to map one question and stop, choose one branch in a second
+message, and preserve the resulting hosted GPT-5.6 trace.
