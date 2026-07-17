@@ -3,6 +3,7 @@
 import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from "react";
 import { drawStateGlow, drawTrailWithDepth, drawVectorArrow } from "@/lib/design/canvas-kit";
 import { DESIGN_COLORS, withAlpha } from "@/lib/design/tokens";
+import { armCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
 import {
   CANNONBALL_LIMITS,
   type CannonballConfig,
@@ -38,6 +39,11 @@ function clamp(value: number, minimum: number, maximum: number): number {
 
 export function CannonballCanvas(props: CanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    return canvas ? armCanvasMotionGate(canvas) : undefined;
+  }, []);
   const propsRef = useRef(props);
   const drawRef = useRef<() => void>(() => undefined);
   const renderMetaRef = useRef<RenderMeta>({ centerX: 0, centerY: 0, scale: 1 });

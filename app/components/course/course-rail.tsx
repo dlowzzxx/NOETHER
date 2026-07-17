@@ -30,6 +30,6 @@ export function CourseRail({ active }: { readonly active: CourseAct }) {
         </Link>
       </li>)}
     </ol>
-    <Link className={styles.freePlay} href="/?free=1">Free play</Link>
+    <Link className={styles.freePlay} href="/?free=1" data-free-play>Free play</Link>
   </nav>;
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { LightRayTrace } from "@/lib/gravity";
+import { armCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
 
 interface Props {
   readonly scene: number;
@@ -495,6 +496,11 @@ export function BlackHoleCanvas({
   const sceneElapsedRef = useRef(0);
   const traceElapsedRef = useRef(0);
   const lastFrameRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    return canvas ? armCanvasMotionGate(canvas) : undefined;
+  }, []);
 
   useEffect(() => {
     sceneElapsedRef.current = 0;

@@ -208,7 +208,7 @@ export function CannonballLab() {
         <label className={styles.aimControl}><span>AIM</span><output>{config.aimDegrees.toFixed(0)}°</output>
           <input type="range" min={CANNONBALL_LIMITS.aimDegrees.min} max={CANNONBALL_LIMITS.aimDegrees.max} step="1" value={config.aimDegrees}
             aria-label="Launch aim" onChange={(event) => setConfig({ ...config, aimDegrees: Number(event.target.value) })} /></label>
-        <button type="button" className={styles.fireButton} onClick={fire}>{launchChanged ? "FIRE NEW LAUNCH" : trace ? "FIRE AGAIN" : "FIRE · SPACE"}</button>
+        <button type="button" className={styles.fireButton} data-primary-action onClick={fire}>{launchChanged ? "FIRE NEW LAUNCH" : trace ? "FIRE AGAIN" : "FIRE · SPACE"}</button>
 
         {shots > 0 && <div className={styles.earnedControls}>
           <label><span>CENTRAL MASS <small>NEXT LAUNCH</small></span><output>{config.centralMass.toFixed(2)} × M₀</output>

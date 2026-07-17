@@ -3073,3 +3073,9 @@ input[type="range"] {
     transition-duration: .001ms !important;
   }
 }
+
+/* GATE L: interactive language is never set in instrument-label microtype.
+   This rule intentionally outranks room-specific legacy styles. */
+:where(button, a, input, textarea, select, [role="button"], [role="tab"]) {
+  font-size: 1rem !important;
+}

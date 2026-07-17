@@ -166,7 +166,7 @@ export function BlackHoleLab() {
       {scene === 6 && <section className={styles.benderControls}>
         <label><span>YOUR AIM · b / rₛ</span><output>{impactParameterRs.toFixed(2)}</output>
           <input ref={aimControlRef} type="range" min="0.6" max="6" step="0.01" value={impactParameterRs} onChange={(event) => setImpactParameterRs(Number(event.target.value))} /></label>
-        <button type="button" onClick={fire}>FIRE LIGHT</button>
+        <button type="button" data-primary-action onClick={fire}>FIRE LIGHT</button>
         <p data-outcome={latest?.outcome}>{latest ? `${latest.impactParameterRs.toFixed(2)} rₛ → ${latest.outcome.toUpperCase()}` : "Three demo beams fire first. Your shot is next."}</p>
       </section>}
 
@@ -194,7 +194,7 @@ export function BlackHoleLab() {
 
       <nav className={styles.playback} aria-label="Lesson playback">
         {!reducedMotion && <button type="button" onClick={() => setPaused((current) => !current)}>{paused ? "RESUME" : "PAUSE"}</button>}
-        <button type="button" onClick={() => scene < SCENES.length - 1 ? goTo(scene + 1) : goTo(0)}>{scene < SCENES.length - 1 ? "NEXT SCENE" : "REPLAY"}</button>
+        <button type="button" data-primary-action={scene < SCENES.length - 1 ? "true" : undefined} onClick={() => scene < SCENES.length - 1 ? goTo(scene + 1) : goTo(0)}>{scene < SCENES.length - 1 ? "NEXT SCENE" : "REPLAY"}</button>
       </nav>
     </section>
   </main>;

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { CANVAS_EASING, drawStateGlow } from "@/lib/design/canvas-kit";
 import { DESIGN_COLORS, DESIGN_CSS_VARIABLES, withAlpha } from "@/lib/design/tokens";
+import { armCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
 import styles from "./bottleneck-opening.module.css";
 
 const PHASES = [
@@ -396,6 +397,11 @@ interface BottleneckOpeningProps {
 
 export function BottleneckOpening({ onEnter, onContinueCourse }: BottleneckOpeningProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    return canvas ? armCanvasMotionGate(canvas) : undefined;
+  }, []);
   const skipRef = useRef<HTMLButtonElement>(null);
   const phaseRef = useRef(0);
   const elapsedRef = useRef(0);
@@ -553,7 +559,8 @@ export function BottleneckOpening({ onEnter, onContinueCourse }: BottleneckOpeni
     <nav className={styles.controls} aria-label="Bottleneck playback">
       {!reducedMotion && <button type="button" onClick={togglePause}>{paused ? "PLAY" : "PAUSE"}</button>}
       <button type="button" onClick={advance}>{isFinal ? "REPLAY" : reducedMotion ? "NEXT SCENE" : "SKIP TO NEXT"}</button>
-      <button ref={skipRef} type="button" className={styles.skip} onClick={onContinueCourse}>SKIP CINEMA · LEARN THE METHOD</button>
+      <button ref={skipRef} type="button" className={styles.skip} data-primary-action={!isFinal ? "true" : undefined} onClick={onContinueCourse}>SKIP CINEMA · LEARN THE METHOD</button>
+      {!isFinal && <button type="button" data-free-play onClick={onEnter}>FREE PLAY</button>}
     </nav>
 
     <ol className={styles.phaseRail} aria-label="Six-scene progress">

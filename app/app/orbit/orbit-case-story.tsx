@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
+import { armCanvasMotionGate } from "@/lib/qa/canvas-motion-gate";
 import styles from "./orbit-case-story.module.css";
 
 const DURATION_MS = 11_000;
@@ -136,6 +137,11 @@ export function OrbitCaseStory({
   onOpenInstrument: () => void;
 }>) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    return canvas ? armCanvasMotionGate(canvas) : undefined;
+  }, []);
   const elapsedRef = useRef(0);
   const [run, setRun] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -229,7 +235,7 @@ export function OrbitCaseStory({
 
     <nav className={styles.playback} aria-label="Case story playback">
       {!reducedMotion && !complete && <button type="button" onClick={() => setPlaying((current) => !current)}>{playing ? "PAUSE" : "RESUME"}</button>}
-      {!complete && <button type="button" onClick={() => { elapsedRef.current = DURATION_MS; setBeat(3); setComplete(true); setPlaying(false); }}>SKIP ANIMATION</button>}
+      {!complete && <button type="button" data-primary-action onClick={() => { elapsedRef.current = DURATION_MS; setBeat(3); setComplete(true); setPlaying(false); }}>SKIP ANIMATION</button>}
       {complete && <button type="button" onClick={replay}>REPLAY THE AUDIT</button>}
     </nav>
 
@@ -239,7 +245,7 @@ export function OrbitCaseStory({
       <p>Internal consistency did not catch an impossible orbit. Comparing the reference against physical reality did.</p>
       <div>
         <button type="button" onClick={onOpenInstrument}>ADVANCED · OPEN THE FORENSIC INSTRUMENT</button>
-        <button type="button" onClick={onContinue}>CONTINUE · RUN THE LAW DUEL →</button>
+        <button type="button" data-primary-action onClick={onContinue}>CONTINUE · RUN THE LAW DUEL →</button>
       </div>
     </section>}
   </main>;
