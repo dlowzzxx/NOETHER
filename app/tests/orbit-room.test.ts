@@ -9,7 +9,7 @@ const cssUrl = new URL("../app/orbit/orbit.module.css", import.meta.url);
 test("Orbit Challenge opens as a plain-language launch-and-race instrument, not an evidence autopsy", async () => {
   const lab = await readFile(labUrl, "utf8");
   assert.match(lab, /Did the AI learn gravity, or memorize one movie\?/);
-  assert.match(lab, /Move the pink launch point or speed arrow\. Then press Launch\./);
+  assert.match(lab, /Drag the pink speed arrow, or launch this orbit now\./);
   assert.match(lab, /<OrbitWorld/);
   assert.match(lab, /Launch/);
   assert.match(lab, /Pause/);
@@ -24,6 +24,24 @@ test("Orbit Challenge opens as a plain-language launch-and-race instrument, not 
   assert.match(lab, /NO · AI HAS NO PREDICTION/);
   assert.match(lab, /Draw where I think it goes/);
   assert.doesNotMatch(lab, /mastery|correct answer|Great job|Hamiltonian lane|HNN placeholder/i);
+});
+
+test("Orbit stages one action before revealing instruments and advanced sections", async () => {
+  const [lab, world, css] = await Promise.all([
+    readFile(labUrl, "utf8"),
+    readFile(worldUrl, "utf8"),
+    readFile(cssUrl, "utf8"),
+  ]);
+  assert.match(lab, /const \[experimentStarted, setExperimentStarted\] = useState\(false\)/);
+  assert.match(lab, /setExperimentStarted\(true\)/);
+  assert.match(lab, /data-started=\{experimentStarted\}/);
+  assert.match(lab, /instrumentsVisible=\{experimentStarted\}/);
+  assert.match(lab, /experimentStarted && <div className=\{styles\.metricHud\}/);
+  assert.match(lab, /experimentStarted && <aside className=\{styles\.controlPanel\}/);
+  assert.equal((lab.match(/<summary className=\{styles\.sectionHeading\}>/gu) ?? []).length, 4);
+  assert.match(world, /instrumentsVisible &&/);
+  assert.match(css, /\.lab\[data-started="false"\] \.instrument/);
+  assert.match(css, /\.transport\[data-started="false"\]/);
 });
 
 test("saved evidence and collocation copy cannot impersonate training checkpoints", async () => {

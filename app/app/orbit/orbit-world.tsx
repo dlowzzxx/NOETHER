@@ -41,6 +41,7 @@ type OrbitWorldProps = Readonly<{
   editable: boolean;
   drawing: boolean;
   learnerArc: readonly Point2[];
+  instrumentsVisible: boolean;
   onInitialStateChange: (state: OrbitState) => void;
   onLearnerArcChange: (points: readonly Point2[]) => void;
 }>;
@@ -78,6 +79,7 @@ export function OrbitWorld({
   editable,
   drawing,
   learnerArc,
+  instrumentsVisible,
   onInitialStateChange,
   onLearnerArcChange,
 }: OrbitWorldProps) {
@@ -398,17 +400,19 @@ export function OrbitWorld({
           }
         }}
       />
-      <div className={styles.orbitLegend} aria-label="Orbit line key">
-        <span><i data-lane="reference" aria-hidden="true" />Physics calculation</span>
-        <span><i data-lane="prior" aria-hidden="true" />Old AI movie{prior ? "" : " · unavailable for this launch"}</span>
-        <span><i data-lane="learner" aria-hidden="true" />Your prediction{drawing ? " · drawing now" : ""}</span>
-      </div>
-      <div className={styles.cameraDock} aria-label="Camera controls">
-        <button type="button" onClick={() => setCamera({ center: { x: 0, y: 0 }, zoom: 1, follow: "fit" })}>Fit</button>
-        <button type="button" aria-pressed={camera.follow === "craft"} onClick={() => setCamera((current) => ({ ...current, follow: "craft" }))}>Follow</button>
-        <button type="button" aria-label="Zoom out" onClick={() => setCamera((current) => ({ ...current, zoom: clamp(current.zoom / 1.25, 0.45, 8), follow: "free" }))}>−</button>
-        <button type="button" aria-label="Zoom in" onClick={() => setCamera((current) => ({ ...current, zoom: clamp(current.zoom * 1.25, 0.45, 8), follow: "free" }))}>+</button>
-      </div>
+      {instrumentsVisible && <>
+        <div className={styles.orbitLegend} aria-label="Orbit line key">
+          <span><i data-lane="reference" aria-hidden="true" />Physics calculation</span>
+          <span><i data-lane="prior" aria-hidden="true" />Old AI movie{prior ? "" : " · unavailable for this launch"}</span>
+          <span><i data-lane="learner" aria-hidden="true" />Your prediction{drawing ? " · drawing now" : ""}</span>
+        </div>
+        <div className={styles.cameraDock} aria-label="Camera controls">
+          <button type="button" onClick={() => setCamera({ center: { x: 0, y: 0 }, zoom: 1, follow: "fit" })}>Fit</button>
+          <button type="button" aria-pressed={camera.follow === "craft"} onClick={() => setCamera((current) => ({ ...current, follow: "craft" }))}>Follow</button>
+          <button type="button" aria-label="Zoom out" onClick={() => setCamera((current) => ({ ...current, zoom: clamp(current.zoom / 1.25, 0.45, 8), follow: "free" }))}>−</button>
+          <button type="button" aria-label="Zoom in" onClick={() => setCamera((current) => ({ ...current, zoom: clamp(current.zoom * 1.25, 0.45, 8), follow: "free" }))}>+</button>
+        </div>
+      </>}
     </div>
   );
 }

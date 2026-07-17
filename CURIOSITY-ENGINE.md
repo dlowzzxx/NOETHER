@@ -214,6 +214,13 @@ The first surface contains:
 - a persistent three-surface switcher: **MAP / WORLD / EVIDENCE**;
 - one contextual hint at a time.
 
+Direct worlds obey the same staging law. Orbit opens full-width with the launch object, its velocity
+arrow, and one primary **Launch** action; metrics, legend, camera dock, and advanced sections 01–04
+appear only after that run begins. Guided Artemis arrives deliberately paused with one dominant
+**BEGIN THE MISSION · 1×** action. Starting it reveals the live phase, telemetry, camera, branch
+burns, and time warp. This avoids both a dead canvas and a first-screen cockpit without silently
+advancing a learner's experiment.
+
 The first-run tutorial lasts at most 25 seconds and requires three actions:
 
 1. choose or type a question;

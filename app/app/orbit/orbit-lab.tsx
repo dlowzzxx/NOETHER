@@ -63,6 +63,7 @@ export function OrbitLab() {
   const [overlays, setOverlays] = useState<OrbitOverlays>(DEFAULT_OVERLAYS);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [experimentStarted, setExperimentStarted] = useState(false);
   const [speed, setSpeed] = useState<1 | 4>(1);
   const [drawing, setDrawing] = useState(false);
   const [learnerArc, setLearnerArc] = useState<readonly Point2[]>([]);
@@ -198,6 +199,7 @@ export function OrbitLab() {
 
   const launch = () => {
     setDrawing(false);
+    setExperimentStarted(true);
     if (index >= lastIndex) setIndex(0);
     setPlaying((current) => !current);
   };
@@ -208,7 +210,7 @@ export function OrbitLab() {
   ) => modifyInitialState({ ...initialState, [key]: value });
 
   return (
-    <main className={styles.lab} data-domain={physicalDomain} data-prior-status={prior.status}>
+    <main className={styles.lab} data-domain={physicalDomain} data-prior-status={prior.status} data-started={experimentStarted}>
       <header className={styles.topbar}>
         <Link href="/" className={styles.wordmark} aria-label="NOETHER Curiosity Engine home">
           <b>NOETHER</b><span>Curiosity Engine</span>
@@ -219,13 +221,15 @@ export function OrbitLab() {
         </div>
       </header>
 
-      <section className={styles.instrument} aria-labelledby="orbit-question">
+      <section className={styles.instrument}
+        aria-labelledby={experimentStarted ? undefined : "orbit-question"}
+        aria-label={experimentStarted ? "Orbit model comparison" : undefined}>
         <div className={styles.worldPane}>
-          <div className={styles.questionPlate}>
+          {!experimentStarted && <div className={styles.questionPlate}>
             <span>THE QUESTION</span>
             <h1 id="orbit-question">Did the AI learn gravity, or memorize one movie?</h1>
-            <p>Move the pink launch point or speed arrow. Then press Launch.</p>
-          </div>
+            <p>Drag the pink speed arrow, or launch this orbit now.</p>
+          </div>}
 
           {supportRun?.status === "ready" ? <OrbitWorld
             reference={reference.primary}
@@ -238,24 +242,26 @@ export function OrbitLab() {
             editable
             drawing={drawing}
             learnerArc={learnerArc}
+            instrumentsVisible={experimentStarted}
             onInitialStateChange={modifyInitialState}
             onLearnerArcChange={setLearnerArc}
           /> : <div className={styles.modelLoading} role="status">Loading the prior orbit movie…</div>}
 
-          <div className={styles.metricHud} aria-label="Live measurements">
+          {experimentStarted && <div className={styles.metricHud} aria-label="Live measurements">
             <div><span>AI VS PHYSICS</span><b>{format(normalizedToKm(metrics.currentPositionError, scenario), 2)} km</b></div>
             <div><span>PHYSICS ENERGY DRIFT</span><b>{format(metrics.currentReferenceEnergyDriftPct, 4)}%</b></div>
             <div><span>OLD AI MOMENTUM DRIFT</span><b>{format(metrics.currentPriorMomentumDriftPct, 4)}%</b></div>
             <div><span>GRAVITY-LAW ERROR</span><b>{format(metrics.currentResidualNorm, 4)}</b></div>
-          </div>
+          </div>}
 
-          <div className={styles.transport} aria-label="Orbit playback">
+          <div className={styles.transport} data-started={experimentStarted} aria-label="Orbit playback">
             <button className={styles.launchButton} type="button" onClick={launch}>
               {playing ? "Pause" : index === 0 || index === lastIndex ? "Launch" : "Resume"}
             </button>
-            <button type="button" onClick={() => { setPlaying(false); setIndex((current) => Math.min(lastIndex, current + 1)); }}>Step</button>
-            <button type="button" onClick={reset}>Reset</button>
-            <label className={styles.scrubber}>
+            {experimentStarted && <>
+              <button type="button" onClick={() => { setPlaying(false); setIndex((current) => Math.min(lastIndex, current + 1)); }}>Step</button>
+              <button type="button" onClick={reset}>Reset</button>
+              <label className={styles.scrubber}>
               <span>Orbit {format(index / lastIndex * 100, 1)}%</span>
               <input
                 aria-label="Scrub orbit time"
@@ -265,20 +271,21 @@ export function OrbitLab() {
                 value={index}
                 onChange={(event) => { setPlaying(false); setIndex(Number(event.target.value)); }}
               />
-            </label>
-            <label className={styles.speedControl}>
+              </label>
+              <label className={styles.speedControl}>
               <span>Rate</span>
               <select value={speed} onChange={(event) => setSpeed(Number(event.target.value) as 1 | 4)}>
                 <option value="1">1×</option>
                 <option value="4">4×</option>
               </select>
-            </label>
+              </label>
+            </>}
           </div>
         </div>
 
-        <aside className={styles.controlPanel} aria-label="Experiment controls and evidence">
-          <section className={styles.controlSection}>
-            <div className={styles.sectionHeading}><span>01</span><b>Choose a launch</b></div>
+        {experimentStarted && <aside className={styles.controlPanel} aria-label="Experiment controls and evidence">
+          <details className={styles.controlSection}>
+            <summary className={styles.sectionHeading}><span>01</span><b>Choose another launch</b></summary>
             <label className={styles.selectLabel}>
               <span>Scenario</span>
               <select value={scenarioId} onChange={(event) => selectScenario(event.target.value)}>
@@ -288,7 +295,7 @@ export function OrbitLab() {
               </select>
             </label>
             <p className={styles.microcopy}>{scenario.teachingNote}</p>
-          </section>
+          </details>
 
           <section className={styles.modelCard} data-status={prior.status} aria-live="polite">
             <span>Old AI orbit predictor</span>
@@ -312,8 +319,8 @@ export function OrbitLab() {
             </dl>
           </details>
 
-          <section className={styles.controlSection}>
-            <div className={styles.sectionHeading}><span>02</span><b>What was actually saved</b></div>
+          <details className={styles.controlSection}>
+            <summary className={styles.sectionHeading}><span>02</span><b>What was actually saved</b></summary>
             <label className={styles.selectLabel}>
               <span>Saved version</span>
               <select value="final-export" onChange={() => undefined}>
@@ -322,7 +329,7 @@ export function OrbitLab() {
               </select>
             </label>
             <p className={styles.microcopy}>We do not invent missing training stages or replay them as measurements.</p>
-          </section>
+          </details>
 
           <details className={styles.preciseControls}>
             <summary>Precise launch controls</summary>
@@ -342,8 +349,8 @@ export function OrbitLab() {
             ))}
           </details>
 
-          <section className={styles.controlSection}>
-            <div className={styles.sectionHeading}><span>03</span><b>Look closer</b></div>
+          <details className={styles.controlSection}>
+            <summary className={styles.sectionHeading}><span>03</span><b>Look closer</b></summary>
             <div className={styles.toggleGrid}>
               {([
                 ["errorVectors", "Show where the AI misses"],
@@ -395,10 +402,10 @@ export function OrbitLab() {
                 <button type="button" onClick={() => setLearnerArc([])} disabled={learnerArc.length === 0}>Clear my prediction</button>
               </div>
             </details>
-          </section>
+          </details>
 
-          <section className={styles.sabotageSection}>
-            <div className={styles.sectionHeading}><span>04</span><b>Test the test itself</b></div>
+          <details className={styles.sabotageSection}>
+            <summary className={styles.sectionHeading}><span>04</span><b>Test the test itself</b></summary>
             <button
               type="button"
               aria-pressed={referenceMode === "coarse_sabotage"}
@@ -417,7 +424,7 @@ export function OrbitLab() {
                   ? "YES · COMPARE"
                   : "NO · AI HAS NO PREDICTION"}</dd></div>
             </dl>
-          </section>
+          </details>
 
           <details className={styles.evidenceDrawer}>
             <summary>How this comparison was made</summary>
@@ -431,7 +438,7 @@ export function OrbitLab() {
             </table>
             <p>The cyan reference uses analytic Kepler mechanics and an independent high-resolution Velocity Verlet cross-check. The amber lane runs the OWNER-built frozen PINN weights in this browser. This is synthetic two-body mechanics, not observational telemetry.</p>
           </details>
-        </aside>
+        </aside>}
       </section>
     </main>
   );

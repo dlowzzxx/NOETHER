@@ -172,7 +172,8 @@ export function MissionLab() {
     return { runtime, caughtUp: true };
   });
   const [playing, setPlaying] = useState(false);
-  const [warp, setWarp] = useState<(typeof WARP_OPTIONS)[number]>(100);
+  const [missionStarted, setMissionStarted] = useState(false);
+  const [warp, setWarp] = useState<(typeof WARP_OPTIONS)[number]>(1);
   const [camera, setCamera] = useState<MissionCameraState>(() => (
     createMissionCamera(createGuidedMissionRuntime().state)
   ));
@@ -249,11 +250,18 @@ export function MissionLab() {
   };
 
   const stepOnce = () => {
+    setMissionStarted(true);
     setPlaying(false);
     setFlight((current) => ({
       runtime: stepGuidedMission(current.runtime),
       caughtUp: true,
     }));
+  };
+
+  const beginMission = () => {
+    setMissionStarted(true);
+    setWarp(1);
+    setPlaying(true);
   };
 
   useEffect(() => {
@@ -264,7 +272,10 @@ export function MissionLab() {
       }
       if (event.key === " ") {
         event.preventDefault();
-        if (runtime.status === "RUNNING") setPlaying((current) => !current);
+        if (runtime.status === "RUNNING") {
+          setMissionStarted(true);
+          setPlaying((current) => !current);
+        }
       } else if (event.key === ".") {
         event.preventDefault();
         stepOnce();
@@ -346,18 +357,18 @@ export function MissionLab() {
   };
 
   return (
-    <main className={styles.shell} data-run-status={runtime.status}>
+    <main className={styles.shell} data-run-status={runtime.status} data-started={missionStarted}>
       <div
         ref={surfaceRef}
         className={styles.appSurface}
         aria-hidden={drawerOpen ? true : undefined}
       >
-      <header className={styles.topBar}>
+      <header className={styles.topBar} data-started={missionStarted}>
         <Link className={styles.wordmark} href="/" aria-label="Return to the NOETHER workbench">
           <b>NOETHER</b>
           <span>ARTEMIS LIVE</span>
         </Link>
-        <div className={styles.phaseReadout}>
+        {missionStarted ? <><div className={styles.phaseReadout}>
           <span>PHASE {guidedPhaseOrdinal(runtime.phase)} / {GUIDED_PHASE_ORDER.length}</span>
           <b>{phaseCopy.title}</b>
         </div>
@@ -383,7 +394,7 @@ export function MissionLab() {
         <Link className={styles.guidedCustomLink} href="/mission/custom">
           <span className={styles.desktopModeLabel}>BUILD A FLIGHT</span>
           <span className={styles.mobileModeLabel}>BUILD</span>
-        </Link>
+        </Link></> : <div className={styles.beforeLaunchLabel}><span>GUIDED FLIGHT</span><b>One live model · starts at 1×</b></div>}
       </header>
 
       <section className={styles.worldStage} aria-label="Live Artemis educational mission">
@@ -394,14 +405,19 @@ export function MissionLab() {
           onCameraChange={changeCameraManually}
         />
 
-        <section className={styles.phaseCard}>
+        {missionStarted ? <section className={styles.phaseCard}>
           <span>{runtime.status === "RUNNING" && isPlaying ? "LIVE MODEL" : "MODEL PAUSED"}</span>
           <h1>{phaseCopy.title}</h1>
           <p>{runtime.status === "RUNNING" ? phaseCopy.prompt : outcome.detail}</p>
           {latestEvent && <small>LAST EVENT · {latestEvent.title}</small>}
-        </section>
+        </section> : <section className={styles.missionStartCard}>
+          <span>ONE OBJECT · ONE LIVE MODEL</span>
+          <h1>Fly Artemis from the first second.</h1>
+          <p>Start at real-time speed. Watch Orion move, then earn the camera, telemetry, branch burns, and time warp.</p>
+          <button type="button" onClick={beginMission}>BEGIN THE MISSION · 1×</button>
+        </section>}
 
-        <aside className={styles.telemetryPanel} aria-label="Live mission telemetry">
+        {missionStarted && <><aside className={styles.telemetryPanel} aria-label="Live mission telemetry">
           <div className={styles.telemetryHeading}>
             <span>MODEL TELEMETRY</span>
             <i data-active={playing && runtime.status === "RUNNING"} aria-hidden="true" />
@@ -484,7 +500,7 @@ export function MissionLab() {
             RESTART <kbd>R</kbd>
           </button>
           {!flight.caughtUp && <span className={styles.catchup} role="status">CATCHING UP</span>}
-        </section>
+        </section></>}
 
         {runtime.status !== "RUNNING" && (
           <section className={styles.resultCard} role="status">

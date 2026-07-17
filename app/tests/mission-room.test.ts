@@ -78,6 +78,11 @@ test("the learner starts every mission branch deliberately and motion preference
   ]);
 
   assert.match(lab, /const \[playing, setPlaying\] = useState\(false\)/);
+  assert.match(lab, /const \[missionStarted, setMissionStarted\] = useState\(false\)/);
+  assert.match(lab, /useState<\(typeof WARP_OPTIONS\)\[number\]>\(1\)/);
+  assert.match(lab, /BEGIN THE MISSION · 1×/);
+  assert.match(lab, /setMissionStarted\(true\);\s*setWarp\(1\);\s*setPlaying\(true\)/u);
+  assert.match(lab, /missionStarted && <><aside className=\{styles\.telemetryPanel\}/);
   assert.match(lab, /setCamera\(createMissionCamera\(nextRuntime\.state\)\);\s*setAutoCamera\(true\);\s*setPlaying\(false\)/u);
   assert.match(lab, /onClick=\{\(\) => setPlaying\(\(current\) => !current\)\}/);
   assert.match(lab, /onClick=\{stepOnce\}/);

@@ -1682,3 +1682,21 @@ Files: app/lib/curiosity/local-world-matcher.ts, Curiosity Workbench/Constellati
   tests/package script, TASKS.md, CURIOSITY-ENGINE.md, INTERACTION.md, DECISIONS.md.
 Next: close the buildable QUESTION-3 checkpoint, then execute STAGE-3 + ALIVE-3 without reopening the
   product direction.
+
+## [057] 2026-07-17 — CORE-CODEX-01 — STAGE-3 and ALIVE-3 first-screen cockpit removed
+Status: LOCAL IMPLEMENTATION READY / OWNER EXPERIENCE NOT INFERRED
+Orbit: before the first run, the route is a full-width manipulable orbit with the question, velocity
+  handle, and one full-width Launch action. Metrics, line legend, camera dock, scrub/rate controls,
+  and the evidence rail are not rendered yet. The first launch reveals them; sections 01–04 are
+  native keyboard-accessible disclosures, collapsed by default.
+Artemis: the guided route remains deliberately paused on arrival so the learner starts the branch,
+  but the former phase/telemetry/camera/burn/warp cockpit is absent. One dominant
+  **BEGIN THE MISSION · 1×** action starts the live integrator at 1×, then reveals those controls.
+  Space and Step also transition into the started state. Scientific trails and hidden-tab behavior
+  are unchanged.
+Evidence: 23/23 focused Orbit/Mission/runtime tests, TypeScript, ESLint, and production build pass.
+  This is structural evidence only; visual usefulness remains an OWNER/naive-human question.
+No public deployment, dependency installation, API/model call, credential, or submission action.
+Files: Orbit Lab/World/CSS/tests; guided Mission Lab/CSS/tests; TASKS.md,
+  CURIOSITY-ENGINE.md, DECISIONS.md.
+Next: TUTORIAL-3 and STORY-3, with the June case file as the Orbit Lab's reason to exist.

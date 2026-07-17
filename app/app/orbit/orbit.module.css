@@ -76,6 +76,8 @@
   min-height: 0;
 }
 
+.lab[data-started="false"] .instrument { grid-template-columns: minmax(0, 1fr); }
+
 .worldPane {
   position: relative;
   display: grid;
@@ -222,6 +224,17 @@
   background: #071015;
 }
 
+.transport[data-started="false"] {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 76px;
+}
+
+.transport[data-started="false"] .launchButton {
+  border-right: 0;
+  font-size: 14px;
+  letter-spacing: .08em;
+}
+
 .transport > button,
 .speedControl {
   border-right: 1px solid var(--orbit-rule);
@@ -273,7 +286,11 @@
   border-bottom: 1px solid var(--orbit-rule);
 }
 
-.sectionHeading { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: #d5e2e5; font-size: 9px; letter-spacing: .06em; }
+.sectionHeading { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 10px; color: #d5e2e5; cursor: pointer; font-size: 9px; letter-spacing: .06em; list-style: none; }
+.sectionHeading::-webkit-details-marker { display: none; }
+.sectionHeading::after { margin-left: auto; color: var(--orbit-muted); content: "+"; font-size: 15px; }
+details[open] > .sectionHeading::after { content: "−"; }
+details:not([open]) > .sectionHeading { margin-bottom: 0; }
 .sectionHeading span { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid #43545d; color: var(--orbit-muted); font-size: 8px; }
 
 .selectLabel { display: grid; gap: 5px; }

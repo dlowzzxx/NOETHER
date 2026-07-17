@@ -85,13 +85,13 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     `Why does the moon not fall into the earth?` resolves to immediately playable Orbit Lab and
     Flight Forge doors; pressure-keyword runs preserve their own source/run lineage through result.
 
-- [ ] **STAGE-3 — Progressive disclosure in every live room** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **STAGE-3 — Progressive disclosure in every live room** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** QUESTION-3.
   - **AC:** first state shows one object, one action, and at most one contextual hint; Orbit sections
     01–04 and advanced telemetry stay collapsed until earned; no first-screen cockpit; Radix may be
     added only as unstyled accessible primitives under DECISIONS [055].
 
-- [ ] **ALIVE-3 — Rooms open in a live, causally legible state** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **ALIVE-3 — Rooms open in a live, causally legible state** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** QUESTION-3; may run with STAGE-3.
   - **AC:** mission visibly moves at 1× or presents one unmissable Play action; Orbit and pressure
     open manipulable; document-hidden behavior remains idle; reduced motion retains step controls.

@@ -23,6 +23,33 @@
   background: rgb(3 6 11 / 94%);
 }
 
+.topBar[data-started="false"] { grid-template-columns: minmax(180px, .72fr) minmax(0, 1fr); }
+
+.beforeLaunchLabel {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: 0 18px;
+  border-left: 1px solid rgb(242 238 228 / 13%);
+}
+
+.beforeLaunchLabel span,
+.missionStartCard > span {
+  color: var(--learner);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .08em;
+}
+
+.beforeLaunchLabel b {
+  margin-top: 3px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 520;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .wordmark {
   display: flex;
   align-items: center;
@@ -168,6 +195,50 @@
   outline: 3px solid var(--learner);
   outline-offset: -5px;
 }
+
+.missionStartCard {
+  position: absolute;
+  top: 50%;
+  left: clamp(18px, 7vw, 96px);
+  z-index: 5;
+  width: min(510px, calc(100% - 36px));
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid rgb(242 238 228 / 20%);
+  border-left: 4px solid var(--learner);
+  background: rgb(3 6 11 / 91%);
+  transform: translateY(-54%);
+}
+
+.missionStartCard h1 {
+  max-width: 13ch;
+  margin: 10px 0 8px;
+  font-size: clamp(36px, 5.2vw, 72px);
+  font-weight: 540;
+  letter-spacing: -.055em;
+  line-height: .88;
+}
+
+.missionStartCard p {
+  max-width: 46ch;
+  margin: 0 0 22px;
+  color: var(--paper-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.missionStartCard button {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 18px;
+  color: #03060b;
+  background: var(--learner);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .055em;
+}
+
+.missionStartCard button:hover { background: var(--engine); }
 
 .phaseCard,
 .telemetryPanel,
@@ -670,6 +741,13 @@
   .mobileModeLabel { display: inline; }
 
   .worldStage::after { display: none; }
+
+  .topBar[data-started="false"] { grid-template-columns: 92px minmax(0, 1fr); }
+  .beforeLaunchLabel { padding-inline: 10px; }
+  .beforeLaunchLabel span { font-size: 7px; }
+  .beforeLaunchLabel b { font-size: 9px; }
+  .missionStartCard { top: 48%; left: 12px; width: calc(100% - 24px); padding: 22px 18px; transform: translateY(-50%); }
+  .missionStartCard h1 { font-size: clamp(38px, 13vw, 58px); }
 
   .phaseCard {
     top: 8px;
