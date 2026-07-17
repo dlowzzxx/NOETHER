@@ -1943,3 +1943,36 @@ canvas/component/CSS/tests; Orbit wrapper/case return; TASKS.md, CURIOSITY-ENGIN
 PINN-REVIVAL.md, PROVENANCE.md, DECISIONS.md.
 Next: close the official hosted GPT-5.6 trace (H4a) against the now-live question→world spine; do not
 add another disconnected room before that trace exists.
+
+## [067] 2026-07-17 — CORE-CODEX-01 — Reset-3 is public and its official MCP transport is reachable
+Status: PUBLIC IMPLEMENTATION READY / H4a OWNER TRACE STILL OPEN
+
+The OWNER's existing public Sites authority was used to publish the integrated Curiosity Engine,
+including the Bottleneck/Mirror, question-to-world spine, Cannonball, guided/custom Artemis, and the
+PINN-H-3 law duel. Sites version 4 first moved the complete product to the public origin. The product
+routes were current, but public `POST /mcp` returned a dispatch-owned 404 even though the exact
+Worker bundle and local production smoke accepted the request. Version 5 added a first-class `/mcp`
+application route; the edge still returned the same 404. Those two results reject the assumption that
+root-path application registration could bypass the platform dispatch boundary.
+
+The canonical connector therefore moved to the Sites-supported API surface at `/api/noether`, while
+`/mcp` remains a local/backward-compatible alias. Commit
+`9158587073000b327a04105f8bc703cf319d3c8c` was pushed to the private GitHub origin and the existing
+Sites source repository, packaged from that exact commit, saved as Sites version 6
+(`appgprj_6a5563ffa27c819192ea772b946d6909~appgver_68c2dec927d481918ab5d8298d11fe5f`),
+and published as deployment `appgdep_6a5a462990fc819192cf5ab18b25bdb5` at
+<https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>.
+
+Evidence at the public origin: a protocol `2025-06-18` initialize request returned HTTP 200 with
+server identity `noether-curiosity-companion`; an independent `tools/list` request returned HTTP 200
+and exactly `map_question`, `bridge_concepts`, `configure_world`, and `challenge_claim`. Before
+publication, the application build listed both API routes, 194/194 application tests passed,
+TypeScript and ESLint passed, and the production Worker smoke exercised the canonical endpoint with
+a real initialize request. No OpenAI key, ChatGPT credential, API spend, Developer Mode mutation,
+browser-account action, or hosted model call occurred.
+
+Decision: the official ChatGPT-hosted Apps/MCP route is mechanically ready and costs NOETHER no
+model API spend. H4-DECISION-3 and H4a-3 remain OWNER gates until Developer Mode is enabled, the app
+is connected to the exact `/api/noether` URL, GPT-5.6 Sol is visibly selected, and the source-safe
+map/bridge/configure/public-world/challenge trace is captured. Public transport evidence alone is
+not a hosted-model trace and does not certify usefulness or RC status.

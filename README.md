@@ -1,18 +1,27 @@
 # NOETHER — The Curiosity Engine
 
-> **The first local Reset-3 vertical slice is implemented, but it is not yet OWNER- or naive-human
-> accepted and is not a public release candidate.** The local root is now a living Curiosity Engine
-> workbench, `/mission` is a continuously integrated Artemis LIVE-1 experience, and `/orbit` is a
-> playable frozen-PINN-versus-reference launch lab. The currently deployed Museum of Testable
-> Answers remains a working prototype that the OWNER rejected on 2026-07-16; it has not been
-> replaced. The replacement contract is
-> [`CURIOSITY-ENGINE.md`](CURIOSITY-ENGINE.md); its execution DAG is at the top of
-> [`TASKS.md`](TASKS.md).
+> **Reset-3 is implemented and public, but it is not yet OWNER- or naive-human accepted and is not a
+> release candidate.** Sites version 6 serves the living Curiosity Engine, playable guided/custom
+> Artemis, Newton's Cannonball, the Bottleneck/Mirror experiment, and a preregistered Hamiltonian
+> law duel. Its official MCP transport is reachable; the genuine ChatGPT-hosted GPT-5.6 Sol trace,
+> human observations, video, and submission remain open.
 
 > **Replacement promise:** Turn a question into a map you can think through and a world you can
 > touch.
 
-## Historical deployed prototype below
+## Current public build
+
+- Public app: <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>
+- Official MCP endpoint: `https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/api/noether`
+- Product contract: [`CURIOSITY-ENGINE.md`](CURIOSITY-ENGINE.md)
+- Exact owner/H4a sequence: [`OWNER-RUNBOOK.md`](OWNER-RUNBOOK.md)
+
+The root begins with touch and a learner-authored question—not a room list. It preserves the question
+as a source-anchored constellation, lets the learner keep/edit/reject branches, and opens supported
+pressure, mission, and orbit branches as deterministic worlds. GPT proposes meanings, bridges, and
+bounded configurations; it never owns equations, measurements, evidence, or truth verdicts.
+
+## Historical rejected prototype below
 
 # NOETHER — The Museum of Testable Answers
 
@@ -49,17 +58,18 @@ scientific state never does. The final receipt records contrasts practiced, not 
 
 ## Why GPT is load-bearing—but not authoritative
 
-The standalone museum uses an openly labeled planning fixture, so it works without an account,
-secret, GPU, or paid inference. The companion at `/mcp` implements the official Apps SDK flow for a
+The standalone Curiosity Engine uses openly labeled prepared examples and deterministic worlds, so
+it works without an account, secret, GPU, or paid inference. The companion at `/api/noether`
+implements the official Apps SDK flow for a
 real ChatGPT-hosted GPT-5.6 session:
 
 ```text
 raw intuition
-  → GPT proposes source-anchored competing interpretations
-  → learner commits one meaning and a prediction
-  → deterministic code compiles and runs the experiment
-  → learner writes the belief diff
-  → GPT may propose a semantic revision as a new hypothesis
+  → GPT maps source-anchored competing branches
+  → learner reviews, edits, pins, rejects, or bridges them
+  → GPT proposes one allowlisted world patch
+  → deterministic code validates and runs the world
+  → GPT separates source, inference, speculation, and the next test
 ```
 
 Strict schemas reject fabricated quote anchors, authority language, model-supplied tolerances, and

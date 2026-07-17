@@ -9,15 +9,14 @@ Its audit proves continuity, source anchors, and a 175-second edit budget; it do
 OWNER stopwatch, recorded H4a trace, captions, or audio check. There is no product bypass or fake
 video route.
 
-Status: **DRAFT UNTIL OWNER STOPWATCH REHEARSAL.** Target runtime is 2:50–2:57. Every shot below is an
-actual product state; editorial cuts may remove typing and solver wait time, but may not fabricate a
-tool call, result, model selection, public URL, or learner observation.
+Status: **HISTORICAL — DO NOT RECORD THIS SHOT LIST.** VIDEO-3 must be rewritten around the public
+Curiosity Engine after H4a and the OWNER/learner gates. The truth constraints below remain binding.
 
 ## Before recording
 
 - Use the release-candidate commit and show its SHA once.
 - Use a clean browser profile and 1440×900 capture canvas.
-- Confirm the public museum, `/mcp`, pinned data, and captions work from the public URL.
+- Confirm the public Curiosity Engine, `/api/noether`, pinned data, and captions work from the public URL.
 - In ChatGPT, visibly select GPT-5.6 Sol before the recorded MCP trace.
 - Keep Developer Mode connection details, cookies, tokens, private prompts, residency material, and
   unrelated browser chrome out of frame.

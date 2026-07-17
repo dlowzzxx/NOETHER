@@ -84,7 +84,7 @@ tolerance, interval, reference provenance, solver result, discrimination status,
 
 ### ChatGPT companion
 
-- Stateless HTTPS `/mcp` endpoint plus a compact MCP Apps iframe resource. The same Vinext/Sites
+- Stateless HTTPS `/api/noether` endpoint plus a compact MCP Apps resource. The same Vinext/Sites
   Worker hosts it through the MCP SDK's Web-Standard transport; the local Node entrypoint exists for
   development only, so no second production host is required.
 - Model-facing map/bridge/configure/challenge tools plus deterministic world adapters.
@@ -97,6 +97,9 @@ tolerance, interval, reference provenance, solver result, discrimination status,
 - The public MCP compute surface is intentionally unauthenticated and stateless. The Worker rejects
   request bodies over 64 KiB and JSON-RPC batches over four items before transport dispatch. Platform
   rate limits remain part of the deployment boundary; this is not an API-spend surface.
+- Sites version 6 exposes the canonical handler as a first-class `/api/noether` application route;
+  `/mcp` remains a local/backward-compatible alias because Sites dispatch intercepted that root path
+  after version 3. Public initialize and `tools/list` requests returned HTTP 200 on 2026-07-17.
 - The production-analogue launcher keeps Wrangler config, logs, and persistence under `app/.wrangler`,
   outside the generated `dist/server` bundle. `npm run smoke:worker` owns its process lifetime and
   proves a five-message batch returns 413 before confirming `/` remains healthy.
@@ -104,9 +107,9 @@ tolerance, interval, reference provenance, solver result, discrimination status,
 ## Entitlement gate
 
 The OWNER confirmed the account-level Developer Mode toggle and Plugins Developer Mode surface are
-available on 2026-07-14. They stay off until the exact endpoint's mechanical tests pass and the OWNER
-explicitly approves public access. Then the OWNER enables the official surface, connects `/mcp`,
-visibly selects GPT-5.6 Sol, and captures H4a. A Luna/backend inability to exercise a real browser is
+available on 2026-07-14. The exact endpoint's mechanical and public transport tests now pass and the
+OWNER approved public access. The OWNER may now enable the official surface, connect `/api/noether`,
+visibly select GPT-5.6 Sol, and capture H4a. A Luna/backend inability to exercise a real browser is
 not a reason to loop; source/runtime failures still block. No credential, cookie, or account relay
 enters NOETHER.
 

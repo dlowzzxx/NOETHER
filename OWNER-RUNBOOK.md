@@ -1,31 +1,28 @@
-# OWNER runbook — from local museum to submitted NOETHER
+# OWNER runbook — from Curiosity Engine to submitted NOETHER
 
-Status: **RESET-3 HOLD.** Public prototype deployment is complete, but H4a, learner observations,
-video, and Devpost steps below are paused until the Curiosity Engine replaces the rejected museum.
-Do not connect or record the current central-force-first MCP endpoint as final H4a evidence.
-Activate `GOAL-RESET-3.md`; the Reset-2 command is superseded. OWNER-VERTICAL-3 includes an
-original-vs-new parity walk and one naive-human think-aloud before any Luna pass.
+Status: **RESET-3 IMPLEMENTATION IS PUBLIC; H4a AND HUMAN GATES ARE OPEN.** Sites version 6 serves
+the Curiosity Engine from commit `9158587073000b327a04105f8bc703cf319d3c8c`. Its public MCP
+endpoint completed a protocol `2025-06-18` initialize request and advertised the four Reset-3 tools.
+This proves reachability and typed-tool discovery; it does **not** prove a hosted GPT-5.6 trace,
+OWNER satisfaction, naive-learner comprehension, or release-candidate status.
 
 ## Current Reset-3 OWNER path
 
-1. Activate the exact command in `GOAL-RESET-3.md`.
-2. When CORE-CODEX-01 presents `OWNER-VERTICAL-3`, compare old/new Artemis and PINN side by side,
-   then run one ten-minute naive-human think-aloud. Record exact behavior; do not certify “good.”
-3. By 2026-07-19 EOD, choose official Developer Mode or the disabled, capped Responses fallback.
-   Do not paste credentials into chat/git and do not authorize spend implicitly.
-4. After integration, complete H5-3, authorized deployment/H4a-3, the protected video window,
-   `/feedback`, and SUBMIT-3. OWNER-only gates do not ask Codex to stop unrelated work.
+1. Turn on ChatGPT Developer mode and connect the exact official endpoint in Section D. This path
+   uses the ChatGPT-hosted model and requires no NOETHER API key or application-side model spend.
+2. Capture the genuine GPT-5.6 Sol trace in Section D; do not substitute the public handshake for it.
+3. Compare the new Artemis and Orbit Law Duel against the prior projects, then run the ten-minute
+   naive-human think-aloud and three `OBSERVATIONS.md` sessions. Record exact behavior, not “good.”
+4. Resolve reproduced defects, freeze the exact public build, record the protected video, run
+   `/feedback` in this Codex task, and complete SUBMIT-3.
 
-## Historical museum appendix — do not execute
+## Operating law
 
-The remainder records the rejected museum runbook. Every imperative below is historical and void.
-
-Historical instruction: **DO IN ORDER; LEAVE EVIDENCE BLANK UNTIL IT EXISTS.** This was an execution
-checklist, not a new planning or review loop. Stop on a real failure and preserve the exact
-screen/response once.
+**DO IN ORDER; LEAVE EVIDENCE BLANK UNTIL IT EXISTS.** Stop on a real failure and preserve the exact
+screen/response once. Do not send an unchanged build through another verification loop.
 Never paste a cookie, session token, API key, residency document, or private learner chat into git.
 
-## Historical A. One independent verification pass — retired
+## A. Independent verification loop — retired
 
 Handoff `reviews/031-luna-museum-rc-verification-handoff.md` is retired and must not be sent. The
 historical museum process once allowed Luna to create only the named report/DECISIONS commit.
@@ -40,32 +37,33 @@ send the same unchanged build through another Luna cycle.
 
 ## B. OWNER visual acceptance and three real observations
 
-Review the working product once at 1440×900 and 390×844. Complete the guided tour with keyboard only,
-then repeat at 200% zoom and with reduced motion. Record only reproduced defects; use H7 to accept or
+Review the working product once at 1440×900 and 390×844. Complete Bottleneck → learner question →
+branch → playable world with keyboard only, then exercise custom Artemis and the Orbit Law Duel.
+Repeat at 200% zoom and with reduced motion. Record only reproduced defects; use H7 to accept or
 reject the working product rather than commissioning another static design reference.
 
 Run `OBSERVATIONS.md` with three real target learners. Do not teach the interface first, invent
 quotes, or convert three formative observations into a learning-gain percentage. Commit only the
 anonymous evidence sheet and the smallest resulting copy/layout correction, if one is supported.
 
-## C. Approve and publish the exact release candidate — COMPLETE 2026-07-16
+## C. Publish the integrated Curiosity Engine — COMPLETE 2026-07-17
 
 The OWNER approved public Sites deployment. Codex published tested commit
-`923388633a87d09329c0dd2eef9151c07d4c7384` as Sites version 3 at
+`9158587073000b327a04105f8bc703cf319d3c8c` as Sites version 6 at
 <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>.
 
 1. **Done:** tested commit SHA and public HTTPS origin recorded.
-2. **Done:** `/`, `/cosmos`, `/lab`, `/conservation`, `/mission`, both pinned data manifests,
-   `/og.png`, and a standards-shaped `/mcp` initialize request returned HTTP 200.
+2. **Done:** the Curiosity Engine root, Mirror, Cannonball, guided/custom Artemis, and Orbit Law Duel
+   are public; the public `/api/noether` endpoint returned HTTP 200 for initialize and `tools/list`.
 3. **OWNER open:** repeat the smoke path once in an incognito window with no account.
 4. **Done:** Sites access mode is `public`; OWNER must keep it available through 2026-08-05.
-5. **Done:** Sites version 3; deployment `appgdep_6a58cb2b57c48191b75dd8ddd2154c5b`.
+5. **Done:** Sites version 6; deployment `appgdep_6a5a462990fc819192cf5ab18b25bdb5`.
 
 ## D. Capture H4a — genuine hosted GPT-5.6 trace
 
 Current official OpenAI instructions place the toggle at **ChatGPT → Settings → Security and login →
 Developer mode** and developer apps at **Settings → Plugins**. They require a reachable HTTPS MCP
-URL, then the plus button, app name/description, and the public `/mcp` endpoint:
+URL, then the plus button, app name/description, and the public MCP endpoint:
 
 - <https://developers.openai.com/apps-sdk/deploy/connect-chatgpt>
 - <https://developers.openai.com/apps-sdk/build/mcp-server>
@@ -73,44 +71,50 @@ URL, then the plus button, app name/description, and the public `/mcp` endpoint:
 Use the exact release endpoint, not localhost:
 
 ```text
-Name: NOETHER — Museum of Testable Answers
-Description: Map competing meanings in a physics intuition, preserve the learner's prediction,
-and run deterministic central-force experiments before proposing a semantic revision.
-MCP server URL: https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/mcp
+Name: NOETHER — The Curiosity Engine
+Description: Turn a learner's exact question into source-anchored competing branches, bounded
+concept bridges, and a validated pressure, mission, or orbit world configuration—without letting
+the model invent evidence or verdicts.
+MCP server URL: https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/api/noether
 ```
 
 Then:
 
 1. Create the developer-mode app and confirm these four advertised tools appear:
-   `propose_interpretations`, `compile_committed_world`, `run_deterministic_experiment`, and
-   `propose_semantic_revision`.
+   `map_question`, `bridge_concepts`, `configure_world`, and `challenge_claim`.
 2. Open a **new** ChatGPT conversation, visibly select **GPT-5.6 Sol**, use `+ → More`, and enable
    NOETHER for that conversation.
-3. Start with a privacy-safe ambiguous utterance, for example:
+3. Paste this source-safe opening prompt:
 
-   > Use NOETHER only to map competing meanings of this unfinished physics thought; do not choose or
-   > compile one yet: “Gravity is a little different around this orbit.”
+   > Use NOETHER's `map_question` tool to map—not answer—this exact learner question: “Why did my
+   > sealed plastic bottle cave inward after I drove from a mountain to the coast?” Preserve my exact
+   > text as the learner source. Propose at least three materially different, source-anchored branches,
+   > keep unsupported branches visible, and do not choose for me.
 
-4. Inspect the source quotes and candidate meanings. In a new learner-authored message, choose one
-   returned candidate, state what changes and stays fixed, and commit a signature, experiment,
-   reason, and confidence. Ask NOETHER to compile only that chosen world.
-5. Ask it to run the chosen frozen experiment. Inspect the deterministic reference, tolerances,
-   solver result, and discrimination status; do not call the result truth.
-6. Write your own evidence reflection and belief diff, including what remains untested. Only then
-   request one meaning-level revision. Accepting it creates a new hypothesis, not a success badge.
+4. Inspect the exact anchors and choose the pressure branch yourself. Then ask for one bounded
+   `bridge_concepts` call using this second learner source: “A soft bottle wall may keep changing
+   shape after the pressure stops changing.” Require the shared structure, break point, and a named
+   discriminator; do not let GPT call the analogy true.
+5. In a new message, paste the exact active branch id and ask `configure_world` to validate
+   `pressure.v1` / `bottle-mountain-drive.v1` with the material patch `{ "altitudeM": 0 }`, linked
+   only to active source nodes. The tool validates a proposal; it does not run evidence.
+6. In a second tab, run the matching prepared pressure world on the public Curiosity Engine. Copy the
+   exact engine result back as a new source document, then ask `challenge_claim` to separate source,
+   inference, and speculation and name the next test. Do not request or accept a truth verdict.
 
 Preserve one redacted trace containing:
 
 - timestamp, public origin, deployment id, and commit SHA;
 - GPT-5.6 Sol visibly selected and NOETHER enabled;
-- raw utterance and typed interpret input/result;
-- learner commitment followed by typed compile input/result;
-- deterministic run input/result with reference, thresholds, and verdict owner visible;
-- learner-authored belief diff followed by typed revision input/result;
+- raw learner question and typed `map_question` input/result;
+- learner branch decision and typed `bridge_concepts` input/result;
+- typed `configure_world` proposal/result with changed-field and source lineage visible;
+- separately run deterministic public-world result, copied back as an exact source document;
+- typed `challenge_claim` separation and next-test result;
 - approximate latency per tool call and confirmation that no OpenAI key or ChatGPT credential was
   supplied to NOETHER.
 
-Save screenshots/video outside git first. If a redacted JSON replay is later added to the museum, it
+Save screenshots/video outside git first. If a redacted JSON replay is later added to the product, it
 must validate against the shipped schemas and say `RECORDED HOSTED LIVE RUN`, never `LIVE`.
 
 ## E. Preserve H6 `/feedback` evidence in this task

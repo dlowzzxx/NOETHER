@@ -2,7 +2,7 @@
 
 ## OWNER reset 3 — authoritative product definition
 
-Status: **REVIEWS 035/036 ADJUDICATED; EXECUTION WAITS FOR `GOAL-RESET-3`.**
+Status: **RESET-3 IMPLEMENTED AND PUBLIC; H4a, OWNER/LEARNER ACCEPTANCE, VIDEO, AND SUBMISSION OPEN.**
 
 The public “Museum of Testable Answers” is a technically working but OWNER-rejected prototype. Its
 engines, evidence, tests, and provenance remain valuable; its room-tour product model does not.
@@ -297,8 +297,9 @@ span only **1.39×10⁻⁷** and would not show the rosette.
 - Official Rules: **CAPTURED** in `RULES.md`; required artifacts are now acceptance criteria.
 - Track/category: **EDUCATION SELECTED**.
 - $100 credit request: **RECEIVED 2026-07-14 AS CODEX-ONLY CREDIT**. No API balance or key inferred.
-  Developer Mode surfaces: **AVAILABLE BUT OFF**. Successful GPT-5.6 hosted Apps SDK/MCP trace:
-  **PENDING EXACT ENDPOINT + OWNER PUBLIC-ACCESS APPROVAL + H4a CAPTURE**. A separately funded API
+  Developer Mode surfaces: **AVAILABLE BUT OFF**. The public Apps SDK/MCP endpoint and its four tools
+  are mechanically verified at `/api/noether`; the genuine GPT-5.6 hosted trace is **PENDING OWNER
+  DEVELOPER-MODE CONNECTION + H4a CAPTURE**. A separately funded API
   trace is conditional, not the primary plan.
 - Eligibility: **RESOLVED on stated facts**. OWNER states age 18 and Albanian residency;
   Albania is listed as supported. Registration details must remain truthful and consistent.

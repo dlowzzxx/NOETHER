@@ -1,12 +1,13 @@
 # CURIOSITY-ENGINE.md — NOETHER product reset 3
 
-Status: **RESET-3 ACTIVE; FIRST LOCAL QUESTION→MAP→WORLD→MEASUREMENT SLICE, GPT-3 TOOL
-SKELETON, AND ARTEMIS-LIVE-2 IMPLEMENTED.**
-`OWNER-VERTICAL-3` and naive-human comprehension remain open; no public replacement or RC claim
-has been made.
+Status: **RESET-3 IMPLEMENTED AND PUBLIC; HUMAN ACCEPTANCE AND HOSTED GPT TRACE REMAIN OPEN.**
+The living question→map→world→measurement spine, Bottleneck/Mirror, Cannonball, playable Artemis,
+and preregistered Hamiltonian law duel are deployed in Sites version 6. The public `/api/noether`
+endpoint advertises all four GPT-3 tools. `OWNER-VERTICAL-3`, naive-human comprehension, H4a, H5,
+video, and RC status remain open; passing code and transport do not infer usefulness.
 
-This document supersedes the museum as the final product direction. The public museum remains a
-working rejected prototype and a source of reusable engines, data, tests, and provenance. Reviews
+This document supersedes the museum as the final product direction. The museum remains a routed
+historical surface and a source of reusable engines, data, tests, and provenance. Reviews
 033/034 correctly establish that it runs; they do not establish that it is understandable, useful,
 playable, or faithful to the prior projects. The OWNER's direct use on 2026-07-16 establishes the
 opposite.

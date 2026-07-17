@@ -1,10 +1,9 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **RESET-3 ACTIVE; QUESTION-3 IS LOCALLY READY AND THE OWNER-FIRST-TOUCH REPAIR QUEUE IS AUTHORITATIVE.** `SCHEMA-3`,
-`LOOP-3`, `ARTEMIS-LIVE-1/2`, `PINN-LIVE-1`, and `QUESTION-3` are implemented locally and await the human
-`OWNER-VERTICAL-3` gate. Reviews 035/036 are adjudicated in `CURIOSITY-ENGINE.md` Section 0 and
-DECISIONS [050]. The public museum, RESET-0, and unamended RESET-2 DAGs are working
-rejected-prototype/history only; no public replacement has occurred.
+Status: **RESET-3 IMPLEMENTATION IS PUBLIC; H4a AND HUMAN RELEASE GATES ARE AUTHORITATIVE.** The
+question→map→world spine, first-touch repairs, Bottleneck/Mirror, Cannonball, playable Artemis,
+preregistered PINN-H-3 law duel, and four-tool GPT-3 server are deployed in Sites version 6 from
+commit `9158587`. `OWNER-VERTICAL-3`, naive-learner comprehension, H4a, H5, video, and RC remain open.
 
 Historical superseded status: **OWNER PRODUCT RESET WAS READY FOR EXECUTION AFTER `/goal`.** Review 030 restores Artemis, PINN,
 COSMOS, and black-hole spectacle inside one coherent museum; reviews 028/029 supply the Director and
@@ -189,6 +188,9 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     with source ids; deterministic validator compiles/rejects; exact quote anchoring; unsupported
     domains remain useful graph nodes; no cookie/project key/generated code/model-owned verdict;
     fixture path remains free; hosted trace shows meaningful question→parameter patch, not mode pick.
+  - **Public transport evidence:** Sites version 6 `/api/noether` returned HTTP 200 for MCP initialize
+    and advertised exactly `map_question`, `bridge_concepts`, `configure_world`, `challenge_claim`.
+    This does not close H4a because no ChatGPT-hosted GPT-5.6 Sol turn has been captured yet.
 
 - [R] **GRAVITY-3A — Newton's Cannonball** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** JUICE-3 and tested orbit adapter; OWNER explicitly promoted the accepted 039 probe.
@@ -205,12 +207,16 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
 
 ### Integration and release
 
-- [ ] **INTEGRATE-3 — One coherent product, not three games plus a prompt** `[CORE-CODEX-01]`
+- [R] **INTEGRATE-3 — One coherent product, not three games plus a prompt** `[CORE-CODEX-01]`
   - **Depends:** OWNER-VERTICAL-3 repairs, ARTEMIS-LIVE-2, PINN-H-3, GPT-3, GRAVITY-3A, MIRROR-3.
   - **AC:** default question→map→patch→world→measurement→map path is real; direct worlds remain;
     no museum room list; old routes redirect only after replacements work; result-first evidence
     sentence with details drawer; full lineage/replay; old and new science/provenance/security suites
     plus experiential-parity tests pass.
+  - **Implementation evidence:** the public root performs the staged question/map/world path and
+    connects Mirror, Gravity, Mission, and Orbit without a room-list lobby. The 194/194 suite, build,
+    typecheck, lint, local Worker handshake, and public v6 transport are green. OWNER/naive-human
+    experience and parity remain gates; `[R]` is not a usefulness verdict.
 
 - [ ] **H4-DECISION-3 — Choose hosted route by 2026-07-19 EOD** `[H:OWNER]`
   - **Depends:** GPT-3 endpoint state.
@@ -579,14 +585,15 @@ No task may silently change SPEC/DESIGN frozen matter.
 - [x] **H3c** `[H]` Check whether the OWNER's ChatGPT account exposes Settings → Security and login
   → Developer mode and Settings → Plugins. Record only available/unavailable and date; never record
   cookies, session tokens, or credentials. OWNER reported both the account-level Developer Mode
-  toggle and the Plugins Developer Mode surface available on 2026-07-14; both remain off until the
-  verified endpoint is ready. **Blocks:** H4a/M1-2 only.
+  toggle and the Plugins Developer Mode surface available on 2026-07-14. The public endpoint is now
+  verified; enabling and connecting it remains an OWNER action. **Blocks:** H4a/M1-2 only.
 - [ ] **H4a** `[H]` In ChatGPT with GPT-5.6 Sol visibly selected, connect the official NOETHER
-  Apps SDK/MCP endpoint and capture one real interpret → compile → deterministic run → revise trace.
+  Apps SDK/MCP endpoint and capture one real map → learner decision → bridge → validated world patch
+  → separately run deterministic world → challenge trace.
   Record model selection, timestamp, typed tool arguments/results, latency, and commit SHA; redact
   user-private text and all tokens. Label it `RECORDED LIVE GPT-5.6 HOSTED RUN`. **Blocks:** M1-2.
   Public transport is ready at
-  `https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/mcp`; public deployment alone does not
+  `https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/api/noether`; public deployment alone does not
   close H4a.
 - [ ] **H4b** `[H/CONDITIONAL]` Only if Developer Mode is unavailable or Devpost/OpenAI requires a
   literal API call, create separately billed API access and benchmark `gpt-5.6-sol` schema success,
