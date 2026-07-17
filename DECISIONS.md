@@ -2179,3 +2179,25 @@ trace doubles as H4a evidence (H4-DECISION-3 Jul-19 EOD).
 Files: reviews/043-fable-final-road.md; reviews/assets/043-gargantua-probe.html; DECISIONS.md.
 Next: CORE-CODEX-01 executes W4 on wake; Fable available for BOUNDARY probe if W5.3 needs a
 taste target.
+
+## [070] 2026-07-18 — TEMPORARY ORCHESTRATOR (Fable) — Grok 041 adjudicated; owner deltas; WAKE ORDER issued
+Status: ORDER READY FOR CORE-CODEX-01 / TWO OWNER-LANE ITEMS CLOSED
+Grok's 041 (on disk, untracked) adjudicated in reviews/044: novelty claim rewritten to Grok's
+falsifiable chain wording (binding Devpost law; "no product anywhere" banned); "harder to
+fool" claim LOCKED off submission copy unless a stranger passes unprompted retell (owner chose
+owner-only testing — H5 strangers downgraded blocking→optional-gold, cost recorded honestly);
+first-viewport one-primary-action law (041 A7); behavioral gates already cover A5. H4a SPLIT:
+mechanical hosted trace PASSED (connector created, four tools, stop-and-ask worked) — recommend
+H4-DECISION-3 closes on hosted route; exemplar video-grade trace re-records after W4.
+OWNER deltas: (1) bottle one-liner delivered — repeat-forever after altitude drop = NEVER-
+DEAD-END LAW EXTENDED: dead end after SUCCESS is still a dead end; every completed measurement
+forks VARY IT / CARRY IT / FREE PLAY (W4.5, pattern applies to cannonball + light bender too);
+(2) Mirror STILL fails owner after 3-step repair → MIRROR-4 worked-example-first (owner's own
+bottle run as 15s read-only story, then NOW YOURS; GATE O refail → demote to ADVANCED door,
+hide not delete). THE WAKE ORDER (single paste block, reviews/044 §2) supersedes fragments:
+W4 loop S0 (never-dead-end, two surfaces, MCP v0.3.1, regression gates, bottle fork, mirror)
+→ W5 spectacle (REAL LENS port first, widget timebox, BOUNDARY last) → W6 evidence (chain
+wording, claim locks, H4 close). Cut line unchanged; gates M/L/O precede owner touch.
+Files: reviews/044-fable-041-adjudication-wake-order.md; DECISIONS.md.
+Next: OWNER pastes the §2 block to Sol; Sol executes W4; Grok raw files committed only on
+owner's word.
