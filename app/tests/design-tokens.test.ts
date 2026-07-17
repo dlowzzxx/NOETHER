@@ -9,6 +9,7 @@ const bottleneckUrl = new URL("../components/workbench/bottleneck-opening.tsx", 
 const missionUrl = new URL("../app/mission/mission-canvas.tsx", import.meta.url);
 const customMissionUrl = new URL("../app/mission/custom/custom-mission-canvas.tsx", import.meta.url);
 const orbitUrl = new URL("../app/orbit/orbit-world.tsx", import.meta.url);
+const cannonballUrl = new URL("../app/gravity/cannonball-canvas.tsx", import.meta.url);
 const workbenchCssUrl = new URL("../components/workbench/workbench.module.css", import.meta.url);
 
 test("authorship colors have one exact code source and CSS-variable bridge", () => {
@@ -35,7 +36,7 @@ test("authorship colors have one exact code source and CSS-variable bridge", () 
 
 test("every live canvas consumes the shared token and cinematic drawing bridge", async () => {
   const sources = await Promise.all([
-    livingOrbitUrl, bottleneckUrl, missionUrl, customMissionUrl, orbitUrl,
+    livingOrbitUrl, bottleneckUrl, missionUrl, customMissionUrl, orbitUrl, cannonballUrl,
   ].map((url) => readFile(url, "utf8")));
   for (const source of sources) {
     assert.match(source, /@\/lib\/design\/tokens/);

@@ -476,6 +476,16 @@ Faster sideways motion does not weaken gravity—it changes how far the projecti
 falling. Circular and escape-speed relationships are named only after play. The view is explicitly
 weak-field and nonrelativistic.
 
+The local `/gravity` implementation now earns that scope. The first frame exposes one amber launch
+arrow, speed/aim, and one Fire action. Dragging the arrow or using equivalent sliders/keyboard
+controls produces a typed, bounded configuration; deterministic Velocity Verlet computes the
+entire shot. The default launch crashes, a tangential `1.00 × circular` launch closes a stable orbit,
+and a `1.50 × circular` launch escapes without a scripted outcome. Only after the first shot does
+the world reveal central mass, body radius, pull vectors, circular/escape thresholds, invariant-
+drift audit, and ghost comparison trails. Questions about falling/Moon/orbit now receive a local
+keyword-matched Cannonball branch labeled **not AI**, alongside distinct Orbit Lab and Artemis
+doors. The world explicitly refuses horizons, photons, Hawking radiation, atmosphere, and GR.
+
 **GRAVITY-3B — Solar Brake** follows only if it is a bounded scenario on the same tested orbit
 adapter. The learner removes kinetic energy from a planet and watches the new orbit or radial plunge,
 with energy/angular-momentum changes tied to the applied impulse. It is not described as slowing

@@ -152,11 +152,13 @@ test("local keyword matches are labeled non-AI and open real checked-in worlds",
   assert.match(root, /actor: "engine"/);
   assert.match(root, /keyword-pressure-branch/);
   assert.match(root, /keyword-mission-branch/);
+  assert.match(root, /keyword-cannonball-branch/);
   assert.match(root, /keyword-orbit-model-branch/);
   assert.match(root, /firstRunnableNodeId\(nextGraph\)/);
   assert.match(map, /LOCAL KEYWORD MATCH · NOT AI/);
   assert.match(map, /No model generated or interpreted them/);
   assert.match(map, /Play this Moon-flight experiment/);
+  assert.match(map, /Play Newton's Cannonball/);
   assert.match(map, /Play this orbit experiment/);
 });
 
@@ -170,12 +172,12 @@ test("Moon and prior-PINN examples expose honestly labeled checked-in world bran
   const [root, map] = await Promise.all([readFile(rootUrl, "utf8"), readFile(mapUrl, "utf8")]);
   assert.match(root, /isMission \? "mission-branch" : "orbit-branch"/);
   assert.match(root, /nodeId === "mission-branch"/);
-  assert.match(root, /"orbit-branch", "keyword-orbit-branch", "keyword-orbit-model-branch"/);
+  assert.match(root, /"orbit-branch", "keyword-cannonball-branch", "keyword-orbit-branch", "keyword-orbit-model-branch"/);
   assert.match(root, /actor: "source"/);
   assert.match(root, /router\.push\(`\/mission\/custom\?\$\{parameters\.toString\(\)\}`\)/);
   assert.match(root, /nominalDeltaVMps \+ launch\.config\.deltaVBranchMps/);
   assert.match(root, /source: nodeId/);
-  assert.match(root, /router\.push\("\/orbit"\)/);
+  assert.match(root, /router\.push\(nodeId === "keyword-cannonball-branch" \? "\/gravity" : "\/orbit"\)/);
   assert.match(map, /CHECKED-IN WORLD BRANCH/);
   assert.match(map, /Open checked-in Artemis world/);
   assert.match(map, /Open checked-in Orbit Lab/);

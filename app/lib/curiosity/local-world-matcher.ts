@@ -1,4 +1,4 @@
-export type LocalWorldDestination = "orbit" | "mission" | "pressure";
+export type LocalWorldDestination = "gravity" | "orbit" | "mission" | "pressure";
 
 export interface LocalWorldSuggestion {
   readonly nodeId: string;
@@ -39,6 +39,16 @@ const RULES: readonly SuggestionRule[] = [
     label: "Challenge an orbit model outside the movie it already saw.",
     detail: "A deterministic keyword match—not AI—found a model-learning question. Orbit Lab can compare a learned trajectory with independent physics and expose where agreement stops.",
     dedupeGroup: "orbit",
+  },
+  {
+    nodeId: "keyword-cannonball-branch",
+    destination: "gravity",
+    strong: new Set(["cannon", "cannonball", "escape", "fall", "falls", "falling", "fell", "miss", "missing"]),
+    context: new Set(["moon", "earth", "gravity", "orbit", "speed", "sideways", "satellite"]),
+    minimumContextMatches: 2,
+    label: "Fire the falling object until the ground keeps curving away.",
+    detail: "A deterministic keyword match—not AI—found a falling/orbit question. Newton's Cannonball lets you aim, fire, expose the pull, and discover circular and escape thresholds with a tested Newtonian solver.",
+    dedupeGroup: "gravity-playground",
   },
   {
     nodeId: "keyword-orbit-branch",

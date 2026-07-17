@@ -8,7 +8,7 @@ const POSITIONS: Readonly<Record<string, readonly [number, number]>> = {
   "question-root": [14, 50], "pressure-branch": [40, 25], "temperature-branch": [40, 50],
   "wall-branch": [40, 75], "sealed-assumption": [62, 14], "keyword-orbit-branch": [42, 30],
   "keyword-orbit-model-branch": [42, 30], "keyword-mission-branch": [42, 68],
-  "keyword-pressure-branch": [42, 50],
+  "keyword-cannonball-branch": [42, 18], "keyword-pressure-branch": [42, 50],
 };
 
 const TYPE_LABEL: Readonly<Record<ConstellationNode["kind"], string>> = {
@@ -38,10 +38,12 @@ export function ConstellationMap({ state, selectedNodeId, onSelect, onPlay, onAd
   const isKeywordMatch = Boolean(selected?.id.startsWith("keyword-"));
   const canPlay = Boolean(selected && [
     "pressure-branch", "mission-branch", "orbit-branch", "keyword-pressure-branch",
-    "keyword-mission-branch", "keyword-orbit-branch", "keyword-orbit-model-branch",
+    "keyword-cannonball-branch", "keyword-mission-branch", "keyword-orbit-branch", "keyword-orbit-model-branch",
   ].includes(selected.id) && !selected.rejected);
   const playLabel = selected?.id === "mission-branch"
     ? "Open checked-in Artemis world"
+    : selected?.id === "keyword-cannonball-branch"
+      ? "Play Newton's Cannonball"
     : selected?.id === "keyword-mission-branch"
       ? "Play this Moon-flight experiment"
     : selected?.id === "orbit-branch"

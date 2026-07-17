@@ -177,7 +177,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     domains remain useful graph nodes; no cookie/project key/generated code/model-owned verdict;
     fixture path remains free; hosted trace shows meaningful question→parameter patch, not mode pick.
 
-- [ ] **GRAVITY-3A — Newton's Cannonball** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **GRAVITY-3A — Newton's Cannonball** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** JUICE-3 and tested orbit adapter; OWNER explicitly promoted the accepted 039 probe.
   - **AC:** direct aim/fire; central mass/radius/speed controls; acceleration/force/path feedback;
     discovers orbit-as-falling, circular/escape thresholds after play; explicit weak-field/

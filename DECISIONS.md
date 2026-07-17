@@ -1804,3 +1804,35 @@ Files: Mirror engine/component/CSS/tests; Curiosity Workbench/features/export/te
 TASKS.md, CURIOSITY-ENGINE.md, DECISIONS.md.
 Next: productize the accepted playable Newton's Cannonball probe as GRAVITY-3A, using the same
 tested orbit boundary and the one-object/one-action/earned-reveal grammar.
+
+## [062] 2026-07-17 — CORE-CODEX-01 — GRAVITY-3A productizes Newton's Cannonball
+Status: LOCAL IMPLEMENTATION READY / OWNER EXPERIENCE NOT INFERRED
+The accepted `reviews/assets/039-cannonball-probe.html` is now a native `/gravity` product route,
+not an iframe or a disconnected review artifact. The learner drags an amber launch vector or uses
+equivalent speed/aim controls, fires, and watches a deterministic lime trajectory. The default
+shot crashes; a tangential `1.00 × circular` shot orbits; `1.50 × circular` escapes. After the first
+shot, mass, body radius, acceleration vectors, threshold measurements, comparison ghosts, transport
+controls, and an invariant-drift audit are earned rather than front-loaded.
+
+The typed `noether.cannonball.v1` configuration rejects extra, nonfinite, and out-of-domain fields.
+Velocity Verlet owns the path and reports energy/angular-momentum drift. At the same position the
+displayed acceleration is `GM/r²` and has no projectile-speed input; changing speed changes the
+miss, not gravity's strength. The route is explicitly Newtonian, planar, weak-field, normalized,
+and atmosphere-free. It says directly that horizons, photon paths, Hawking radiation, and black
+holes need a different model.
+
+This world is connected to the question spine. “Why does the Moon not fall into Earth?” now yields
+three honestly distinct local doors: Cannonball for the falling/missing intuition, Orbit Lab for
+model/reference testing, and Artemis for trajectory construction. The matcher remains a disclosed
+keyword rule—not AI—and the orbit adapter still validates the supported family before routing.
+
+Evidence: 28/28 focused Gravity/design/question-spine tests, TypeScript, ESLint, and production
+build pass. Circular-orbit radius spread is below `2e-5`; relative energy drift is below `1e-8` and
+relative angular-momentum drift below `1e-11` in the frozen circular case. Hidden tabs do not advance
+the presentation clock; reduced motion starts paused with Step/Show Result. This is structural and
+numerical evidence, not an OWNER/naive-learner usefulness verdict. No public deployment, API/model
+call, credential, Developer Mode, dependency installation, or submission action occurred.
+Files: Gravity engine/route/canvas/CSS/tests; question matcher/map/workbench/features; shared design
+test and package manifest; TASKS.md, CURIOSITY-ENGINE.md, DECISIONS.md.
+Next: resume PINN-H-3 from the preserved preregistered tree, then close the real GPT-3/H4a trace;
+do not add another disconnected mode before those novelty pillars are lit.

@@ -4,7 +4,7 @@ export const CURIOSITY_FEATURES = Object.freeze({
   artemisLive1: true,
   pinnLive1: true,
   gptTools: false,
-  newtonCannonball: false,
+  newtonCannonball: true,
   aiMirror: true,
 });
 

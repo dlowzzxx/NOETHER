@@ -163,7 +163,7 @@ function supportedProposal(nodeId: string): WorldProposal | null {
     sourceNodeIds: [nodeId],
     rationale: "The learner selected the checked-in five-metres-per-second Artemis branch.",
   };
-  if (["orbit-branch", "keyword-orbit-branch", "keyword-orbit-model-branch"].includes(nodeId)) return {
+  if (["orbit-branch", "keyword-cannonball-branch", "keyword-orbit-branch", "keyword-orbit-model-branch"].includes(nodeId)) return {
     schemaVersion: WORLD_PROPOSAL_SCHEMA,
     adapterId: "orbit.v1",
     basePackId: "kepler-launch.v1",
@@ -308,7 +308,7 @@ export function CuriosityWorkbench() {
       router.push(`/mission/custom?${parameters.toString()}`);
       return;
     }
-    router.push("/orbit");
+    router.push(nodeId === "keyword-cannonball-branch" ? "/gravity" : "/orbit");
   };
 
   const rememberOpening = () => {
@@ -418,7 +418,7 @@ export function CuriosityWorkbench() {
     <header className={styles.workbenchHeader}>
       <button type="button" className={styles.wordmark} onClick={() => { setSurface("world"); setPhase("free"); }}><b>NOETHER</b><span>THE CURIOSITY ENGINE</span></button>
       {question && <p className={styles.currentQuestion}>{question}</p>}
-      <nav aria-label="World shortcuts"><button type="button" className={styles.replayOpening} onClick={() => setOpeningState("visible")}>▶ The Bottleneck</button><Link href="/mission">Fly Artemis</Link><Link href="/orbit">Orbit Lab</Link></nav>
+      <nav aria-label="World shortcuts"><button type="button" className={styles.replayOpening} onClick={() => setOpeningState("visible")}>▶ The Bottleneck</button><Link href="/gravity">Cannonball</Link><Link href="/mission">Fly Artemis</Link><Link href="/orbit">Orbit Lab</Link></nav>
     </header>
 
     {phase === "free" && <section className={styles.freeStage}><LivingOrbit onInteract={touchRootObject} /><div className={styles.questionDock} data-mirror={mirrorIntent}>
