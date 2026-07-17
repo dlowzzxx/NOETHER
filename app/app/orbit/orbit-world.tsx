@@ -191,12 +191,12 @@ export function OrbitWorld({
         context.restore();
       };
 
-      if (overlays.trainingSupport) {
+      if (instrumentsVisible && overlays.trainingSupport) {
         drawTrace(supportTrace, "#f1b85b", supportTrace.samples.length - 1, [5, 7], 0.42, 1.2);
       }
-      drawTrace(reference, "#a9eaf1", reference.samples.length - 1, [], 0.16, 1);
+      if (instrumentsVisible) drawTrace(reference, "#a9eaf1", reference.samples.length - 1, [], 0.16, 1);
       drawTrace(reference, "#a9eaf1", index, [], 0.95, 2.4);
-      if (prior) {
+      if (instrumentsVisible && prior) {
         drawTrace(prior, "#f1b85b", prior.samples.length - 1, [6, 6], 0.12, 1);
         drawTrace(prior, "#f1b85b", index, [7, 5], 0.95, 2.2);
       }
@@ -286,7 +286,7 @@ export function OrbitWorld({
     const observer = new ResizeObserver(draw);
     observer.observe(canvas);
     return () => observer.disconnect();
-  }, [camera, earthRadius, editable, extent, index, initialState, learnerArc, overlays, prior, reference, supportTrace]);
+  }, [camera, earthRadius, editable, extent, index, initialState, instrumentsVisible, learnerArc, overlays, prior, reference, supportTrace]);
 
   const beginPointer = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     const canvas = event.currentTarget;

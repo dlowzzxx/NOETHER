@@ -69,6 +69,18 @@ export const FITTED_HIGH_E_SCENARIO: OrbitScenarioPack = {
   },
 };
 
+export const BROKEN_EARTH_CASE_SCENARIO = pack(
+  "earth-crossing-sabotage",
+  "CASE FILE №1 · the broken Earth benchmark",
+  "Case file №1",
+  24_414_000,
+  0.87,
+  "scenario_pack",
+  "unsupported_initial_condition",
+  "intersects_earth",
+  "This is the June 2026 benchmark geometry. Its mathematical periapsis lies 3,197.18 km below Earth's surface, so it cannot support a model-failure verdict.",
+);
+
 export const ORBIT_SCENARIOS = [
   FITTED_HIGH_E_SCENARIO,
   pack(
@@ -104,17 +116,7 @@ export const ORBIT_SCENARIOS = [
     "exterior",
     "This orbit remains outside Earth even though its geometry is a harder stress test.",
   ),
-  pack(
-    "earth-crossing-sabotage",
-    "Broken Earth benchmark",
-    "Earth crossing",
-    24_414_000,
-    0.87,
-    "scenario_pack",
-    "unsupported_initial_condition",
-    "intersects_earth",
-    "The mathematical orbit passes through Earth, so it cannot support a model-failure verdict.",
-  ),
+  BROKEN_EARTH_CASE_SCENARIO,
 ] as const satisfies readonly OrbitScenarioPack[];
 
 export type OrbitScenarioId = (typeof ORBIT_SCENARIOS)[number]["id"];

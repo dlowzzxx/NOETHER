@@ -31,6 +31,7 @@ import { MissionCanvas } from "./mission-canvas";
 import styles from "./mission.module.css";
 
 const WARP_OPTIONS = Object.freeze([1, 100, 1_000, 10_000] as const);
+const MISSION_TUTORIAL_KEY = "noether.tutorial.mission.v1";
 const CAMERA_TARGETS: readonly Readonly<{
   id: Exclude<MissionCameraTarget, "free">;
   label: string;
@@ -173,6 +174,7 @@ export function MissionLab() {
   });
   const [playing, setPlaying] = useState(false);
   const [missionStarted, setMissionStarted] = useState(false);
+  const [tutorialStep, setTutorialStep] = useState<0 | 1 | 2 | null>(null);
   const [warp, setWarp] = useState<(typeof WARP_OPTIONS)[number]>(1);
   const [camera, setCamera] = useState<MissionCameraState>(() => (
     createMissionCamera(createGuidedMissionRuntime().state)
@@ -194,6 +196,33 @@ export function MissionLab() {
   const drawerOpen = activeDrawer !== null;
   const closeDrawer = () => setActiveDrawer(null);
   const { dialogRef, initialFocusRef } = useModalDrawer(drawerOpen, closeDrawer);
+
+  useEffect(() => {
+    let cancelled = false;
+    let nextStep: 0 | null = null;
+    try {
+      if (window.localStorage.getItem(MISSION_TUTORIAL_KEY) !== "dismissed") nextStep = 0;
+    } catch {
+      nextStep = 0;
+    }
+    queueMicrotask(() => { if (!cancelled) setTutorialStep(nextStep); });
+    return () => { cancelled = true; };
+  }, []);
+
+  const rememberTutorialDismissal = () => {
+    try {
+      window.localStorage.setItem(MISSION_TUTORIAL_KEY, "dismissed");
+    } catch {
+      // Storage is optional. The mission remains fully usable when it is unavailable.
+    }
+    setTutorialStep(null);
+  };
+
+  const skipTutorial = () => {
+    rememberTutorialDismissal();
+    setMissionStarted(true);
+    setPlaying(false);
+  };
 
   useEffect(() => {
     const surface = surfaceRef.current;
@@ -262,6 +291,12 @@ export function MissionLab() {
     setMissionStarted(true);
     setWarp(1);
     setPlaying(true);
+    setTutorialStep((current) => current === 0 ? 1 : current);
+  };
+
+  const togglePlayback = () => {
+    if (tutorialStep === 2) rememberTutorialDismissal();
+    setPlaying((current) => !current);
   };
 
   useEffect(() => {
@@ -274,7 +309,7 @@ export function MissionLab() {
         event.preventDefault();
         if (runtime.status === "RUNNING") {
           setMissionStarted(true);
-          setPlaying((current) => !current);
+          togglePlayback();
         }
       } else if (event.key === ".") {
         event.preventDefault();
@@ -344,11 +379,13 @@ export function MissionLab() {
   const chooseCamera = (target: Exclude<MissionCameraTarget, "free">) => {
     setAutoCamera(false);
     setCamera((current) => ({ ...current, target }));
+    setTutorialStep((current) => current === 1 ? 2 : current);
   };
 
   const changeCameraManually = (nextCamera: MissionCameraState) => {
     setAutoCamera(false);
     setCamera(nextCamera);
+    setTutorialStep((current) => current === 1 ? 2 : current);
   };
 
   const openReference = () => {
@@ -411,13 +448,14 @@ export function MissionLab() {
           <p>{runtime.status === "RUNNING" ? phaseCopy.prompt : outcome.detail}</p>
           {latestEvent && <small>LAST EVENT · {latestEvent.title}</small>}
         </section> : <section className={styles.missionStartCard}>
-          <span>ONE OBJECT · ONE LIVE MODEL</span>
+          <span>{tutorialStep === 0 ? "GUIDED START · 1 / 3" : "ONE OBJECT · ONE LIVE MODEL"}</span>
           <h1>Fly Artemis from the first second.</h1>
           <p>Start at real-time speed. Watch Orion move, then earn the camera, telemetry, branch burns, and time warp.</p>
           <button type="button" onClick={beginMission}>BEGIN THE MISSION · 1×</button>
+          {tutorialStep === 0 && <button type="button" className={styles.skipTutorial} onClick={skipTutorial}>SKIP TOUR · OPEN FREE PLAY</button>}
         </section>}
 
-        {missionStarted && <><aside className={styles.telemetryPanel} aria-label="Live mission telemetry">
+        {missionStarted && tutorialStep === null && <aside className={styles.telemetryPanel} aria-label="Live mission telemetry">
           <div className={styles.telemetryHeading}>
             <span>MODEL TELEMETRY</span>
             <i data-active={playing && runtime.status === "RUNNING"} aria-hidden="true" />
@@ -432,11 +470,11 @@ export function MissionLab() {
             <div><dt>Moon acceleration</dt><dd>{telemetry.acceleration.moonMagnitudeMps2.toExponential(2)} m/s²</dd></div>
             <div><dt>Earth-relative energy</dt><dd>{(telemetry.earthSpecificEnergyJkg / 1e6).toFixed(2)} MJ/kg</dd></div>
           </dl>
-        </aside>
+        </aside>}
 
-        <nav className={styles.cameraControls} aria-label="Mission camera">
+        {missionStarted && (tutorialStep === null || tutorialStep === 1) && <nav className={styles.cameraControls} aria-label="Mission camera">
           <span>CAMERA</span>
-          <button
+          {tutorialStep === 1 ? <button type="button" onClick={() => chooseCamera("moon")}>FOLLOW THE MOON</button> : <><button
             type="button"
             aria-pressed={autoCamera}
             onClick={() => setAutoCamera(true)}
@@ -452,10 +490,10 @@ export function MissionLab() {
             >
               {target.label}
             </button>
-          ))}
-        </nav>
+          ))}</>}
+        </nav>}
 
-        <fieldset className={styles.branchControls}>
+        {missionStarted && tutorialStep === null && <fieldset className={styles.branchControls}>
           <legend>RESTART WITH A MOON-TRANSFER BURN</legend>
           {Object.values(GUIDED_BRANCHES).map((branch) => (
             <button
@@ -468,20 +506,20 @@ export function MissionLab() {
               <span>{branch.tliDeltaVMps} m/s</span>
             </button>
           ))}
-        </fieldset>
+        </fieldset>}
 
-        <section className={styles.flightControls} aria-label="Mission time controls">
+        {missionStarted && (tutorialStep === null || tutorialStep === 2) && <section className={styles.flightControls} data-tutorial={tutorialStep ?? undefined} aria-label="Mission time controls">
           <button
             type="button"
             className={styles.playButton}
             disabled={runtime.status !== "RUNNING"}
             aria-pressed={isPlaying}
-            onClick={() => setPlaying((current) => !current)}
+            onClick={togglePlayback}
           >
             {isPlaying ? "PAUSE" : runtime.status === "RUNNING" ? "PLAY" : "STOPPED"}
             <kbd>SPACE</kbd>
           </button>
-          <button type="button" onClick={stepOnce} disabled={runtime.status !== "RUNNING"}>
+          {tutorialStep !== 2 && <><button type="button" onClick={stepOnce} disabled={runtime.status !== "RUNNING"}>
             STEP <kbd>.</kbd>
           </button>
           <div className={styles.warpControls} role="group" aria-label="Model time warp">
@@ -498,9 +536,16 @@ export function MissionLab() {
           </div>
           <button type="button" onClick={() => resetBranch()}>
             RESTART <kbd>R</kbd>
-          </button>
+          </button></>}
           {!flight.caughtUp && <span className={styles.catchup} role="status">CATCHING UP</span>}
-        </section></>}
+        </section>}
+
+        {missionStarted && tutorialStep !== null && tutorialStep > 0 && <aside className={styles.missionTutorial} role="status" aria-live="polite">
+          <button type="button" onClick={skipTutorial}>SKIP TOUR</button>
+          <span>GUIDED START · {tutorialStep + 1} / 3</span>
+          <h2>{tutorialStep === 1 ? "The camera moved itself. Now you take it." : "Pause time. The physics state will wait."}</h2>
+          <p>{tutorialStep === 1 ? "Drag the world, pinch or scroll, or use the single camera action below." : "Use the highlighted Pause action. Then every instrument unlocks for free play."}</p>
+        </aside>}
 
         {runtime.status !== "RUNNING" && (
           <section className={styles.resultCard} role="status">

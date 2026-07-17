@@ -125,6 +125,22 @@
 .questionPlate span { color: var(--orbit-learner); font-size: 8px; letter-spacing: .11em; }
 .questionPlate h1 { margin: 4px 0 1px; font-size: clamp(18px, 2vw, 29px); font-weight: 620; letter-spacing: -.025em; line-height: 1.05; }
 .questionPlate p { margin: 4px 0 0; color: #bac9ce; font-size: 11px; }
+.questionPlate button { min-height: 36px; margin-top: 8px; padding: 0 10px; border: 1px solid var(--orbit-rule); color: var(--orbit-muted); background: transparent; font-family: var(--mono); font-size: 8px; pointer-events: auto; }
+
+.orbitTutorial {
+  position: absolute;
+  z-index: 12;
+  bottom: 84px;
+  left: 18px;
+  width: min(450px, calc(100% - 36px));
+  padding: 16px 18px;
+  border: 1px solid var(--orbit-learner);
+  background: rgb(5 10 13 / 95%);
+}
+.orbitTutorial > button { float: right; min-height: 40px; margin: -7px -9px 8px 12px; padding: 0 9px; border: 1px solid var(--orbit-rule); color: var(--orbit-muted); background: transparent; font-family: var(--mono); font-size: 8px; }
+.orbitTutorial > span { color: var(--orbit-learner); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+.orbitTutorial h2 { margin: 7px 0 4px; font-size: 21px; line-height: 1; }
+.orbitTutorial p { margin: 0; color: var(--orbit-muted); font-size: 10px; line-height: 1.4; }
 
 .worldFrame {
   position: relative;
@@ -310,6 +326,11 @@ details:not([open]) > .sectionHeading { margin-bottom: 0; }
 .modelCard code { width: max-content; padding: 3px 5px; color: var(--orbit-learner); background: #281525; font-family: var(--mono); font-size: 8px; }
 .modelCard p { margin: 1px 0 0; color: #b9c3bd; font-size: 10px; line-height: 1.4; }
 
+.caseVerdict { display: grid; gap: 6px; padding: 14px; border-bottom: 1px solid var(--orbit-rule); border-left: 3px solid #ff8c92; background: #1a0c0f; }
+.caseVerdict span { color: #ff8c92; font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+.caseVerdict b { color: #ffd5d7; font-size: 15px; }
+.caseVerdict p { margin: 0; color: #ceb7ba; font-size: 10px; line-height: 1.45; }
+
 .metricDefinitions summary,
 .preciseControls summary,
 .evidenceDrawer summary,
@@ -379,6 +400,7 @@ details:not([open]) > .sectionHeading { margin-bottom: 0; }
   .cameraDock button { border-bottom: 1px solid var(--orbit-rule); }
   .metricHud { right: 8px; bottom: 105px; width: calc(100% - 16px); }
   .orbitLegend { top: 100px; left: 10px; max-width: calc(100% - 20px); }
+  .orbitTutorial { bottom: 112px; left: 8px; width: calc(100% - 16px); }
   .transport { grid-template-columns: 1fr 58px 58px 72px; grid-template-rows: 52px 52px; }
   .scrubber { grid-column: 1 / -1; grid-row: 2; border-top: 1px solid var(--orbit-rule); }
   .speedControl { grid-column: 4; grid-row: 1; }

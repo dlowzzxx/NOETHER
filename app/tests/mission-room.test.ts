@@ -82,10 +82,15 @@ test("the learner starts every mission branch deliberately and motion preference
   assert.match(lab, /useState<\(typeof WARP_OPTIONS\)\[number\]>\(1\)/);
   assert.match(lab, /BEGIN THE MISSION · 1×/);
   assert.match(lab, /setMissionStarted\(true\);\s*setWarp\(1\);\s*setPlaying\(true\)/u);
-  assert.match(lab, /missionStarted && <><aside className=\{styles\.telemetryPanel\}/);
+  assert.match(lab, /missionStarted && tutorialStep === null && <aside className=\{styles\.telemetryPanel\}/);
   assert.match(lab, /setCamera\(createMissionCamera\(nextRuntime\.state\)\);\s*setAutoCamera\(true\);\s*setPlaying\(false\)/u);
-  assert.match(lab, /onClick=\{\(\) => setPlaying\(\(current\) => !current\)\}/);
+  assert.match(lab, /onClick=\{togglePlayback\}/);
   assert.match(lab, /onClick=\{stepOnce\}/);
+  assert.match(lab, /MISSION_TUTORIAL_KEY/);
+  assert.match(lab, /SKIP TOUR/);
+  assert.match(lab, /Now you take it/);
+  assert.match(lab, /Pause time/);
+  assert.match(lab, /window\.localStorage\.setItem\(MISSION_TUTORIAL_KEY, "dismissed"\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.doesNotMatch(lab, /reducedMotion\s*\?\s*false\s*:\s*playing/u);
   assert.match(canvas, /trail is scientific state/i);

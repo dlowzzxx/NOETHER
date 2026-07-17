@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { assertFixedPinnExport, type FixedPinnExport } from "@/lib/conservation";
 import {
+  BROKEN_EARTH_CASE_SCENARIO,
   FITTED_HIGH_E_SCENARIO,
   ORBIT_SCENARIOS,
   buildReferenceBundle,
@@ -28,6 +29,7 @@ const DEFAULT_OVERLAYS: OrbitOverlays = {
   domain: true,
   learnerArc: true,
 };
+const ORBIT_TUTORIAL_KEY = "noether.tutorial.orbit.v1";
 
 function cloneState(state: OrbitState): OrbitState {
   return { x: state.x, y: state.y, vx: state.vx, vy: state.vy };
@@ -52,24 +54,25 @@ function normalizedToKm(value: number | null, scenario: OrbitScenarioPack): numb
 export function OrbitLab() {
   const [priorModel, setPriorModel] = useState<FixedPinnExport | null>(null);
   const [priorLoadError, setPriorLoadError] = useState<string | null>(null);
-  const [scenarioId, setScenarioId] = useState(FITTED_HIGH_E_SCENARIO.id);
+  const [scenarioId, setScenarioId] = useState(BROKEN_EARTH_CASE_SCENARIO.id);
   const scenario = useMemo(
-    () => ORBIT_SCENARIOS.find((candidate) => candidate.id === scenarioId) ?? FITTED_HIGH_E_SCENARIO,
+    () => ORBIT_SCENARIOS.find((candidate) => candidate.id === scenarioId) ?? BROKEN_EARTH_CASE_SCENARIO,
     [scenarioId],
   );
-  const [initialState, setInitialState] = useState<OrbitState>(() => cloneState(FITTED_HIGH_E_SCENARIO.initialState));
-  const [initialStateSource, setInitialStateSource] = useState<InitialStateSource>("frozen_export");
+  const [initialState, setInitialState] = useState<OrbitState>(() => cloneState(BROKEN_EARTH_CASE_SCENARIO.initialState));
+  const [initialStateSource, setInitialStateSource] = useState<InitialStateSource>(BROKEN_EARTH_CASE_SCENARIO.initialStateSource);
   const [referenceMode, setReferenceMode] = useState<ReferenceBundle["mode"]>("trusted");
   const [overlays, setOverlays] = useState<OrbitOverlays>(DEFAULT_OVERLAYS);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [experimentStarted, setExperimentStarted] = useState(false);
+  const [tutorialStep, setTutorialStep] = useState<0 | 1 | 2 | null>(null);
   const [speed, setSpeed] = useState<1 | 4>(1);
   const [drawing, setDrawing] = useState(false);
   const [learnerArc, setLearnerArc] = useState<readonly Point2[]>([]);
   const [predictionPoint, setPredictionPoint] = useState<Point2>(() => ({
-    x: FITTED_HIGH_E_SCENARIO.initialState.x,
-    y: FITTED_HIGH_E_SCENARIO.initialState.y,
+    x: BROKEN_EARTH_CASE_SCENARIO.initialState.x,
+    y: BROKEN_EARTH_CASE_SCENARIO.initialState.y,
   }));
   const lastFrame = useRef<number | null>(null);
 
@@ -110,6 +113,27 @@ export function OrbitLab() {
   const priorSample = prior.status === "ready" ? prior.trace.samples[Math.min(index, prior.trace.samples.length - 1)] : null;
   const physicalDomain = reference.primary.physicalDomain;
   const referenceAuditKm = normalizedToKm(reference.maxNumericalVsAnalytic, scenario);
+
+  useEffect(() => {
+    let cancelled = false;
+    let nextStep: 0 | null = null;
+    try {
+      if (window.localStorage.getItem(ORBIT_TUTORIAL_KEY) !== "dismissed") nextStep = 0;
+    } catch {
+      nextStep = 0;
+    }
+    queueMicrotask(() => { if (!cancelled) setTutorialStep(nextStep); });
+    return () => { cancelled = true; };
+  }, []);
+
+  const dismissTutorial = () => {
+    try {
+      window.localStorage.setItem(ORBIT_TUTORIAL_KEY, "dismissed");
+    } catch {
+      // Persistence is optional; the experiment remains available without storage.
+    }
+    setTutorialStep(null);
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -200,6 +224,7 @@ export function OrbitLab() {
   const launch = () => {
     setDrawing(false);
     setExperimentStarted(true);
+    setTutorialStep((current) => current === 0 ? 1 : current);
     if (index >= lastIndex) setIndex(0);
     setPlaying((current) => !current);
   };
@@ -215,9 +240,9 @@ export function OrbitLab() {
         <Link href="/" className={styles.wordmark} aria-label="NOETHER Curiosity Engine home">
           <b>NOETHER</b><span>Curiosity Engine</span>
         </Link>
-        <div className={styles.routeTitle}><span>Orbit challenge</span><b>Change the launch</b></div>
-        <div className={styles.statusPill} data-status={physicalDomain === "exterior" ? "good" : "danger"}>
-          {physicalDomain === "exterior" ? "ABOVE EARTH" : "CROSSES EARTH"}
+        <div className={styles.routeTitle}><span>CASE FILE №1</span><b>Catch the broken benchmark</b></div>
+        <div className={styles.statusPill} data-status={!experimentStarted ? "sealed" : physicalDomain === "exterior" ? "good" : "danger"}>
+          {!experimentStarted ? "CASE SEALED" : physicalDomain === "exterior" ? "ABOVE EARTH" : "CROSSES EARTH"}
         </div>
       </header>
 
@@ -226,9 +251,10 @@ export function OrbitLab() {
         aria-label={experimentStarted ? "Orbit model comparison" : undefined}>
         <div className={styles.worldPane}>
           {!experimentStarted && <div className={styles.questionPlate}>
-            <span>THE QUESTION</span>
-            <h1 id="orbit-question">Did the AI learn gravity, or memorize one movie?</h1>
-            <p>Drag the pink speed arrow, or launch this orbit now.</p>
+            <span>CASE FILE №1 · THIS ACTUALLY HAPPENED</span>
+            <h1 id="orbit-question">The AI looked wrong. The benchmark was worse.</h1>
+            <p>June 2026: the reference missed by 1,463 km and put periapsis 3,197 km inside Earth. The corrected model endpoint missed by about 1 km. Launch the case. Catch the broken authority.</p>
+            {tutorialStep === 0 && <button type="button" onClick={dismissTutorial}>SKIP 3-BEAT GUIDE</button>}
           </div>}
 
           {supportRun?.status === "ready" ? <OrbitWorld
@@ -254,9 +280,16 @@ export function OrbitLab() {
             <div><span>GRAVITY-LAW ERROR</span><b>{format(metrics.currentResidualNorm, 4)}</b></div>
           </div>}
 
+          {experimentStarted && tutorialStep !== null && tutorialStep > 0 && <aside className={styles.orbitTutorial} role="status" aria-live="polite">
+            <button type="button" onClick={dismissTutorial}>SKIP GUIDE</button>
+            <span>CASE GUIDE · {tutorialStep + 1} / 3</span>
+            <h2>{tutorialStep === 1 ? "The path crossed Earth. Open section 04." : "Now compare the only movie this AI could actually replay."}</h2>
+            <p>{tutorialStep === 1 ? "Open “04 · Test the test itself.” The invalid benchmark is the lesson, not an AI failure score." : "Use the comparison button inside section 04. The old model accepts time, not a new launch."}</p>
+          </aside>}
+
           <div className={styles.transport} data-started={experimentStarted} aria-label="Orbit playback">
             <button className={styles.launchButton} type="button" onClick={launch}>
-              {playing ? "Pause" : index === 0 || index === lastIndex ? "Launch" : "Resume"}
+              {playing ? "Pause" : !experimentStarted ? "Open case file" : index === 0 || index === lastIndex ? "Launch" : "Resume"}
             </button>
             {experimentStarted && <>
               <button type="button" onClick={() => { setPlaying(false); setIndex((current) => Math.min(lastIndex, current + 1)); }}>Step</button>
@@ -308,6 +341,12 @@ export function OrbitLab() {
               <><b>Loading its saved model</b><code>{prior.code}</code><p>{prior.explanation}</p></>
             ) : <><b>Its saved model is unavailable</b><code>{prior.code}</code><p>{prior.explanation}</p></>}
           </section>
+
+          {scenarioId === BROKEN_EARTH_CASE_SCENARIO.id && <section className={styles.caseVerdict} role="status">
+            <span>THE BROKEN LINK</span>
+            <b>REFERENCE GEOMETRY INVALID</b>
+            <p>The June artifact’s coarse reference ended 1,463.753 km from the analytic orbit and placed periapsis 3,197.18 km below Earth’s surface. The corrected saved-model endpoint miss was 1.012 km. Those are audit results from the saved artifacts—not a live model score on this unsupported launch.</p>
+          </section>}
 
           <details className={styles.metricDefinitions}>
             <summary>What do these measurements mean?</summary>
@@ -404,7 +443,9 @@ export function OrbitLab() {
             </details>
           </details>
 
-          <details className={styles.sabotageSection}>
+          <details className={styles.sabotageSection} onToggle={(event) => {
+            if (event.currentTarget.open) setTutorialStep((current) => current === 1 ? 2 : current);
+          }}>
             <summary className={styles.sectionHeading}><span>04</span><b>Test the test itself</b></summary>
             <button
               type="button"
@@ -413,7 +454,10 @@ export function OrbitLab() {
             >
               {referenceMode === "trusted" ? "Make the physics calculation too coarse" : "Restore the trusted physics calculation"}
             </button>
-            <button type="button" onClick={() => selectScenario("earth-crossing-sabotage")}>Try an impossible Earth-crossing path</button>
+            <button type="button" onClick={() => {
+              selectScenario(scenarioId === BROKEN_EARTH_CASE_SCENARIO.id ? FITTED_HIGH_E_SCENARIO.id : BROKEN_EARTH_CASE_SCENARIO.id);
+              if (tutorialStep === 2) dismissTutorial();
+            }}>{scenarioId === BROKEN_EARTH_CASE_SCENARIO.id ? "Compare the movie the AI actually learned" : "Reopen case file №1"}</button>
             <p>{reference.limitation}</p>
             <dl>
               <div><dt>Physics cross-check</dt><dd>{format(referenceAuditKm, 3)} km max</dd></div>

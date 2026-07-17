@@ -101,7 +101,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
   - **AC:** object → camera → one causal action; skippable in one action; dismissal remembered;
     never blocks free play; ordinary learner language only.
 
-- [ ] **STORY-3 — Put the June discovery on the Orbit Lab door** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+- [R] **STORY-3 — Put the June discovery on the Orbit Lab door** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - **Depends:** STAGE-3.
   - **AC:** CASE FILE №1 opens with the actual disclosed finding: a benchmark reference was off by
     1,463 km, placed periapsis 3,197 km inside Earth, while the model appeared to conserve energy;

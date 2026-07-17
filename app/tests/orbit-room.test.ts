@@ -6,10 +6,12 @@ const labUrl = new URL("../app/orbit/orbit-lab.tsx", import.meta.url);
 const worldUrl = new URL("../app/orbit/orbit-world.tsx", import.meta.url);
 const cssUrl = new URL("../app/orbit/orbit.module.css", import.meta.url);
 
-test("Orbit Challenge opens as a plain-language launch-and-race instrument, not an evidence autopsy", async () => {
+test("Orbit Challenge opens as the founder's broken-benchmark case, then reveals the full instrument", async () => {
   const lab = await readFile(labUrl, "utf8");
-  assert.match(lab, /Did the AI learn gravity, or memorize one movie\?/);
-  assert.match(lab, /Drag the pink speed arrow, or launch this orbit now\./);
+  assert.match(lab, /The AI looked wrong\. The benchmark was worse\./);
+  assert.match(lab, /CASE FILE №1 · THIS ACTUALLY HAPPENED/);
+  assert.match(lab, /1,463 km and put periapsis 3,197 km inside Earth/);
+  assert.match(lab, /Open case file/);
   assert.match(lab, /<OrbitWorld/);
   assert.match(lab, /Launch/);
   assert.match(lab, /Pause/);
@@ -19,7 +21,10 @@ test("Orbit Challenge opens as a plain-language launch-and-race instrument, not 
   assert.match(lab, /Precise launch controls/);
   assert.match(lab, /INITIAL_CONDITION_UNSUPPORTED|prior\.code/);
   assert.match(lab, /Make the physics calculation too coarse/);
-  assert.match(lab, /Try an impossible Earth-crossing path/);
+  assert.match(lab, /Compare the movie the AI actually learned/);
+  assert.match(lab, /1,463\.753 km from the analytic orbit/);
+  assert.match(lab, /3,197\.18 km below Earth/);
+  assert.match(lab, /corrected saved-model endpoint miss was 1\.012 km/);
   assert.match(lab, /NO · TEST INVALID/);
   assert.match(lab, /NO · AI HAS NO PREDICTION/);
   assert.match(lab, /Draw where I think it goes/);
@@ -38,6 +43,10 @@ test("Orbit stages one action before revealing instruments and advanced sections
   assert.match(lab, /instrumentsVisible=\{experimentStarted\}/);
   assert.match(lab, /experimentStarted && <div className=\{styles\.metricHud\}/);
   assert.match(lab, /experimentStarted && <aside className=\{styles\.controlPanel\}/);
+  assert.match(lab, /ORBIT_TUTORIAL_KEY/);
+  assert.match(lab, /SKIP 3-BEAT GUIDE/);
+  assert.match(lab, /Open section 04/);
+  assert.match(lab, /window\.localStorage\.setItem\(ORBIT_TUTORIAL_KEY, "dismissed"\)/);
   assert.equal((lab.match(/<summary className=\{styles\.sectionHeading\}>/gu) ?? []).length, 4);
   assert.match(world, /instrumentsVisible &&/);
   assert.match(css, /\.lab\[data-started="false"\] \.instrument/);

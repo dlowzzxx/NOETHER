@@ -240,6 +240,43 @@
 
 .missionStartCard button:hover { background: var(--engine); }
 
+.missionStartCard .skipTutorial {
+  margin-top: 8px;
+  color: var(--paper-muted);
+  background: transparent;
+  border: 1px solid rgb(242 238 228 / 22%);
+  font-size: 8px;
+}
+
+.missionStartCard .skipTutorial:hover { color: #03060b; background: var(--paper); }
+
+.missionTutorial {
+  position: absolute;
+  bottom: 154px;
+  left: 20px;
+  z-index: 6;
+  width: min(430px, calc(100% - 40px));
+  padding: 18px 20px;
+  border: 1px solid var(--learner);
+  background: rgb(3 6 11 / 94%);
+}
+
+.missionTutorial > button {
+  float: right;
+  min-height: 44px;
+  margin: -8px -10px 8px 12px;
+  padding: 0 10px;
+  border: 1px solid rgb(242 238 228 / 18%);
+  color: var(--paper-muted);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 8px;
+}
+
+.missionTutorial > span { color: var(--learner); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+.missionTutorial h2 { margin: 8px 0 5px; font-size: 24px; line-height: 1; }
+.missionTutorial p { margin: 0; color: var(--paper-muted); font-size: 11px; line-height: 1.4; }
+
 .phaseCard,
 .telemetryPanel,
 .cameraControls,
@@ -455,6 +492,9 @@
   color: #03060b;
   background: var(--engine);
 }
+
+.flightControls[data-tutorial="2"] { grid-template-columns: minmax(0, 1fr); }
+.flightControls[data-tutorial="2"] .playButton { border-right: 0; font-size: 14px; letter-spacing: .08em; }
 
 .flightControls button:disabled {
   color: rgb(185 181 172 / 42%);
@@ -748,6 +788,8 @@
   .beforeLaunchLabel b { font-size: 9px; }
   .missionStartCard { top: 48%; left: 12px; width: calc(100% - 24px); padding: 22px 18px; transform: translateY(-50%); }
   .missionStartCard h1 { font-size: clamp(38px, 13vw, 58px); }
+  .missionTutorial { bottom: 126px; left: 8px; width: calc(100% - 16px); padding: 14px; }
+  .missionTutorial h2 { font-size: 20px; }
 
   .phaseCard {
     top: 8px;

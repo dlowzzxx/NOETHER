@@ -214,14 +214,21 @@ The first surface contains:
 - a persistent three-surface switcher: **MAP / WORLD / EVIDENCE**;
 - one contextual hint at a time.
 
-Direct worlds obey the same staging law. Orbit opens full-width with the launch object, its velocity
-arrow, and one primary **Launch** action; metrics, legend, camera dock, and advanced sections 01–04
-appear only after that run begins. Guided Artemis arrives deliberately paused with one dominant
-**BEGIN THE MISSION · 1×** action. Starting it reveals the live phase, telemetry, camera, branch
-burns, and time warp. This avoids both a dead canvas and a first-screen cockpit without silently
-advancing a learner's experiment.
+Direct worlds obey the same staging law. Orbit opens full-width on **CASE FILE №1 · THIS ACTUALLY
+HAPPENED**: the June benchmark whose reference ended 1,463 km away from the analytic orbit and put
+periapsis 3,197 km inside Earth while the corrected saved-model endpoint missed by about 1 km. One
+**Open case file** action reveals the path before metrics, legend, camera, and advanced sections
+01–04. The learner's job is to identify which authority broke, not to admire an orbit dashboard.
 
-The first-run tutorial lasts at most 25 seconds and requires three actions:
+Guided Artemis arrives deliberately paused with one dominant **BEGIN THE MISSION · 1×** action.
+Starting it reveals only the next tutorial affordance: take the camera, then pause time. Completing
+or skipping those three beats unlocks telemetry, branch burns, and time warp for free play. Orbit
+uses the same remembered, one-action-skippable grammar to open the case, inspect section 04, and
+compare the movie the old AI could actually replay. Storage rejection never blocks either room.
+This avoids both a dead canvas and a first-screen cockpit without silently advancing a learner's
+experiment.
+
+The root first-run tutorial lasts at most 25 seconds and requires three actions:
 
 1. choose or type a question;
 2. expand or connect one node;

@@ -44,6 +44,9 @@ not used for a deterministic reset. Naive-human wording wins over internal symme
    not exist. Prepared maps, deterministic keyword routing, live GPT output, learner text, and engine
    measurements are visibly distinct. When no executable branch exists, spotlight one authoring
    action and state the capability boundary in plain language.
+9. **Guides demonstrate actions, not prose.** First-visit guidance has three causal beats, a visible
+   one-action skip, remembered dismissal when storage is available, and no lock on free play.
+   Storage failure silently falls back to a usable session rather than blocking the world.
 
 ## World mappings
 

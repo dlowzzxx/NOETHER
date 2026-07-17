@@ -1700,3 +1700,28 @@ No public deployment, dependency installation, API/model call, credential, or su
 Files: Orbit Lab/World/CSS/tests; guided Mission Lab/CSS/tests; TASKS.md,
   CURIOSITY-ENGINE.md, DECISIONS.md.
 Next: TUTORIAL-3 and STORY-3, with the June case file as the Orbit Lab's reason to exist.
+
+## [058] 2026-07-17 — CORE-CODEX-01 — STORY-3 landed; guided actions replace explanation overlays
+Status: STORY-3 LOCAL IMPLEMENTATION READY; TUTORIAL-3 PARTIAL UNTIL ROOT COLD-OPEN INTEGRATION
+Orbit now opens on **CASE FILE №1 · THIS ACTUALLY HAPPENED**, using the disclosed June audit rather
+than a generic orbit prompt. The sealed first frame names the puzzle without revealing the answer.
+Opening it reveals the Earth-crossing path; section 04 then exposes the exact audit: the coarse
+reference endpoint was 1,463.753 km from the analytic orbit, periapsis was 3,197.18 km below Earth's
+surface, and the corrected saved-model endpoint miss was 1.012 km. Copy distinguishes those saved-
+artifact measurements from a live score on a launch the old time-to-state PINN cannot accept.
+Reference, support, and prior trails do not render before the case is opened.
+
+Artemis first-run guidance is now three performed actions: begin the live 1× mission, take control
+of the camera, and pause time. Orbit's compact guide opens the case, directs the learner to test the
+test, then compares the learned movie. Both are skippable in one action, remember dismissal when
+local storage works, degrade to usable sessions when storage rejects, and leave free play unlocked.
+The root compact guide remains intentionally open because OPENING-3 will make THE BOTTLENECK its
+first beat; claiming TUTORIAL-3 complete before that integration would be false.
+
+Evidence: 22/22 focused Orbit/Mission/physics tests, TypeScript, and ESLint pass. Production build is
+run at the slice checkpoint. No public deployment, API/model call, credential, Developer Mode,
+dependency-installation, or submission action occurred.
+Files: Orbit scenario/Lab/World/CSS/tests; guided Mission Lab/CSS/tests; TASKS.md,
+CURIOSITY-ENGINE.md, INTERACTION.md, DECISIONS.md.
+Next: productize the accepted 037 Bottleneck probe as the first-visit root cold open, finish the root
+three-beat guide, and keep Mirror one action from the final frame.
