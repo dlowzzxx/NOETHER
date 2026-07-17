@@ -11,6 +11,7 @@ import {
 } from "@/lib/gravity";
 import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
 import { BlackHoleCanvas } from "./black-hole-canvas";
+import { RealLensCanvas } from "./real-lens-canvas";
 import styles from "./black-hole.module.css";
 
 const SCENES = [
@@ -56,6 +57,12 @@ const SCENES = [
     copy: "Now aim light. The path uses the Schwarzschild null-geodesic shape equation. Find the boundary between escape and capture; the analytic edge is hidden until your shots bracket it.",
     truth: "COMPUTED PATH · d²u/dφ² + u = 3Mu² · G=c=M=1",
   },
+  {
+    title: "THE REAL THING",
+    durationMs: Number.POSITIVE_INFINITY,
+    copy: "The diagram becomes an image. Each pixel now follows a Schwarzschild light path backward through curved spacetime: it escapes to the procedural sky, strikes the orbiting disk, or is captured. Change the viewing tilt and watch geometry rebuild what reaches you.",
+    truth: "EVERY PIXEL IS AN INTEGRATED SCHWARZSCHILD NULL GEODESIC — NO PAINTED RING, NO SHADER FAKE.",
+  },
 ] as const;
 
 function useReducedMotion(): boolean {
@@ -77,6 +84,7 @@ export function BlackHoleLab() {
   const [showLabels, setShowLabels] = useState(true);
   const [impactParameterRs, setImpactParameterRs] = useState(3.4);
   const [traces, setTraces] = useState<readonly LightRayTrace[]>([]);
+  const [realLensReady, setRealLensReady] = useState(false);
   const aimControlRef = useRef<HTMLInputElement>(null);
   const reducedMotion = useReducedMotion();
   const definition = SCENES[scene]!;
@@ -120,19 +128,23 @@ export function BlackHoleLab() {
     <header className={styles.topbar}>
       <Link href="/gravity" className={styles.back}>← CANNONBALL</Link>
       <div><span>ACT II · DETECTOR</span><b>THE ONE-WAY SKY</b></div>
-      <button type="button" onClick={() => setShowLabels((current) => !current)} aria-pressed={showLabels}>{showLabels ? "HIDE LABELS" : "SHOW LABELS"}</button>
+      {scene < 7
+        ? <button type="button" onClick={() => setShowLabels((current) => !current)} aria-pressed={showLabels}>{showLabels ? "HIDE LABELS" : "SHOW LABELS"}</button>
+        : <span className={styles.finaleTag}>RAY-TRACED FINALE</span>}
     </header>
 
     <section className={styles.stage}>
-      <BlackHoleCanvas
-        scene={scene}
-        inclinationDeg={inclinationDeg}
-        showLabels={showLabels}
-        traces={displayTraces}
-        reducedMotion={reducedMotion}
-        paused={paused}
-        aimImpactParameterRs={impactParameterRs}
-      />
+      {scene === 7
+        ? <RealLensCanvas paused={paused} reducedMotion={reducedMotion} onReadyChange={setRealLensReady} />
+        : <BlackHoleCanvas
+          scene={scene}
+          inclinationDeg={inclinationDeg}
+          showLabels={showLabels}
+          traces={displayTraces}
+          reducedMotion={reducedMotion}
+          paused={paused}
+          aimImpactParameterRs={impactParameterRs}
+        />}
 
       <article className={styles.lesson} aria-live="polite" aria-atomic="true">
         <span>{String(scene + 1).padStart(2, "0")} / {String(SCENES.length).padStart(2, "0")} · {definition.truth}</span>
@@ -170,7 +182,7 @@ export function BlackHoleLab() {
         <p data-outcome={latest?.outcome}>{latest ? `${latest.impactParameterRs.toFixed(2)} rₛ → ${latest.outcome.toUpperCase()}` : "Three demo beams fire first. Your shot is next."}</p>
       </section>}
 
-      {scene === 6 && traces.length > 0 && !bracketed && <Link className={styles.continueCase} href="/orbit">CONTINUE · OPEN CASE FILE №1</Link>}
+      {scene === 6 && traces.length > 0 && !bracketed && <button type="button" className={styles.continueCase} onClick={() => goTo(7)}>CONTINUE · SEE THE REAL THING</button>}
 
       {scene === 6 && bracketed && <aside className={styles.blackHoleReceipt}>
         <span>ACT II · RELATIVITY RECEIPT</span>
@@ -179,11 +191,18 @@ export function BlackHoleLab() {
         <CompletionFork
           receipt="You found a transition by bracketing it from both sides instead of trusting one beautiful path."
           varyLabel="Aim closer to the edge"
-          carryLabel="Catch the broken answer sheet"
-          carryHref="/orbit"
+          carryLabel="See the real ray-traced image"
+          onCarry={() => goTo(7)}
           onVary={varyLightShot}
           onFreePlay={() => requestAnimationFrame(() => aimControlRef.current?.focus())}
         />
+      </aside>}
+
+      {scene === 7 && <aside className={styles.realLensReceipt} data-ready={realLensReady}>
+        <span>{realLensReady ? "ACT II FINALE · YOU NOW KNOW" : "THE IMAGE IS BEING COMPUTED"}</span>
+        <b>{realLensReady ? "A black-hole image is a map of which light paths reach you." : "Geometry is tracing the image into existence."}</b>
+        <p>{realLensReady ? "The dark center, lensed far side, and bright approaching side came from different parts of one bounded model—not from a painted ring." : "You can stay for the completed image or carry the method forward now."}</p>
+        <Link data-primary-action href="/orbit">{realLensReady ? "CONTINUE · CATCH THE BROKEN ANSWER SHEET →" : "SKIP TRACE · OPEN CASE FILE №1 →"}</Link>
       </aside>}
 
       <ol className={styles.sceneRail} aria-label="Black-hole lesson scenes">

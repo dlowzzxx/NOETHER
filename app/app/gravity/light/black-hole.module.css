@@ -37,6 +37,7 @@
 .topbar > div span { color: var(--learner); font-size: 14px; }
 .topbar > div b { font-size: 18px; letter-spacing: .08em; }
 .topbar > button { justify-self: end; min-width: 170px; border-left: 1px solid #2a3640; }
+.finaleTag { display: grid; place-items: center; justify-self: end; min-width: 190px; padding: 0 18px; color: var(--learner); font-family: var(--mono); font-size: 16px; letter-spacing: .06em; }
 .topbar a:hover, .topbar button:hover { color: #11171b; background: var(--learner); }
 
 .stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
@@ -181,7 +182,35 @@
   font-size: 18px;
   font-weight: 750;
   text-decoration: none;
+  border: 0;
 }
+
+.realLens { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #030609; }
+.realLens > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.realLensHonesty,
+.realLensProgress,
+.realLensLegend,
+.realLensControls { position: absolute; z-index: 8; font-family: var(--mono); }
+.realLensHonesty { top: 284px; left: 30px; width: min(680px, calc(100% - 360px)); padding: 12px 15px; border-left: 3px solid var(--vermilion); color: #b8c5cb; background: rgb(3 6 9 / 88%); font-size: 16px; line-height: 1.45; }
+.realLensProgress { bottom: 142px; left: 30px; display: grid; gap: 7px; width: min(440px, calc(100% - 360px)); color: var(--learner); font-size: 16px; }
+.realLensProgress > i { display: block; height: 7px; border: 1px solid #2a3640; background: #05090d; }
+.realLensProgress > i b { display: block; height: 100%; background: var(--learner); transition: width .18s linear; }
+.realLensLegend { bottom: 22px; left: 30px; width: min(650px, calc(100% - 620px)); color: #9aabb3; font-size: 16px; line-height: 1.55; }
+.realLensLegend em { color: var(--engine); font-style: normal; }
+.realLensLegend strong { color: var(--vermilion); font-weight: 650; }
+.realLensControls { right: 312px; bottom: 18px; display: grid; grid-template-columns: auto repeat(3, auto); align-items: stretch; max-width: 560px; border: 1px solid #2a3640; background: rgb(3 6 9 / 94%); }
+.realLensControls > span { display: grid; place-items: center; padding: 0 13px; color: #8fa0ab; }
+.realLensControls > button { min-height: 48px; padding: 0 12px; border-left: 1px solid #2a3640; color: var(--paper); background: transparent; font-family: var(--mono); }
+.realLensControls > button[data-active="true"] { color: #11171b; background: var(--learner); }
+.realLensControls > label { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 10px 13px; border-top: 1px solid #2a3640; color: #8fa0ab; }
+.realLensControls input { width: 100%; accent-color: var(--learner); }
+.realLensControls small { grid-column: 1 / -1; padding: 8px 13px; border-top: 1px solid #2a3640; color: var(--engine); font-size: 14px; }
+.realLensReceipt { position: absolute; z-index: 20; right: 312px; bottom: 168px; width: min(520px, calc(100% - 360px)); padding: 17px 19px; border: 1px solid #2a3640; background: rgb(3 6 9 / 94%); }
+.realLensReceipt[data-ready="true"] { border-color: var(--engine); }
+.realLensReceipt > span { color: var(--learner); font-family: var(--mono); font-size: 14px; }
+.realLensReceipt > b { display: block; margin: 7px 0; font-family: var(--serif); font-size: 25px; font-weight: 430; }
+.realLensReceipt > p { margin: 0 0 12px; color: #b8c5cb; font-size: 16px; line-height: 1.4; }
+.realLensReceipt > a { display: grid; place-items: center; min-height: 52px; padding: 0 16px; color: #11171b; background: var(--engine); font-family: var(--mono); font-size: 16px; font-weight: 750; text-decoration: none; }
 
 @keyframes temperature-rise { from { transform: scaleY(0); opacity: .15; } to { transform: scaleY(1); opacity: .72; } }
 @keyframes evidence-stamp { from { transform: translateX(22px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
@@ -193,6 +222,8 @@
   .diskLegend, .temperatureCard, .evidenceLedger { width: calc(100% - 300px); }
   .inclination, .benderControls { right: 270px; }
   .blackHoleReceipt { right: 270px; }
+  .realLensControls, .realLensReceipt { right: 270px; }
+  .realLensLegend { width: min(520px, calc(100% - 560px)); }
 }
 
 @media (max-width: 760px) {
@@ -219,6 +250,17 @@
   .benderControls button { min-height: 62px; border: 0; border-block: 1px solid #2a3640; }
   .blackHoleReceipt { top: 930px; right: 12px; bottom: auto; width: calc(100% - 24px); }
   .continueCase { top: 930px; right: 12px; bottom: auto; left: 12px; }
+  .lab[data-scene="7"] .stage { min-height: 1460px; }
+  .realLens { overflow: visible; }
+  .realLens > canvas { height: 680px; }
+  .realLensHonesty { top: 625px; left: 12px; width: calc(100% - 24px); font-size: 16px; }
+  .realLensProgress { top: 750px; bottom: auto; left: 12px; width: calc(100% - 24px); }
+  .realLensLegend { top: 820px; bottom: auto; left: 12px; width: calc(100% - 24px); }
+  .realLensControls { top: 970px; right: 12px; bottom: auto; left: 12px; grid-template-columns: 1fr 1fr; max-width: none; }
+  .realLensControls > span { grid-column: 1 / -1; min-height: 44px; }
+  .realLensControls > button { border-top: 1px solid #2a3640; }
+  .realLensControls > button:nth-of-type(3) { grid-column: 1 / -1; }
+  .realLensReceipt { top: 1240px; right: 12px; bottom: auto; width: calc(100% - 24px); }
   .playback { right: 12px; bottom: 18px; left: 12px; }
   .playback button { flex: 1; }
 }
