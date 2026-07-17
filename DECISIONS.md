@@ -1881,3 +1881,31 @@ Files: `app/training/pinn-h3/artifacts/pinn-h3.v1/{source,dataset}-manifest.json
 batch schedules; preregistration verifier; TASKS.md, PROVENANCE.md, DECISIONS.md.
 Next: obtain OWNER authorization for the pinned CPU-only Torch 2.7.0 environment, then execute all
 six frozen model/seed runs without tuning or selective reruns.
+
+## [065] 2026-07-17 — CORE-CODEX-01 — PINN-H-3 sealed run earns a structured advantage
+Status: OUTCOMES SEALED / BROWSER LEARNING SURFACE STILL OPEN
+After OWNER authorized the disposable CPU training environment, the runtime fingerprint matched the
+preregistration exactly: Python 3.12.13, NumPy 2.3.5, Torch 2.7.0+cpu, float64, CUDA unavailable.
+The structured and parameter-matched baseline lanes ran once at seeds 17, 29, and 43 against the
+same frozen datasets, batch schedules, optimizer, and 4,000-step budget. No hyperparameter, seed,
+checkpoint-selection rule, domain, horizon, or classifier changed after an outcome existed.
+
+The one sealed evaluation returned `STRUCTURED_ADVANTAGE` at manifest
+`3e40691a45820ec2dabbf80a0e9a3b387f3cb083e0866572a111708f9a81f266`. All 72 structured
+seed/launch combinations stayed finite through 20 periods. Each baseline seed escaped on the same
+6 of 24 preregistered launches (2 ID and 4 OOD); the frozen invalid-primary rule therefore marks
+each baseline seed's three aggregates null instead of dropping failures. The structured cross-seed
+median 20-period position RMSE is 0.6597855024, target-energy envelope 2.0558296840e-4, and absolute
+angular-momentum drift 2.6645352591e-14. This is a synthetic altered-force result, not a gravity,
+exact-conservation, SympNet, N-body, or relativity claim.
+
+The frozen exporter then exposed a preregistered implementation defect: lowercase JSON `false` in
+Python raised `NameError` after creating an empty export directory. The frozen source was not
+edited. A separately named and hashed recovery wrapper required that exact empty directory,
+supplied only `false = False`, and delegated to the original exporter; training and evaluation were
+not rerun. All 36 fixed/best JSON exports now bind to manifest
+`9392ca84e95c6660df6c05d6756641046c228caa33ae6f88742a74ff6c312229`.
+Evidence: `app/training/pinn-h3/artifacts/pinn-h3.v1/RUN-EVIDENCE.md`, all checkpoint/evaluation/
+export manifests and bound artifacts, and the unchanged frozen source hash recorded there.
+Next: expose only the provenance-bound best models and full per-seed result ledger in the Orbit Lab;
+make the learner launch the same unseen orbit into both models before revealing which one fails.

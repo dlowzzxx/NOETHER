@@ -129,19 +129,24 @@ training data and split: deterministic four-dimensional Latin hypercube; 4,096 t
   validation, 2,048 ID test, 2,048 inner-OOD, 2,048 outer-OOD; exact radii and sampler seeds frozen
   in app/training/pinn-h3/preregistration.v1.json.
 seeds: model seeds 17, 29, 43; split seeds 1601–1605.
-command: deferred bounded commands in app/training/pinn-h3/README.md; no command had produced data or
-  outcomes when the protocol was frozen.
+command: bounded commands in app/training/pinn-h3/README.md; the six frozen model/seed runs were
+  executed once after the data stage and OWNER-authorized CPU Torch environment install.
 runtime/hardware: frozen Python 3.12.13, NumPy 2.3.5, Torch 2.7.0 CPU-only, float64, one thread.
-weights/checkpoint hashes: pending authorized preregistered run; every fixed/best checkpoint must be
-  recorded in its training manifest.
+weights/checkpoint hashes: all 36 fixed/best checkpoints are recorded in six training manifests;
+  their manifest self-hashes and best steps are listed in
+  app/training/pinn-h3/artifacts/pinn-h3.v1/RUN-EVIDENCE.md.
 reference and baseline: synthetic target a*(q)=-q/||q||^3.1; target KDK references at 2π/32768 and
   2π/65536; parameter-matched unstructured baseline is not required to fail.
-held-out metrics: pending; force/potential, 1/5/20-period position, target-energy envelope, angular
-  momentum drift, event status, and reference convergence are frozen before result inspection.
-browser transformation/inference: pending post-evaluation JSON export; scientific classification
-  remains NumPy/Torch CPU float64 and requires 1e-12 evaluator equivalence.
-classification: pending; symmetric STRUCTURED_ADVANTAGE / BASELINE_ADVANTAGE rule, otherwise
-  NON_DISCRIMINATING.
+held-out metrics: raw-results SHA-256
+  8bb384bcbfe0e2ca5d77c6acef881b9a01ef79b56b825b140c2a46e705bd0693; includes force/potential,
+  1/5/20-period position, target-energy envelope, angular-momentum drift, event status, and
+  reference convergence for all seeds and 24 ID/OOD launches per seed.
+browser transformation/inference: all 36 provenance-bound JSON exports exist at export-manifest
+  self-hash 9392ca84e95c6660df6c05d6756641046c228caa33ae6f88742a74ff6c312229;
+  browser integration remains pending. NumPy and Torch evaluators agreed within 1e-12.
+classification: STRUCTURED_ADVANTAGE under the frozen symmetric rule. All structured launches
+  remained finite; every baseline seed escaped on 6/24 launches, so its primary aggregates are
+  null under the preregistered no-drop policy. No surviving-subset median replaces a failure.
 limitations: synthetic altered central force; planar nondimensional data; no real-gravity discovery,
   SympNet, exact-conservation, N-body, or relativity claim.
 preregistration normalized sha256: 72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d
@@ -149,7 +154,14 @@ source manifest sha256: ce9370277c5a6c5ccfdbcdf97635443de53ef2d59fd5e31c686c7ac7
 dataset manifest sha256: a6d5e366551c56f0553b4c3cf191728b0d39bd7a8fe0bf56e3557a1bb6168c27
 dataset materialization: 2026-07-17, bundled Python 3.12.13 + NumPy 2.3.5 CPU float64;
   nine hashed artifacts (five static splits, 26 frozen rollout ICs, and identical per-seed batch
-  schedules shared by both architectures). No Torch/model/checkpoint/evaluation/export existed.
+  schedules shared by both architectures). No Torch/model/checkpoint/evaluation/export existed at
+  that stage.
+evaluation manifest sha256: 3e40691a45820ec2dabbf80a0e9a3b387f3cb083e0866572a111708f9a81f266
+export manifest sha256: 9392ca84e95c6660df6c05d6756641046c228caa33ae6f88742a74ff6c312229
+export incident: frozen export.py used lowercase JSON `false` in Python and failed before writing an
+  artifact. The frozen source stayed unchanged; a separately hashed, empty-directory-only wrapper
+  supplied False and delegated to it. No training/evaluation rerun occurred; full detail is in
+  RUN-EVIDENCE.md.
 ```
 
 ## 4. NASA data/media rules

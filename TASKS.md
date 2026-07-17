@@ -167,8 +167,12 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     `72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d`; 19/19
     pre-outcome checks pass; no dataset/checkpoint/evaluation/export existed at freeze. The later
     deterministic data stage is bound by manifest
-    `a6d5e366551c56f0553b4c3cf191728b0d39bd7a8fe0bf56e3557a1bb6168c27`;
-    checkpoint/evaluation/export outcomes remain absent.
+    `a6d5e366551c56f0553b4c3cf191728b0d39bd7a8fe0bf56e3557a1bb6168c27`.
+    All six sealed runs and the one evaluation now exist; the symmetric classifier returned
+    `STRUCTURED_ADVANTAGE` at evaluation-manifest SHA
+    `3e40691a45820ec2dabbf80a0e9a3b387f3cb083e0866572a111708f9a81f266`.
+    PINN-H-3 stays open until the bound best weights run in-browser and the learner can inspect
+    every seed, launch failures, held-out/OOD metrics, and the honest limitations.
   - **AC:** preregister architecture/data/splits/domain/metrics before result inspection;
     `H(q,p)=|p|²/2+Vθ(r)` with Hamilton's equations and kick-drift-kick rollout; >=3 visible seeds;
     fair same-data unstructured baseline not required to fail; exported hashed weights/checkpoints;

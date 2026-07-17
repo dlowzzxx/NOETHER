@@ -1,0 +1,270 @@
+{
+  "batch_schedule": {
+    "relative_path": "batch-schedules/seed-0043.npz",
+    "sha256": "f54a4bbed5fb6e6b838f47da6c746461c06569784f125d97d8ad651dc2bf7a66"
+  },
+  "best_checkpoint": {
+    "step": 4000,
+    "validation_force_mse": 2.9233666999471713e-07
+  },
+  "checkpoints": [
+    {
+      "byte_length": 13205,
+      "relative_path": "checkpoints/structured/seed-0043/step-0000.pt",
+      "sha256": "1f1ec90409d64a2b299f7a49c85cf60003092f68dd9c179ba5d56063f237b18a"
+    },
+    {
+      "byte_length": 35172,
+      "relative_path": "checkpoints/structured/seed-0043/step-0250.pt",
+      "sha256": "5b020fd4275afabbaf6a00f5779637f1f2006738c26179ffadacab0d22086103"
+    },
+    {
+      "byte_length": 35172,
+      "relative_path": "checkpoints/structured/seed-0043/step-1000.pt",
+      "sha256": "5b3bda7cb66e3ee81b4fd364bcab4f142ad53e01b7a615bddc860b114f9fb6db"
+    },
+    {
+      "byte_length": 35172,
+      "relative_path": "checkpoints/structured/seed-0043/step-2000.pt",
+      "sha256": "5b493f99d3f068984836da69a16458df7044a5137e405c51cd687f85752204db"
+    },
+    {
+      "byte_length": 35172,
+      "relative_path": "checkpoints/structured/seed-0043/step-4000.pt",
+      "sha256": "cf4940beec52a1fc111b89338e20669bf708be50c9db8df5bf3dac5c0d81cc9e"
+    },
+    {
+      "byte_length": 35172,
+      "relative_path": "checkpoints/structured/seed-0043/best.pt",
+      "sha256": "cf4940beec52a1fc111b89338e20669bf708be50c9db8df5bf3dac5c0d81cc9e"
+    }
+  ],
+  "created_utc": "2026-07-17T13:51:48.547661Z",
+  "dataset_manifest_sha256": "a6d5e366551c56f0553b4c3cf191728b0d39bd7a8fe0bf56e3557a1bb6168c27",
+  "deterministic_algorithms": true,
+  "device": "cpu",
+  "dtype": "float64",
+  "manifest_sha256": "eda09a511eaa08c9917de8e144c824b7bffdafdded44022dcbd8ce9a3e90a153",
+  "model_id": "structured_delta_potential_mlp.v1",
+  "model_kind": "structured",
+  "model_seed": 43,
+  "numpy_version": "2.3.5",
+  "optimizer": {
+    "batch_indices": "PCG64(model_seed), materialized before either architecture is trained; the identical 4000x512 index schedule is consumed by both architectures for that seed",
+    "batch_size": 512,
+    "best_checkpoint": "lowest full-validation correction-force MSE; exact ties choose the earliest step",
+    "checkpoint_labels": [
+      "step-0000",
+      "step-0250",
+      "step-1000",
+      "step-2000",
+      "step-4000",
+      "best"
+    ],
+    "device": "cpu",
+    "dtype": "float64",
+    "fixed_checkpoints": [
+      0,
+      250,
+      1000,
+      2000,
+      4000
+    ],
+    "gradient_clip_global_norm": 1.0,
+    "learning_rate_final": 1e-05,
+    "learning_rate_initial": 0.001,
+    "loss": "mean squared error of the two-component correction acceleration against exact Deltaa*(q)",
+    "model_seeds": [
+      17,
+      29,
+      43
+    ],
+    "optimizer": "Adam",
+    "post_preregistration_tuning": false,
+    "runtime": {
+      "cuda_runtime": null,
+      "note": "Pinned before data generation; the bundled preflight had Python 3.12.13 and NumPy 2.3.5 but no Torch, so Torch is a deferred owner-authorized CPU install.",
+      "numpy": "2.3.5",
+      "python_preflight": "3.12.13",
+      "torch": "2.7.0",
+      "torch_build": "cpu-only"
+    },
+    "schedule": "cosine annealing over exactly 4000 optimizer steps",
+    "steps": 4000,
+    "validation_every_steps": 100,
+    "validation_steps": "0,100,...,4000"
+  },
+  "preregistration_sha256": "72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d",
+  "python_version": "3.12.13",
+  "schema_version": "pinn-h3.training-run.v1",
+  "source_manifest_sha256": "ce9370277c5a6c5ccfdbcdf97635443de53ef2d59fd5e31c686c7ac74099a8c9",
+  "torch_num_threads": 1,
+  "torch_version": "2.7.0+cpu",
+  "training_step": 4000,
+  "validation_history": [
+    {
+      "force_mse": 0.0012067431203708107,
+      "step": 0
+    },
+    {
+      "force_mse": 7.997301366456593e-05,
+      "step": 100
+    },
+    {
+      "force_mse": 2.1903570803446024e-05,
+      "step": 200
+    },
+    {
+      "force_mse": 1.0865704909788793e-05,
+      "step": 300
+    },
+    {
+      "force_mse": 8.24491919918471e-06,
+      "step": 400
+    },
+    {
+      "force_mse": 6.3434627341793635e-06,
+      "step": 500
+    },
+    {
+      "force_mse": 4.6359120279459e-06,
+      "step": 600
+    },
+    {
+      "force_mse": 3.377120828138887e-06,
+      "step": 700
+    },
+    {
+      "force_mse": 2.4491667870226006e-06,
+      "step": 800
+    },
+    {
+      "force_mse": 1.7512788027326785e-06,
+      "step": 900
+    },
+    {
+      "force_mse": 1.2690442474252996e-06,
+      "step": 1000
+    },
+    {
+      "force_mse": 9.996253500123366e-07,
+      "step": 1100
+    },
+    {
+      "force_mse": 7.398057680997797e-07,
+      "step": 1200
+    },
+    {
+      "force_mse": 6.13579269186068e-07,
+      "step": 1300
+    },
+    {
+      "force_mse": 5.462762521208951e-07,
+      "step": 1400
+    },
+    {
+      "force_mse": 4.900638918346207e-07,
+      "step": 1500
+    },
+    {
+      "force_mse": 4.62730459041101e-07,
+      "step": 1600
+    },
+    {
+      "force_mse": 4.458485349509155e-07,
+      "step": 1700
+    },
+    {
+      "force_mse": 4.563246638732725e-07,
+      "step": 1800
+    },
+    {
+      "force_mse": 4.0444135512945827e-07,
+      "step": 1900
+    },
+    {
+      "force_mse": 3.881937711539355e-07,
+      "step": 2000
+    },
+    {
+      "force_mse": 3.865186274387807e-07,
+      "step": 2100
+    },
+    {
+      "force_mse": 3.736608638274162e-07,
+      "step": 2200
+    },
+    {
+      "force_mse": 3.5588656372095333e-07,
+      "step": 2300
+    },
+    {
+      "force_mse": 3.619606011724255e-07,
+      "step": 2400
+    },
+    {
+      "force_mse": 3.4317133795464705e-07,
+      "step": 2500
+    },
+    {
+      "force_mse": 3.331679344181012e-07,
+      "step": 2600
+    },
+    {
+      "force_mse": 3.2532242625437523e-07,
+      "step": 2700
+    },
+    {
+      "force_mse": 3.203280653493714e-07,
+      "step": 2800
+    },
+    {
+      "force_mse": 3.1557564607696036e-07,
+      "step": 2900
+    },
+    {
+      "force_mse": 3.124181689066844e-07,
+      "step": 3000
+    },
+    {
+      "force_mse": 3.10224094611906e-07,
+      "step": 3100
+    },
+    {
+      "force_mse": 3.043264560737611e-07,
+      "step": 3200
+    },
+    {
+      "force_mse": 3.000275270456497e-07,
+      "step": 3300
+    },
+    {
+      "force_mse": 3.058025467538697e-07,
+      "step": 3400
+    },
+    {
+      "force_mse": 2.9610476907220617e-07,
+      "step": 3500
+    },
+    {
+      "force_mse": 2.9501828902514956e-07,
+      "step": 3600
+    },
+    {
+      "force_mse": 2.9365729199663645e-07,
+      "step": 3700
+    },
+    {
+      "force_mse": 2.9298564049346646e-07,
+      "step": 3800
+    },
+    {
+      "force_mse": 2.9247656134218135e-07,
+      "step": 3900
+    },
+    {
+      "force_mse": 2.9233666999471713e-07,
+      "step": 4000
+    }
+  ]
+}
