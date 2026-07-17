@@ -2002,3 +2002,28 @@ was demonstrated; no satisfaction or win promises.
 Files: reviews/040-fable-elite-orchestration.md; DECISIONS.md.
 Next: CORE-CODEX-01 executes W1 on quota return; OWNER runs Developer-Mode H4a trace tonight
 (H4-DECISION-3 due Jul-19 EOD), sends one bottle-defect sentence, recruits the naive learner.
+
+## [068] 2026-07-17 — TEMPORARY ORCHESTRATOR (Fable) — 040 addendum: W0 MCP hotfix, pacing law, June comprehension, CINEMA-3
+Status: ORDER ISSUED / W0 IS THE ONLY QUEUE-JUMPER
+OWNER hit "Invalid MCP tool schema for tool 'bridge_concepts'" creating the ChatGPT connector.
+Live-endpoint scan (initialize + tools/list both 200) shows ALL FOUR tool schemas use
+constructs outside ChatGPT's conservative validator subset: internal $ref pointers, const,
+anyOf unions, tuple-form items. W0 hotfix ordered (inline refs, const→enum, anyOf→merged
+object with enum discriminator, tuple→uniform items; deterministic server keeps strict
+validation — no constitutional loosening). AC: connector creates; four tools visible; runbook
+trace runs. Blocks H4a; H4-DECISION-3 Jul-19 EOD unchanged.
+Also ordered (reviews/042-fable-040-addendum.md): pacing law — probe 037 scene durations
+raised 45.5s→69s tonight, product cold-open must match or better, click-to-advance always;
+June-comprehension repair — three-sentence plain copy pre-approved, 10s two-path visual beat,
+hard AC = OWNER retells the June story in one sentence unprompted (gates RC); CINEMA-3 "THE
+ONE-WAY SKY" + interactive LIGHT BENDER delivered as verified probe
+(reviews/assets/042-onewaysky-probe.html — Schwarzschild null geodesics, b_crit bracketed
+[2.590/2.605] vs theory 2.598 r_s, photon-sphere hover, 4M/b convergence; five honest Hawking
+scenes incl. DERIVED-NEVER-MEASURED stamp scene) — rides W3, Light Bender outranks holography
+cinema, playable beats watchable. Honest-certainty answer filed: 040 is not "100% sure" and no
+such number exists; measured defects + testable gates are the certainty available; OWNER hands
++ naive learner remain the detectors. Grok 041 slot reserved (not yet in repo).
+Files: reviews/042-fable-040-addendum.md; reviews/assets/042-onewaysky-probe.html;
+reviews/assets/037-bottleneck-probe.html; DECISIONS.md.
+Next: Sol executes W0 immediately on wake, then W1 per [067]; OWNER retries connector after W0,
+pastes Grok 041, answers the bottle one-liner.
