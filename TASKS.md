@@ -114,7 +114,7 @@ naive-human gate never idles unrelated work. No Luna/verifier runs before `OWNER
     manual step-through; hidden tabs do no work; final frame enters the live workbench with Mirror
     one action away; no claim that string theory explains Transformers.
 
-- [ ] **JUICE-3 — Raise the product to the accepted probes' interaction bar** `[CORE-CODEX-01 / EXEC-DESIGN]`
+- [R] **JUICE-3 — Raise the product to the accepted probes' interaction bar** `[CORE-CODEX-01 / EXEC-DESIGN]`
   - **Depends:** STAGE-3, ALIVE-3, OPENING-3.
   - **AC:** code-native motion carries causality; learner amber, GPT blue, engine lime, and
     contradiction vermilion carry authorship; a persistent token bridge links graph and worlds;

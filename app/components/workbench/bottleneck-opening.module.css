@@ -3,8 +3,8 @@
   inset: 0;
   z-index: 1000;
   overflow: hidden;
-  color: #eaf7ff;
-  background: #04060c;
+  color: var(--paper);
+  background: var(--night-deep);
 }
 
 .canvas {
@@ -18,7 +18,7 @@
 }
 
 .canvas:focus-visible {
-  outline: 2px solid #d7f542;
+  outline: 2px solid var(--learner);
   outline-offset: -5px;
 }
 
@@ -32,7 +32,7 @@
 
 .caption span,
 .finalActions > span {
-  color: #62d5ff;
+  color: var(--gpt);
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: .12em;
@@ -50,7 +50,7 @@
 .caption p {
   max-width: 540px;
   margin: 0;
-  color: #b9d2de;
+  color: var(--paper-muted);
   font-family: var(--mono);
   font-size: clamp(11px, 1.15vw, 14px);
   line-height: 1.55;
@@ -62,14 +62,14 @@
   right: 20px;
   display: flex;
   align-items: stretch;
-  border: 1px solid rgba(98, 213, 255, .34);
+  border: 1px solid var(--night-rule);
   background: rgba(4, 6, 12, .88);
 }
 
 .controls button {
   min-height: 44px;
   padding: 0 14px;
-  border-right: 1px solid rgba(98, 213, 255, .22);
+  border-right: 1px solid var(--night-rule);
   color: #a8c6d4;
   background: transparent;
   font-family: var(--mono);
@@ -78,8 +78,8 @@
 }
 
 .controls button:last-child { border-right: 0; }
-.controls button:hover { color: #04060c; background: #62d5ff; }
-.controls .skip { color: #d7f542; }
+.controls button:hover { color: var(--night-deep); background: var(--paper); }
+.controls .skip { color: var(--learner); }
 
 .phaseRail {
   position: absolute;
@@ -116,9 +116,9 @@
   border-radius: 50%;
 }
 
-.phaseRail li[data-complete="true"] button { color: rgba(98, 213, 255, .55); }
+.phaseRail li[data-complete="true"] button { color: var(--gpt); opacity: .58; }
 .phaseRail li[data-complete="true"] i { background: currentColor; }
-.phaseRail li[data-current="true"] button { color: #d7f542; }
+.phaseRail li[data-current="true"] button { color: var(--learner); opacity: 1; }
 .phaseRail li[data-current="true"] i { width: 8px; height: 8px; background: currentColor; }
 
 .finalActions {
@@ -127,7 +127,7 @@
   bottom: clamp(52px, 8vh, 92px);
   width: min(590px, calc(100vw - 40px));
   padding: 22px;
-  border: 1px solid rgba(215, 245, 66, .52);
+  border: 1px solid var(--learner);
   background: rgba(4, 6, 12, .92);
 }
 
@@ -149,7 +149,7 @@
 .finalActions button {
   padding: 0 16px;
   border: 1px solid #394d57;
-  color: #b9d2de;
+  color: var(--paper-muted);
   background: transparent;
   font-family: var(--mono);
   font-size: 9px;
@@ -157,9 +157,9 @@
 }
 
 .finalActions .mirrorAction {
-  color: #071014;
-  background: #f0c96a;
-  border-color: #f0c96a;
+  color: var(--night-deep);
+  background: var(--learner);
+  border-color: var(--learner);
   font-weight: 700;
 }
 

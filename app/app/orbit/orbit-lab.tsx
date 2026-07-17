@@ -19,6 +19,7 @@ import {
   type PriorPinnRun,
   type ReferenceBundle,
 } from "@/lib/orbit";
+import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
 import { OrbitWorld } from "./orbit-world";
 import styles from "./orbit.module.css";
 
@@ -235,7 +236,7 @@ export function OrbitLab() {
   ) => modifyInitialState({ ...initialState, [key]: value });
 
   return (
-    <main className={styles.lab} data-domain={physicalDomain} data-prior-status={prior.status} data-started={experimentStarted}>
+    <main className={styles.lab} style={DESIGN_CSS_VARIABLES} data-domain={physicalDomain} data-prior-status={prior.status} data-started={experimentStarted}>
       <header className={styles.topbar}>
         <Link href="/" className={styles.wordmark} aria-label="NOETHER Curiosity Engine home">
           <b>NOETHER</b><span>Curiosity Engine</span>

@@ -15,7 +15,7 @@ test("root begins with touch and question, not a museum lobby or prediction toll
   assert.match(source, /<LivingOrbit/);
   assert.match(source, /What are you wondering\?/);
   assert.match(source, /A half-formed ‘why\?’ is enough/);
-  assert.match(source, /Drag the cyan arrow—or ask a question\. No lesson gate\./);
+  assert.match(source, /Drag your amber arrow—or ask a question\. No lesson gate\./);
   assert.doesNotMatch(source, /MuseumShell|RoomThresholds|START THE GUIDED TOUR|confidence/i);
 });
 
@@ -46,7 +46,7 @@ test("root guide is three performed actions, skippable, remembered, and storage-
   const [root, orbit] = await Promise.all([readFile(rootUrl, "utf8"), readFile(orbitUrl, "utf8")]);
   assert.match(root, /ROOT_TUTORIAL_KEY/);
   assert.match(root, /GUIDED START · \$\{rootGuideStep \+ 1\} \/ 3/);
-  assert.match(root, /Move the cyan velocity arrow—or start typing/);
+  assert.match(root, /Move your amber velocity arrow—or start typing/);
   assert.match(root, /Turn the question into a map/);
   assert.match(root, /Choose a branch with PLAY THIS/);
   assert.match(root, /SKIP GUIDE · FREE PLAY/);

@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { drawTrailWithDepth, drawVectorArrow } from "@/lib/design/canvas-kit";
+import { DESIGN_COLORS, withAlpha } from "@/lib/design/tokens";
 import styles from "./workbench.module.css";
 
 interface OrbitState { x: number; y: number; vx: number; vy: number }
@@ -125,21 +127,6 @@ export function LivingOrbit({
     observer.observe(canvas);
     resize();
 
-    const drawPath = (states: readonly OrbitState[], scale: number, color: string, alpha: number) => {
-      if (states.length < 2) return;
-      context.beginPath();
-      states.forEach((state, index) => {
-        const px = width / 2 + state.x * scale;
-        const py = height / 2 + state.y * scale;
-        if (index === 0) context.moveTo(px, py); else context.lineTo(px, py);
-      });
-      context.globalAlpha = alpha;
-      context.strokeStyle = color;
-      context.lineWidth = 1.5;
-      context.stroke();
-      context.globalAlpha = 1;
-    };
-
     const render = (now: number) => {
       const elapsed = Math.min(50, wallRef.current ? now - wallRef.current : 0);
       wallRef.current = now;
@@ -158,22 +145,29 @@ export function LivingOrbit({
       const px = width / 2 + state.x * scale;
       const py = height / 2 + state.y * scale;
       context.clearRect(0, 0, width, height);
-      context.strokeStyle = "rgba(121, 145, 158, .22)";
+      context.strokeStyle = withAlpha(DESIGN_COLORS.paperMuted, .22);
       context.lineWidth = 1;
       context.beginPath(); context.arc(width / 2, height / 2, scale, 0, Math.PI * 2); context.stroke();
-      drawPath(previewOrbit(state), scale, "#62d5ff", 0.22);
-      drawPath(trailRef.current, scale, "#d7f542", 0.72);
-      context.fillStyle = "#f0c96a";
+      const toScreen = (point: OrbitState) => ({ x: width / 2 + point.x * scale, y: height / 2 + point.y * scale });
+      drawTrailWithDepth(context, previewOrbit(state).map(toScreen), DESIGN_COLORS.engine, {
+        startAlpha: .025, endAlpha: .18, startWidth: .45, endWidth: 1.1,
+      });
+      drawTrailWithDepth(context, trailRef.current.map(toScreen), DESIGN_COLORS.engine, {
+        startAlpha: .05, endAlpha: .92, startWidth: .55, endWidth: 2.8,
+      });
+      context.fillStyle = DESIGN_COLORS.paperMuted;
       context.beginPath(); context.arc(width / 2, height / 2, compact ? 10 : 15, 0, Math.PI * 2); context.fill();
-      context.strokeStyle = "rgba(240, 201, 106, .25)";
+      context.strokeStyle = withAlpha(DESIGN_COLORS.paper, .25);
       context.beginPath(); context.arc(width / 2, height / 2, compact ? 18 : 29, 0, Math.PI * 2); context.stroke();
-      context.fillStyle = "#f2eee4";
+      context.fillStyle = DESIGN_COLORS.paper;
       context.beginPath(); context.arc(px, py, compact ? 5 : 7, 0, Math.PI * 2); context.fill();
       const arrowScale = compact ? 42 : 68;
       const endX = px + state.vx * arrowScale;
       const endY = py + state.vy * arrowScale;
-      context.strokeStyle = "#62d5ff"; context.fillStyle = "#62d5ff"; context.lineWidth = compact ? 2 : 3;
-      context.beginPath(); context.moveTo(px, py); context.lineTo(endX, endY); context.stroke();
+      drawVectorArrow(context, { x: px, y: py }, { x: endX, y: endY }, DESIGN_COLORS.learner, {
+        width: compact ? 2 : 3, head: compact ? 7 : 11,
+      });
+      context.fillStyle = DESIGN_COLORS.learner;
       context.beginPath(); context.arc(endX, endY, compact ? 5 : 8, 0, Math.PI * 2); context.fill();
       frame = requestAnimationFrame(render);
     };
@@ -204,7 +198,7 @@ export function LivingOrbit({
         onPointerDown={(event) => { dragRef.current = true; event.currentTarget.setPointerCapture(event.pointerId); updateRunning(false); setVelocityFromPointer(event.clientX, event.clientY); }}
         onPointerMove={(event) => { if (dragRef.current) setVelocityFromPointer(event.clientX, event.clientY); }}
         onPointerUp={(event) => { dragRef.current = false; event.currentTarget.releasePointerCapture(event.pointerId); }} />
-      {!compact && <div className={styles.orbitHint}><span>DRAG THE CYAN ARROW</span><b>{speed.toFixed(2)} × circular scale</b></div>}
+      {!compact && <div className={styles.orbitHint}><span>DRAG YOUR AMBER VELOCITY ARROW</span><b>{speed.toFixed(2)} × circular scale</b></div>}
       <div className={styles.orbitControls}>
         <button type="button" onClick={() => updateRunning(!running)}>{running ? "Pause" : "Play"}</button>
         <button type="button" onClick={() => { updateRunning(false); stepOnce(); }}>Step</button>

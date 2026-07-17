@@ -9,6 +9,7 @@ import {
   type ConstellationNodeInput, type ConstellationOperation, type ConstellationState,
   type PressureMeasurement, type PressureWorldConfig, type WorldProposal,
 } from "@/lib/curiosity";
+import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
 import { ConstellationMap } from "./constellation-map";
 import { BottleneckOpening } from "./bottleneck-opening";
 import { LivingOrbit } from "./living-orbit";
@@ -408,7 +409,7 @@ export function CuriosityWorkbench() {
   if (openingState === "checking") return <main className={styles.openingCheck} aria-label="Opening NOETHER" />;
   if (openingState === "visible") return <BottleneckOpening onEnter={enterWorkbench} onMirror={enterMirror} />;
 
-  return <main className={styles.workbench} data-surface={surface} data-phase={phase}>
+  return <main className={styles.workbench} style={DESIGN_CSS_VARIABLES} data-surface={surface} data-phase={phase}>
     <header className={styles.workbenchHeader}>
       <button type="button" className={styles.wordmark} onClick={() => { setSurface("world"); setPhase("free"); }}><b>NOETHER</b><span>THE CURIOSITY ENGINE</span></button>
       {question && <p className={styles.currentQuestion}>{question}</p>}
@@ -425,9 +426,9 @@ export function CuriosityWorkbench() {
       <div className={styles.exampleSparks} aria-label="Worked examples with prepared maps">{EXAMPLES.map((example) =>
         <button key={example.short} type="button" title={example.full} onClick={() => chooseExample(example.full)}><i /><span><small>WORKED EXAMPLE · PREPARED MAP</small>{example.short}</span></button>)}</div>
       {rootGuideStep !== null ? <aside className={styles.rootGuide} aria-live="polite">
-        <p>{rootGuideStep === 0 ? "Move the cyan velocity arrow—or start typing. Either path is valid." : "Turn the question into a map. Nothing has answered it yet."}</p>
+        <p>{rootGuideStep === 0 ? "Move your amber velocity arrow—or start typing. Either path is valid." : "Turn the question into a map. Nothing has answered it yet."}</p>
         <button type="button" onClick={dismissRootGuide}>SKIP GUIDE · FREE PLAY</button>
-      </aside> : <p>Drag the cyan arrow—or ask a question. No lesson gate.</p>}
+      </aside> : <p>Drag your amber arrow—or ask a question. No lesson gate.</p>}
     </div></section>}
 
     {phase !== "free" && <div className={styles.surfaceStage}>

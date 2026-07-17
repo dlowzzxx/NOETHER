@@ -19,6 +19,8 @@ import {
   type OrbitViewport,
   type Point2,
 } from "@/lib/orbit";
+import { drawStateGlow, drawTrailWithDepth, drawVectorArrow } from "@/lib/design/canvas-kit";
+import { DESIGN_COLORS, withAlpha } from "@/lib/design/tokens";
 import styles from "./orbit.module.css";
 
 type FollowTarget = "fit" | "craft" | "free";
@@ -127,10 +129,10 @@ export function OrbitWorld({
       viewportRef.current = viewport;
 
       context.clearRect(0, 0, width, height);
-      context.fillStyle = "#050a0d";
+      context.fillStyle = DESIGN_COLORS.nightDeep;
       context.fillRect(0, 0, width, height);
 
-      context.fillStyle = "rgba(199, 231, 238, 0.16)";
+      context.fillStyle = withAlpha(DESIGN_COLORS.paper, .16);
       for (let star = 0; star < 70; star += 1) {
         const x = (star * 97 + 31) % Math.max(1, Math.floor(width));
         const y = (star * 53 + 17) % Math.max(1, Math.floor(height));
@@ -139,7 +141,7 @@ export function OrbitWorld({
 
       const origin = worldToScreen({ x: 0, y: 0 }, viewport);
       if (overlays.domain) {
-        context.strokeStyle = "rgba(116, 205, 225, 0.14)";
+        context.strokeStyle = withAlpha(DESIGN_COLORS.engine, .14);
         context.lineWidth = 1;
         for (const multiplier of [1.5, 2, 3]) {
           context.beginPath();
@@ -176,33 +178,28 @@ export function OrbitWorld({
       ) => {
         const last = Math.min(visibleIndex, trace.samples.length - 1);
         if (last < 1) return;
-        context.save();
-        context.globalAlpha = alpha;
-        context.strokeStyle = color;
-        context.lineWidth = lineWidth;
-        context.setLineDash([...dash]);
-        context.beginPath();
-        for (let sampleIndex = 0; sampleIndex <= last; sampleIndex += 1) {
-          const point = worldToScreen(trace.samples[sampleIndex].state, viewport);
-          if (sampleIndex === 0) context.moveTo(point.x, point.y);
-          else context.lineTo(point.x, point.y);
-        }
-        context.stroke();
-        context.restore();
+        const points = trace.samples.slice(0, last + 1).map((sample) => worldToScreen(sample.state, viewport));
+        drawTrailWithDepth(context, points, color, {
+          startAlpha: Math.min(alpha, alpha * .12),
+          endAlpha: alpha,
+          startWidth: Math.max(.4, lineWidth * .35),
+          endWidth: lineWidth,
+          dash,
+        });
       };
 
       if (instrumentsVisible && overlays.trainingSupport) {
-        drawTrace(supportTrace, "#f1b85b", supportTrace.samples.length - 1, [5, 7], 0.42, 1.2);
+        drawTrace(supportTrace, DESIGN_COLORS.gpt, supportTrace.samples.length - 1, [5, 7], .42, 1.2);
       }
-      if (instrumentsVisible) drawTrace(reference, "#a9eaf1", reference.samples.length - 1, [], 0.16, 1);
-      drawTrace(reference, "#a9eaf1", index, [], 0.95, 2.4);
+      if (instrumentsVisible) drawTrace(reference, DESIGN_COLORS.engine, reference.samples.length - 1, [], .16, 1);
+      drawTrace(reference, DESIGN_COLORS.engine, index, [], .95, 2.6);
       if (instrumentsVisible && prior) {
-        drawTrace(prior, "#f1b85b", prior.samples.length - 1, [6, 6], 0.12, 1);
-        drawTrace(prior, "#f1b85b", index, [7, 5], 0.95, 2.2);
+        drawTrace(prior, DESIGN_COLORS.gpt, prior.samples.length - 1, [6, 6], .12, 1);
+        drawTrace(prior, DESIGN_COLORS.gpt, index, [7, 5], .95, 2.2);
       }
 
       if (overlays.errorVectors && prior) {
-        context.strokeStyle = "rgba(255, 110, 112, 0.78)";
+        context.strokeStyle = withAlpha(DESIGN_COLORS.vermilion, .78);
         context.lineWidth = 1;
         const finalIndex = Math.min(index, reference.samples.length - 1, prior.samples.length - 1);
         for (let sampleIndex = 0; sampleIndex <= finalIndex; sampleIndex += 30) {
@@ -216,7 +213,7 @@ export function OrbitWorld({
       }
 
       if (overlays.collocationPolicy) {
-        context.fillStyle = "rgba(181, 126, 255, 0.72)";
+        context.fillStyle = withAlpha(DESIGN_COLORS.gpt, .72);
         const policyIndices = [0, 3, 7, 12, 20, 33, 90, 180, 270, 360, 450, 540, 630, 688, 700, 708, 714, 718, 720];
         for (const policyIndex of policyIndices) {
           const point = supportTrace.samples[Math.min(policyIndex, supportTrace.samples.length - 1)];
@@ -229,7 +226,7 @@ export function OrbitWorld({
       }
 
       if (overlays.learnerArc && learnerArc.length > 1) {
-        context.strokeStyle = "rgba(255, 114, 202, 0.88)";
+        context.strokeStyle = withAlpha(DESIGN_COLORS.learner, .88);
         context.lineWidth = 2;
         context.setLineDash([3, 5]);
         context.beginPath();
@@ -245,7 +242,8 @@ export function OrbitWorld({
       const currentReferencePoint = reference.samples[Math.min(index, reference.samples.length - 1)];
       if (currentReferencePoint) {
         const point = worldToScreen(currentReferencePoint.state, viewport);
-        context.fillStyle = "#d9fbff";
+        drawStateGlow(context, point, 7, DESIGN_COLORS.engine, .9);
+        context.fillStyle = DESIGN_COLORS.engine;
         context.beginPath();
         context.arc(point.x, point.y, 5, 0, Math.PI * 2);
         context.fill();
@@ -253,30 +251,20 @@ export function OrbitWorld({
       const currentPriorPoint = prior?.samples[Math.min(index, prior.samples.length - 1)];
       if (currentPriorPoint) {
         const point = worldToScreen(currentPriorPoint.state, viewport);
-        context.fillStyle = "#f1b85b";
+        drawStateGlow(context, point, 6, DESIGN_COLORS.gpt, .6);
+        context.fillStyle = DESIGN_COLORS.gpt;
         context.fillRect(point.x - 4, point.y - 4, 8, 8);
       }
 
       const launch = worldToScreen(initialState, viewport);
       const velocityTip = worldToScreen(velocityHandleTip(initialState), viewport);
-      context.strokeStyle = editable ? "#ff79cc" : "rgba(255, 121, 204, 0.55)";
-      context.fillStyle = editable ? "#ff79cc" : "rgba(255, 121, 204, 0.7)";
-      context.lineWidth = 2.4;
-      context.beginPath();
-      context.moveTo(launch.x, launch.y);
-      context.lineTo(velocityTip.x, velocityTip.y);
-      context.stroke();
-      const arrowAngle = Math.atan2(velocityTip.y - launch.y, velocityTip.x - launch.x);
-      context.beginPath();
-      context.moveTo(velocityTip.x, velocityTip.y);
-      context.lineTo(velocityTip.x - Math.cos(arrowAngle - 0.55) * 10, velocityTip.y - Math.sin(arrowAngle - 0.55) * 10);
-      context.lineTo(velocityTip.x - Math.cos(arrowAngle + 0.55) * 10, velocityTip.y - Math.sin(arrowAngle + 0.55) * 10);
-      context.closePath();
-      context.fill();
+      const learnerColor = editable ? DESIGN_COLORS.learner : withAlpha(DESIGN_COLORS.learner, .58);
+      drawVectorArrow(context, launch, velocityTip, learnerColor, { width: 2.4, head: 10 });
+      context.fillStyle = learnerColor;
       context.beginPath();
       context.arc(launch.x, launch.y, editable ? 7 : 5, 0, Math.PI * 2);
       context.fill();
-      context.strokeStyle = "#050a0d";
+      context.strokeStyle = DESIGN_COLORS.nightDeep;
       context.lineWidth = 2;
       context.stroke();
 

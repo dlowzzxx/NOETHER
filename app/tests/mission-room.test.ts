@@ -66,7 +66,7 @@ test("the route is a continuously integrated game rather than a precomputed char
   assert.match(runtime, /REENTRY_APPROACH_REACHED/);
   assert.match(canvas, /interpolateGuidedMissionState/);
   assert.match(canvas, /runtime\.trail/);
-  assert.match(canvas, /THRUST/);
+  assert.match(canvas, /YOUR BURN/);
   assert.match(canvas, /VELOCITY/);
 });
 

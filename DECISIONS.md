@@ -1753,3 +1753,28 @@ Files: Bottleneck opening component/CSS; Curiosity Workbench/CSS; Living Orbit; 
 TASKS.md, CURIOSITY-ENGINE.md, DECISIONS.md.
 Next: JUICE-3's shared authorship tokens/canvas grammar, then make the Mirror compute a real diff on
 the learner's map rather than leaving the opening as a beautiful claim.
+
+## [060] 2026-07-17 — CORE-CODEX-01 — JUICE-3 authorship signature and canvas bridge landed
+Status: LOCAL IMPLEMENTATION READY / EXPERIENCE STILL OWNER-JUDGED
+One code-owned token source now feeds CSS variables and every live canvas. Amber means learner,
+blue means GPT/model, lime means deterministic engine/measurement, and vermilion means contradiction,
+invention, refusal, or broken authority. Graph selection preserves the node actor instead of turning
+every selected node learner-amber. Orbit's physics calculation is lime, old AI movie blue, and
+learner launch/prediction amber in both DOM legend and canvas. The Bottleneck uses amber for the
+original thought, blue for reconstruction, and vermilion for loss/invention.
+
+The shared canvas kit supplies depth-falloff trails, state glow, vector arrows, text wrapping, and
+easing. Living Orbit, guided Artemis, custom Artemis, Orbit Lab, and the Bottleneck import it rather
+than maintaining private semantic palettes. Trails now brighten/thicken toward the present. Guided
+and custom Artemis camera targets ease unless reduced motion or free camera requires an immediate
+view. A guided Artemis burn emits an amber state-linked flare and **YOUR BURN** vector only during
+the modeled burn; this does not alter the integrator. Reduced motion preserves scientific trails and
+uses immediate camera endpoints.
+
+Evidence: 37/37 focused design/curiosity/Mission/Orbit source and contract tests pass; TypeScript and
+ESLint pass. The production build is run at the checkpoint. No public deployment, API/model call,
+credential, Developer Mode, dependency installation, or submission action occurred.
+Files: design tokens/canvas kit/tests; all live canvas consumers; Workbench/Orbit semantic CSS;
+Mission/Orbit/Workbench roots; package test manifest; TASKS.md, DESIGN.md, DECISIONS.md.
+Next: MIRROR-3 must compute a deterministic diff on a real learner-owned map. The cinematic opening
+is not allowed to stand in for that measurement.

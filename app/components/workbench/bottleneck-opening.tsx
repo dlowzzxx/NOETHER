@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { CANVAS_EASING, drawStateGlow } from "@/lib/design/canvas-kit";
+import { DESIGN_COLORS, DESIGN_CSS_VARIABLES, withAlpha } from "@/lib/design/tokens";
 import styles from "./bottleneck-opening.module.css";
 
 const PHASES = [
@@ -94,10 +96,8 @@ const STARS = Array.from({ length: 130 }, (_, index) => ({
 }));
 
 const clamp = (value: number, minimum = 0, maximum = 1) => Math.max(minimum, Math.min(maximum, value));
-const ease = (value: number) => value < .5
-  ? 4 * value * value * value
-  : 1 - Math.pow(-2 * value + 2, 3) / 2;
-const easeOut = (value: number) => 1 - Math.pow(1 - value, 3);
+const ease = CANVAS_EASING.inOutCubic;
+const easeOut = CANVAS_EASING.outCubic;
 
 function roundedRect(
   context: CanvasRenderingContext2D,
@@ -111,21 +111,6 @@ function roundedRect(
   context.roundRect(x, y, width, height, radius);
 }
 
-function drawGlow(context: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string) {
-  context.save();
-  context.globalAlpha = .14;
-  context.fillStyle = color;
-  context.beginPath();
-  context.arc(x, y, radius * 3.6, 0, Math.PI * 2);
-  context.fill();
-  context.globalAlpha = .32;
-  context.beginPath();
-  context.arc(x, y, radius * 2.1, 0, Math.PI * 2);
-  context.fill();
-  context.globalAlpha = 1;
-  context.restore();
-}
-
 function drawScene(
   context: CanvasRenderingContext2D,
   width: number,
@@ -135,12 +120,12 @@ function drawScene(
   progress: number,
 ) {
   context.clearRect(0, 0, width, height);
-  context.fillStyle = "#04060c";
+  context.fillStyle = DESIGN_COLORS.nightDeep;
   context.fillRect(0, 0, width, height);
 
   for (const star of STARS) {
     const alpha = .16 + .22 * (.5 + .5 * Math.sin(now * .001 + star.phase));
-    context.fillStyle = `rgba(175, 208, 224, ${alpha})`;
+    context.fillStyle = withAlpha(DESIGN_COLORS.paperMuted, alpha);
     context.fillRect(star.x * width, star.y * height, star.size, star.size);
   }
 
@@ -215,11 +200,11 @@ function drawScene(
       if (severed && !snaps) return;
       if (severed && snaps) {
         context.setLineDash([6, 5]);
-        context.strokeStyle = `rgba(255, 113, 91, ${clamp(1 - Math.max(a.serialized, b.serialized))})`;
+        context.strokeStyle = withAlpha(DESIGN_COLORS.vermilion, clamp(1 - Math.max(a.serialized, b.serialized)));
         context.lineWidth = 2;
       } else {
         const depth = (a.z + b.z + 2) / 4;
-        context.strokeStyle = `rgba(98, 213, 255, ${.10 + depth * .22})`;
+        context.strokeStyle = withAlpha(DESIGN_COLORS.learner, .10 + depth * .22);
         context.lineWidth = 1;
       }
       context.beginPath();
@@ -229,7 +214,7 @@ function drawScene(
       context.setLineDash([]);
       if (phase === 1) {
         const travel = (now * .00035 + edgeIndex * .19) % 1;
-        context.fillStyle = "rgba(215, 245, 66, .88)";
+        context.fillStyle = withAlpha(DESIGN_COLORS.gpt, .88);
         context.beginPath();
         context.arc(a.x + (b.x - a.x) * travel, a.y + (b.y - a.y) * travel, 1.7, 0, Math.PI * 2);
         context.fill();
@@ -240,13 +225,13 @@ function drawScene(
       const position = positions[index]!;
       if (position.serialized > .96) return;
       const nodeRadius = 5 + 4 * position.scale;
-      drawGlow(context, position.x, position.y, nodeRadius, "#62d5ff");
-      context.fillStyle = node.fate === "lost" && phase === 2 ? "#ff715b" : "#e7fbff";
+      drawStateGlow(context, position, nodeRadius, DESIGN_COLORS.learner, .72);
+      context.fillStyle = node.fate === "lost" && phase === 2 ? DESIGN_COLORS.vermilion : DESIGN_COLORS.learner;
       context.beginPath();
       context.arc(position.x, position.y, nodeRadius * .48, 0, Math.PI * 2);
       context.fill();
       if (!compact || index % 2 === 0) {
-        context.fillStyle = "rgba(198, 232, 243, .86)";
+        context.fillStyle = withAlpha(DESIGN_COLORS.paper, .86);
         context.font = `${compact ? 8 : 9}px IBM Plex Mono, monospace`;
         context.textAlign = "center";
         context.fillText(node.label, position.x, position.y - nodeRadius - 7);
@@ -264,42 +249,42 @@ function drawScene(
       context.fillStyle = active ? "rgba(17, 42, 57, .94)" : "rgba(17, 42, 57, .20)";
       context.fill();
       context.strokeStyle = active
-        ? FILLER_SLOTS.has(index) ? "rgba(113, 146, 255, .52)" : "rgba(98, 213, 255, .86)"
-        : "rgba(98, 213, 255, .18)";
+        ? FILLER_SLOTS.has(index) ? withAlpha(DESIGN_COLORS.paperMuted, .52) : withAlpha(DESIGN_COLORS.gpt, .86)
+        : withAlpha(DESIGN_COLORS.gpt, .18);
       context.lineWidth = index === 4 || index === 5 ? 2 : 1;
       context.stroke();
-      context.fillStyle = active ? "#e7fbff" : "rgba(183, 220, 235, .24)";
+      context.fillStyle = active ? DESIGN_COLORS.paper : withAlpha(DESIGN_COLORS.paperMuted, .24);
       context.font = `${compact ? 7 : 9}px IBM Plex Mono, monospace`;
       context.textAlign = "center";
       context.fillText(token, x + widthOfToken / 2, y + 18);
     });
     context.textAlign = "left";
-    context.fillStyle = "rgba(113, 146, 255, .72)";
+    context.fillStyle = withAlpha(DESIGN_COLORS.gpt, .72);
     context.font = "9px IBM Plex Mono, monospace";
     context.fillText("1-D TOKEN STREAM →", Math.max(16, tokenStart), tokenY - 25);
     if (phase > 2 || progress > .62) {
       lostNodes.forEach((_, index) => {
-        context.fillStyle = "rgba(255, 113, 91, .78)";
+        context.fillStyle = withAlpha(DESIGN_COLORS.vermilion, .78);
         context.beginPath();
         context.arc(width / 2 - lostNodes.length * 12 + index * 24, tokenY + 45, 3, 0, Math.PI * 2);
         context.fill();
       });
       context.textAlign = "center";
-      context.fillStyle = "rgba(255, 113, 91, .76)";
+      context.fillStyle = withAlpha(DESIGN_COLORS.vermilion, .76);
       context.fillText("7 RELATIONS / CONCEPTS LEFT OUT", width / 2, tokenY + 68);
     }
   }
 
   if (phase === 2) {
     const pulse = 1 + .1 * Math.sin(now * .006);
-    context.strokeStyle = "rgba(215, 245, 66, .94)";
+    context.strokeStyle = withAlpha(DESIGN_COLORS.paper, .94);
     context.lineWidth = 3 * pulse;
     context.beginPath();
     context.moveTo(slit.x, slit.y - 62);
     context.lineTo(slit.x, slit.y + 62);
     context.stroke();
     context.textAlign = "center";
-    context.fillStyle = "rgba(215, 245, 66, .82)";
+    context.fillStyle = withAlpha(DESIGN_COLORS.paper, .82);
     context.font = "9px IBM Plex Mono, monospace";
     context.fillText("SERIALIZER · ONE TOKEN AT A TIME", slit.x, slit.y - 72);
   }
@@ -320,7 +305,7 @@ function drawScene(
 
     context.save();
     context.globalAlpha = .22 * reveal;
-    context.strokeStyle = "#7192ff";
+    context.strokeStyle = DESIGN_COLORS.learner;
     context.setLineDash([4, 5]);
     EDGES.slice(0, 14).forEach(([from, to]) => {
       const a = THOUGHT_NODES[from]!;
@@ -335,7 +320,7 @@ function drawScene(
     REBUILT_EDGES.forEach(([from, to, invented]) => {
       const a = rebuiltPositions[from]!;
       const b = rebuiltPositions[to]!;
-      context.strokeStyle = invented ? `rgba(255, 113, 91, ${.72 * reveal})` : `rgba(98, 213, 255, ${.62 * reveal})`;
+      context.strokeStyle = invented ? withAlpha(DESIGN_COLORS.vermilion, .72 * reveal) : withAlpha(DESIGN_COLORS.gpt, .62 * reveal);
       context.lineWidth = invented ? 2 : 1.3;
       if (invented) context.setLineDash([5, 4]);
       context.beginPath();
@@ -351,41 +336,41 @@ function drawScene(
       if (delayedReveal <= 0) return;
       context.globalAlpha = delayedReveal;
       if (node.invented) {
-        context.strokeStyle = "#ff715b";
+        context.strokeStyle = DESIGN_COLORS.vermilion;
         context.setLineDash([4, 3]);
         context.beginPath();
         context.arc(position.x, position.y, 8, 0, Math.PI * 2);
         context.stroke();
         context.setLineDash([]);
       } else {
-        drawGlow(context, position.x, position.y, 7, "#62d5ff");
-        context.fillStyle = "#e7fbff";
+        drawStateGlow(context, position, 7, DESIGN_COLORS.gpt, .72);
+        context.fillStyle = DESIGN_COLORS.gpt;
         context.beginPath();
         context.arc(position.x, position.y, 3.5, 0, Math.PI * 2);
         context.fill();
       }
-      context.fillStyle = node.invented ? "#ff806e" : "rgba(210, 239, 248, .9)";
+      context.fillStyle = node.invented ? DESIGN_COLORS.vermilion : withAlpha(DESIGN_COLORS.paper, .9);
       context.font = `${compact ? 7 : 9}px IBM Plex Mono, monospace`;
       context.textAlign = "center";
       context.fillText(`${node.label}${node.invented ? " · NEVER YOURS" : ""}`, position.x, position.y - 13);
       context.globalAlpha = 1;
     });
 
-    context.fillStyle = "rgba(98, 213, 255, .68)";
+    context.fillStyle = withAlpha(DESIGN_COLORS.gpt, .68);
     context.font = "9px IBM Plex Mono, monospace";
     context.textAlign = "center";
     context.fillText("WHAT CAME BACK", rebuiltCenter.x, rebuiltCenter.y + rebuiltRadius + 30);
-    context.fillStyle = "rgba(113, 146, 255, .52)";
+    context.fillStyle = withAlpha(DESIGN_COLORS.learner, .52);
     context.fillText("WHAT YOU MEANT · GHOST", ghostCenter.x, ghostCenter.y + rebuiltRadius + 30);
   }
 
   if (phase >= 4) {
     const reveal = phase === 4 ? easeOut(progress) : 1;
     const counters = [
-      ["3", "SURVIVED", "#d7f542"],
-      ["4→2", "MERGED", "#62d5ff"],
-      ["7", "LOST", "#ff715b"],
-      ["2", "INVENTED", "#ff806e"],
+      ["3", "SURVIVED", DESIGN_COLORS.learner],
+      ["4→2", "MERGED", DESIGN_COLORS.gpt],
+      ["7", "LOST", DESIGN_COLORS.vermilion],
+      ["2", "INVENTED", DESIGN_COLORS.vermilion],
     ] as const;
     const counterWidth = Math.min(118, width / 4.5);
     const startX = width / 2 - counters.length * counterWidth / 2;
@@ -549,7 +534,7 @@ export function BottleneckOpening({ onEnter, onMirror }: BottleneckOpeningProps)
   const definition = PHASES[phase];
   const isFinal = phase === PHASES.length - 1;
 
-  return <main className={styles.opening} role="dialog" aria-modal="true" aria-labelledby="bottleneck-title">
+  return <main className={styles.opening} style={DESIGN_CSS_VARIABLES} role="dialog" aria-modal="true" aria-labelledby="bottleneck-title">
     <canvas
       ref={canvasRef}
       className={styles.canvas}

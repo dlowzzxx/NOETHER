@@ -3,9 +3,9 @@
   --orbit-panel: #0b1217;
   --orbit-rule: #26343d;
   --orbit-muted: #93a4ac;
-  --orbit-reference: #a9eaf1;
-  --orbit-prior: #f1b85b;
-  --orbit-learner: #ff79cc;
+  --orbit-reference: var(--engine);
+  --orbit-prior: var(--gpt);
+  --orbit-learner: var(--learner);
   display: grid;
   grid-template-rows: 52px minmax(0, 1fr);
   width: 100vw;
@@ -67,7 +67,8 @@
   white-space: nowrap;
 }
 
-.statusPill[data-status="danger"] { border-color: #8d3f48; color: #ff8c92; }
+.statusPill[data-status="sealed"] { border-color: var(--orbit-rule); color: var(--orbit-muted); }
+.statusPill[data-status="danger"] { border-color: var(--vermilion); color: var(--vermilion); }
 
 .instrument {
   display: grid;
@@ -326,8 +327,8 @@ details:not([open]) > .sectionHeading { margin-bottom: 0; }
 .modelCard code { width: max-content; padding: 3px 5px; color: var(--orbit-learner); background: #281525; font-family: var(--mono); font-size: 8px; }
 .modelCard p { margin: 1px 0 0; color: #b9c3bd; font-size: 10px; line-height: 1.4; }
 
-.caseVerdict { display: grid; gap: 6px; padding: 14px; border-bottom: 1px solid var(--orbit-rule); border-left: 3px solid #ff8c92; background: #1a0c0f; }
-.caseVerdict span { color: #ff8c92; font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+.caseVerdict { display: grid; gap: 6px; padding: 14px; border-bottom: 1px solid var(--orbit-rule); border-left: 3px solid var(--vermilion); background: #1a0c0f; }
+.caseVerdict span { color: var(--vermilion); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
 .caseVerdict b { color: #ffd5d7; font-size: 15px; }
 .caseVerdict p { margin: 0; color: #ceb7ba; font-size: 10px; line-height: 1.45; }
 
@@ -352,7 +353,7 @@ details:not([open]) > .sectionHeading { margin-bottom: 0; }
 .toggleGrid button[aria-pressed="true"] { border-color: #7996a0; color: #071015; background: var(--orbit-reference); }
 .drawButton { width: 100%; margin-top: 8px; color: var(--orbit-learner); }
 .drawButton[aria-pressed="true"] { color: #071015; background: var(--orbit-learner); }
-.policyWarning { padding-left: 8px; border-left: 2px solid #b57eff; color: #c9afe7; }
+.policyWarning { padding-left: 8px; border-left: 2px solid var(--gpt); color: var(--paper-muted); }
 
 .predictionControls { margin-top: 8px; padding: 0 2px; }
 .predictionControls > p { margin: 0 0 9px; color: var(--orbit-muted); font-size: 10px; line-height: 1.4; }

@@ -27,6 +27,7 @@ import type {
   MissionCameraTarget,
 } from "@/lib/mission/index.ts";
 import { guidedCameraTarget } from "@/lib/mission/camera-director.ts";
+import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
 import { MissionCanvas } from "./mission-canvas";
 import styles from "./mission.module.css";
 
@@ -394,7 +395,7 @@ export function MissionLab() {
   };
 
   return (
-    <main className={styles.shell} data-run-status={runtime.status} data-started={missionStarted}>
+    <main className={styles.shell} style={DESIGN_CSS_VARIABLES} data-run-status={runtime.status} data-started={missionStarted}>
       <div
         ref={surfaceRef}
         className={styles.appSurface}

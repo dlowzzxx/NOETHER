@@ -1,6 +1,6 @@
 .workbench {
   --field: #071014; --field-raised: #0d1a20; --rule: #263b45; --muted: #8ea1a9;
-  --human: #f0c96a; --ai: #62d5ff; --measure: #d7f542; --alert: #ff806e;
+  --human: var(--learner); --ai: var(--gpt); --measure: var(--engine); --alert: var(--vermilion);
   --inspector-width: min(330px, 30vw);
   display: grid; grid-template-rows: 52px minmax(0, 1fr); width: 100vw; min-height: 100vh;
   min-height: 100svh; overflow: hidden; color: #f2eee4; background: var(--field);
@@ -22,14 +22,14 @@
 .orbitStage[data-compact="true"] { position: relative; min-height: 260px; }
 .orbitCanvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
 .orbitHint { position: absolute; top: 28px; right: 30px; display: grid; gap: 5px; text-align: right; }
-.orbitHint span { color: var(--ai); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; }
+.orbitHint span { color: var(--human); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; }
 .orbitHint b { font-family: var(--mono); font-size: 12px; font-weight: 500; }
 .orbitControls { position: absolute; right: 26px; bottom: 28px; display: flex; align-items: center; gap: 1px; border: 1px solid var(--rule); background: #071014; }
 .orbitControls button { min-width: 44px; min-height: 44px; padding: 0 16px; border-right: 1px solid var(--rule); background: transparent; font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
 .orbitDirectionControls { display: flex; align-self: stretch; }
-.orbitDirectionControls button { padding: 0; color: var(--ai); font-size: 15px; }
+.orbitDirectionControls button { padding: 0; color: var(--human); font-size: 15px; }
 .orbitControls label { display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--muted); font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
-.orbitControls input { width: 110px; accent-color: var(--ai); }
+.orbitControls input { width: 110px; accent-color: var(--human); }
 .orbitQuestion { position: absolute; right: 28px; bottom: 88px; margin: 0; color: var(--ai); font-size: 13px; }
 
 .questionDock { position: absolute; top: clamp(26px, 7vh, 78px); left: clamp(22px, 5vw, 74px); z-index: 5; width: min(620px, calc(100vw - 44px)); padding: 22px; border: 1px solid var(--rule); background: rgba(7, 16, 20, .92); }
@@ -41,7 +41,7 @@
 .questionInput button:disabled { color: #68767c; background: #27363d; }
 .exampleSparks { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 12px; }
 .exampleSparks button { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 7px 11px; border: 1px solid var(--rule); color: #c2cdd1; background: transparent; font-size: 11px; text-align: left; }
-.exampleSparks i { width: 6px; height: 6px; border-radius: 50%; background: var(--ai); }
+.exampleSparks i { width: 6px; height: 6px; border-radius: 50%; background: var(--paper); }
 .exampleSparks span { display: grid; gap: 3px; }
 .exampleSparks small { color: var(--ai); font-family: var(--mono); font-size: 7px; letter-spacing: .06em; }
 .questionDock > p { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
@@ -79,10 +79,17 @@
 .constellationNode em { display: block; margin-top: 6px; color: var(--human); font-family: var(--mono); font-size: 7px; font-style: normal; }
 .constellationNode[data-actor="learner"] { border-color: var(--human); }
 .constellationNode[data-actor="learner"] small { color: var(--human); }
+.constellationNode[data-actor="engine"] { border-color: var(--measure); }
+.constellationNode[data-actor="engine"] small { color: var(--measure); }
+.constellationNode[data-actor="source"] { border-color: var(--paper); }
+.constellationNode[data-actor="source"] small { color: var(--paper-muted); }
 .constellationNode[data-kind="measurement"] { border: 3px double var(--measure); }
 .constellationNode[data-kind="measurement"] small { color: var(--measure); }
 .constellationNode[data-kind="open_question"] { border-style: dashed; border-color: var(--alert); }
-.constellationNode[data-selected="true"] { color: var(--field); background: var(--human); border-color: var(--human); }
+.constellationNode[data-selected="true"] { color: var(--field); background: var(--ai); border-color: var(--ai); }
+.constellationNode[data-actor="learner"][data-selected="true"] { background: var(--human); border-color: var(--human); }
+.constellationNode[data-actor="engine"][data-selected="true"] { background: var(--measure); border-color: var(--measure); }
+.constellationNode[data-actor="source"][data-selected="true"] { background: var(--paper); border-color: var(--paper); }
 .constellationNode[data-selected="true"] small, .constellationNode[data-selected="true"] em { color: var(--field); }
 .constellationNode[data-rejected="true"] { opacity: .28; text-decoration: line-through; }
 .nodeInspector { position: absolute; top: 0; right: 0; bottom: 58px; z-index: 10; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; width: var(--inspector-width); padding: 28px 22px; overflow-y: auto; border-left: 1px solid var(--rule); background: #0a151a; }

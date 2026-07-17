@@ -27,6 +27,25 @@ Functional browser slices—not static references—are the design review surfac
 `INTERACTION.md` owns the shared behavioral grammar. Its verbs are internal design language; actual
 controls use the most obvious context-specific wording proven by the OWNER/naive-human walk.
 
+### Reset-3 signature — authorship is visible before it is explained
+
+The live Reset-3 product uses one semantic color contract in DOM and canvas:
+
+- learner words, predictions, edits, handles, and burns are amber (`--learner`);
+- GPT/model proposals and reconstructions are blue (`--gpt`), never evidence-colored;
+- deterministic trajectories and measured results are lime (`--engine`);
+- contradictions, invented content, refusals, and broken references are vermilion (`--vermilion`).
+
+Selection never overwrites authorship color. A blue proposal becomes a separate lime result after a
+test; it does not silently change ownership. `app/lib/design/tokens.ts` is the executable color
+source for canvas and the CSS-variable bridge. `app/lib/design/canvas-kit.ts` owns shared causal
+glow, depth-falloff trails, vector arrows, text wrapping, and easing. Physical-body colors may remain
+domain-specific, but none may impersonate learner/GPT/evidence semantics.
+
+Depth falloff points toward the current simulation state. Camera easing may change presentation but
+not numerical state. Burn flare exists only during a modeled burn. Reduced motion keeps trails,
+vectors, markers, and step controls while removing decorative time-based motion.
+
 Status: **OWNER-RESET MUSEUM DIRECTION AUTHORIZED; LAB VISUAL CONTRACT PRESERVED WHERE SCOPED.** The
 OWNER rejected both static references and later rejected the working product's stranger legibility.
 Reviews 028/029 supply the Director grammar; 030 restores the broader room ambition. `MUSEUM.md`

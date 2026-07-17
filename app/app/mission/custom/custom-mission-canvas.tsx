@@ -28,6 +28,8 @@ import type {
 } from "@/lib/mission/custom-runtime.ts";
 import { MISSION_CONSTANTS, createMissionState } from "@/lib/mission/physics.ts";
 import type { MissionState } from "@/lib/mission/physics.ts";
+import { CANVAS_EASING, drawStateGlow, drawTrailWithDepth } from "@/lib/design/canvas-kit";
+import { DESIGN_COLORS } from "@/lib/design/tokens";
 import styles from "../mission.module.css";
 
 interface PointerPosition extends ScreenPoint {
@@ -62,10 +64,6 @@ function viewportFor(canvas: HTMLCanvasElement): MissionViewport {
     width: Math.max(1, Math.round(bounds.width)),
     height: Math.max(1, Math.round(bounds.height)),
   };
-}
-
-function colorToken(name: string, fallback: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 }
 
 function deterministicUnit(index: number, salt: number): number {
@@ -125,19 +123,14 @@ function drawTrail(
   style: TrailStyle,
 ): void {
   if (trail.length < 2) return;
-  context.save();
-  context.strokeStyle = style.color;
-  context.globalAlpha = style.alpha;
-  context.lineWidth = style.width;
-  context.setLineDash([...style.dash]);
-  context.beginPath();
-  trail.forEach((point, index) => {
-    const screen = worldToScreen({ x: point.xM, y: point.yM }, camera, viewport);
-    if (index === 0) context.moveTo(screen.x, screen.y);
-    else context.lineTo(screen.x, screen.y);
+  const points = trail.map((point) => worldToScreen({ x: point.xM, y: point.yM }, camera, viewport));
+  drawTrailWithDepth(context, points, style.color, {
+    startAlpha: style.alpha * .08,
+    endAlpha: style.alpha,
+    startWidth: Math.max(.4, style.width * .32),
+    endWidth: style.width,
+    dash: style.dash,
   });
-  context.stroke();
-  context.restore();
 }
 
 function drawOffscreenPointer(
@@ -206,6 +199,7 @@ export function CustomMissionCanvas({
   reducedMotion: boolean;
 }>) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const renderedCameraRef = useRef<MissionCameraState | null>(null);
   const [camera, setCamera] = useState<MissionCameraState>(() => (
     createMissionCamera(INITIAL_DISPLAY_STATE, "fit")
   ));
@@ -247,12 +241,17 @@ export function CustomMissionCanvas({
         ?? revealedPreview?.branches.nominal.runtime.state
         ?? INITIAL_DISPLAY_STATE
       );
-      const activeCamera = followMissionCamera(camera, state, viewport);
-      const paper = colorToken("--paper", "#f2eee4");
-      const blue = colorToken("--gpt", "#7192ff");
-      const mint = colorToken("--mint", "#6ed5b0");
-      const vermilion = colorToken("--vermilion", "#ff715b");
-      const learner = colorToken("--learner", "#f3c969");
+      const targetCamera = followMissionCamera(camera, state, viewport);
+      const previousCamera = renderedCameraRef.current;
+      const cameraEase = reducedMotion || targetCamera.target === "free" ? 1 : CANVAS_EASING.outCubic(.22);
+      const activeCamera = previousCamera ? {
+        centerX: previousCamera.centerX + (targetCamera.centerX - previousCamera.centerX) * cameraEase,
+        centerY: previousCamera.centerY + (targetCamera.centerY - previousCamera.centerY) * cameraEase,
+        metersPerPixel: previousCamera.metersPerPixel + (targetCamera.metersPerPixel - previousCamera.metersPerPixel) * cameraEase,
+        target: targetCamera.target,
+      } : targetCamera;
+      renderedCameraRef.current = activeCamera;
+      const { paper, engine, learner, mint } = DESIGN_COLORS;
 
       const background = context.createLinearGradient(0, 0, viewport.width, viewport.height);
       background.addColorStop(0, "#02050a");
@@ -303,20 +302,20 @@ export function CustomMissionCanvas({
       // an exact, plan-matching preview supplied by the parent after the learner gate.
       if (revealedPreview) {
         drawTrail(context, revealedPreview.branches.minus.runtime.trail, activeCamera, viewport, {
-          color: blue,
-          alpha: 0.72,
+          color: engine,
+          alpha: 0.48,
           width: 1.15,
           dash: [4, 7],
         });
         drawTrail(context, revealedPreview.branches.nominal.runtime.trail, activeCamera, viewport, {
-          color: learner,
-          alpha: 0.8,
+          color: engine,
+          alpha: 0.76,
           width: 1.2,
           dash: [2, 5],
         });
         drawTrail(context, revealedPreview.branches.plus.runtime.trail, activeCamera, viewport, {
-          color: vermilion,
-          alpha: 0.72,
+          color: engine,
+          alpha: 0.48,
           width: 1.15,
           dash: [9, 6],
         });
@@ -325,7 +324,7 @@ export function CustomMissionCanvas({
       // The nominal live trail is scientific state, never decorative motion.
       if (runtime) {
         drawTrail(context, runtime.trail, activeCamera, viewport, {
-          color: mint,
+          color: engine,
           alpha: 0.98,
           width: 1.8,
           dash: [],
@@ -342,23 +341,24 @@ export function CustomMissionCanvas({
           || eventScreen.y > viewport.height + 18
         ) continue;
         context.save();
-        context.strokeStyle = event.id === "PROGRADE_BURN" ? vermilion : paper;
+        context.strokeStyle = event.id === "PROGRADE_BURN" ? learner : paper;
         context.globalAlpha = 0.78;
         context.lineWidth = 1.2;
         context.beginPath();
         context.arc(eventScreen.x, eventScreen.y, 6.5, 0, Math.PI * 2);
         context.stroke();
-        context.fillStyle = event.id === "PROGRADE_BURN" ? vermilion : paper;
+        context.fillStyle = event.id === "PROGRADE_BURN" ? learner : paper;
         context.font = "700 8px IBM Plex Mono, monospace";
         context.fillText(event.id.replaceAll("_", " "), eventScreen.x + 9, eventScreen.y - 7);
         context.restore();
       }
 
-      drawBody(context, earthScreen, earthRadiusPixels, "#438fdc", "#071b34", blue);
+      drawBody(context, earthScreen, earthRadiusPixels, "#438fdc", "#071b34", mint);
       drawBody(context, moonScreen, moonRadiusPixels, "#e7e4dd", "#4d535b", paper);
 
       context.save();
-      context.fillStyle = mint;
+      drawStateGlow(context, orionScreen, 8, engine, .76);
+      context.fillStyle = engine;
       context.strokeStyle = paper;
       context.lineWidth = 1.2;
       context.beginPath();
@@ -369,9 +369,9 @@ export function CustomMissionCanvas({
       context.stroke();
       context.restore();
 
-      drawOffscreenPointer(context, earthScreen, viewport, "EARTH", blue);
+      drawOffscreenPointer(context, earthScreen, viewport, "EARTH", mint);
       drawOffscreenPointer(context, moonScreen, viewport, "MOON", paper);
-      drawOffscreenPointer(context, orionScreen, viewport, "ORION", mint);
+      drawOffscreenPointer(context, orionScreen, viewport, "ORION", engine);
     };
 
     draw();
