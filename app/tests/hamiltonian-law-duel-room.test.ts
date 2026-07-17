@@ -23,7 +23,7 @@ test("Orbit opens on the June origin case before the live law duel", async () =>
   assert.match(story, /1,463 km/);
   assert.match(story, /about 1 km/);
   assert.match(story, /const DURATION_MS = 11_000/);
-  assert.match(story, /requestAnimationFrame\(paint\)/);
+  assert.match(story, /startVisibilitySafeLoop\(paint\)/);
   assert.match(story, /CONTINUE · RUN THE LAW DUEL/);
   assert.match(story, /ADVANCED · OPEN THE FORENSIC INSTRUMENT/);
 });
