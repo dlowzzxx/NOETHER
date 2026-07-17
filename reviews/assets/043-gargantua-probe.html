@@ -1,0 +1,273 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE REAL LENS — a ray-traced black hole · probe 043</title>
+<style>
+  html,body{margin:0;height:100%;background:#05070a;overflow:hidden}
+  #stage{position:fixed;inset:0;width:100%;height:100%;image-rendering:auto}
+  .ui{position:fixed;font:11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.13em;color:#f2eee4;z-index:3}
+  #brand{top:14px;left:18px}
+  #brand b{color:#f0c96a}
+  #hon{top:34px;left:18px;color:#8fa0ab;max-width:66vw}
+  #bar{position:fixed;left:18px;bottom:64px;width:300px;height:6px;border:1px solid #2a3640;z-index:3;display:none}
+  #fill{height:100%;width:0%;background:#f0c96a}
+  #bartxt{position:fixed;left:18px;bottom:76px;color:#f0c96a;z-index:3;display:none}
+  #ctl{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;align-items:center;z-index:3}
+  .btn{background:#10161b;border:1px solid #2a3640;color:#f2eee4;font:12px ui-monospace,Consolas,monospace;
+       letter-spacing:.11em;padding:10px 13px;cursor:pointer}
+  .btn:hover,.btn.on{border-color:#f0c96a;color:#f0c96a}
+  #exp{width:130px;accent-color:#f0c96a}
+  #legend{position:fixed;left:18px;bottom:16px;color:#8fa0ab;z-index:3;max-width:52vw}
+  #legend em{color:#d7f542;font-style:normal}
+  #legend s{color:#ff715b;text-decoration:none}
+</style>
+<canvas id="stage"></canvas>
+<div class="ui" id="brand"><b>NOETHER</b> · PROBE 043 · THE REAL LENS</div>
+<div class="ui" id="hon">EVERY PIXEL IS AN INTEGRATED SCHWARZSCHILD NULL GEODESIC — NO PAINTED RING, NO SHADER FAKE.
+NON-SPINNING HOLE (GARGANTUA WAS KERR) · THIN DISK r&gt;6M (ISCO) · g⁴ DOPPLER+GRAVITATIONAL SHIFT, DISPLAY-COMPRESSED · PROCEDURAL SKY</div>
+<div class="ui" id="bartxt">TRACING GEODESICS…</div>
+<div id="bar"><div id="fill"></div></div>
+<div class="ui" id="legend">THE HALO ABOVE AND BELOW IS THE <em>FAR SIDE OF THE DISK</em>, BENT OVER THE HOLE.
+THE LEFT SIDE IS BRIGHTER BECAUSE IT MOVES <em>TOWARD YOU</em> AT UP TO 0.5c.
+THE BLACK EDGE SITS AT b_crit = (3√3/2)·r_s — <s>NOTHING BEHIND IT CAN REACH YOU.</s></div>
+<div class="ui" id="ctl">
+  <button class="btn" data-tilt="1">EDGE-ON</button>
+  <button class="btn on" data-tilt="5">GARGANTUA</button>
+  <button class="btn" data-tilt="24">ABOVE</button>
+  <label for="exp" style="color:#8fa0ab">EXPOSURE</label><input id="exp" type="range" min="0.4" max="3.4" step="0.05" value="1.5">
+  <button class="btn" id="pause">PAUSE</button>
+</div>
+<script>
+(() => {
+'use strict';
+/* ================= deterministic noise / rng ================= */
+function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd=mulberry32(20260718);
+/* tileable value-noise strip for the disk (phi wraps) */
+const NW=512, NH=96, NOISE=new Float32Array(NW*NH);
+{ const g=new Float32Array(NW*NH);
+  for(let i=0;i<g.length;i++)g[i]=rnd();
+  for(let y=0;y<NH;y++)for(let x=0;x<NW;x++){ // 2-octave smoothed
+    let s=0,w=0;
+    for(const [sc,ww] of [[1,1],[3,0.5]]){
+      const xx=(x*sc)%NW, yy=Math.min(NH-1,y*sc);
+      const x0=xx|0,y0=yy|0,x1=(x0+1)%NW,y1=Math.min(NH-1,y0+1),fx=xx-x0,fy=yy-y0;
+      const v=g[y0*NW+x0]*(1-fx)*(1-fy)+g[y0*NW+x1]*fx*(1-fy)+g[y1*NW+x0]*(1-fx)*fy+g[y1*NW+x1]*fx*fy;
+      s+=v*ww;w+=ww;
+    }
+    NOISE[y*NW+x]=s/w;
+  }
+}
+function diskNoise(u,v){ // u in [0,1) wraps (phi), v in [0,1]
+  const x=((u%1)+1)%1*NW, y=Math.max(0,Math.min(NH-1.001,v*NH));
+  const x0=x|0,y0=y|0,x1=(x0+1)%NW,y1=Math.min(NH-1,y0+1),fx=x-x0,fy=y-y0;
+  return NOISE[y0*NW+x0]*(1-fx)*(1-fy)+NOISE[y0*NW+x1]*fx*(1-fy)+NOISE[y1*NW+x0]*(1-fx)*fy+NOISE[y1*NW+x1]*fx*fy;
+}
+/* ================= physics: M=1, r_s=2 ================= */
+const RIN=6, ROUT=19, RCAP=2.05, RESC=95, BCRIT=Math.sqrt(27);
+/* exact Schwarzschild null-geodesic shape: a = -3 h^2 r_vec / r^5 (planar per ray) */
+function trace(px,py,pz,vx,vy,vz,out){
+  const hx=py*vz-pz*vy, hy=pz*vx-px*vz, hz=px*vy-py*vx;
+  const h2=hx*hx+hy*hy+hz*hz;
+  let x=px,y=py,z=pz, steps=0;
+  while(steps++<2600){
+    const r2=x*x+y*y+z*z, r=Math.sqrt(r2);
+    if(r<RCAP){out.t=0;return;}
+    if(r>RESC && (x*vx+y*vy+z*vz)>0){out.t=1;out.vx=vx;out.vy=vy;out.vz=vz;return;}
+    const dt=r<8?0.02:(r<20?0.08:0.5);
+    const f=-3*h2/(r2*r2*r), ax=f*x, ay=f*y, az=f*z;
+    const nx=x+vx*dt+0.5*ax*dt*dt, ny=y+vy*dt+0.5*ay*dt*dt, nz=z+vz*dt+0.5*az*dt*dt;
+    const nr2=nx*nx+ny*ny+nz*nz, nr=Math.sqrt(nr2);
+    const nf=-3*h2/(nr2*nr2*nr);
+    const nvx=vx+0.5*(ax+nf*nx)*dt, nvy=vy+0.5*(ay+nf*ny)*dt, nvz=vz+0.5*(az+nf*nz)*dt;
+    if(z*nz<0){ // crossed the disk plane
+      const s=z/(z-nz), cx2=x+(nx-x)*s, cy2=y+(ny-y)*s;
+      const cr=Math.hypot(cx2,cy2);
+      if(cr>=RIN&&cr<=ROUT){
+        out.t=2; out.r=cr; out.phi=Math.atan2(cy2,cx2);
+        const im=1/Math.hypot(nvx,nvy,nvz); out.vx=-nvx*im; out.vy=-nvy*im; out.vz=-nvz*im; // toward camera
+        return;
+      }
+    }
+    x=nx;y=ny;z=nz;vx=nvx;vy=nvy;vz=nvz;
+  }
+  out.t=0; // near-critical residue: treat as captured
+}
+/* disk shading at hit: Doppler + gravitational shift, g^4 beaming */
+function shade(o){
+  const r=o.r, beta=Math.sqrt(1/(r-2));                 // local circular speed; 0.5c at ISCO — exact
+  const tx=-Math.sin(o.phi), ty=Math.cos(o.phi);        // rotation sense: +phi => left side approaches
+  const cosA=tx*o.vx+ty*o.vy;                            // beta_hat . (photon dir toward camera)
+  const dopp=Math.sqrt(1-beta*beta)/(1-beta*cosA);
+  const g=dopp*Math.sqrt(1-2/r);
+  const g4=g*g*g*g;
+  const prof=Math.pow(RIN/r,2)*(1-Math.sqrt(RIN/r)*0.55+0.12); // steep emissivity, display-compressed
+  const T=Math.max(0,Math.min(1, 0.62*g*Math.pow(RIN/r,0.75) ));
+  return {I:g4*prof, T, g};
+}
+function tempRGB(T){ // blackbody-ish ramp
+  const S=[[0,[70,16,4]],[0.3,[224,92,18]],[0.55,[255,176,88]],[0.78,[255,236,206]],[1,[214,226,255]]];
+  for(let i=1;i<S.length;i++)if(T<=S[i][0]){
+    const [t0,c0]=S[i-1],[t1,c1]=S[i],f=(T-t0)/(t1-t0);
+    return [c0[0]+(c1[0]-c0[0])*f, c0[1]+(c1[1]-c0[1])*f, c0[2]+(c1[2]-c0[2])*f];
+  }
+  return S[S.length-1][1];
+}
+/* procedural lensed sky from escape direction */
+function skyRGB(vx,vy,vz){
+  const th=Math.asin(Math.max(-1,Math.min(1,vz))), ph=Math.atan2(vy,vx);
+  let r=3,g=4,b=7;
+  const band=Math.exp(-Math.pow((th+0.18*Math.sin(ph*1.2))*3.1,2))*13; r+=band*1.15;g+=band;b+=band*0.8;
+  const cell=1.6*Math.PI/180;
+  const ci=Math.floor(ph/cell)*7919 ^ Math.floor((th+1.6)/cell)*104729;
+  let hx=(ci^(ci>>>13))>>>0; hx=(Math.imul(hx,2246822507)^(hx>>>16))>>>0;
+  const u=hx/4294967296;
+  if(u>0.914){
+    const mag=Math.pow((u-0.914)/0.086,3.2)*215+16;
+    const warm=(hx&255)/255;
+    r+=mag*(0.75+0.35*warm); g+=mag*(0.72+0.18*warm); b+=mag*(1.02-0.34*warm);
+  }
+  return [r,g,b];
+}
+/* ================= camera / bake ================= */
+const cv=document.getElementById('stage'), cx=cv.getContext('2d');
+let RW=0,RH=0, TYPE=null,DR=null,DPHI=null,SR=null,SG=null,SB=null,SI=null,ST=null;
+let TILT=5, baking=false, bakeRow=0, bakeStart=0, DIST=70, FOVH=0.42;
+const qs=new URLSearchParams(location.search);
+const STILL=qs.has('still');
+function alloc(){
+  const vw=innerWidth>60?innerWidth:1280, vh=innerHeight>60?innerHeight:720;
+  const base=STILL?(+qs.get('res')||420):Math.min(620,Math.max(380,Math.floor(vw/2.2)));
+  RW=base; RH=Math.max(200,Math.floor(base*vh/vw));
+  const n=RW*RH;
+  TYPE=new Uint8Array(n); DR=new Float32Array(n); DPHI=new Float32Array(n);
+  SR=new Float32Array(n); SG=new Float32Array(n); SB=new Float32Array(n);
+  SI=new Float32Array(n); ST=new Float32Array(n);
+  cv.width=RW; cv.height=RH;
+}
+function camera(){
+  const i=TILT*Math.PI/180;
+  const pos=[DIST*Math.cos(i),0,DIST*Math.sin(i)];
+  const fw=[-Math.cos(i),0,-Math.sin(i)];
+  const rt=[0,1,0];
+  const up=[rt[1]*fw[2]-rt[2]*fw[1], rt[2]*fw[0]-rt[0]*fw[2], rt[0]*fw[1]-rt[1]*fw[0]]; // rt x fw (screen-up = above plane)
+  return {pos,fw,rt,up};
+}
+const HIT={};
+function bakeRows(budgetMs){
+  const cam=camera(), t0=performance.now();
+  const tanF=Math.tan(FOVH/2), asp=RH/RW;
+  while(bakeRow<RH){
+    const j=bakeRow;
+    for(let i2=0;i2<RW;i2++){
+      const sx=(i2/RW*2-1)*tanF, sy=-( (j/RH*2-1)*tanF*asp );
+      let dx=cam.fw[0]+sx*cam.rt[0]+sy*cam.up[0],
+          dy=cam.fw[1]+sx*cam.rt[1]+sy*cam.up[1],
+          dz=cam.fw[2]+sx*cam.rt[2]+sy*cam.up[2];
+      const im=1/Math.hypot(dx,dy,dz); dx*=im;dy*=im;dz*=im;
+      trace(cam.pos[0],cam.pos[1],cam.pos[2],dx,dy,dz,HIT);
+      const k=j*RW+i2;
+      TYPE[k]=HIT.t;
+      if(HIT.t===2){
+        DR[k]=HIT.r; DPHI[k]=HIT.phi;
+        const s=shade(HIT); SI[k]=s.I; ST[k]=s.T;
+        const c=tempRGB(s.T); SR[k]=c[0];SG[k]=c[1];SB[k]=c[2];
+      } else if(HIT.t===1){
+        const c=skyRGB(HIT.vx,HIT.vy,HIT.vz); SR[k]=c[0];SG[k]=c[1];SB[k]=c[2];
+      }
+    }
+    bakeRow++;
+    if(performance.now()-t0>budgetMs) break;
+  }
+  const done=bakeRow>=RH;
+  document.getElementById('fill').style.width=(100*bakeRow/RH).toFixed(1)+'%';
+  document.getElementById('bartxt').textContent=
+    `TRACING ${ (RW*RH).toLocaleString() } GEODESICS — ${(100*bakeRow/RH).toFixed(0)}%`;
+  if(done){baking=false;
+    document.getElementById('bar').style.display='none';
+    document.getElementById('bartxt').style.display='none';
+  }
+  return done;
+}
+function startBake(){
+  alloc(); bakeRow=0; baking=true; bakeStart=performance.now();
+  document.getElementById('bar').style.display='block';
+  document.getElementById('bartxt').style.display='block';
+  if(STILL){ while(!bakeRows(1e9)){} compose(0); }   // synchronous for verification stills
+}
+/* ================= per-frame compose ================= */
+let IMG=null, paused=false, t0=performance.now();
+function compose(tms){
+  if(!IMG||IMG.width!==RW)IMG=cx.createImageData(RW,RH);
+  const d=IMG.data, exp=+document.getElementById('exp').value;
+  const t=tms*0.001;
+  for(let k=0,n=RW*RH;k<n;k++){
+    let r=0,g=0,b=0;
+    const ty=TYPE[k];
+    if(ty===1){ r=SR[k];g=SG[k];b=SB[k]; }
+    else if(ty===2){
+      const rr=DR[k];
+      const om=3.6*Math.pow(rr,-1.5);                       // Kepler differential rotation
+      const u=(DPHI[k]/(2*Math.PI)) - om*t*0.055;
+      const v=(rr-RIN)/(ROUT-RIN);
+      const nz=diskNoise(u*3, v)*0.72+diskNoise(u*9+0.37, v*0.9)*0.28;
+      const gain=SI[k]*(0.55+0.9*nz*nz)*exp*3.1;
+      const tone=1-Math.exp(-gain);
+      r=SR[k]*tone; g=SG[k]*tone; b=SB[k]*tone;
+      const wh=Math.max(0,tone-0.82)*3.4;                   // hot core bloom-out to white
+      r+=wh*90;g+=wh*95;b+=wh*110;
+    }
+    const p=k*4; d[p]=r>255?255:r; d[p+1]=g>255?255:g; d[p+2]=b>255?255:b; d[p+3]=255;
+  }
+  cx.putImageData(IMG,0,0);
+}
+/* ================= loop / verification API ================= */
+let painted=0;
+function frame(now,force){
+  if(baking){ bakeRows(13); compose(now-t0); requestAnimationFrame(frame); return; }
+  if(document.hidden&&painted>2&&!force){requestAnimationFrame(frame);return;}
+  if(!paused) compose(now-t0);
+  painted++;
+  requestAnimationFrame(frame);
+}
+document.querySelectorAll('[data-tilt]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-tilt]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); TILT=+b.dataset.tilt; startBake();
+});
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'RESUME':'PAUSE';};
+addEventListener('resize',()=>{if(!STILL)startBake();});
+window.__probe043={
+  stats(){
+    const cy=RH>>1, cxp=RW>>1;
+    let left=0,right=0,lN=0,rN=0, halo=0;
+    let capMin=RW, capMax=0;
+    for(let i2=0;i2<RW;i2++){const k=cy*RW+i2;
+      if(TYPE[k]===0){capMin=Math.min(capMin,i2);capMax=Math.max(capMax,i2);}}
+    for(let k=0;k<RW*RH;k++){
+      if(TYPE[k]!==2)continue;
+      const x=k%RW, y=(k/RW)|0;
+      if(x<cxp){left+=SI[k];lN++;}else{right+=SI[k];rN++;}
+      if(Math.abs(x-cxp)<RW*0.04 && y<cy-2 && TYPE[k]===2) halo++;
+    }
+    const shadowPx=(capMax-capMin)/2;
+    const focal=(RW/2)/Math.tan(FOVH/2);
+    const predicted=Math.asin(BCRIT/DIST)*focal;
+    let counts=[0,0,0]; for(let k=0;k<RW*RH;k++)counts[TYPE[k]]++;
+    return {RW,RH,tilt:TILT, shadowPx:+shadowPx.toFixed(1), predictedPx:+predicted.toFixed(1),
+      err:+(100*(shadowPx-predicted)/predicted).toFixed(2)+'%',
+      beamLR:+((left/Math.max(1,lN))/(right/Math.max(1,rN))).toFixed(2),
+      haloPx:halo, captured:counts[0], sky:counts[1], disk:counts[2],
+      bakeMs:baking?-1:Math.round(performance.now()-bakeStart)};
+  },
+  pixel(x,y){const k=y*RW+x;return {t:TYPE[k],I:SI[k],r:DR[k]};},
+  paint:(t)=>compose(t??(performance.now()-t0)),
+  bakeSync(){ if(!baking)startBake(); while(baking){ if(bakeRows(1e9)) break; } compose(0); return this.stats(); },
+  frameHash(t){ compose(t); const d=cx.getImageData(0,0,RW,RH).data; let h=0;
+    for(let i=0;i<d.length;i+=97)h=(h*31+d[i])>>>0; return h; },
+  rebake:startBake, setTilt(v){TILT=v;startBake();}
+};
+startBake();
+requestAnimationFrame(frame);
+})();
+</script>

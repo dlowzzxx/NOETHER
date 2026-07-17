@@ -2152,3 +2152,30 @@ tool order in the OWNER's connector, that the OWNER understands the course, or t
 Next: refresh the existing connector if ChatGPT cached the old tool metadata, start a new ChatGPT
 conversation with NOETHER enabled, ask it to map one question and stop, choose one branch in a second
 message, and preserve the resulting hosted GPT-5.6 trace.
+
+## [069] 2026-07-18 — OWNER + TEMPORARY ORCHESTRATOR (Fable) — THE FINAL ROAD; REAL LENS delivered
+Status: ORDER ISSUED / W4 IS S0 / GATES PRECEDE OWNER TOUCH
+OWNER re-granted orchestration ("ELITE orchestrator... ORCHESTRATE. PAVE THE ROAD") after the
+hosted MCP trace proved compliant but valueless (CORE-CODEX-01's own S0 finding, adopted).
+Order: reviews/043-fable-final-road.md. Adjudication: two named surfaces (site = LEARN THE
+METHOD, ChatGPT app = APPLY IT / Question Lab); design_learning_probe + NEVER-DEAD-END law
+(every branch ends in a playable world or a bounded Learning Probe — 10-question AC); website
+question box relabeled/demoted, never deleted; Apps SDK widget timeboxed 4h with locked text
+fallback; THE BOUNDARY accepted W5 behind the LENS. Regression vow: GATE M (motion pixel-diff,
+runnable snippet in file), GATE L (legibility), GATE O (owner plays unbriefed, retells June +
+one receipt) — nothing reaches OWNER before M+L green; the 042-port freeze class (idle logic
+without wake logic, zero-viewport NaN) is named and guarded. Win analysis vs rubric: criterion
+1 (GPT-5.6 depth, first tie-breaker) is the gap — W4 fixes the visible AI loop; W5 spectacle;
+W6 human evidence (H5 naive learners = scarcest resource); video executes the same order.
+DELIVERED + VERIFIED tonight: reviews/assets/043-gargantua-probe.html "THE REAL LENS" — full
+Schwarzschild ray tracer (every pixel an integrated null geodesic): emergent shadow matches
+b_crit=sqrt(27)M projection to -0.76%; beaming asymmetry 5.41x correct side; 1,827 px lensed
+far-side halo above the hole; 25,688/83,828/79,890 captured/sky/disk rays at 581x326;
+animates + deterministic (frame-hash verified); honest labels (Schwarzschild not Kerr, ISCO
+disk, g^4 display-compressed, procedural sky); bake progress narrates the method. Port = W5.1
+finale of the black-hole lesson ("THE REAL THING"), GATE M applies, 256 KiB budget measured
+before merge. Owner lane: bottle one-liner, Grok 041 still unfiled, H5 recruits, exemplar
+trace doubles as H4a evidence (H4-DECISION-3 Jul-19 EOD).
+Files: reviews/043-fable-final-road.md; reviews/assets/043-gargantua-probe.html; DECISIONS.md.
+Next: CORE-CODEX-01 executes W4 on wake; Fable available for BOUNDARY probe if W5.3 needs a
+taste target.
