@@ -11,10 +11,10 @@
 
 .canvas {
   position: absolute;
-  inset: 56px 0 0;
+  inset: 56px 0 92px;
   display: block;
   width: 100%;
-  height: calc(100% - 56px);
+  height: auto;
   cursor: crosshair;
   touch-action: manipulation;
 }
@@ -136,7 +136,7 @@
 .sceneRail {
   position: absolute;
   right: 18px;
-  bottom: 44px;
+  bottom: 54px;
   left: 18px;
   z-index: 4;
   display: grid;
@@ -295,7 +295,7 @@
   .caption p { max-width: 560px; }
   .playback { top: 124px; right: 10px; left: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .playback button, .playback a { padding: 0 8px; }
-  .sceneRail { top: auto; right: 12px; bottom: 38px; left: 12px; grid-template-columns: repeat(6, minmax(0, 1fr)); width: auto; transform: none; }
+  .sceneRail { top: auto; right: 12px; bottom: 50px; left: 12px; grid-template-columns: repeat(6, minmax(0, 1fr)); width: auto; transform: none; }
   .sceneRail button { display: grid; place-items: center; min-height: 44px; }
   .sceneRail span { display: none; }
   .encoder { top: 184px; right: 14px; left: 14px; width: auto; max-height: calc(100svh - 272px); }
