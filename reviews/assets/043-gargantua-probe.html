@@ -138,8 +138,9 @@ const qs=new URLSearchParams(location.search);
 const STILL=qs.has('still');
 function alloc(){
   const vw=innerWidth>60?innerWidth:1280, vh=innerHeight>60?innerHeight:720;
-  const base=STILL?(+qs.get('res')||420):Math.min(620,Math.max(380,Math.floor(vw/2.2)));
-  RW=base; RH=Math.max(200,Math.floor(base*vh/vw));
+  // sharpness: bake near CSS resolution (owner verdict: 581px upscaled = blurry). Product port: worker + progressive refine.
+  const base=STILL?(+qs.get('res')||420):Math.min(920,Math.max(560,Math.floor(vw*0.66)));
+  RW=base; RH=Math.max(240,Math.floor(base*vh/vw));
   const n=RW*RH;
   TYPE=new Uint8Array(n); DR=new Float32Array(n); DPHI=new Float32Array(n);
   SR=new Float32Array(n); SG=new Float32Array(n); SB=new Float32Array(n);

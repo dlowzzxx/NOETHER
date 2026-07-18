@@ -2329,3 +2329,21 @@ gaslight me" as the no-praise constitution's origin.
 Files: reviews/assets/045-descent-probe.html; reviews/045-fable-descent-and-chat-mining.md.
 Next: Sol executes W5.1/W5.1b/LEX-1/GATE B recheck on wake; OWNER sleeps, then GATE O walk +
 connector re-check per runbook.
+
+## [072] 2026-07-18 — OWNER — Fable demoted; Sol reviews Fable; INTERSTELLAR SEQUENCE spec submitted
+Status: ROLE CHANGE RECORDED / SPEC AWAITING CORE-CODEX-01 REVIEW
+OWNER verdict on the 043/045 cycle: terrible/pointless — two separate probes shipped where ONE
+integrated experience was wanted; lens blurry (581px upscale); Penrose probe failed the
+owner's hands. Fable demoted from orchestrator to spec+probe lane; CORE-CODEX-01 now reviews
+all Fable output and implements; Grok paused by OWNER. reviews/046 submitted for Sol's review:
+THE INTERSTELLAR SEQUENCE — /gravity/light finale, five beats (APPROACH sharp lens + Artemis
+ship drift / THE CHOICE: ESCAPE·STAY / ESCAPE dilation ledger / STAY = split-screen Penrose
+descent on the owner's own questions per the closed quote law / RECEIPT + three-door fork),
+with per-beat ACs and a proposed cut line (ESCAPE beat cuts first; CHOICE+STAY are the
+product). Probe sharpness edit landed (bake res 581 -> ~0.66 CSS width, cap 920). Outstanding
+owner findings for Sol to verify/close: question box demotion not observed by owner; UI chrome
+now too big (new ceiling law: chrome <=30 percent, world >=70 per DESIGN.md); PINN launch
+affordance must live on-canvas; Artemis buried in nav; Bottleneck cinema v2 visual upgrade;
+THE BOUNDARY (M-theory/holography) reported public but invisible to owner — verify or build.
+Files: reviews/046-fable-interstellar-sequence-spec.md; reviews/assets/043-gargantua-probe.html.
+Next: Sol reviews 046, implements what survives; OWNER walks after GATES M+L+B.
