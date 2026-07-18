@@ -9,7 +9,7 @@ It turns that missing thinking step into a playable method.
 **ChatGPT Apps SDK/MCP endpoint:**
 <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/api/noether>
 
-**Release:** Sites version 15 · commit `6c0c2256465c6e0d45e5c6fc28dd1ba9360a9c1b`
+**Release:** Sites version 24 · commit `3cc3346d3bb47349bbb36abcc4b31d0c8ecd206e`
 
 > **Course promise:** See what a linear answer can lose, learn how measurement catches the break,
 > investigate a real broken answer sheet, then apply the detector to any question in ChatGPT.

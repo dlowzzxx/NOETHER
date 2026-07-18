@@ -6,7 +6,7 @@ Category: **Education**
 
 Do not paste the final claims to Devpost until `EVIDENCE.md` records GATE O, the post-W4 hosted
 exemplar, the `/feedback` Session ID, and the public video. Product facts below match release commit
-`6c0c2256465c6e0d45e5c6fc28dd1ba9360a9c1b`.
+`3cc3346d3bb47349bbb36abcc4b31d0c8ecd206e` (Sites version 24).
 
 ## Short tagline — under 200 characters
 

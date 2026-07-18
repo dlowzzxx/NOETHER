@@ -2422,3 +2422,22 @@ with the Sites hosting manifest as the authoritative deployment artifact. This i
 correction only: no product source changed after the 204/204, lint, and typecheck gates. W7.6 remains
 open until the packaged build is live and the real public WebGL, motion, legibility, and handoff paths
 are inspected in-browser.
+
+## [080] 2026-07-18 — CORE-CODEX-01 — W7 public runtime gate closed on Sites version 24
+Status: IMPLEMENTATION COMPLETE / OWNER LEARNING EVIDENCE STILL OPEN
+
+The exact validated product commit `3cc3346d3bb47349bbb36abcc4b31d0c8ecd206e` is public as Sites
+version 24. The public WebGL2 approach rendered a visible Schwarzschild capture shadow and
+critical-curve display beside—not beneath—the lesson; the probe moved into the exterior choice;
+CROSS handed the same probe to the Penrose diagram; the inside light ray visibly advanced and ended
+at the classical boundary; the Hawking line, pair heuristic, and predicted endpoint burst all moved;
+and a fired light-bending ray visibly traversed its computed path. The default front door exposed no
+question input. The June case auto-played to its receipt and clear law-duel action. Orbit opened on an
+on-canvas learner move, Artemis opened on one guided action, and Boundary's M-theory scene and encoder
+were re-laid out and rechecked publicly without rail/copy collision at the inspected desktop viewport.
+
+Local release evidence remains 204/204 application tests, passing typecheck, lint, production build,
+and focused Boundary/Black-Hole contracts. This closes W7.6 as an implementation/runtime gate only.
+The post-W4 hosted ChatGPT exemplar, unbriefed OWNER GATE O, optional stranger retell, final mobile and
+reduced-motion owner walk, video, `/feedback`, and Devpost audit remain open and must not be inferred
+from this pass.

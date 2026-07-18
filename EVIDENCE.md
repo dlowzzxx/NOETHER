@@ -1,8 +1,8 @@
 # NOETHER evidence register
 
-Status: **W6 BOUND / TWO OWNER RECORDS OPEN**
+Status: **W7 PUBLIC RUNTIME BOUND / TWO OWNER RECORDS OPEN**
 
-Release source: `6c0c2256465c6e0d45e5c6fc28dd1ba9360a9c1b`
+Release source: `3cc3346d3bb47349bbb36abcc4b31d0c8ecd206e`
 
 Public product: <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>
 
@@ -21,6 +21,7 @@ claim written in its row. An empty OWNER cell is not a soft pass.
 | W4 never-dead-end contract | **PASS** | Five read-only tools; every mapped branch reaches a checked-in world or a bounded Learning Probe in at most three turns across the ten-question matrix; no silent Orbit substitution; complete text fallback. | That a particular hosted model conversation will be concise or pedagogically good. | Commits `1abcf2f`, `4654430`, `9379113`, `caae544`, `694d778`; MCP 15/15; `DECISIONS.md` [073]/[074]. |
 | Apps SDK branch cards | **PASS** | `map_question` attaches a versioned `ui://` branch-card resource with one choice verb, an add-my-own-meaning path, follow-up messaging, persisted selection, and a complete numbered transcript fallback. | That every ChatGPT client version renders the widget; the text path remains authoritative when it does not. | Commit `ace7cfb`; hosted `tools/list` and resource read on Sites version 14. |
 | Public W4/W5 product gates | **PASS** | The public course, Keyhole, Case File, black-hole lesson, real Schwarzschild lens, and THE BOUNDARY are live. Motion probes changed pixels; visible interactive labels measured at least 16 px; first views expose one primary action plus Free Play; browser console was clean. | OWNER comprehension, stranger learning gains, or final video quality. | `DECISIONS.md` [074]/[075]; release commit `6c0c225`; Sites version 15; application 204/204, MCP 15/15, both typechecks, lint, and build passed before release. |
+| W7 owner-directed public runtime | **PASS** | The default site has no arbitrary-question input; Black-Hole Flight is one continuous approach/choice/Penrose/Hawking/light-bending lesson; the capture shadow and critical curve remain visible beside the lesson; Hawking's line, pair heuristic, and predicted endpoint visibly animate; fired light visibly travels; the June case explains itself before the law duel; Artemis is one click away; Boundary and its encoder do not collide with their scene rail at the inspected desktop viewport. | A Kerr/Gargantua-quality radiative-transfer simulation, a measurement of Hawking radiation, proof of an interior endpoint, OWNER comprehension, stranger learning gains, final mobile/reduced-motion certification, or video quality. | `DECISIONS.md` [077]–[080]; release commit `3cc3346`; Sites version 24; application 204/204, typecheck, lint, build, and direct public-browser chapter walk on 2026-07-18. |
 
 ## OWNER records — deliberately open
 

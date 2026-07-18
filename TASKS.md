@@ -1,9 +1,10 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **W7 LOCAL IMPLEMENTATION GREEN / PUBLIC VISUAL GATE OPEN.** Sites version 15 remains the
-rejected prior experience. Review 047's replacement compiles, lints, and passes 204/204 application
-tests. W7.6 remains open until the exact commit is published and inspected in a real browser; no
-test count is promoted into an owner-learning claim.
+Status: **W7 PUBLIC RUNTIME PASS / OWNER LEARNING GATE OPEN.** Sites version 24 serves the
+owner-directed replacement at commit `3cc3346d3bb47349bbb36abcc4b31d0c8ecd206e`. The build compiles,
+lints, typechecks, and passes 204/204 application tests. Public browser inspection covered the full
+Black-Hole Flight, Hawking endpoint, moving light rays, Boundary, June case, Orbit launch, Artemis,
+and the deterministic front door. No mechanical pass is promoted into an owner-learning claim.
 
 ## W7 — THE FALL / OWNER EXPERIENCE REBUILD — reviews 047 and DECISIONS [077]
 
@@ -28,9 +29,13 @@ test count is promoted into an owner-learning claim.
 - [R] **W7.5 BOTTLE/BOTTLENECK/BOUNDARY + ORBIT/ARTEMIS FIRST TOUCH**
   - Upgrade Keyhole causal depth/pacing and explicit Boundary handoff; name M-theory/holography on
     doors; put Orbit's launch affordance on-canvas; promote Artemis; preserve direct manipulation.
-- [ ] **W7.6 VALIDATE + PUBLIC RELEASE**
-  - Focused science/contracts, app typecheck/lint/build, visual desktop/mobile/reduced-motion checks,
-    exact commit/push/Sites version, and public browser inspection. Tests do not claim OWNER learning.
+- [R] **W7.6 VALIDATE + PUBLIC RELEASE**
+  - Focused science/contracts, app typecheck/lint/build, responsive/reduced-motion source contracts,
+    exact commit/push/Sites version, and public desktop browser inspection. The final OWNER mobile and
+    reduced-motion walk remains a separate release observation; tests do not claim OWNER learning.
+  - **Evidence:** Sites version 24; public WebGL2 renderer identified itself as full-resolution;
+    approach, choice, crossing, Penrose signal, Hawking line/particle/end burst, and moving light shot
+    were observed in sequence; Boundary scene and encoder overlap repairs were rechecked publicly.
 
 ## FINAL ROAD — reviews 043/044 and DECISIONS [069]/[070]
 

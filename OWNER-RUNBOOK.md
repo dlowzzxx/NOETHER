@@ -1,7 +1,7 @@
 # OWNER runbook — from Curiosity Engine to submitted NOETHER
 
-Status: **W4 + W5 ARE PUBLIC; H4 HOSTED ROUTE CHOSEN; POST-W4 EXEMPLAR AND GATE O ARE OPEN.**
-Sites version 15 serves release commit `6c0c2256465c6e0d45e5c6fc28dd1ba9360a9c1b`. Its public MCP
+Status: **W4–W7 ARE PUBLIC; H4 HOSTED ROUTE CHOSEN; POST-W4 EXEMPLAR AND GATE O ARE OPEN.**
+Sites version 24 serves release commit `3cc3346d3bb47349bbb36abcc4b31d0c8ecd206e`. Its public MCP
 endpoint advertises five tools and a versioned Apps SDK branch-card resource. The OWNER's pre-W4
 hosted trace closed connector feasibility but failed as a learning exemplar; the W4 replacement must
 be recorded once, not sent through another implementation loop.
@@ -53,18 +53,19 @@ A stranger retell is optional gold, not a build blocker. If one is available, us
 or convert a formative observation into a learning-gain percentage. Without this record, keep
 “harder to fool” and learner-improvement claims out of Devpost and the video.
 
-## C. Publish W4 + W5 — COMPLETE 2026-07-18
+## C. Publish W4–W7 — COMPLETE 2026-07-18
 
 The OWNER approved public Sites deployment. Codex published tested commit
-`6c0c2256465c6e0d45e5c6fc28dd1ba9360a9c1b` as Sites version 15 at
+`3cc3346d3bb47349bbb36abcc4b31d0c8ecd206e` as Sites version 24 at
 <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>.
 
 1. **Done:** exact release SHA and public HTTPS origin recorded.
-2. **Done:** W4's course and never-dead-end MCP contract, W5's Apps SDK branch cards, the real
-   Schwarzschild lens, and THE BOUNDARY are public.
+2. **Done:** W4's course and never-dead-end MCP contract, W5's Apps SDK branch cards, W7's
+   continuous Schwarzschild flight, Penrose/Hawking/light-bending sequence, simplified front door,
+   promoted Artemis/June case, and THE BOUNDARY are public.
 3. **Done:** public motion and legibility gates passed; release tests are bound in `EVIDENCE.md`.
 4. **Done:** Sites access mode is `public`; OWNER must keep it available through 2026-08-05.
-5. **Done:** Sites version 15; deployment `appgdep_6a5ac4acc3648191851fa519c5184cce`.
+5. **Done:** Sites version 24; deployment `appgdep_6a5b8c07267c81918ef5af46272e0127`.
 
 ## D. Record the post-W4 hosted exemplar
 
