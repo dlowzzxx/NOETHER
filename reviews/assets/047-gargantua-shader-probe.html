@@ -24,7 +24,7 @@ PROCEDURAL STAR/NEBULA SKY (LENSED) · SPACETIME GRID = COORDINATE GRID ON THE E
 <div class="ui" id="stat"></div>
 <div class="ui" id="ctl">
   <button class="btn" id="drift">DRIFT: ON</button>
-  <label for="exp" style="color:#8fa0ab">EXPOSURE</label><input id="exp" type="range" min="0.4" max="3" step="0.05" value="1.3">
+  <label for="exp" style="color:#8fa0ab">EXPOSURE</label><input id="exp" type="range" min="0.4" max="3" step="0.05" value="1.55">
   <button class="btn" id="pause">PAUSE</button>
 </div>
 <script>
@@ -87,9 +87,9 @@ void main(){
       float hh=0.14+0.8*pow((rxz-5.5)/(ROUT-5.5),1.35);        // flare: thicker outward
       float phi=atan(p.z,p.x);
       float om=3.6*pow(rxz,-1.5);
-      float un=phi/6.2831853 - om*T*.05;
+      float un=phi/6.2831853 - om*T*.21;                        // visible Keplerian shear (owner: "the disk doesnt orbit")
       float vv=(rxz-RIN)/(ROUT-RIN);
-      float nz=vnoise(vec2(un*22.,vv*7.))*.6+vnoise(vec2(un*61.+9.7,vv*15.))*.4;
+      float nz=vnoise(vec2(un*38.,vv*5.))*.6+vnoise(vec2(un*90.+9.7,vv*11.))*.4; // azimuthally-stretched streaks that sweep
       float wisp=vnoise(vec2(un*45.+p.y*1.9, vv*11.+3.3));      // vertical wisp structure
       float dens=exp(-pow(p.y/(hh*(.5+.85*wisp)),2.))*(0.3+1.2*nz*nz)*smoothstep(5.5,6.4,rxz);
       if(dens>0.004){
@@ -127,6 +127,7 @@ void main(){
   }
   col = skyCol*trans + (1.-exp(-acc*EXPO*2.2));
   col=pow(col,vec3(0.92));
+  col*=clamp(1.-0.36*dot(uv,uv),0.,1.);   // filmic vignette
   O=vec4(col,1.);
 }`;
 function mk(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);

@@ -2529,3 +2529,16 @@ both sides of the shadow (left>right, beaming preserved); animates; ritual text 
 retained (now spans 2.15-5.3M inside the ISCO gap + outside the disk). Port order [081]/[082]
 unchanged; add: port the volumetric disk and ritual, not the old plane hit-test.
 Files: reviews/assets/047-gargantua-shader-probe.html; DECISIONS.md.
+
+## [084] 2026-07-18 — FABLE — Final handoff: 047 v4 (orbiting streaks, filmic grade) + reviews/048 one-page package
+Status: FABLE QUEUE CLOSED / ALL FURTHER JUDGMENT WITH CORE-CODEX-01
+Final 047 polish per OWNER: Keplerian shear now visible (rotation rate x4, azimuthally
+stretched streaks that sweep), exposure default 1.55, filmic vignette; verified compiles/
+orbits/deterministic. reviews/048-fable-final-handoff.md consolidates [067]-[083] into one
+page: probe port table with non-negotiables (047 = the Flight visual; 043 preserved as
+numerical reference and ritual taste bar; 045 = the STAY branch), the [046] sequence with cut
+order, six still-open owner-reported fixes (verify on production, not source), the owner-only
+lane with deadlines (RC freeze Jul-20 12:00, submit Jul-21 20:00 CEST), and the standing laws
+in one line each. OWNER's order "IM NOT COMING BACK AGAIN... JUST MAKE IT" is honored: Sol
+reviews, implements, and owns judgment calls without further relay through the OWNER.
+Files: reviews/assets/047-gargantua-shader-probe.html; reviews/048-fable-final-handoff.md.
