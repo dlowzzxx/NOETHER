@@ -41,7 +41,7 @@
 .topbar nav { display: flex; border-left: 1px solid #30404a; }
 .topbar nav button { display: flex; gap: 6px; min-width: 72px; padding: 0 10px; border-right: 1px solid #30404a; }
 .topbar nav button b { font-size: 11px; }
-.topbar nav button span { color: inherit; font-size: 9px; letter-spacing: .04em; }
+.topbar nav button span { color: inherit; font-size: 10px; letter-spacing: .04em; }
 .topbar nav button[data-current="true"] { color: #071014; background: var(--learner); }
 .topbar .pause { min-width: 74px; }
 .topbar a:hover,
@@ -57,9 +57,19 @@
 .relativisticRender canvas:active { cursor: grabbing; }
 .renderBoundary { position: absolute; right: 250px; bottom: 10px; left: min(430px, 34vw); padding: 5px 8px; color: rgb(196 211 217 / 82%); background: rgb(2 5 8 / 64%); font-family: var(--mono); font-size: 9px; letter-spacing: .045em; text-align: center; }
 .cameraHint { position: absolute; z-index: 4; right: 14px; bottom: 104px; padding: 7px 9px; border: 1px solid rgb(112 132 141 / 62%); color: rgb(221 231 234 / 82%); background: rgb(2 5 8 / 66%); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; pointer-events: none; }
-.capture4k { position: absolute; z-index: 5; right: 14px; bottom: 62px; min-height: 36px; padding: 0 10px; border: 1px solid rgb(112 132 141 / 68%); color: var(--paper); background: rgb(2 5 8 / 78%); font-family: var(--mono); font-size: 9px; letter-spacing: .04em; }
-.capture4k:hover,
-.capture4k:focus-visible { color: #071014; background: var(--engine); }
+.resolveRitual { position: absolute; z-index: 8; top: 19%; left: 50%; display: grid; gap: 7px; width: min(410px, 48vw); padding: 14px 16px; border: 1px solid rgb(151 173 181 / 52%); color: #dce7ea; background: rgb(2 5 8 / 82%); box-shadow: 0 18px 60px rgb(0 0 0 / 48%); font-family: var(--mono); text-align: center; transform: translateX(-50%); transition: opacity .8s ease, visibility .8s ease; pointer-events: none; }
+.resolveRitual[data-resolved="true"] { visibility: hidden; opacity: 0; }
+.resolveRitual b { color: var(--engine); font-size: 13px; letter-spacing: .13em; }
+.resolveRitual > span { color: #9eafb6; font-size: 10px; letter-spacing: .08em; }
+.resolveRitual > i { display: block; height: 2px; overflow: hidden; background: #26363e; }
+.resolveRitual > i span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, var(--learner), var(--engine), #fff1c9); transform: scaleX(0); transform-origin: left center; }
+.renderControls { position: absolute; z-index: 9; top: 18px; right: 18px; display: flex; border: 1px solid rgb(112 132 141 / 68%); background: rgb(2 5 8 / 78%); }
+.renderControls button { min-height: 44px; padding: 0 12px; border-right: 1px solid rgb(112 132 141 / 55%); color: #c4d0d5; background: transparent; font-family: var(--mono); font-size: 10px; letter-spacing: .04em; }
+.renderControls button:last-child { border-right: 0; }
+.renderControls button:hover,
+.renderControls button:focus-visible,
+.renderControls button[aria-pressed="true"] { color: #071014; background: var(--engine); }
+.rendererStatus { position: absolute; z-index: 4; right: 16px; bottom: 72px; color: #8fa1a9; font-family: var(--mono); font-size: 9px; letter-spacing: .05em; pointer-events: none; }
 
 .probe {
   --probe-progress: 0;
@@ -102,8 +112,8 @@
   z-index: 20;
   display: grid;
   align-content: start;
-  width: min(380px, 30vw);
-  padding: 16px 18px;
+  width: min(350px, 28vw);
+  padding: 15px 17px;
   border-left: 3px solid var(--learner);
   background: rgb(3 7 10 / 88%);
   backdrop-filter: blur(2px);
@@ -123,14 +133,14 @@
 .hawkingDirector h1,
 .informationDirector h1,
 .warpDirector h1,
-.benderDirector h1 { margin: 9px 0 10px; font-family: var(--serif); font-size: clamp(32px, 3.7vw, 52px); font-weight: 380; letter-spacing: -.045em; line-height: .91; }
+.benderDirector h1 { margin: 9px 0 10px; font-family: var(--serif); font-size: clamp(30px, 3.3vw, 46px); font-weight: 380; letter-spacing: -.045em; line-height: .91; }
 .director p,
 .choice p,
 .penroseDirector p,
 .hawkingDirector p,
 .informationDirector p,
 .warpDirector p,
-.benderDirector p { margin: 0 0 15px; color: #c1cdd2; font-size: 16px; line-height: 1.48; }
+.benderDirector p { margin: 0 0 15px; color: #c1cdd2; font-size: 14px; line-height: 1.46; }
 .director > button,
 .penroseDirector > button,
 .benderDirector > button,
@@ -316,16 +326,19 @@
 @media (max-width: 680px) {
   .lab { grid-template-rows: 88px minmax(0, 1fr); padding-top: 56px; }
   .topbar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 44px 44px; }
-  .topbar nav { grid-row: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid #30404a; border-left: 0; }
+  .topbar nav { grid-row: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid #30404a; border-left: 0; }
   .topbar nav button { min-width: 0; padding: 0; border-right: 1px solid #30404a; }
-  .topbar nav button span { display: block; overflow: hidden; max-width: 56px; text-overflow: ellipsis; }
+  .topbar nav button span { display: none; }
   .topbar > div span { display: none; }
   .topbar > a { padding-inline: 10px; font-size: 11px; }
   .topbar .pause { min-width: 62px; padding-inline: 7px; font-size: 11px; }
   .renderBoundary { right: 7px; bottom: 5px; max-width: 58vw; font-size: 8px; text-align: right; }
   .flightRange { right: 8px; bottom: 44px; width: 150px; }
   .cameraHint,
-  .capture4k { display: none; }
+  .rendererStatus { display: none; }
+  .renderControls { top: 8px; right: 8px; }
+  .renderControls button { min-height: 42px; padding-inline: 9px; font-size: 9px; }
+  .resolveRitual { top: 72px; width: min(340px, calc(100vw - 28px)); }
   .probe { left: 58%; }
   .director,
   .choice,

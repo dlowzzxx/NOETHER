@@ -19,30 +19,21 @@ import {
   type InformationMessage,
 } from "./information-paradox";
 import { PenroseDescent, type SignalMode } from "./penrose-descent";
-import {
-  RelativisticRenderer,
-  type KerrDisplayMode,
-  type RelativisticView,
-} from "./relativistic-renderer";
+import { RelativisticRenderer, type RelativisticView } from "./relativistic-renderer";
 import styles from "./black-hole.module.css";
 
-type Chapter = "approach" | "choice" | "penrose" | "hawking" | "paradox" | "bender";
+type Chapter = "approach" | "choice" | "penrose" | "warp" | "hawking" | "paradox" | "bender";
 type PenroseStep = "entering" | "inside" | "signal-done" | "endpoint" | "complete";
 
 const CHAPTERS: readonly Readonly<{ id: Chapter; number: string; title: string }>[] = [
   { id: "approach", number: "01", title: "APPROACH" },
   { id: "choice", number: "02", title: "LAST EXIT" },
   { id: "penrose", number: "03", title: "INSIDE" },
-  { id: "hawking", number: "04", title: "HAWKING" },
-  { id: "paradox", number: "05", title: "PARADOX" },
-  { id: "bender", number: "06", title: "BEND LIGHT" },
+  { id: "warp", number: "04", title: "WARP" },
+  { id: "hawking", number: "05", title: "HAWKING" },
+  { id: "paradox", number: "06", title: "PARADOX" },
+  { id: "bender", number: "07", title: "BEND LIGHT" },
 ];
-
-const FACTS = {
-  disk: ["ACCRETION DISK", "Hot matter remains outside the horizon. The far side appears above and below because its light bends around the hole."],
-  shadow: ["CAPTURE SHADOW", "The black center is an apparent capture region, not a photograph of a hard surface. Its edge is larger than the horizon."],
-  sphere: ["PHOTON REGION", "A spinning Kerr hole has a family of unstable spherical light orbits rather than one Schwarzschild sphere. Near-trapped paths build repeated images at the critical curve."],
-} as const;
 
 function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -63,17 +54,13 @@ export function BlackHoleLab() {
   const [motionProgress, setMotionProgress] = useState(0);
   const motionProgressRef = useRef(0);
   const [paused, setPaused] = useState(false);
-  const [exposure, setExposure] = useState(1.25);
-  const [displayMode, setDisplayMode] = useState<KerrDisplayMode>("cinema");
   const [renderer, setRenderer] = useState<"webgl2" | "canvas2d">("webgl2");
-  const [fact, setFact] = useState<keyof typeof FACTS | null>(null);
   const [choiceOutcome, setChoiceOutcome] = useState<"retreated" | null>(null);
   const [penroseStep, setPenroseStep] = useState<PenroseStep>("entering");
   const [descentProgress, setDescentProgress] = useState(.28);
   const [signal, setSignal] = useState<SignalMode>("none");
   const [signalProgress, setSignalProgress] = useState(0);
   const [showSpeculation, setShowSpeculation] = useState(false);
-  const [showWarp, setShowWarp] = useState(false);
   const [warpSpeedC, setWarpSpeedC] = useState(1.6);
   const [showWarpReturn, setShowWarpReturn] = useState(false);
   const [massSolar, setMassSolar] = useState(1);
@@ -236,7 +223,6 @@ export function BlackHoleLab() {
   const goChapter = (next: Chapter) => {
     setChapter(next);
     setPaused(false);
-    setShowWarp(false);
     if (next === "approach") {
       setChoiceOutcome(null);
       beginView("approach");
@@ -315,7 +301,6 @@ export function BlackHoleLab() {
   };
 
   const chapterIndex = CHAPTERS.findIndex((item) => item.id === chapter);
-  const factCopy = fact ? FACTS[fact] : null;
   const approachVisible = chapter === "approach" || chapter === "choice";
 
   return <main className={styles.lab} style={DESIGN_CSS_VARIABLES} data-chapter={chapter} data-view={view}>
@@ -323,7 +308,7 @@ export function BlackHoleLab() {
 
     <header className={styles.topbar}>
       <Link href="/gravity">← CANNONBALL</Link>
-      <div><b>BLACK-HOLE FLIGHT</b><span>{CHAPTERS[chapterIndex]?.number} / 06 · {CHAPTERS[chapterIndex]?.title}</span></div>
+      <div><b>BLACK-HOLE FLIGHT</b><span>{CHAPTERS[chapterIndex]?.number} / 07 · {CHAPTERS[chapterIndex]?.title}</span></div>
       <nav aria-label="Black-hole flight chapters">
         {CHAPTERS.map((item) => <button key={item.id} type="button" data-current={item.id === chapter} onClick={() => goChapter(item.id)} aria-label={`Open chapter ${item.number}: ${item.title}`}><b>{item.number}</b><span>{item.title}</span></button>)}
       </nav>
@@ -331,24 +316,15 @@ export function BlackHoleLab() {
     </header>
 
     <section className={styles.stage}>
-      {approachVisible && <RelativisticRenderer view={view} progress={motionProgress} paused={paused} reducedMotion={reducedMotion} exposure={exposure} mode={displayMode} onRenderer={setRenderer} />}
+      {approachVisible && <RelativisticRenderer view={view} progress={motionProgress} paused={paused} reducedMotion={reducedMotion} onRenderer={setRenderer} />}
 
       {chapter === "approach" && <>
         <article className={styles.director}>
-          <span>ONE CONTINUOUS FLIGHT · {displayMode === "cinema" ? "ART-DIRECTED OPENING" : renderer === "webgl2" ? "LIVE LENS" : "CANVAS FALLBACK"}</span>
+          <span>LIVE GPU LENS · {renderer === "webgl2" ? "COMPUTED LIGHT PATHS" : "CANVAS FALLBACK"}</span>
           <h1>Ride the light<br />toward the dark.</h1>
-          <p>Begin with the cinematic target, then switch on the live lens and restore the asymmetry that movie display choices can hide. The exact experiment waits in Bend Light.</p>
+          <p>Stars and moving plasma follow the same bounded curved-light paths. Drag the sky, then enter. In Bend Light, you will test one ray yourself.</p>
           <button type="button" data-primary-action onClick={lastExit}>{motionProgress >= 1 || reducedMotion ? "CONTINUE · LAST EXIT" : "SKIP APPROACH"}</button>
         </article>
-        {motionProgress > .32 && <div className={styles.hotspots} aria-label="Black-hole image guide">
-          {(Object.keys(FACTS) as (keyof typeof FACTS)[]).map((key) => <button key={key} type="button" aria-pressed={fact === key} onClick={() => setFact((current) => current === key ? null : key)}>{FACTS[key][0]}</button>)}
-        </div>}
-        {factCopy && <aside className={styles.fact}><b>{factCopy[0]}</b><p>{factCopy[1]}</p></aside>}
-        <div className={styles.displayMode} aria-label="Compare the art-directed cinema plate with the live procedural physics display">
-          <button type="button" aria-pressed={displayMode === "cinema"} onClick={() => setDisplayMode("cinema")}>CINEMA · ART PLATE</button>
-          <button type="button" aria-pressed={displayMode === "physics"} onClick={() => setDisplayMode("physics")}>PHYSICS · LIVE LENS</button>
-        </div>
-        <label className={styles.exposure}><span>EXPOSURE</span><input type="range" min=".55" max="2.2" step=".05" value={exposure} onChange={(event) => setExposure(Number(event.target.value))} /></label>
       </>}
 
       {chapter === "choice" && <article className={styles.choice}>
@@ -379,23 +355,8 @@ export function BlackHoleLab() {
       </article>}
 
       {chapter === "penrose" && <>
-        {showWarp ? <AlcubierreCounterfactual speedC={warpSpeedC} showReturnLeg={showWarpReturn} reducedMotion={reducedMotion} paused={paused} /> :
-          <PenroseDescent descentProgress={descentProgress} signal={signal} signalProgress={signalProgress} showSpeculation={showSpeculation} />}
-
-        {showWarp ? <article className={styles.warpDirector}>
-          <span>COUNTERFACTUAL METRIC SURGERY · NOT AN ESCAPE TECHNOLOGY</span>
-          <h1>You changed spacetime.<br />You did not outrun light.</h1>
-          <p>The Alcubierre metric contracts space ahead and expands it behind a bubble. In the original proposal, its wall requires negative energy. Above light speed it also develops causal horizons and control problems.</p>
-          <label><span>ASSUMED BUBBLE SPEED</span><output>{warpSpeedC.toFixed(2)}c</output><input type="range" min=".25" max="2.5" step=".05" value={warpSpeedC} onChange={(event) => { setWarpSpeedC(Number(event.target.value)); setShowWarpReturn(false); }} /></label>
-          <div className={styles.warpActions}>
-            <button type="button" onClick={() => setShowWarpReturn((current) => !current)} disabled={warpSpeedC <= 1}>{showWarpReturn ? "HIDE RETURN LEG" : "ADD A RETURN LEG"}</button>
-            <button type="button" data-primary-action onClick={() => setShowWarp(false)}>RETURN TO THE REAL RESULT</button>
-          </div>
-          <p className={styles.warpDebt}>{warpSpeedC <= 1
-            ? "SUBLUMINAL · the path stays inside the ordinary light cone."
-            : "SUPERLUMINAL ASSUMPTION · the path leaves the old light cone. If a complete geometry permits escape, the old surface was not the final global event horizon."}</p>
-          {showWarpReturn && <p className={styles.warpFootnote}>* With a suitable relative frame, controllable superluminal legs can form a closed causal loop. The picture exposes the debt; it does not build the drive.</p>}
-        </article> : <article className={styles.penroseDirector}>
+        <PenroseDescent descentProgress={descentProgress} signal={signal} signalProgress={signalProgress} showSpeculation={showSpeculation} />
+        <article className={styles.penroseDirector}>
           <span>CAUSAL DIAGRAM · ANGLES PRESERVED, DISTANCES COMPRESSED</span>
           <h1>{penroseStep === "entering" ? "The image becomes a worldline." : penroseStep === "complete" ? "Classical GR ends the line here." : "Try to send light home."}</h1>
           <blockquote>“If light is the fastest thing, why can’t it leave?”</blockquote>
@@ -414,14 +375,33 @@ export function BlackHoleLab() {
               <button type="button" onClick={() => sendSignal("outside")}>COMPARE AN EARLIER SIGNAL</button>
               <button type="button" data-primary-action onClick={() => { setSignal("none"); setSignalProgress(0); setPenroseStep("endpoint"); }}>CONTINUE INWARD</button>
             </div>
-            <button type="button" className={styles.warpLaunch} onClick={() => setShowWarp(true)}>WHAT IF I CHANGE SPACETIME? · ALCUBIERRE</button>
+            <button type="button" className={styles.warpLaunch} onClick={() => setChapter("warp")}>TEST THE WARP-DRIVE ESCAPE CLAIM →</button>
           </>}
           {penroseStep === "complete" && <div className={styles.penroseActions}>
             <button type="button" onClick={() => setShowSpeculation((current) => !current)}>{showSpeculation ? "HIDE SPECULATION" : "SHOW BOUNCE HYPOTHESIS"}</button>
             <button type="button" data-primary-action onClick={() => { setChapter("hawking"); runEvaporation(); }}>WATCH THE LONG GOODBYE</button>
           </div>}
-        </article>}
+        </article>
         <div className={styles.evidenceStrip}><span>EXTERIOR · OBSERVED</span><span>INTERIOR · CLASSICAL-GR PREDICTION</span><span>WARP · COUNTERFACTUAL</span><span>ENDPOINT · UNKNOWN</span></div>
+      </>}
+
+      {chapter === "warp" && <>
+        <AlcubierreCounterfactual speedC={warpSpeedC} showReturnLeg={showWarpReturn} reducedMotion={reducedMotion} paused={paused} />
+        <article className={styles.warpDirector}>
+          <span>COUNTERFACTUAL METRIC SURGERY · NOT AN ESCAPE TECHNOLOGY</span>
+          <h1>Can a warp bubble<br />beat the horizon?</h1>
+          <p>Not by outrunning light locally. The Alcubierre proposal changes the geometry around a bubble. That move inherits negative-energy, horizon-control, stability, and causality debts.</p>
+          <label><span>ASSUMED BUBBLE SPEED</span><output>{warpSpeedC.toFixed(2)}c</output><input type="range" min=".25" max="2.5" step=".05" value={warpSpeedC} onChange={(event) => { setWarpSpeedC(Number(event.target.value)); setShowWarpReturn(false); }} /></label>
+          <div className={styles.warpActions}>
+            <button type="button" onClick={() => setShowWarpReturn((current) => !current)} disabled={warpSpeedC <= 1}>{showWarpReturn ? "HIDE RETURN LEG" : "ADD A RETURN LEG"}</button>
+            <button type="button" data-primary-action onClick={() => { setChapter("hawking"); runEvaporation(); }}>RETURN TO PHYSICS · HAWKING</button>
+          </div>
+          <p className={styles.warpDebt}>{warpSpeedC <= 1
+            ? "SUBLUMINAL · the path remains inside the ordinary light cone."
+            : "SUPERLUMINAL ASSUMPTION · the path leaves the old light cone. If a complete geometry permits escape, the old surface was not the final global event horizon."}</p>
+          {showWarpReturn && <p className={styles.warpFootnote}>With a suitable relative frame, controllable superluminal legs can form a closed causal loop. The picture exposes the price; it does not build the drive.</p>}
+        </article>
+        <div className={styles.evidenceStrip}><span>ALCUBIERRE METRIC · DERIVED</span><span>MACROSCOPIC NEGATIVE ENERGY · NOT AVAILABLE</span><span>BLACK-HOLE ESCAPE · NOT DEMONSTRATED</span></div>
       </>}
 
       {chapter === "hawking" && <>

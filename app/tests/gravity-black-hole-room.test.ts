@@ -12,16 +12,17 @@ const route = new URL("../app/gravity/light/page.tsx", import.meta.url);
 const lab = new URL("../app/gravity/light/black-hole-lab.tsx", import.meta.url);
 const canvas = new URL("../app/gravity/light/black-hole-canvas.tsx", import.meta.url);
 const renderer = new URL("../app/gravity/light/relativistic-renderer.tsx", import.meta.url);
+const geodesicShaders = new URL("../app/gravity/light/geodesic-shaders.ts", import.meta.url);
 const penrose = new URL("../app/gravity/light/penrose-descent.tsx", import.meta.url);
 const hawking = new URL("../app/gravity/light/hawking-future.tsx", import.meta.url);
 const information = new URL("../app/gravity/light/information-paradox.tsx", import.meta.url);
 const warp = new URL("../app/gravity/light/alcubierre-counterfactual.tsx", import.meta.url);
 const css = new URL("../app/gravity/light/black-hole.module.css", import.meta.url);
 
-test("Black-Hole Flight is one continuous six-chapter lesson with causal counterfactuals and receipts", async () => {
+test("Black-Hole Flight is one continuous seven-chapter lesson with causal counterfactuals and receipts", async () => {
   const [routeSource, labSource] = await Promise.all([readFile(route, "utf8"), readFile(lab, "utf8")]);
   assert.match(routeSource, /<BlackHoleLab \/>/);
-  for (const chapter of ["APPROACH", "LAST EXIT", "INSIDE", "HAWKING", "PARADOX", "BEND LIGHT"]) {
+  for (const chapter of ["APPROACH", "LAST EXIT", "INSIDE", "WARP", "HAWKING", "PARADOX", "BEND LIGHT"]) {
     assert.match(labSource, new RegExp(chapter));
   }
   assert.match(labSource, /<RelativisticRenderer/);
@@ -35,21 +36,32 @@ test("Black-Hole Flight is one continuous six-chapter lesson with causal counter
   assert.match(labSource, /COUNTERFACTUAL METRIC SURGERY · NOT AN ESCAPE TECHNOLOGY/);
 });
 
-test("the exterior offers cinematic and physics display mappings without claiming DNGR or GRMHD", async () => {
-  const [labSource, rendererSource] = await Promise.all([readFile(lab, "utf8"), readFile(renderer, "utf8")]);
-  assert.match(labSource, /CINEMA · ART PLATE/);
-  assert.match(labSource, /PHYSICS · LIVE LENS/);
-  assert.match(labSource, /The exact experiment waits in Bend Light/);
-  assert.match(rendererSource, /Kerr-inspired lens display/);
-  assert.match(rendererSource, /It is not DNGR/);
-  assert.match(rendererSource, /CINEMA PLATE · ART-DIRECTED · NOT NUMERICAL EVIDENCE/);
-  assert.match(rendererSource, /og-black-hole-v2\.png/);
-  assert.match(rendererSource, /uMode/);
-  assert.match(rendererSource, /BEAMING \+ REDSHIFT/);
-  assert.match(rendererSource, /Math\.min\(3840/);
-  assert.match(rendererSource, /Math\.min\(2160/);
+test("the exterior computes the beautiful frame from bounded geodesics and an adaptive volumetric display", async () => {
+  const [labSource, rendererSource, shaderSource] = await Promise.all([
+    readFile(lab, "utf8"),
+    readFile(renderer, "utf8"),
+    readFile(geodesicShaders, "utf8"),
+  ]);
+  assert.match(labSource, /LIVE GPU LENS/);
+  assert.match(labSource, /Stars and moving plasma follow the same bounded curved-light paths/);
+  assert.match(rendererSource, /GEODESIC_RAY_SHADER/);
+  assert.match(rendererSource, /GEODESIC_BLOOM_SHADER/);
+  assert.match(rendererSource, /performance: \{ label: "PERFORMANCE"/);
+  assert.match(rendererSource, /ultra: \{ label: "ULTRA"/);
+  assert.match(rendererSource, /RESOLVING SPACETIME/);
+  assert.match(rendererSource, /measuredFps < 17/);
+  assert.match(rendererSource, /Math\.min\(2560/);
+  assert.match(rendererSource, /Math\.min\(1440/);
   assert.match(rendererSource, /devicePixelRatio/);
-  assert.doesNotMatch(rendererSource, /Math\.min\(1600/);
+  assert.doesNotMatch(rendererSource, /og-black-hole-v2\.png/);
+  assert.doesNotMatch(rendererSource, /3840×2160|EXPORT 3840/);
+  assert.match(shaderSource, /const int MAX_STEPS = 640/);
+  assert.match(shaderSource, /float force = -3\.0 \* angularMomentumSquared/);
+  assert.match(shaderSource, /proceduralUniverse\(velocity\)/);
+  assert.match(shaderSource, /float scaleHeight/);
+  assert.match(shaderSource, /float orbitalRate/);
+  assert.match(shaderSource, /uGrid/);
+  assert.match(shaderSource, /not GRMHD or radiative transfer/);
 });
 
 test("Hawking, information, warp, and light-bending claims keep distinct evidence labels", async () => {
@@ -117,7 +129,7 @@ test("motion, mobile chapter access, and reduced-motion fallbacks survive the sp
   assert.match(hawkingSource, /startVisibilitySafeLoop/);
   assert.match(informationSource, /startVisibilitySafeLoop/);
   assert.match(warpSource, /startVisibilitySafeLoop/);
-  assert.match(styleSource, /grid-template-columns: repeat\(6, 1fr\)/);
+  assert.match(styleSource, /grid-template-columns: repeat\(7, 1fr\)/);
   assert.match(styleSource, /min-height: 54px/);
   assert.match(styleSource, /@media \(prefers-reduced-motion: reduce\)/);
 });
