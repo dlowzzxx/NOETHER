@@ -133,9 +133,9 @@
 .exposure { position: absolute; z-index: 24; right: 22px; bottom: 26px; display: grid; grid-template-columns: auto 150px; gap: 10px; align-items: center; color: #9baeb6; font-family: var(--mono); font-size: 11px; }
 .exposure input { width: 150px; accent-color: var(--learner); }
 
-.choice { right: 50%; bottom: 34px; width: min(660px, calc(100vw - 60px)); border-left: 0; border-top: 3px solid var(--learner); text-align: center; transform: translateX(50%); }
-.choice h1 { font-size: clamp(38px, 5vw, 70px); }
-.choice p { max-width: 620px; margin-inline: auto; }
+.choice { bottom: 24px; left: 24px; width: min(440px, 36vw); border-left: 3px solid var(--learner); border-top: 0; text-align: left; }
+.choice h1 { font-size: clamp(36px, 3.8vw, 54px); }
+.choice p { max-width: 430px; }
 .choice blockquote,
 .penroseDirector blockquote { margin: 0 0 14px; padding: 9px 12px; border-left: 2px solid var(--engine); color: #e5ecee; background: rgb(5 15 19 / 78%); font-family: var(--serif); font-size: 17px; font-style: italic; text-align: left; }
 .choice > div { display: grid; grid-template-columns: 1fr 1.2fr; gap: 7px; }

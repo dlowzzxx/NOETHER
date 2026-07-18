@@ -69,17 +69,25 @@ vec3 sky(vec3 direction) {
   vec3 d = normalize(direction);
   float phi = atan(d.y, d.x);
   float theta = asin(clamp(d.z, -1.0, 1.0));
-  float milky = exp(-pow((theta + 0.12 * sin(phi * 1.7)) * 5.2, 2.0));
-  vec3 color = vec3(0.002, 0.004, 0.009) + milky * vec3(0.025, 0.032, 0.055);
-  vec2 cell = floor(vec2(phi, theta) * vec2(235.0, 330.0));
-  float star = hash12(cell);
-  if (star > 0.974) {
-    float magnitude = pow((star - 0.974) / 0.026, 3.0);
+  float galacticPlane = theta + 0.14 * sin(phi * 1.7) + 0.035 * sin(phi * 5.1);
+  float milky = exp(-pow(galacticPlane * 4.1, 2.0));
+  float dust = noise2(vec2(phi * 7.5, theta * 21.0));
+  float darkLane = smoothstep(0.42, 0.82, noise2(vec2(phi * 15.0 + 3.0, theta * 38.0)));
+  vec3 color = vec3(0.004, 0.008, 0.018);
+  color += milky * mix(vec3(0.025, 0.036, 0.075), vec3(0.13, 0.085, 0.11), dust);
+  color *= 1.0 - milky * darkLane * 0.52;
+
+  vec2 starUv = vec2((phi / (2.0 * PI) + 0.5) * 520.0, (theta / PI + 0.5) * 260.0);
+  vec2 cell = floor(starUv);
+  vec2 local = fract(starUv) - 0.5;
+  float seed = hash12(cell);
+  vec2 offset = vec2(hash12(cell + 12.7), hash12(cell + 31.9)) - 0.5;
+  float starCore = 1.0 - smoothstep(0.008, 0.055, length(local - offset * 0.7));
+  if (seed > 0.91) {
+    float magnitude = pow((seed - 0.91) / 0.09, 2.4);
     float warmth = hash12(cell + 9.7);
-    color += magnitude * mix(vec3(0.52, 0.68, 1.0), vec3(1.0, 0.62, 0.36), warmth) * 2.4;
+    color += starCore * magnitude * mix(vec3(0.48, 0.67, 1.0), vec3(1.0, 0.68, 0.40), warmth) * 4.4;
   }
-  float cloud = noise2(vec2(phi * 8.0, theta * 18.0));
-  color += milky * cloud * vec3(0.018, 0.013, 0.022);
   return color;
 }
 
@@ -149,14 +157,16 @@ void main() {
   else if (uView < 2.5) distance = mix(8.0, 34.0, eased);
   else distance = mix(8.0, 2.12, min(1.0, eased * 1.08));
 
-  float inclination = mix(0.16, 0.085, min(1.0, eased));
+  float inclination = mix(0.28, 0.20, min(1.0, eased));
   float yaw = -0.055 + 0.035 * sin(uTime * 0.075);
   vec3 origin = vec3(distance * cos(inclination) * cos(yaw), distance * cos(inclination) * sin(yaw), distance * sin(inclination));
   vec3 forward = normalize(-origin);
   vec3 right = normalize(cross(vec3(0.0, 0.0, 1.0), forward));
   vec3 up = normalize(cross(forward, right));
-  float fov = mix(0.58, 0.74, min(1.0, (18.0 - distance) / 10.0));
-  vec3 direction = normalize(forward + right * pixel.x * fov + up * pixel.y * fov);
+  float nearFactor = clamp((22.0 - distance) / 14.0, 0.0, 1.0);
+  float fov = mix(0.66, 1.32, nearFactor);
+  vec2 lensPixel = pixel - vec2(0.18, 0.015);
+  vec3 direction = normalize(forward + right * lensPixel.x * fov + up * lensPixel.y * fov);
 
   float hitType;
   vec4 hit;
@@ -176,10 +186,10 @@ void main() {
     float outerFade = 1.0 - smoothstep(DISK_OUTER - 2.0, DISK_OUTER, radius);
     float emissivity = pow(DISK_INNER / radius, 2.15) * innerFade * outerFade;
     float physical = pow(max(0.02, shift), 4.0) * emissivity * (0.28 + 1.25 * bands * bands);
-    float tone = 1.0 - exp(-physical * uExposure * 5.4);
+    float tone = 1.0 - exp(-physical * uExposure * 2.8);
     float temperature = clamp(0.52 * shift * pow(DISK_INNER / radius, 0.72) + 0.22, 0.0, 1.0);
-    color = blackbody(temperature) * tone * 1.35;
-    color += pow(max(0.0, tone - 0.72), 2.0) * vec3(0.72, 0.82, 1.0);
+    color = blackbody(temperature) * tone * 1.08;
+    color += pow(max(0.0, tone - 0.76), 2.0) * vec3(0.62, 0.75, 1.0);
   } else if (hitType > 0.5) {
     color = sky(finalDirection);
   }
@@ -191,7 +201,8 @@ void main() {
     color *= vec3(1.0, redshift, redshift * redshift);
     color *= 1.0 - 0.92 * smoothstep(0.72, 1.0, eased);
   }
-  color = pow(max(color, 0.0), vec3(0.78));
+  color = color / (1.0 + color * 0.52);
+  color = pow(max(color, 0.0), vec3(0.84));
   outColor = vec4(color, 1.0);
 }
 `;
