@@ -1,12 +1,29 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **W8 SPECTACLE RELEASE PUBLIC / OWNER LEARNING GATE OPEN.** Sites version 27 serves commit
-`e45e3a21ec86361a16998450e74eabec6141d8ae`. The build compiles, lints, typechecks, and passes
-207/207 application tests. Public inspection covered the sharp cinema plate and its evidence label,
-the six-chapter Black-Hole Flight, animated Hawking controls at compact desktop width, and the exact
-Schwarzschild Light Bender. No mechanical pass is promoted into an owner-learning claim.
+Status: **W9 LIVE-GEODESIC FLIGHT PUBLIC / OWNER LEARNING GATE OPEN.** Sites version 29 serves commit
+`b7e2e37f914da9776d0c421524e5e1fad34129eb`. The build compiles, lints, typechecks, and passes
+207/207 application tests. Public inspection covered the adaptive live ray field and seven-chapter
+rail; no mechanical pass is promoted into an owner-learning claim.
 
-## W8 — BLACK-HOLE SPECTACLE + PARADOX LAB — DECISIONS [081]
+## W9 — THE BEAUTIFUL THING IS THE COMPUTED THING — DECISIONS [085]
+
+- [R] **W9.1 ONE LIVE EXTERIOR** `[CORE-CODEX-01 / EXEC-PRODUCT + EXEC-ENGINE]`
+  - Retire W8's generated cinema plate/runtime split. One WebGL2 surface now traces bounded
+    Schwarzschild null-geodesic spatial paths per fragment, samples a lensed procedural universe and
+    simplified volumetric moving disk, and composites bloom. The real step budget ramps during
+    `RESOLVING SPACETIME`; performance/high/ultra and automatic downgrade fence weak GPUs.
+- [R] **W9.2 SEVEN LEGIBLE CHAPTERS** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - Approach → Last Exit → Inside → Warp → Hawking → Paradox → Bend Light. Alcubierre and the
+    information paradox are visible in the rail instead of hiding behind another chapter. The
+    director stays at or below 28% of the room and the computed world remains dominant.
+- [R] **W9.3 HONEST BOUNDARY + PUBLIC RELEASE** `[CORE-CODEX-01]`
+  - Label the renderer Schwarzschild and the disk simplified; do not claim Kerr, DNGR, GRMHD, full
+    radiative transfer, or universal frame rate. Keep the deterministic Light Bender as the analytic
+    capture-edge authority. Application 207/207, typecheck, lint, build, and direct visual checks
+    passed. Commit `b7e2e37` is public as Sites version 29, deployment
+    `appgdep_6a5bdcca70c88191a0238c1b6c39eecf`.
+
+## W8 — BLACK-HOLE SPECTACLE + PARADOX LAB — HISTORICAL / SUPERSEDED BY W9
 
 - [R] **W8.1 HONEST TWO-SURFACE EXTERIOR** `[CORE-CODEX-01 / EXEC-PRODUCT]`
   - `CINEMA` uses a project-generated 1672×941 art plate animated in WebGL and stamped `NOT

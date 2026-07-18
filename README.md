@@ -69,9 +69,10 @@ The exact claim limits, hashes, and two still-open OWNER records are in
 
 ## Spectacle with labels
 
-- **Black-Hole Flight** opens on a sharp art-directed cinema plate, then lets the learner switch to
-  a separate live Kerr-inspired procedural lens. The UI labels art and calculation at the moment of
-  comparison; neither surface claims DNGR, GRMHD, or native-4K source detail.
+- **Black-Hole Flight** opens inside one live GPU-computed Schwarzschild ray field. Lensed stars,
+  moving disk filaments, the capture silhouette, optional coordinate overlay, and bloom share the
+  same bounded geodesic surface; adaptive quality keeps it moving. It is not DNGR, Kerr, GRMHD, or
+  full radiative transfer, and the exact Light Bender remains the numerical capture-edge authority.
 - **The One-Way Sky** restores the animated Hawking temperature/power/lifetime lesson, the bounded
   pair-particle heuristic, and the unknown-endpoint label.
 - **The Paradox** lets the learner compare thermal-only output with a unitary Page-curve target and

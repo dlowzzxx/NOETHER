@@ -52,10 +52,10 @@ smoke on Windows for the pinned vinext version.
 - The Intuition Lab compiler remains central-force mechanics only, with two frozen experiments.
 - THE BOUNDARY is explicitly a physics-inspired analogy, not a claim about model internals.
 - Mission and Conservation use fixed scoped models/evidence; neither is a general simulator.
-- Black-Hole Flight's `CINEMA` surface is a project-generated 1672×941 art plate and its `PHYSICS`
-  surface is a live Kerr-inspired procedural teaching display. Neither is DNGR, full Kerr ray
-  tracing, GRMHD, radiative transfer, or native-4K source detail. Light Bender separately integrates
-  bounded Schwarzschild null-geodesic path shapes and brackets the analytic capture edge.
+- Black-Hole Flight uses one live WebGL2 Schwarzschild surface: bounded per-fragment null-geodesic
+  spatial paths sample a procedural sky and simplified volumetric disk, followed by a bloom pass.
+  It is not DNGR, Kerr, GRMHD, or full radiative transfer. Light Bender separately integrates the
+  deterministic path shape and brackets the analytic capture edge.
 - Hawking output, Page curves/islands, and Alcubierre geometry retain distinct prediction,
   controlled-theory, and counterfactual labels; none is presented as direct observation or a solved
   engineering path.

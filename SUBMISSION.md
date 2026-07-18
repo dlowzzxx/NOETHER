@@ -82,9 +82,9 @@ OpenAI API key, ChatGPT cookie, or account credential; ChatGPT hosts the model.
 
 Numerical authority stays outside the language model. The project includes Velocity Verlet and RK4
 cross-checks, analytic Kepler references, domain gates, a deterministic Schwarzschild light-ray
-instrument, and a sealed CPU-float64 PINN/Hamiltonian comparison. The black-hole lesson visibly
-separates its art-directed cinema plate from its live Kerr-inspired procedural display; the exact
-Schwarzschild capture-edge experiment remains a separate instrument with its own limits.
+instrument, and a sealed CPU-float64 PINN/Hamiltonian comparison. The black-hole lesson now opens
+inside a live GPU-computed Schwarzschild ray field; the exact capture-edge experiment remains a
+separate measurement instrument with its own limits.
 
 ## Challenges we ran into
 
@@ -114,9 +114,9 @@ deployment instead of trusting local screenshots.
   legacy headline quarantined.
 - A preregistered six-run neural dynamics comparison whose frozen classifier returned
   `STRUCTURED_ADVANTAGE`, including all baseline escapes rather than dropping failed rollouts.
-- A six-chapter Black-Hole Flight spanning an explicitly labeled cinematic plate, live procedural
-  lens, pre-horizon decision, causal diagram, animated Hawking future, Page-curve/island experiment,
-  Alcubierre counterfactual, and deterministic Schwarzschild capture-edge instrument.
+- A seven-chapter Black-Hole Flight spanning a live lensed universe and volumetric disk,
+  pre-horizon decision, causal diagram, explicit Alcubierre counterfactual, animated Hawking future,
+  Page-curve/island experiment, and deterministic Schwarzschild capture-edge instrument.
 - **207/207 application tests and 15/15 MCP tests**, plus clean typechecks, lint, production build,
   public motion probes, legibility checks, and a ten-question zero-dead-end matrix on the W5 release.
 
@@ -173,8 +173,8 @@ and new work are itemized in `PROVENANCE.md`.
 - Allowed fallback: NOETHER is **built to train the reflex** to predict, measure, and inspect what an
   answer left out.
 - Do not call the boundary cinema a model-internals visualization, string theory an explanation of
-  transformers, the Hawking cartoon a derivation, the cinema plate numerical evidence/native 4K,
-  or the live exterior DNGR, full Kerr/Gargantua ray tracing, GRMHD, or radiative transfer.
+  transformers, the Hawking cartoon a derivation, or the live exterior DNGR, Kerr/Gargantua,
+  GRMHD, full covariant radiative transfer, or an astrophysical plasma forecast.
 - Do not call the PINN a discovered law, the sealed result a general HNN victory, or the quarantined
   legacy case a catastrophic model failure.
 - Do not call the Apps SDK trace “live GPT-5.6” in the video until the post-W4 exemplar is recorded

@@ -1,64 +1,62 @@
 # BLACK-HOLE.md — Black-Hole Flight scientific and product contract
 
-Status: **W8 LOCAL IMPLEMENTATION GREEN / PUBLIC VISUAL GATE OPEN.** `/gravity/light` is one
-continuous six-chapter experience. It joins a sharp interactive exterior, a consequential
-pre-horizon choice, a causal diagram, an Alcubierre counterfactual, Hawking evaporation, an
-information-paradox experiment, and a deterministic light-bending instrument. It does not present
-cinematic appearance as numerical evidence.
+Status: **W9 LIVE-GEODESIC FLIGHT PUBLIC / OWNER LEARNING GATE OPEN.** `/gravity/light` is one
+continuous seven-chapter experience. The exterior is no longer a static art plate beside a separate
+physics widget: the beautiful surface is the computed surface. A live WebGL2 fragment shader traces
+bounded Schwarzschild null-geodesic spatial paths for the sky and a simplified volumetric disk,
+then hands the learner through a pre-horizon choice, causal interior, Alcubierre counterfactual,
+Hawking future, information paradox, and exact light-bending instrument.
 
 ## Learner arc
 
-1. **Approach — compare spectacle with calculation.** The learner approaches a rapidly spinning
-   black hole, drags the view, and switches between two disclosed surfaces:
-   - `CINEMA`: an art-directed raster plate, animated in WebGL and stamped `NOT NUMERICAL EVIDENCE`;
-   - `PHYSICS`: a live Kerr-inspired procedural display with asymmetric beaming/redshift.
-
-   The live display draws a procedural thin disk, distorted celestial sphere, capture silhouette,
-   and critical-curve layer at the drawing-buffer resolution. `EXPORT 3840×2160 FRAME` re-renders
-   the current display into an image with exactly those pixel dimensions. The cinema plate itself
-   has a 1672×941 source and is not mislabeled as native 4K detail.
+1. **Approach — ride a computed ray field.** The learner approaches a non-rotating Schwarzschild
+   black hole, drags the camera, watches stars and moving disk structure distort through the same
+   bounded ray-path calculation, and may reveal an equatorial coordinate teaching overlay. The
+   three-second `RESOLVING SPACETIME` ritual raises the real step budget rather than faking a load.
+   `PERFORMANCE / HIGH / ULTRA` trade display resolution and path steps for motion; slow or software
+   renderers downgrade automatically.
 2. **Last exit — choose while choice still exists.** At approximately $16M$, the learner chooses
    `ESCAPE · TURN AWAY NOW` or `STAY · CROSS THE HORIZON`. The telescope/probe ledger distinguishes
    delayed, redshifted received light from locally ordinary free fall.
-3. **Inside — test causality, then change the premise.** The same probe becomes a worldline on a
-   collapsing-Schwarzschild Penrose diagram. An outward light ray sent after crossing still ends on
-   the classical $r=0$ boundary. Only then may the learner open `WHAT IF I CHANGE SPACETIME?`, an
-   animated Alcubierre counterfactual showing contraction, expansion, a negative-energy wall, and
-   the ordinary light cone. It is labeled metric surgery, not escape technology. If a completed
-   geometry permits escape, the former surface was not the final global event horizon.
-4. **Hawking — run the long goodbye.** The learner changes mass and sees
+3. **Inside — test causality.** The same probe becomes a worldline on a collapsing-Schwarzschild
+   Penrose diagram. An outward light ray sent after crossing still ends on the classical $r=0$
+   boundary. Observed exterior facts, classical continuation, maximal-extension mathematics, and
+   bounce speculation are labeled separately.
+4. **Warp — change the premise, not the speed.** An animated Alcubierre counterfactual shows
+   contraction, expansion, a negative-energy wall, and the ordinary light cone. It is metric
+   surgery, not escape technology. If a completed geometry permits escape, the former surface was
+   not the final global event horizon.
+5. **Hawking — run the long goodbye.** The learner changes mass and sees
    $T_H\propto M^{-1}$, $P\propto M^{-2}$, and $t_{\rm evap}\propto M^3$. The idealized mass
    curve, radiation particles, heuristic pair cartoon, and late-time acceleration animate. The
    endpoint is explicitly unknown quantum-gravity territory, not an observed explosion.
-5. **Paradox — distinguish a quantum from the whole pattern.** The learner drops a triangle or wave
+6. **Paradox — distinguish a quantum from the whole pattern.** The learner drops a triangle or wave
    into the hole, compares thermal-only output with a unitary-correlation target, and watches the
    semiclassical entropy curve diverge from a Page curve. An optional island changes the entropy
    bookkeeping. Page curves, replica-wormhole/island calculations, and holography are controlled
    theoretical results, not observations of an evaporating astrophysical black hole.
-6. **Bend light — bracket the edge.** A deterministic Schwarzschild integrator lets the learner fire
+7. **Bend light — bracket the edge.** A deterministic Schwarzschild integrator lets the learner fire
    rays until one escapes and one is captured. Only then is
    $b_{\rm crit}=3\sqrt3M\approx2.598r_s$ revealed.
 
 ## Exterior rendering boundary
 
-The exterior contains two intentionally different surfaces. `CINEMA` animates a project-generated
-art plate for composition and awe; the UI labels it as non-evidence. `PHYSICS` is project-authored
-WebGL2 code: a **Kerr-inspired teaching display**, not the DNGR renderer used for *Interstellar*,
-not a full Kerr ray-bundle calculation, and not a GRMHD/radiative-transfer plasma model. Presenting
-both makes the distinction between a visual target and a calculation part of the lesson.
+The current exterior has one live visual authority. Each fragment executes a bounded project-
+authored Schwarzschild ray-path approximation, then samples a procedural celestial sphere or a
+simplified emissive/absorbing volume around the equatorial plane. A second bloom/composite pass adds
+display glow. The moving filaments use Keplerian-style shear; the display compresses the physical
+beaming/redshift dynamic range so the receding side remains teachable. `REVEAL CURVATURE` is a
+coordinate overlay on the equatorial plane, not a literal material grid in space.
 
-It does encode these bounded relationships:
+This is not the DNGR renderer used for *Interstellar*, not Kerr geometry, not full covariant
+radiative transfer, and not a GRMHD plasma forecast. It does not claim that an astrophysical black
+hole would have this precise disk density, color, exposure, or viewing environment. It does make
+the central visual relationship live: escaped sky directions, captured directions, and disk
+intersections come from the computed bounded paths rather than a generated black-hole image.
 
-- a spinning black hole produces an asymmetric capture silhouette and frame-dragging effects;
-- the apparent capture shadow is larger than the event-horizon scale;
-- near-critical light accumulates around an unstable photon region;
-- far-side disk light can appear above and below the shadow;
-- frequency shifts and relativistic beaming can make the approaching side brighter; and
-- a 2-D exterior image cannot answer an interior causal question, so the lesson changes instruments.
-
-The procedural disk is intentionally legible rather than a claim about a particular plasma. The
-generated raster is reused as the cinema plate and social preview, always separated from computed
-evidence by its on-canvas label.
+The generated social-preview raster may remain in `public/`, but it is not the runtime renderer and
+is never numerical evidence. The deterministic Light Bender below remains the measurement
+authority for the analytic capture threshold.
 
 ## Deterministic physics instrument
 
@@ -136,7 +134,7 @@ suite. Public visual acceptance additionally requires the deployed desktop and m
 1. a sharp exterior without masked/globe artifacts or a black fallback;
 2. visible motion in the disk, Hawking line/particles, paradox reconstruction, warp grid, and fired
    light ray;
-3. all six chapters reachable without overlapping chrome;
+3. all seven chapters reachable without overlapping chrome;
 4. correct static meaning under reduced motion; and
 5. honest display boundaries present at the moment each speculative or unobserved claim appears.
 

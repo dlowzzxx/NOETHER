@@ -1,7 +1,7 @@
 # OWNER runbook — from Curiosity Engine to submitted NOETHER
 
-Status: **W4–W8 ARE PUBLIC; H4 HOSTED ROUTE CHOSEN; POST-W4 EXEMPLAR AND GATE O ARE OPEN.**
-Sites version 27 serves release commit `e45e3a21ec86361a16998450e74eabec6141d8ae`. Its public MCP
+Status: **W4–W9 ARE PUBLIC; H4 HOSTED ROUTE CHOSEN; POST-W4 EXEMPLAR AND GATE O ARE OPEN.**
+Sites version 29 serves release commit `b7e2e37f914da9776d0c421524e5e1fad34129eb`. Its public MCP
 endpoint advertises five tools and a versioned Apps SDK branch-card resource. The OWNER's pre-W4
 hosted trace closed connector feasibility but failed as a learning exemplar; the W4 replacement must
 be recorded once, not sent through another implementation loop.
@@ -53,20 +53,20 @@ A stranger retell is optional gold, not a build blocker. If one is available, us
 or convert a formative observation into a learning-gain percentage. Without this record, keep
 “harder to fool” and learner-improvement claims out of Devpost and the video.
 
-## C. Publish W4–W8 — COMPLETE 2026-07-18
+## C. Publish W4–W9 — COMPLETE 2026-07-18
 
 The OWNER approved public Sites deployment. Codex published tested commit
-`e45e3a21ec86361a16998450e74eabec6141d8ae` as Sites version 27 at
+`b7e2e37f914da9776d0c421524e5e1fad34129eb` as Sites version 29 at
 <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>.
 
 1. **Done:** exact release SHA and public HTTPS origin recorded.
-2. **Done:** W4's course and never-dead-end MCP contract, W5's Apps SDK branch cards, W7's
-   continuous flight/simplified front door, and W8's cinema/physics comparison, Hawking, paradox,
-   Alcubierre, and exact Light Bender are public alongside Artemis, the June case, and THE BOUNDARY.
+2. **Done:** W4's course and never-dead-end MCP contract, W5's Apps SDK branch cards, and W9's live
+   GPU-computed Flight, Hawking, paradox, Alcubierre, and exact Light Bender are public alongside
+   Artemis, the June case, and THE BOUNDARY.
 3. **Done:** public spectacle and compact Hawking-control checks passed; 207/207 release tests are
    bound in `EVIDENCE.md`.
 4. **Done:** Sites access mode is `public`; OWNER must keep it available through 2026-08-05.
-5. **Done:** Sites version 27; deployment `appgdep_6a5bbde343648191911820078a4c8aee`.
+5. **Done:** Sites version 29; deployment `appgdep_6a5bdcca70c88191a0238c1b6c39eecf`.
 
 ## D. Record the post-W4 hosted exemplar
 

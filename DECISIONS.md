@@ -2542,3 +2542,35 @@ lane with deadlines (RC freeze Jul-20 12:00, submit Jul-21 20:00 CEST), and the 
 in one line each. OWNER's order "IM NOT COMING BACK AGAIN... JUST MAKE IT" is honored: Sol
 reviews, implements, and owns judgment calls without further relay through the OWNER.
 Files: reviews/assets/047-gargantua-shader-probe.html; reviews/048-fable-final-handoff.md.
+
+## [085] 2026-07-18 — CORE-CODEX-01 — W9 replaces image/physics split with adaptive live geodesics
+Status: IMPLEMENTATION/RUNTIME PASS / OWNER LEARNING EVIDENCE STILL OPEN
+
+Fable's final handoff identified the correct architecture—GPU fragment work rather than Rust or an
+AI-painted black-hole plate—but its probe was not ported blindly. In the available browser its fixed
+900-step shader could fall to roughly 2 FPS and its unbounded visual tuning produced an overexposed
+torus; therefore the probe's “60 FPS” language is not a product claim. The accepted invariant is
+stronger and narrower: in NOETHER, the beautiful thing should be the computed thing.
+
+W9 retires W8's static cinema/live-widget split. `/gravity/light` now opens on one adaptive WebGL2
+renderer in which each fragment follows a bounded Schwarzschild null-geodesic spatial path. Escaped
+directions sample a moving procedural star/nebula sky; disk intersections accumulate simplified
+volumetric emission and absorption with visible Keplerian-style shear; a second pass supplies bloom.
+The real integration budget rises during `RESOLVING SPACETIME`. PERFORMANCE/HIGH/ULTRA modes,
+software-renderer detection, low-frame-rate downgrade, hidden-tab guards, and a reduced-motion path
+keep the experience bounded. The coordinate overlay is explicitly a teaching grid, not material
+spacetime, and the disk is not GRMHD or full radiative transfer.
+
+The chapter rail is now explicit and seven beats long: APPROACH, LAST EXIT, INSIDE, WARP, HAWKING,
+PARADOX, BEND LIGHT. Alcubierre and the information paradox are no longer buried. Hawking motion,
+the Page/island experiment, causal interior, and deterministic Schwarzschild capture-edge
+instrument remain intact. The generated raster may remain as social-preview art but is not used as
+the runtime black hole or numerical evidence.
+
+Release evidence: application 207/207, typecheck, lint, and production build passed. Direct visual
+inspection covered the resolving ritual, moving exterior, Hawking endpoint, Warp, and Paradox. A
+clean public 1280×620 run reported HIGH quality, 420 steps per fragment, and 117 FPS; that is one
+observed environment, not a universal performance guarantee. Commit
+`b7e2e37f914da9776d0c421524e5e1fad34129eb` was pushed and published as Sites version 29,
+deployment `appgdep_6a5bdcca70c88191a0238c1b6c39eecf`. OWNER GATE O, hosted exemplar,
+accessibility walk, video, `/feedback`, and Devpost audit remain open.
