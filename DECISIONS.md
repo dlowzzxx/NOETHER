@@ -2306,3 +2306,26 @@ poor ending is retained as the evidence that caused W4; it is not video material
 five-tool exemplar and unbriefed GATE O are explicit empty OWNER records in `EVIDENCE.md`, with an
 exact runbook in `OWNER-RUNBOOK.md`. Empty cells are not passes. No external submission, `/feedback`
 action, video upload, account mutation, or learner result was fabricated by this close.
+
+## [071] 2026-07-18 — TEMPORARY ORCHESTRATOR (Fable) — THE DESCENT; chat mine; LEX-1
+Status: PROBE VERIFIED / ORDERS APPENDED TO WAKE ORDER
+OWNER ordered new extraordinary visuals built from his Gemini chats (chats/NEW.txt, NEW2.txt,
+read in full). Mined: his question chain (jump in? / how do we know, we haven't been to one /
+t0=tf sqrt(1-rs/r) / singularity = a moment in your future / FTL warp loophole / bounce theory
+"instant inside, aeons outside") — every link answerable on ONE object, the Penrose diagram.
+Delivered reviews/assets/045-descent-probe.html: real radial infall on a real Penrose diagram
+(regularized Kruskal q-integration verified to 1e-6; U sign flip exactly at r_s; UV->1.00 at
+r=0; interior proper time 1.447 vs exact 1.449; chapter gates, escape/warp rays, signature
+palette all browser-verified). Chapters are the owner's own questions, quoted under a CLOSED
+approved-quote law (physics only — no IQ/grades/meetings/business ever ships). Three-way label
+vocabulary introduced: TESTED / DERIVED-NEVER-OBSERVED / SPECULATION.
+Wake-order appends: W5.1b port THE DESCENT after THE REAL LENS; LEX-1 learner-facing copy must
+never say "owner" (root cause = my 044 spec wording, my fault — grep and replace with Erin/
+neutral); GATE B beauty parity (port compared side-by-side with probe before OWNER touch;
+owner verdict: current black-hole scenes below probe bar — recheck under M+B); PARKING adds
+(rigid sword, tilted-Now simultaneity, bounded BHU cosmology exhibit).
+Devpost beats available pending OWNER approval: year-4 capstone dream shipped in week 1; "dont
+gaslight me" as the no-praise constitution's origin.
+Files: reviews/assets/045-descent-probe.html; reviews/045-fable-descent-and-chat-mining.md.
+Next: Sol executes W5.1/W5.1b/LEX-1/GATE B recheck on wake; OWNER sleeps, then GATE O walk +
+connector re-check per runbook.

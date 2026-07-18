@@ -1,0 +1,263 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE DESCENT — your questions, answered on one diagram · probe 045</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1216;overflow:hidden}
+  #stage{position:fixed;inset:0}
+  .ui{position:fixed;font:11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.13em;color:#f2eee4;z-index:3}
+  #brand{top:14px;left:18px}#brand b{color:#f0c96a}
+  #hon{top:34px;left:18px;color:#8fa0ab;max-width:70vw}
+  #ctl{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;z-index:3}
+  .btn{background:#10161b;border:1px solid #2a3640;color:#f2eee4;font:12px ui-monospace,Consolas,monospace;
+       letter-spacing:.11em;padding:11px 14px;cursor:pointer}
+  .btn:hover,.btn.on{border-color:#f0c96a;color:#f0c96a}
+  #dive{background:#f0c96a;color:#11171b;font-weight:700;border:none}
+  #dive:hover{background:#ffe093}
+  #esc{border-color:#3a4a3a}#warp{border-color:#4a2f2a}
+</style>
+<canvas id="stage"></canvas>
+<div class="ui" id="brand"><b>NOETHER</b> · PROBE 045 · THE DESCENT</div>
+<div class="ui" id="hon">A REAL SCHWARZSCHILD INFALL ON A REAL PENROSE DIAGRAM — LIGHT ALWAYS AT 45° ·
+WORLDLINE FROM THE GEODESIC EQUATIONS · CHAPTERS ARE THE LEARNER'S OWN QUESTIONS (GEMINI CHATS, JUNE–JULY 2026)</div>
+<div class="ui" id="ctl">
+  <button class="btn on" data-m="1">SUN</button>
+  <button class="btn" data-m="4300000">SGR A*</button>
+  <button class="btn" data-m="6500000000">M87*</button>
+  <button class="btn" id="esc">TRY TO ESCAPE ⚡</button>
+  <button class="btn" id="warp">WARP DRIVE</button>
+  <button class="btn" id="dive">DIVE</button>
+  <button class="btn" id="rst">RESTART</button>
+</div>
+<script>
+(() => {
+'use strict';
+const NIGHT='#0d1216',PAPER='#f2eee4',AMBER='#f0c96a',LIME='#d7f542',VERM='#ff715b',BLUE='#7192ff',DIM='#8fa0ab',GRID='#232e36';
+/* ---------- worldline bake: radial infall from rest at r0=8, M=1, r_s=2 ---------- */
+const R0=8, E=Math.sqrt(1-2/R0), F=r=>(1-r/2)*Math.exp(r/2);
+const dqdr=r=>0.25+(1/(2*(r-2)))*(1-E*r/(2*Math.sqrt(E*E-1+2/r)));
+const WL=[]; // {r, q, U, V, tau, tFar}
+{
+  let r=R0-1e-4, q=0.5*Math.log(r/2-1)+r/4, tau=0, t=0;
+  const dr=-2e-4;
+  while(r>0.012){
+    const rm=r+dr/2;
+    q+=dqdr(rm)*dr;
+    tau+=-dr/Math.sqrt(2/rm-2/R0);
+    if(rm>2.0005) t+=(-E/((1-2/rm)*Math.sqrt(E*E-1+2/rm)))*dr;
+    r+=dr;
+    if(WL.length===0||WL[WL.length-1].r-r>0.008){
+      const V=Math.exp(Math.min(q,200)), U=F(r)/V;
+      WL.push({r,q,U,V,tau,tFar:r>2.0005?t:Infinity});
+    }
+  }
+}
+const TAU_TOTAL=WL[WL.length-1].tau, TAU_H=WL.find(p=>p.r<=2).tau;
+/* ---------- physical scales per mass preset ---------- */
+const GM_SUN=4.925e-6; // GM/c^3 seconds per solar mass
+function fmtT(s){ if(s<1e-3)return (s*1e6).toFixed(1)+' µs'; if(s<1)return (s*1e3).toFixed(1)+' ms';
+  if(s<120)return s.toFixed(1)+' s'; if(s<7200)return (s/60).toFixed(1)+' min'; return (s/3600).toFixed(1)+' h'; }
+function fmtL(m){ if(m<1e6)return (m/1e3).toFixed(1)+' km'; if(m<1.5e11)return (m/1e3).toExponential(2)+' km'; return (m/1.496e11).toFixed(1)+' AU'; }
+let MASS=1;
+function scales(){
+  const rs_m=2953*MASS;                                  // r_s meters (2.953 km per solar mass)
+  const tauIn=(TAU_TOTAL-TAU_H)*GM_SUN*MASS;             // horizon->end proper seconds
+  const tide=1.8*Math.pow(2.998e8,6)/(4*Math.pow(6.674e-11,2)*Math.pow(1.989e30*MASS,2)); // Δa across 1.8 m at r_s
+  return {rs:fmtL(rs_m), tauIn:fmtT(tauIn), tide: tide>50?'LETHAL — spaghettified before crossing':
+    tide>0.5?tide.toFixed(1)+' m/s² — rough ride':'imperceptible ('+tide.toExponential(1)+' m/s²) — gentle crossing'};
+}
+/* ---------- penrose mapping ---------- */
+const K=0.55;
+function pen(U,V){ const ub=Math.atan(K*U), vb=Math.atan(K*V); return [(vb-ub)/2,(vb+ub)/2]; } // x,y in (−π/2..π/2)
+/* ---------- chapters (quotes: learner-authored, amber; personal data excluded) ---------- */
+const CH=[
+ {rGate:99, t:'CHAPTER 0 · THE QUESTION',
+  q:'“should i go and test it out by jumping in a black hole”',
+  s:'Physically: no. Here: yes. This page is the one place the trip is survivable — a Penrose diagram: all of spacetime on one screen, drawn so that light always travels at exactly 45°. Your future is the wedge above you. Press DIVE.'},
+ {rGate:7.0, t:'CHAPTER 1 · HOW DO WE KNOW?',
+  q:'“how do we know this happens? we havent been to one”',
+  s:'Honest ledger: outside the horizon — DERIVED and TESTED (orbits, lensing, waves, the 2019 image). Inside — DERIVED, never observed. Bounces and white holes — SPECULATION. This diagram keeps those labels straight; that is its whole job.'},
+ {rGate:3.15, t:'CHAPTER 2 · THE PHOTON SPHERE',
+  q:null,
+  s:'r = 1.5 r_s: light itself can orbit here, unstably. The bright edge in the 2019 image is this sphere’s shadow-edge. You are now below the last circular photon orbit. Falling remains, locally, completely uneventful.'},
+ {rGate:2.02, t:'CHAPTER 3 · THE CROSSING',
+  q:'t₀ = t_f · √(1 − r_s/r) — the formula you asked about',
+  s:'Two clocks, both right: yours ticks normally and crosses in finite time. Their telescope sees you slow, redden, freeze — they will NEVER see you cross. No wall, no flash, nothing local happens. The horizon is an accounting boundary, not a place.'},
+ {rGate:1.55, t:'CHAPTER 4 · INSIDE',
+  q:'“the singularity… becomes an unavoidable moment in your future — like steering away from next Tuesday”',
+  s:'Look at your light cone: still 45°, but the r = 0 line now sits ACROSS your entire future. TRY TO ESCAPE — the ray runs at 45° and still ends on it. Not because you are slow: because “outward” stopped being a direction and became a date.'},
+ {rGate:0.95, t:'CHAPTER 5 · THE WARP LOOPHOLE',
+  q:'“but with the rocket i have FTL, warp drive… it wouldnt be [trapped]?”',
+  s:'Correct — IF a drive could draw a flatter-than-45° line (vermilion), it exits. But on this same diagram that line is indistinguishable from time travel: FTL and past-travel are the same move. GR sells them only as a package. That is the price tag, not a loophole.'},
+ {rGate:0.42, t:'CHAPTER 6 · WHERE YOUR THEORY LIVES',
+  q:'“what if black holes just spew out everything immediately… but that ‘immediately’ is trillions of years [outside]”',
+  s:'The eternal solution contains a WHITE HOLE (region IV, below) — the exact time-reverse your bounce needs, and real research (Planck-star / bounce models) lives there. Label: SPECULATION, never observed; a real collapsed star replaces that region. Your time-dilation instinct — instant inside, aeons outside — is the genuinely right part.'},
+];
+/* ---------- state ---------- */
+const cv=document.getElementById('stage'),cx=cv.getContext('2d');
+let W=0,H=0;function fit(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth>60?innerWidth:1280;H=innerHeight>60?innerHeight:720;
+ cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);}addEventListener('resize',fit);fit();
+const qs=new URLSearchParams(location.search),STILL=qs.has('still');
+let idx=0, diving=false, chap=0, tP=0, paused=false, painted=0, done=false;
+let rays=[]; // {U0,V0,warp}
+function cur(){ return WL[Math.min(idx,WL.length-1)]; }
+/* ---------- panels ---------- */
+function penXY(U,V){ const [x,y]=pen(U,V); const s=Math.min(W*0.46,H*0.86)/(Math.PI*0.58);
+  return [W*0.68+x*s, H*0.52-y*s+H*0.10]; }
+function drawPenrose(t){
+  const s=Math.min(W*0.46,H*0.86)/(Math.PI*0.58);
+  // region shading + boundaries
+  // horizons U=0 and V=0
+  const o=penXY(0,0);
+  cx.strokeStyle=GRID;cx.lineWidth=1;
+  // grid: constant r (exterior 3,4,6,12; interior 1.0,0.5) and constant t rays
+  for(const rr of [12,6,4,3,1.0,0.5]){
+    cx.beginPath();
+    let first=true;
+    for(let i=0;i<=160;i++){
+      const Vv=Math.tan(-Math.PI/2*0.98+(i/160)*Math.PI*0.98)/K;
+      if(Vv<=0)continue;
+      const Uu=F(rr)/Vv;
+      const [px,py]=penXY(Uu,Vv);
+      if(py<H*0.10||py>H*0.98||px<W*0.40)continue;
+      first?cx.moveTo(px,py):cx.lineTo(px,py);first=false;
+    }
+    cx.stroke();
+  }
+  // singularity r=0: UV=1, U>0 (future) and U,V<0 (past, region IV)
+  for(const sgn of [1,-1]){
+    cx.strokeStyle=sgn>0?VERM:'#5a3a35';cx.lineWidth=sgn>0?2.5:1.5;
+    if(sgn<0)cx.setLineDash([4,5]);
+    cx.beginPath();let first=true;
+    for(let i=1;i<200;i++){
+      const Uu=sgn*Math.tan((i/200)*Math.PI/2*0.98)/K, Vv=1/Uu;
+      const [px,py]=penXY(Uu,Vv);
+      if(px<W*0.40||px>W*0.99)continue;
+      first?cx.moveTo(px,py):cx.lineTo(px,py);first=false;
+    }
+    cx.stroke();cx.setLineDash([]);
+  }
+  // horizons: straight 45° null lines through origin
+  cx.strokeStyle=PAPER;cx.lineWidth=1.4;
+  const L=s*0.79;
+  cx.beginPath();cx.moveTo(o[0]-L,o[1]+L);cx.lineTo(o[0]+L*0.62,o[1]-L*0.62);cx.stroke(); // U=0 future horizon
+  cx.globalAlpha=0.4;cx.beginPath();cx.moveTo(o[0]+L,o[1]+L);cx.lineTo(o[0]-L*0.62,o[1]-L*0.62);cx.stroke();cx.globalAlpha=1; // V=0
+  // labels
+  cx.font='10px ui-monospace,Consolas,monospace';cx.fillStyle=DIM;
+  cx.fillText('II · INTERIOR — DERIVED, NEVER OBSERVED', o[0]-s*0.15, o[1]-s*0.52);
+  cx.fillText('I · OUT HERE — TESTED', o[0]+s*0.34, o[1]-s*0.02);
+  cx.fillStyle=chap>=6?AMBER:'#5a4a40';
+  cx.fillText('IV · WHITE HOLE — SPECULATION LIVES HERE', o[0]-s*0.24, o[1]+s*0.55);
+  cx.fillStyle=VERM;cx.fillText('r = 0 — NOT A PLACE. A MOMENT.', o[0]-s*0.12, penXY(1.2,1/1.2)[1]-10);
+  cx.fillStyle=PAPER;cx.globalAlpha=0.8;cx.fillText('HORIZON (45°)', o[0]+s*0.30, o[1]-s*0.33);cx.globalAlpha=1;
+  // worldline
+  cx.strokeStyle=AMBER;cx.lineWidth=2.4;cx.beginPath();
+  for(let i=0;i<=idx&&i<WL.length;i++){const [px,py]=penXY(WL[i].U,WL[i].V);i?cx.lineTo(px,py):cx.moveTo(px,py);}
+  cx.stroke();
+  const c=cur(), [hx,hy]=penXY(c.U,c.V);
+  // light cone at current event: two 45° stubs
+  cx.strokeStyle=LIME;cx.lineWidth=1.6;
+  cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(hx+16,hy-16);cx.moveTo(hx,hy);cx.lineTo(hx-16,hy-16);cx.stroke();
+  cx.fillStyle=AMBER;cx.beginPath();cx.arc(hx,hy,4,0,7);cx.fill();
+  // rays
+  for(const ry of rays){
+    const [x0,y0]=penXY(ry.U0,ry.V0);
+    if(ry.warp){ // spacelike escape: slope 0.33 outward (flatter than 45°)
+      cx.strokeStyle=VERM;cx.setLineDash([6,5]);cx.lineWidth=2;
+      cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x0+s*0.62,y0-s*0.20);cx.stroke();cx.setLineDash([]);
+      cx.fillStyle=VERM;cx.fillText('FTL = TIME TRAVEL · SAME LINE', x0+s*0.18,y0-s*0.23);
+    } else { // outgoing null: U=const, 45° line up-right until singularity (U>0) or edge
+      cx.strokeStyle=ry.U0>0?VERM:LIME;cx.lineWidth=1.8;
+      let Vend;
+      if(ry.U0>0){ Vend=1/ry.U0; } else { Vend=Math.tan(Math.PI/2*0.97)/K; }
+      const [x1,y1]=penXY(ry.U0,Vend);
+      cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();
+      cx.fillStyle=ry.U0>0?VERM:LIME;
+      cx.fillText(ry.U0>0?'ENDS ON r=0 — EVERY TIME':'ESCAPED → REACHES INFINITY',x1-(ry.U0>0?90:10),y1+(ry.U0>0?-8:14));
+    }
+  }
+}
+function drawLeft(t){
+  const cxp=W*0.20, cyp=H*0.52, S=Math.min(W*0.30,H*0.62)/2;
+  const c=cur();
+  // schematic: radial column, log-ish scale r 0..8
+  const rr=v=>cyp+S*0.95-(Math.log(1+v)/Math.log(9))*S*1.9;
+  cx.strokeStyle=GRID;cx.beginPath();cx.moveTo(cxp,rr(0));cx.lineTo(cxp,rr(8));cx.stroke();
+  const marks=[[8,'START r=4 r_s'],[3,'PHOTON SPHERE 1.5 r_s'],[2,'HORIZON r_s'],[0,'r=0']];
+  for(const [mv,ml] of marks){
+    const y=rr(mv);
+    cx.strokeStyle=mv===2?PAPER:mv===0?VERM:mv===3?AMBER:GRID;cx.lineWidth=mv===0?2.5:1.2;
+    cx.beginPath();cx.moveTo(cxp-26,y);cx.lineTo(cxp+26,y);cx.stroke();
+    cx.font='10px ui-monospace,Consolas,monospace';cx.fillStyle=mv===0?VERM:DIM;cx.fillText(ml,cxp+34,y+3);
+  }
+  const y=rr(c.r), puls=(!STILL&&!paused)?3+Math.sin(t*0.006)*0.8:3;
+  cx.fillStyle=AMBER;cx.beginPath();cx.arc(cxp,y,puls+1.5,0,7);cx.fill();
+  // readouts
+  const sc=scales();
+  cx.font='12px ui-monospace,Consolas,monospace';cx.fillStyle=PAPER;
+  const tauS=fmtT(c.tau*GM_SUN*MASS);
+  const rows=[
+    ['r', (c.r/2).toFixed(2)+' r_s   ('+sc.rs+' scale hole)'],
+    ['YOUR CLOCK τ', tauS+(done?'  — ENDED':'')],
+    ['THEIR TELESCOPE', c.r>2? 'sees you at '+(c.tFar===0?'t=0':'t=+'+(c.tFar*GM_SUN*MASS<1e30?fmtT(c.tFar*GM_SUN*MASS):'∞')) : 'sees you frozen at the horizon, forever'],
+    ['TIDE ACROSS YOUR BODY', sc.tide],
+    ['TIME LEFT INSIDE (this mass)', c.r<2? fmtT((TAU_TOTAL-c.tau)*GM_SUN*MASS):sc.tauIn+' once you cross'],
+  ];
+  rows.forEach((rw,i)=>{cx.fillStyle=DIM;cx.fillText(rw[0],W*0.045,H*0.16+i*24);
+    cx.fillStyle=i===1?AMBER:i===2?BLUE:PAPER;cx.fillText(String(rw[1]),W*0.045+205,H*0.16+i*24);});
+}
+function caption(){
+  const ch=CH[chap], boxW=Math.min(W-48,900), bx=(W-boxW)/2, by=H-118;
+  cx.fillStyle='rgba(13,18,22,0.88)';cx.fillRect(bx-14,by-44,boxW+28,116);
+  cx.font='12px ui-monospace,Consolas,monospace';cx.fillStyle=DIM;cx.fillText(ch.t,bx,by-24);
+  if(ch.q){cx.fillStyle=AMBER;cx.fillText(ch.q+'  — the learner, to Gemini', bx, by-6);}
+  const chars=STILL?ch.s.length:Math.floor(tP/14);
+  cx.font='13px ui-monospace,Consolas,monospace';cx.fillStyle=PAPER;
+  let line='',yy=by+14;
+  for(const w of ch.s.slice(0,chars).split(' ')){
+    if(cx.measureText(line+w).width>boxW){cx.fillText(line,bx,yy);line=w+' ';yy+=18;}else line+=w+' ';
+  }
+  cx.fillText(line,bx,yy);
+}
+/* ---------- loop ---------- */
+let last=performance.now();
+function frame(now,force){
+  const dt=Math.min(now-last,100);last=now;
+  if(document.hidden&&painted>2&&!force){requestAnimationFrame(frame);return;}
+  if(!paused){tP+=dt;
+    if(diving&&!done){
+      idx+=STILL?0:Math.max(1,Math.round(dt*0.05));
+      if(idx>=WL.length-1){idx=WL.length-1;done=true;}
+      while(chap<CH.length-1&&cur().r<=CH[chap+1].rGate){chap++;tP=0;
+        if(chap===4)rays.push({U0:cur().U,V0:cur().V,warp:false}); // auto TRY TO ESCAPE inside
+      }
+    }
+  }
+  cx.fillStyle=NIGHT;cx.fillRect(0,0,W,H);
+  drawLeft(now);drawPenrose(now);caption();painted++;
+  requestAnimationFrame(frame);
+}
+/* ---------- controls ---------- */
+document.getElementById('dive').onclick=()=>{diving=true;if(chap===0){chap=1;tP=0;}};
+document.getElementById('rst').onclick=()=>{idx=0;chap=0;tP=0;diving=false;done=false;rays=[];};
+document.getElementById('esc').onclick=()=>{rays.push({U0:cur().U,V0:cur().V,warp:false});if(rays.length>6)rays.shift();};
+document.getElementById('warp').onclick=()=>{rays.push({U0:cur().U,V0:cur().V,warp:true});if(rays.length>6)rays.shift();
+  if(chap<5&&cur().r<2){chap=5;tP=0;}};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-m]').forEach(x=>x.classList.remove('on'));b.classList.add('on');MASS=+b.dataset.m;});
+addEventListener('keydown',e=>{if(e.key===' ')paused=!paused;if(e.key==='Enter')document.getElementById('dive').click();});
+if(STILL){const n=+qs.get('still')||0;chap=Math.min(n,CH.length-1);diving=n>0;
+  idx=n===0?0:Math.max(0,WL.findIndex(p=>p.r<=CH[chap].rGate));if(idx<0)idx=WL.length-1;
+  if(n>=4)rays.push({U0:WL[idx].U,V0:WL[idx].V,warp:n===5});}
+window.__probe045={
+  state(){const c=cur();return {chap,idx,r:+c.r.toFixed(3),U:+c.U.toFixed(5),V:+c.V.toFixed(2),
+    tauH:+TAU_H.toFixed(3),tauTotal:+TAU_TOTAL.toFixed(3),rays:rays.length,done,pts:WL.length};},
+  paint:()=>frame(performance.now(),true),
+  hash(){const d=cx.getImageData(0,0,cv.width,cv.height).data;let h=0;for(let i=0;i<d.length;i+=101)h=(h*31+d[i])>>>0;return h;},
+  dive:()=>{diving=true;chap=Math.max(1,chap);}, fire:()=>document.getElementById('esc').click(),
+  warp:()=>document.getElementById('warp').click(), advance(n){idx=Math.min(WL.length-1,idx+n);
+    while(chap<CH.length-1&&cur().r<=CH[chap+1].rGate)chap++;}
+};
+frame(performance.now());
+})();
+</script>
