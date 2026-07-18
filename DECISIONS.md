@@ -2513,3 +2513,19 @@ the port ceiling — this probe is the floor. Info-paradox and Alcubierre visual
 per Sol's report; OWNER finds them undiscoverable/underwhelming — Sol to surface both from
 the Black-Hole Flight rail and bring them to GATE B against the probes.
 Files: reviews/assets/047-gargantua-shader-probe.html; DECISIONS.md.
+
+## [083] 2026-07-18 — FABLE — REAL LENS II v3: volumetric disk (the pancake is dead), ritual restored, 4K button removed
+Status: PROBE VERIFIED / HANDOFF TO CORE-CODEX-01
+OWNER: prefers 043 for its loading ritual; 047's 4K button annoying; "the disk looks like a
+pancake." All three fixed in 047: (1) EXPORT 4K removed (and its dead handler — would have
+thrown on load); (2) opening ritual restored honestly — the shader resolves from 180 to 900
+geodesic steps/pixel over ~3s with a RESOLVING SPACETIME status line (real quality ramp, not
+fake loading); (3) the thin-disk plane replaced by a VOLUMETRIC FLARED DISK — per-sample
+emission with vertical scale height flaring outward, wisp noise above/below the plane,
+absorption (trans), self-glow on dense cores, Doppler/redshift per sample; honesty label now
+teaches the owner's own catch: real disks have thickness — the flat pancake IS the textbook
+thin-disk idealization. Verified in-pane: compiles; bright disk body spans ~1000 vertical px
+both sides of the shadow (left>right, beaming preserved); animates; ritual text live. Grid
+retained (now spans 2.15-5.3M inside the ISCO gap + outside the disk). Port order [081]/[082]
+unchanged; add: port the volumetric disk and ritual, not the old plane hit-test.
+Files: reviews/assets/047-gargantua-shader-probe.html; DECISIONS.md.
