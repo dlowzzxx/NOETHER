@@ -385,7 +385,7 @@ export function ConservationLab() {
             <aside className={styles.scopeNote}>
               <b>PROVENANCE / SCOPE</b>
               <p>
-                Prior OWNER-built frozen PINN exports, re-audited during Build Week against regenerated analytic Kepler.
+                Prior-project frozen PINN exports, re-audited during Build Week against regenerated analytic Kepler.
                 All displayed orbits are synthetic two-body scenarios; none are observational orbit evidence. No training, GPU, or live model call occurs here.
               </p>
             </aside>

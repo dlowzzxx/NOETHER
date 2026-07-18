@@ -1,10 +1,36 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **W4 + W5 ARE PUBLIC-GREEN; W6 IS BOUND; OWNER GATE O IS UNLOCKED AND OPEN.**
-Sites version 15 runs the never-dead-end five-tool contract, the Apps SDK branch-card widget, the
-readable four-act course, the ray-traced eighth black-hole scene, and THE BOUNDARY. Public Gates M/L,
-the complete app/MCP suites, and the sealed PINN verifier are green. Executor work is complete;
-post-W4 hosted-exemplar and unbriefed GATE O records remain OWNER actions.
+Status: **W7 LOCAL IMPLEMENTATION GREEN / PUBLIC VISUAL GATE OPEN.** Sites version 15 remains the
+rejected prior experience. Review 047's replacement compiles, lints, and passes 204/204 application
+tests. W7.6 remains open until the exact commit is published and inspected in a real browser; no
+test count is promoted into an owner-learning claim.
+
+## W7 — THE FALL / OWNER EXPERIENCE REBUILD — reviews 047 and DECISIONS [077]
+
+- [C:CORE-CODEX-01] **W7.0 BRAIN + SCIENCE ADJUDICATION**
+  - Read NEW/NEW2 in full; accept/amend/reject Fable 046; bind the single-experience, pre-horizon,
+    Kerr/Schwarzschild, free-fall/static-time, observed/derived/speculative, and privacy laws.
+- [R] **W7.1 CLEAR FRONT DOOR + COMPACT COURSE**
+  - Remove the default local question box; make Keyhole → Fall → Case → Boundary the primary course;
+    demote Mirror to Advanced; expose Artemis, Orbit, Cannonball, and Boundary in one obvious action;
+    make phenomenon ≥78% and normal chrome ≤22%; remove learner-facing `owner`.
+- [R] **W7.2 FULL-RES APPROACH + LAST EXIT**
+  - Ship full-CSS-resolution WebGL2 Schwarzschild ray integration with Canvas fallback, thin disk,
+    procedural sky, lensed far side, Doppler/gravitational shift, photon/capture structure, probe
+    approach, and an honest pre-horizon TURN AWAY / CROSS THE HORIZON decision.
+- [R] **W7.3 SYNCHRONIZED PENROSE DESCENT**
+  - Preserve the same probe worldline across image → causal diagram; learner sends light before/after
+    horizon; classical stellar-collapse result leads to the singularity; FTL/maximal-extension/
+    bounce content is advanced and labeled counterfactual/mathematical/speculative.
+- [R] **W7.4 HAWKING FUTURE + LIGHT THRESHOLD**
+  - Real mass/temperature/lifetime readout; replayable moving evaporation curve and predicted flash;
+    pair cartoon fenced as heuristic; computed light shots visibly grow and bracket `b_crit`.
+- [R] **W7.5 BOTTLE/BOTTLENECK/BOUNDARY + ORBIT/ARTEMIS FIRST TOUCH**
+  - Upgrade Keyhole causal depth/pacing and explicit Boundary handoff; name M-theory/holography on
+    doors; put Orbit's launch affordance on-canvas; promote Artemis; preserve direct manipulation.
+- [ ] **W7.6 VALIDATE + PUBLIC RELEASE**
+  - Focused science/contracts, app typecheck/lint/build, visual desktop/mobile/reduced-motion checks,
+    exact commit/push/Sites version, and public browser inspection. Tests do not claim OWNER learning.
 
 ## FINAL ROAD — reviews 043/044 and DECISIONS [069]/[070]
 

@@ -13,7 +13,7 @@
   height: 100svh;
   min-width: 0;
   overflow: hidden;
-  padding-top: 76px;
+  padding-top: 56px;
   color: #eff7f8;
   background: var(--orbit-bg);
 }
@@ -24,7 +24,7 @@
   width: 100vw;
   height: 100vh;
   height: 100svh;
-  padding-top: 76px;
+  padding-top: 56px;
   overflow: hidden;
   color: var(--paper);
   background: radial-gradient(circle at 72% 45%, #10242d 0, #050a0d 48%, #030608 100%);
@@ -430,8 +430,8 @@ details:not([open]) > .sectionHeading { margin-bottom: 0; }
 }
 
 @media (max-width: 760px) {
-  .lab { padding-top: 72px; }
-  .caseIntro { display: block; height: auto; min-height: 100svh; padding-top: 72px; overflow-y: auto; }
+  .lab { padding-top: 56px; }
+  .caseIntro { display: block; height: auto; min-height: 100svh; padding-top: 56px; overflow-y: auto; }
   .caseStory { padding: 32px 20px 12px; }
   .caseStory h1 { font-size: 46px; }
   .caseStory > p { font-size: 17px; }

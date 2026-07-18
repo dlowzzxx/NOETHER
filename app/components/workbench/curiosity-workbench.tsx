@@ -15,6 +15,7 @@ import { CompletionFork } from "@/components/course/completion-fork";
 import { ConstellationMap } from "./constellation-map";
 import { BottleneckOpening } from "./bottleneck-opening";
 import { LivingOrbit } from "./living-orbit";
+import { LearningLaunch } from "./learning-launch";
 import { MirrorLab } from "./mirror-lab";
 import { PressureWorld } from "./pressure-world";
 import styles from "./workbench.module.css";
@@ -453,14 +454,16 @@ export function CuriosityWorkbench() {
   if (openingState === "visible") return <BottleneckOpening onEnter={enterWorkbench} onContinueCourse={continueCourse} />;
 
   return <main className={styles.workbench} style={DESIGN_CSS_VARIABLES} data-surface={surface} data-phase={phase}>
-    <CourseRail active={surface === "mirror" || mirrorIntent ? "mirror" : "keyhole"} />
+    <CourseRail active="keyhole" />
     <header className={styles.workbenchHeader}>
       <button type="button" className={styles.wordmark} onClick={() => { setSurface("world"); setPhase("free"); }}><b>NOETHER</b><span>THE CURIOSITY ENGINE</span></button>
       {question && <p className={styles.currentQuestion}>{question}</p>}
-      <nav aria-label="Opening controls"><Link href="/cosmos">▶ CINEMAS · THE BOUNDARY</Link><button type="button" className={styles.replayOpening} onClick={() => setOpeningState("visible")}>▶ Replay the Keyhole</button></nav>
+      <nav aria-label="Opening controls"><Link href="/cosmos">M-THEORY + HOLOGRAPHY</Link><button type="button" className={styles.replayOpening} onClick={() => setOpeningState("visible")}>REPLAY KEYHOLE</button></nav>
     </header>
 
-    {phase === "free" && <section className={styles.freeStage}><LivingOrbit onInteract={touchRootObject} /><div className={styles.questionDock} data-mirror={mirrorIntent}>
+    {phase === "free" && !mirrorIntent && <LearningLaunch onReplay={() => setOpeningState("visible")} />}
+
+    {phase === "free" && mirrorIntent && <section className={styles.freeStage}><LivingOrbit onInteract={touchRootObject} /><div className={styles.questionDock} data-mirror={mirrorIntent}>
       <span>{mirrorIntent ? "ACT IV · THE MIRROR" : rootGuideStep === null ? "ONE SKILL · FOUR ACTS" : `GUIDED START · ${rootGuideStep + 1} / 3`}</span>
       <h1>{mirrorIntent ? "What must not be flattened?" : "LEARN THE METHOD"}</h1>
       {!mirrorIntent && !questionDraft.trim() && <div className={styles.coursePromise}>

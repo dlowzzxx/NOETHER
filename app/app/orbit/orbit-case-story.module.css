@@ -5,7 +5,7 @@
   grid-template-rows: minmax(0, 1fr);
   width: 100vw;
   height: 100svh;
-  padding-top: 76px;
+  padding-top: 56px;
   overflow: hidden;
   color: var(--paper);
   background: #030608;

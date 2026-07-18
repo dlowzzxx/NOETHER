@@ -134,7 +134,7 @@ export function MirrorLab({
     </ol>
 
     {phase === "example" && <main className={styles.exampleStage} aria-live="polite" aria-atomic="true">
-      <span>WORKED EXAMPLE · OWNER&apos;S BOTTLE RUN · PREPARED, NOT LIVE AI</span>
+      <span>WORKED EXAMPLE · THE BOTTLE RUN · PREPARED, NOT LIVE AI</span>
       <div className={styles.exampleClock} aria-label={`Worked example beat ${exampleBeat + 1} of ${BOTTLE_EXAMPLE.length}`}>
         {BOTTLE_EXAMPLE.map((_, index) => <i key={index} data-current={index === exampleBeat} data-complete={index < exampleBeat} />)}
       </div>

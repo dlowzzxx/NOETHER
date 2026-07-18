@@ -2347,3 +2347,68 @@ affordance must live on-canvas; Artemis buried in nav; Bottleneck cinema v2 visu
 THE BOUNDARY (M-theory/holography) reported public but invisible to owner — verify or build.
 Files: reviews/046-fable-interstellar-sequence-spec.md; reviews/assets/043-gargantua-probe.html.
 Next: Sol reviews 046, implements what survives; OWNER walks after GATES M+L+B.
+
+## [077] 2026-07-18 — CORE-CODEX-01 — Owner rejection accepted; W7 continuous black-hole rebuild opened
+Status: EXECUTION OPEN / SITES VERSION 15 IS NOT THE OWNER-ACCEPTED RC
+
+The OWNER assigned CORE-CODEX-01 both orchestration and execution, paused Grok, rejected Fable's
+disconnected Penrose probe, and ordered the full NEW/NEW2 corpus used without another superficial
+mode. CORE-CODEX-01 read both chats in full, inspected the live product, and reproduced the central
+visual failure: the ray-traced finale rendered 176,400 pixels at the observed viewport, stretched
+them to the stage, and covered the result with overlapping lesson, receipt, legend, controls, rail,
+and playback surfaces. The default local keyword-question face also remained present despite the
+OWNER's repeated request to remove it.
+
+Review 047 is the binding adjudication. Fable 046's one-continuous-experience structure survives;
+its choice exactly at the horizon, literal Artemis craft, static-observer clock formula applied to
+free fall, real warp escape, and physicalized white-hole/bounce outcome do not. The decision moves to
+a safe exterior point: TURN AWAY or CROSS THE HORIZON. The same observer worldline then changes
+representation into a Penrose diagram. Exterior observation, classical-GR interior prediction, and
+quantum-gravity speculation remain distinct.
+
+W7 replaces the blurry finale with a full-CSS-resolution WebGL2 Schwarzschild null-geodesic
+instrument plus Canvas fallback; integrates approach, pre-horizon decision, crossing, synchronized
+causal diagram, Hawking mass/temperature/lifetime experiment, animated predicted endpoint, and the
+computed light threshold inside `/gravity/light`; removes the local question box from the primary
+website; changes the course to KEYHOLE / FALL / CASE / BOUNDARY; demotes the repeatedly rejected
+Mirror to Advanced; promotes Artemis, Orbit, and named M-theory/holography access; places Orbit's
+launch affordance on the world; removes learner-facing `owner`; and upgrades the Bottleneck's causal
+visual depth without claiming string theory is Transformer physics.
+
+The user-chat contribution is the inquiry sequence—observer versus traveler, signal causality,
+representation change, and evidence-status separation—not Gemini's claims. Only physics questions
+or neutral paraphrases may ship. Personal transcript content remains private. No new Luna loop is
+opened; focused executor validation and the OWNER's later hands-on verdict are separate gates.
+
+## [078] 2026-07-18 — CORE-CODEX-01 — W7 integrated implementation complete; public visual gate open
+Status: LOCAL GREEN / PUSH + SITES + BROWSER INSPECTION PENDING
+
+The rejected keyword-workbench front door is no longer the website default. First visits still play
+the six-beat Bottleneck cinema; its handoff now opens a deterministic world launcher with one dominant
+Black-Hole Flight course action and one-click Cannonball, Artemis, June case, and named M-theory /
+holography doors. The arbitrary-question surface remains only behind the explicit advanced Mirror
+route and points to the hosted ChatGPT Question Lab rather than pretending a local keyword matcher is
+a model. Mirror was demoted from the course. Learner-facing `owner` copy was removed.
+
+`/gravity/light` is now one continuous five-chapter flight. A full-CSS-resolution WebGL2 shader
+backward-traces a procedural sky and thin disk through a bounded Schwarzschild null-geodesic model,
+with a code-native Canvas fallback. The same project-authored probe moves 38M → 8M, commits TURN AWAY
+or CROSS before the horizon, approaches 2.12M, and becomes the same green worldline on a collapsing
+Schwarzschild Penrose diagram. Before/after light signals, FTL counterfactual, classical endpoint,
+and optional bounce speculation have distinct labels. The Hawking chapter has live mass,
+temperature, and lifetime readouts, an independently animated pair heuristic, progressive idealized
+mass curve, and visible predicted endpoint. The existing deterministic light-ray engine remains the
+final bracketing instrument.
+
+The course rail is 56px and now reads KEYHOLE / THE FALL / THE CASE / BOUNDARY, with Artemis exposed
+directly. Orbit's initial law duel has a useful on-canvas launch action; its sliders remain earned
+after the first shot. THE BOUNDARY is now a named course act and its M-theory scene uses a slower
+projected dimensional bloom stamped as visual metaphor, not solved compactification or Transformer
+mechanism. The chat contribution is carried in the question sequence—observer versus traveler,
+outward light, FTL causality, bounce status—not in Gemini's answers.
+
+Local evidence: `npm.cmd test` built production and passed 204/204; `npm.cmd run lint` passed;
+`npm.cmd run typecheck` passed; the focused Black-Hole, Boundary, root, Orbit, rendered-HTML, sealed-
+evidence, and release contracts passed. This establishes implementation evidence only. W7.6 remains
+open until the exact commit is pushed, deployed through Sites, and inspected for WebGL compilation,
+motion, overlap, legibility, and the chapter handoffs in the public browser.

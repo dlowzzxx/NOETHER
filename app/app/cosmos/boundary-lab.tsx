@@ -12,6 +12,7 @@ import {
   decodeSharedBoundary,
   measureRawBoundary,
 } from "@/lib/boundary/encoder";
+import { CourseRail } from "@/components/course/course-rail";
 import styles from "./boundary.module.css";
 
 const SCENES = [
@@ -30,14 +31,14 @@ const SCENES = [
   {
     title: "THE PERFECT CODE",
     truth: "ADS/CFT · BOUNDED CLAIM",
-    durationMs: 15_000,
+    durationMs: 18_000,
     caption: "In AdS/CFT, a gravitational theory in a higher-dimensional Anti-de Sitter spacetime is described by a lower-dimensional quantum theory on its boundary. This is an exact duality in its domain—not a lossy summary and not a proven model of our universe.",
   },
   {
     title: "ELEVEN IS NOT THOUSANDS",
     truth: "M-THEORY · PROPOSED",
-    durationMs: 14_000,
-    caption: "M-theory's eleven are spacetime dimensions in a proposed physical framework. A language model's hidden vectors can have thousands of coordinates per token. Those are different kinds of dimension. The resemblance is visual language, not a mechanism claim.",
+    durationMs: 20_000,
+    caption: "M-theory's eleven are spacetime dimensions in a proposed physical framework. This dimensional bloom is a projection metaphor—not a solved compactification. Those and a model's thousands of vector coordinates are different kinds of dimension; resemblance is visual language, not mechanism.",
   },
   {
     title: "NO DICTIONARY",
@@ -310,30 +311,80 @@ function drawDimensionsScene(context: CanvasRenderingContext2D, width: number, h
   const y = height * .49;
   const radius = Math.min(width, height) * (compact ? .22 : .30);
   const reveal = easeOut(progress);
-  AXES_11.forEach((axis, index) => {
-    const angle = axis.angle + now * .00012;
-    const dx = Math.cos(angle) * radius;
-    const dy = Math.sin(angle) * radius * (.34 + Math.abs(axis.tilt) * .42);
-    context.strokeStyle = withAlpha(index === 10 ? DESIGN_COLORS.learner : DESIGN_COLORS.gpt, (.24 + index / 22) * reveal);
-    context.lineWidth = index === 10 ? 2.4 : 1;
+  const core = context.createRadialGradient(x, y, 0, x, y, radius * 1.3);
+  core.addColorStop(0, withAlpha(DESIGN_COLORS.learner, .16 * reveal));
+  core.addColorStop(.42, withAlpha(DESIGN_COLORS.gpt, .08 * reveal));
+  core.addColorStop(1, "transparent");
+  context.fillStyle = core;
+  context.fillRect(x - radius * 1.45, y - radius * 1.45, radius * 2.9, radius * 2.9);
+
+  context.save();
+  context.translate(x, y);
+  const steps = compact ? 72 : 118;
+  AXES_11.forEach((axis, layer) => {
+    const rotation = axis.angle * .32 + now * (.000035 + layer * .000003);
+    const layerRadius = radius * (.34 + layer * .057);
     context.beginPath();
-    context.moveTo(x - dx, y - dy);
-    context.lineTo(x + dx, y + dy);
+    for (let step = 0; step <= steps; step += 1) {
+      const t = step / steps * Math.PI * 2;
+      const folds = 2 + layer % 4;
+      const warp = 1 + .15 * Math.sin(t * folds + layer * .83 + now * .00016);
+      const localX = Math.cos(t + rotation) * layerRadius * warp;
+      const localY = (
+        Math.sin(t * 2 - rotation * .7 + axis.tilt) * .30
+        + Math.sin(t * 3 + layer * .41) * .10
+      ) * layerRadius;
+      const tiltX = localX * Math.cos(rotation * .24) - localY * Math.sin(rotation * .24);
+      const tiltY = localX * Math.sin(rotation * .24) * .38 + localY;
+      if (step === 0) context.moveTo(tiltX, tiltY); else context.lineTo(tiltX, tiltY);
+    }
+    const highlight = layer === 10;
+    context.strokeStyle = withAlpha(highlight ? DESIGN_COLORS.learner : layer % 2 ? DESIGN_COLORS.gpt : DESIGN_COLORS.engine, (.12 + layer * .025) * reveal);
+    context.lineWidth = highlight ? 2.1 : .75 + layer * .045;
+    context.shadowColor = highlight ? DESIGN_COLORS.learner : DESIGN_COLORS.gpt;
+    context.shadowBlur = highlight ? 11 : 2;
     context.stroke();
-    context.fillStyle = withAlpha(DESIGN_COLORS.engine, .2 + .45 * reveal);
+
+    const particleT = (now * (.00010 + layer * .000004) + layer / 11) % 1 * Math.PI * 2;
+    const particleWarp = 1 + .15 * Math.sin(particleT * (2 + layer % 4) + layer * .83 + now * .00016);
+    const px = Math.cos(particleT + rotation) * layerRadius * particleWarp;
+    const py = (Math.sin(particleT * 2 - rotation * .7 + axis.tilt) * .30 + Math.sin(particleT * 3 + layer * .41) * .10) * layerRadius;
+    context.shadowBlur = 12;
+    context.fillStyle = highlight ? DESIGN_COLORS.learner : DESIGN_COLORS.paper;
     context.beginPath();
-    context.arc(x + dx, y + dy, index === 10 ? 4 : 2, 0, Math.PI * 2);
+    context.arc(px * Math.cos(rotation * .24) - py * Math.sin(rotation * .24), px * Math.sin(rotation * .24) * .38 + py, highlight ? 3.6 : 1.8, 0, Math.PI * 2);
     context.fill();
   });
-  for (let index = 0; index < 240; index += 1) {
-    const angle = index * 2.399 + now * .00003;
-    const distance = radius * (1.25 + (index % 17) / 30);
-    context.fillStyle = withAlpha(DESIGN_COLORS.paperMuted, .05 + (index % 5) * .012);
-    context.fillRect(x + Math.cos(angle) * distance, y + Math.sin(angle) * distance * .42, 1, 1);
+
+  context.shadowBlur = 0;
+  for (let strip = -7; strip <= 7; strip += 1) {
+    context.beginPath();
+    for (let step = 0; step <= 80; step += 1) {
+      const t = step / 80;
+      const px = (t - .5) * radius * 1.5;
+      const envelope = Math.sin(t * Math.PI);
+      const py = strip * radius * .025 + Math.sin(t * Math.PI * 4 + now * .00035 + strip) * radius * .045 * envelope;
+      if (step === 0) context.moveTo(px, py); else context.lineTo(px, py);
+    }
+    context.strokeStyle = withAlpha(DESIGN_COLORS.paperMuted, .055 * reveal);
+    context.lineWidth = .7;
+    context.stroke();
+  }
+  context.restore();
+
+  for (let index = 0; index < 280; index += 1) {
+    const angle = index * 2.399 + now * .000025;
+    const distance = radius * (1.13 + (index % 23) / 32);
+    const pulse = .4 + .6 * Math.sin(now * .0007 + index) ** 2;
+    context.fillStyle = withAlpha(DESIGN_COLORS.paperMuted, (.025 + (index % 7) * .008) * pulse);
+    context.fillRect(x + Math.cos(angle) * distance, y + Math.sin(angle) * distance * .46, index % 19 === 0 ? 1.8 : 1, index % 19 === 0 ? 1.8 : 1);
   }
   text(context, "11 SPACETIME DIMENSIONS", x, y - 8, DESIGN_COLORS.learner, "center", compact ? 13 : 17);
   text(context, "M-THEORY · PROPOSED", x, y + 17, DESIGN_COLORS.paperMuted, "center", compact ? 9 : 11);
-  if (!compact) text(context, "≠ THOUSANDS OF VECTOR COORDINATES", x, y + radius + 38, DESIGN_COLORS.vermilion, "center", 11);
+  if (!compact) {
+    text(context, "PROJECTED VISUAL METAPHOR · NOT A SOLVED COMPACTIFICATION", x, y + radius + 28, DESIGN_COLORS.paperMuted, "center", 9);
+    text(context, "≠ THOUSANDS OF VECTOR COORDINATES", x, y + radius + 48, DESIGN_COLORS.vermilion, "center", 11);
+  }
 }
 
 function drawKeyholeScene(context: CanvasRenderingContext2D, width: number, height: number, now: number, progress: number) {
@@ -616,6 +667,7 @@ export function BoundaryLab() {
   const isEncoder = scene === SCENES.length - 1;
 
   return <main className={styles.lab} style={DESIGN_CSS_VARIABLES} data-scene={scene}>
+    <CourseRail active="boundary" />
     <canvas
       ref={canvasRef}
       className={styles.canvas}
@@ -628,7 +680,7 @@ export function BoundaryLab() {
 
     <header className={styles.wordmark}>
       <Link href="/">NOETHER</Link>
-      <span>HONEST CINEMA 02 · THE BOUNDARY</span>
+      <span>M-THEORY + HOLOGRAPHY · THE BOUNDARY</span>
     </header>
 
     <section className={styles.caption} aria-live="polite" aria-atomic="true">

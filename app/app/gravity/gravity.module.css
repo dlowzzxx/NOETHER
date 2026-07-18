@@ -10,7 +10,7 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  padding-top: 76px;
+  padding-top: 56px;
   color: var(--paper);
   background: var(--gravity-bg);
 }
@@ -154,7 +154,7 @@
   .audit { position: relative; top: auto; right: auto; bottom: auto; left: auto; width: auto; margin: 10px; }
 }
 
-@media (max-width: 760px) { .lab { padding-top: 72px; } }
+@media (max-width: 760px) { .lab { padding-top: 56px; } }
 
 @media (max-width: 470px) {
   .topbar nav a:first-child { display: none; }

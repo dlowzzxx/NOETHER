@@ -179,6 +179,7 @@ function resultCopy(result: LawDuelResult | null, complete: boolean): Readonly<{
 }
 
 export function LawDuelLab({ onOpenCaseFile }: { readonly onOpenCaseFile: () => void }) {
+  const firstPredictionRef = useRef<HTMLButtonElement>(null);
   const [models, setModels] = useState<ModelStore | null>(null);
   const [evidence, setEvidence] = useState<RawEvidence | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -413,32 +414,37 @@ export function LawDuelLab({ onOpenCaseFile }: { readonly onOpenCaseFile: () => 
         <span>YOUR EXPECTATION VS THIS PREVIEW</span>
         <div><b>{prediction ? predictionLabel(prediction) : "NO PREDICTION"}</b><i aria-hidden="true">→</i><b>{observation ? predictionLabel(observation) : "—"}</b></div>
         <p>{prediction === observation ? "The preview matched your committed expectation." : "The preview changed the expected outcome."} This sentence records a comparison; it is not a praise badge.</p>
-        <Link href="/?mode=mirror&course=1">CONTINUE · POINT THE KEYHOLE AT A THOUGHT →</Link>
+        <Link href="/cosmos">CONTINUE · M-THEORY + HOLOGRAPHY →</Link>
       </aside>}
+
+      {!result && <button className={styles.launchPrompt} type="button" disabled={!activePair || computing} onClick={() => prediction ? fire() : firstPredictionRef.current?.focus()}>
+        <span>{prediction ? "PREDICTION LOCKED" : "YOUR MOVE"}</span>
+        <b>{prediction ? "RUN BOTH FROM THIS LAUNCH" : "1 · DRAG THE AMBER LAUNCH  2 · PICK AN EXPECTATION BELOW"}</b>
+      </button>}
 
       {result && <section className={styles.laneReadout} data-complete={complete}>
         <article data-lane="structured"><span>LAW LEARNER · 1,153 PARAMETERS · REAL STEP {runMetadata?.structuredStep ?? "—"}</span><b>{complete ? eventLabel(result.structured.event) : "RUNNING THE LEARNED POTENTIAL"}</b><small>Position RMSE {complete ? format(result.structured.positionRmseVsTarget) : "…"} · Δ target energy {complete ? format(result.structured.targetEnergyEnvelope) : "…"}</small></article>
         <article data-lane="baseline"><span>ARROW LEARNER · 1,149 PARAMETERS · REAL STEP {runMetadata?.baselineStep ?? "—"}</span><b>{complete ? eventLabel(result.baseline.event) : "RUNNING THE LEARNED X/Y PUSH"}</b><small>Position RMSE {complete ? format(result.baseline.positionRmseVsTarget) : "…"} · Δ target energy {complete ? format(result.baseline.targetEnergyEnvelope) : "…"}</small></article>
       </section>}
 
-      <section className={styles.controls} data-earned={shots > 0}>
+      <section className={styles.controls} data-earned={shots > 0} data-first-touch={shots === 0}>
         <div className={styles.presetRow}>
           <span>CHOOSE A TEST</span>
           {PRESETS.map((preset) => <button key={preset.id} type="button" aria-pressed={activePreset === preset.id} title={preset.hint} onClick={() => prepareLaunch(preset.launch)}>{preset.label}</button>)}
         </div>
 
-        <div className={styles.launchControls}>
+        {shots > 0 && <div className={styles.launchControls}>
           <label><span>STARTING DISTANCE</span><output>{launch.radius.toFixed(2)} · {launch.radius >= .6 && launch.radius <= 1.6 ? "inside lessons" : "outside lessons"}</output>
             <input type="range" min="0.42" max="2" step="0.01" value={launch.radius} onChange={(event) => updateLaunch({ ...launch, radius: Number(event.target.value) })} /></label>
           <label><span>SIDEWAYS SPEED</span><output>{launch.tangentialSpeedRatio.toFixed(2)} × local circular</output>
             <input type="range" min="0.75" max="1.25" step="0.01" value={launch.tangentialSpeedRatio} onChange={(event) => updateLaunch({ ...launch, tangentialSpeedRatio: Number(event.target.value) })} /></label>
           <label><span>STARTING ANGLE</span><output>{(launch.angleRadians * 180 / Math.PI).toFixed(0)}°</output>
             <input type="range" min={-Math.PI} max={Math.PI} step="0.01" value={launch.angleRadians} onChange={(event) => updateLaunch({ ...launch, angleRadians: Number(event.target.value) })} /></label>
-        </div>
+        </div>}
 
         <fieldset className={styles.prediction}>
           <legend>COMMIT: WHO STAYS BOUNDED FOR THREE ORBITS?</legend>
-          {PREDICTIONS.map((candidate) => <button key={candidate.id} type="button" disabled={Boolean(result)} aria-pressed={prediction === candidate.id} onClick={() => setPrediction(candidate.id)}>{candidate.label}</button>)}
+          {PREDICTIONS.map((candidate, index) => <button ref={index === 0 ? firstPredictionRef : undefined} key={candidate.id} type="button" disabled={Boolean(result)} aria-pressed={prediction === candidate.id} onClick={() => setPrediction(candidate.id)}>{candidate.label}</button>)}
         </fieldset>
 
         <button className={styles.fireButton} type="button" disabled={!activePair || !prediction || computing || Boolean(loadError) || Boolean(replayError)} onClick={fire}>

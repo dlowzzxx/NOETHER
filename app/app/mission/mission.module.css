@@ -3,7 +3,7 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  padding-top: 76px;
+  padding-top: 56px;
   color: var(--paper);
   background: #03060b;
 }
@@ -947,7 +947,7 @@
 .shell .missionStartCard button,
 .shell .playButton { font-size: 20px; }
 
-@media (max-width: 760px) { .shell { padding-top: 72px; } }
+@media (max-width: 760px) { .shell { padding-top: 56px; } }
 
 @media (max-height: 650px) and (max-width: 650px) {
   .worldStage {

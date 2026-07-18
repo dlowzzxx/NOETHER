@@ -51,7 +51,7 @@ test("COSMOS server-renders THE BOUNDARY before the learner-authored encoder rev
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /The Boundary/i);
-  assert.match(html, /HONEST CINEMA 02 · THE BOUNDARY/);
+  assert.match(html, /M-THEORY \+ HOLOGRAPHY · THE BOUNDARY/);
   assert.match(html, /A VOLUME/);
   assert.match(html, /VISUAL: PHYSICS-INSPIRED ANALOGY · NOT A CLAIM ABOUT MODEL INTERNALS/);
   assert.match(source, /YOU ARE THE ENCODER/);

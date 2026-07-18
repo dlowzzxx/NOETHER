@@ -558,8 +558,8 @@ export function BottleneckOpening({ onEnter, onContinueCourse }: BottleneckOpeni
       <h2>Learn the method. Then bring any question.</h2>
       <p>Predict first, let a world or bounded probe answer, then inspect the difference. Apply any question in the Question Lab — ChatGPT app.</p>
       <div>
-        <button type="button" data-free-play onClick={onEnter}>FREE PLAY · KEYWORD DOORS</button>
-        <Link href="/cosmos">GO DEEPER · THE BOUNDARY</Link>
+        <button type="button" data-free-play onClick={onEnter}>OPEN PLAYABLE WORLDS</button>
+        <Link href="/cosmos">M-THEORY + HOLOGRAPHY · THE BOUNDARY</Link>
         <button type="button" data-primary-action className={styles.mirrorAction} onClick={onContinueCourse}>START · FIRE ONE SHOT →</button>
       </div>
     </section>}

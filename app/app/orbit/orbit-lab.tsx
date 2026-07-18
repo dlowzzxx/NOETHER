@@ -500,7 +500,7 @@ function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
                 <tr><th>Prior PINN (old AI)</th><td>{format(priorSample?.state.x ?? null)}</td><td>{format(priorSample?.state.y ?? null)}</td><td>{format(priorSample?.state.vx ?? null)}</td><td>{format(priorSample?.state.vy ?? null)}</td></tr>
               </tbody>
             </table>
-            <p>The cyan reference uses analytic Kepler mechanics and an independent high-resolution Velocity Verlet cross-check. The amber lane runs the OWNER-built frozen PINN weights in this browser. This is synthetic two-body mechanics, not observational telemetry.</p>
+            <p>The cyan reference uses analytic Kepler mechanics and an independent high-resolution Velocity Verlet cross-check. The amber lane runs the prior-project frozen PINN weights in this browser. This is synthetic two-body mechanics, not observational telemetry.</p>
           </details>
         </aside>}
       </section>

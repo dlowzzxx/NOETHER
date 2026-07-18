@@ -8,22 +8,24 @@ const mapUrl = new URL("../components/workbench/constellation-map.tsx", import.m
 const pressureUrl = new URL("../components/workbench/pressure-world.tsx", import.meta.url);
 const openingUrl = new URL("../components/workbench/bottleneck-opening.tsx", import.meta.url);
 const openingCssUrl = new URL("../components/workbench/bottleneck-opening.module.css", import.meta.url);
+const launchUrl = new URL("../components/workbench/learning-launch.tsx", import.meta.url);
 const mirrorUrl = new URL("../components/workbench/mirror-lab.tsx", import.meta.url);
 const mirrorCssUrl = new URL("../components/workbench/mirror-lab.module.css", import.meta.url);
 const cssUrl = new URL("../components/workbench/workbench.module.css", import.meta.url);
 
-test("root states the learning job before offering course or learner question", async () => {
-  const source = await readFile(rootUrl, "utf8");
-  assert.match(source, /<LivingOrbit/);
-  assert.match(source, /LEARN THE METHOD/);
-  assert.match(source, /Predict before the reveal\. Measure one change\. Inspect the difference\./);
-  assert.match(source, /apply any question in the Question Lab — ChatGPT app/);
-  assert.match(source, /START WITH ONE SHOT/);
-  assert.match(source, /data-free-play/);
-  assert.match(source, /KEYWORD DOORS — NOT AI/);
-  assert.match(source, /It does not understand arbitrary questions/);
-  assert.match(source, /Try: bottle, Moon, falling, orbit, or neural network/);
-  assert.match(source, /Drag your amber arrow—or ask a question\. No lesson gate\./);
+test("root opens on honest cinema then a deterministic learning-world launcher", async () => {
+  const [source, launch] = await Promise.all([readFile(rootUrl, "utf8"), readFile(launchUrl, "utf8")]);
+  assert.match(source, /<BottleneckOpening/);
+  assert.match(source, /phase === "free" && !mirrorIntent && <LearningLaunch/);
+  assert.match(launch, /NOETHER · LEARN BY TESTING/);
+  assert.match(launch, /Choose a world\.<br \/>Change one thing\./);
+  assert.match(launch, /BEGIN THE FALL/);
+  assert.match(launch, /Newton&apos;s Cannonball/);
+  assert.match(launch, /Fly Artemis/);
+  assert.match(launch, /Catch the broken answer sheet/);
+  assert.match(launch, /M-THEORY \+ HOLOGRAPHY/);
+  assert.match(launch, /The any-question Question Lab lives inside the NOETHER ChatGPT app/);
+  assert.match(launch, /does not pretend a keyword box understands you/);
   assert.doesNotMatch(source, /MuseumShell|RoomThresholds|START THE GUIDED TOUR|confidence/i);
 });
 
@@ -36,7 +38,7 @@ test("every direct course visit opens the honest Bottleneck cinema while explici
   assert.doesNotMatch(root, /BOTTLENECK_OPENING_KEY/);
   assert.match(root, /parameters\.get\("free"\) === "1"/);
   assert.match(root, /<BottleneckOpening onEnter=\{enterWorkbench\} onContinueCourse=\{continueCourse\}/);
-  assert.match(root, /▶ Replay the Keyhole/);
+  assert.match(root, /REPLAY KEYHOLE/);
   assert.match(root, /const continueCourse = \(\) => router\.push\("\/gravity"\)/);
   assert.match(opening, /A model's internal vectors use thousands of dimensions per token—not eleven/);
   assert.match(opening, /No literal valleys\. No gravity wells\./);
@@ -53,7 +55,7 @@ test("every direct course visit opens the honest Bottleneck cinema while explici
   assert.doesNotMatch(opening, /string theory explains|transformers are black holes/i);
 });
 
-test("the course Mirror is a one-action-per-beat experiment with advanced detail disclosed", async () => {
+test("the Mirror is demoted to an explicit advanced route and leaks no owner language", async () => {
   const [root, mirror, mirrorCss] = await Promise.all([
     readFile(rootUrl, "utf8"),
     readFile(mirrorUrl, "utf8"),
@@ -61,9 +63,11 @@ test("the course Mirror is a one-action-per-beat experiment with advanced detail
   ]);
   assert.match(root, /openMirrorAfterMap \? "mirror" : "map"/);
   assert.match(root, /<MirrorLab/);
-  assert.match(root, />Mirror<\/button>/);
+  assert.match(root, /parameters\.get\("mode"\) === "mirror"/);
+  assert.match(root, /phase === "free" && mirrorIntent/);
   assert.match(mirror, /COMPRESS IT TO ONE SENTENCE/);
-  assert.match(mirror, /OWNER&apos;S BOTTLE RUN · PREPARED, NOT LIVE AI/);
+  assert.match(mirror, /THE BOTTLE RUN · PREPARED, NOT LIVE AI/);
+  assert.doesNotMatch(mirror, /OWNER&apos;S|OWNER’S/i);
   assert.match(mirror, /setPhase\("handoff"\)/);
   assert.match(mirror, />NOW YOURS</);
   assert.match(mirror, /REBUILD FROM THE LINE/);

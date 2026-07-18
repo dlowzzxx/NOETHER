@@ -10,7 +10,7 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  padding-top: 76px;
+  padding-top: 56px;
   color: var(--paper);
   background: var(--duel-bg);
 }
@@ -19,7 +19,7 @@
 .lab a { font-size: 16px; }
 .lab .fireButton { font-size: 20px; }
 
-@media (max-width: 760px) { .lab { padding-top: 72px; } }
+@media (max-width: 760px) { .lab { padding-top: 56px; } }
 
 .topbar {
   position: relative;
@@ -81,6 +81,11 @@
 .resultCard p { margin: 8px 0 0; color: var(--duel-muted); font-size: 9px; line-height: 1.4; }
 .resultCard > a { display: grid; place-items: center; min-height: 52px; margin-top: 12px; padding: 8px 12px; color: var(--duel-bg); background: var(--engine); font-family: var(--mono); font-size: 16px; font-weight: 750; text-align: center; text-decoration: none; }
 
+.launchPrompt { position: absolute; z-index: 18; top: 51%; left: 50%; display: grid; gap: 5px; min-width: min(520px, calc(100% - 48px)); min-height: 72px; padding: 13px 18px; border: 1px solid var(--learner); color: #071014; background: rgb(226 176 39 / 94%); box-shadow: 0 18px 65px rgb(0 0 0 / 48%); font-family: var(--mono); text-align: left; transform: translate(-50%, -50%); }
+.launchPrompt span { font-size: 9px; letter-spacing: .1em; }
+.launchPrompt b { font-size: 16px; letter-spacing: .035em; }
+.launchPrompt:disabled { color: var(--paper); background: rgb(4 12 16 / 88%); border-style: dashed; cursor: default; }
+
 .laneReadout { position: absolute; z-index: 15; top: 20px; right: 22px; display: grid; gap: 7px; width: 420px; }
 .laneReadout article { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--duel-rule); border-left: 3px solid; background: rgb(3 7 10 / 94%); }
 .laneReadout article[data-lane="structured"] { border-left-color: var(--engine); }
@@ -103,6 +108,7 @@
   background: rgb(5 13 17 / 97%);
   box-shadow: 0 -18px 70px rgb(0 0 0 / 28%);
 }
+.controls[data-first-touch="true"] { grid-template-columns: minmax(420px, 1fr) minmax(260px, 340px); }
 
 .presetRow { grid-column: 1 / -1; display: grid; grid-template-columns: 150px repeat(3, minmax(130px, 1fr)); min-height: 42px; border-bottom: 1px solid var(--duel-rule); }
 .presetRow > span { display: grid; place-items: center start; padding: 0 14px; color: var(--duel-muted); font-family: var(--mono); font-size: 8px; }
@@ -182,13 +188,14 @@
   .topbar nav button { min-width: 110px; }
   .world { min-height: 0; overflow: visible; }
   .canvas { position: relative; inset: auto; height: 61svh; min-height: 480px; vertical-align: top; }
+  .launchPrompt { top: 43svh; min-width: calc(100% - 36px); }
   .story { top: 10px; left: 10px; width: calc(100% - 20px); min-width: 0; padding: 12px 13px; }
   .story h1 { font-size: clamp(24px, 7vw, 34px); }
   .story p { max-width: 100%; font-size: 10px; }
   .legend { top: 174px; left: 10px; max-width: calc(100% - 20px); }
   .resultCard, .laneReadout, .controls, .sealedEvidence, .error { position: relative; top: auto; right: auto; bottom: auto; left: auto; width: auto; max-height: none; margin: 10px; }
   .laneReadout { margin-top: 0; }
-  .controls { grid-template-columns: 1fr; }
+  .controls, .controls[data-first-touch="true"] { grid-template-columns: 1fr; }
   .presetRow { grid-template-columns: 1fr; }
   .presetRow > span, .presetRow button { min-height: 44px; border-left: 0; border-bottom: 1px solid var(--duel-rule); }
   .launchControls { grid-template-columns: 1fr; border-right: 0; }

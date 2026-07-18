@@ -2,9 +2,9 @@
   --field: #071014; --field-raised: #0d1a20; --rule: #263b45; --muted: #8ea1a9;
   --human: var(--learner); --ai: var(--gpt); --measure: var(--engine); --alert: var(--vermilion);
   --inspector-width: min(330px, 30vw);
-  display: grid; grid-template-rows: 60px minmax(0, 1fr); width: 100vw; min-height: 100vh;
+  display: grid; grid-template-rows: 44px minmax(0, 1fr); width: 100vw; min-height: 100vh;
   min-height: 100svh; overflow: hidden; color: #f2eee4; background: var(--field);
-  padding-top: 76px;
+  padding-top: 56px;
 }
 .openingCheck { width: 100vw; min-height: 100vh; min-height: 100svh; background: #04060c; }
 .workbenchHeader { position: relative; z-index: 50; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; min-width: 0; border-bottom: 1px solid var(--rule); background: #071014; }
@@ -13,7 +13,7 @@
 .wordmark span { color: var(--muted); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
 .currentQuestion { margin: 0; padding: 0 18px; overflow: hidden; color: #dce5e8; font-size: 13px; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 .workbenchHeader nav { display: flex; align-self: stretch; }
-.workbenchHeader nav a, .workbenchHeader nav button { display: grid; place-items: center; min-width: 190px; min-height: 52px; padding: 0 18px; border-left: 1px solid var(--rule); color: var(--muted); background: transparent; font-family: var(--mono); font-size: 16px; text-decoration: none; text-transform: uppercase; }
+.workbenchHeader nav a, .workbenchHeader nav button { display: grid; place-items: center; min-width: 166px; min-height: 44px; padding: 0 14px; border-left: 1px solid var(--rule); color: var(--muted); background: transparent; font-family: var(--mono); font-size: 12px; text-decoration: none; text-transform: uppercase; }
 .workbenchHeader nav a:hover, .workbenchHeader nav button:hover { color: var(--field); background: var(--ai); }
 .workbenchHeader nav .replayOpening { color: var(--measure); }
 .freeStage, .surfaceStage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
@@ -265,7 +265,7 @@
   .experimentSheet { max-height: calc(100svh - 100px); overflow-y: auto; } .experimentSheet fieldset { grid-template-columns: 1fr; }
 }
 @media (max-width: 460px) {
-  .workbench { padding-top: 72px; }
+  .workbench { padding-top: 56px; }
   .wordmark { padding: 0 12px; } .wordmark b { font-size: 15px; } .currentQuestion { font-size: 9px; }
   .questionDock { max-height: calc(100svh - 120px); overflow-y: auto; } .questionDock h1 { font-size: 30px; }
   .bottleRig { transform: translate(-50%, -50%) scale(.62); } .pressureTelemetry dd { font-size: 20px; }
