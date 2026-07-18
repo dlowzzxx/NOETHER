@@ -1,42 +1,67 @@
-# BLACK-HOLE.md — Black-Hole Flight scientific contract
+# BLACK-HOLE.md — Black-Hole Flight scientific and product contract
 
-Status: **W7 INTEGRATED REBUILD / PUBLIC DEPLOYMENT PENDING.** `/gravity/light` is one continuous
-learning experience. It joins a computed exterior image, a consequential pre-horizon choice, a
-causal diagram, an idealized Hawking future, and a playable light-ray experiment. It is not a
-generic gallery and it is not a proposed mechanism for AI hallucination.
+Status: **W8 LOCAL IMPLEMENTATION GREEN / PUBLIC VISUAL GATE OPEN.** `/gravity/light` is one
+continuous six-chapter experience. It joins a sharp interactive exterior, a consequential
+pre-horizon choice, a causal diagram, an Alcubierre counterfactual, Hawking evaporation, an
+information-paradox experiment, and a deterministic light-bending instrument. It does not present
+cinematic appearance as numerical evidence.
 
 ## Learner arc
 
-1. **Approach — Ride the light toward the dark.** A project-authored observer probe travels from
-   \(38M\) to \(8M\). A full-resolution WebGL2 renderer backward-traces a procedural sky and thin
-   disk through the bounded Schwarzschild path equation. The learner can identify the disk, capture
-   shadow, and photon-sphere feature without opening a cockpit.
-2. **Last exit — Choose before the horizon.** At \(8M\), the learner chooses `ESCAPE · TURN AWAY
-   NOW` or `STAY · CROSS THE HORIZON`. This corrects the tempting but false horizon-menu story:
-   below the horizon, turning around cannot recover future null infinity. The home telescope and
-   probe ledger distinguishes delayed/redshifted received light from locally ordinary free fall.
-3. **Inside — The image becomes a worldline.** The same green probe becomes a curve on a collapsing
-   Schwarzschild Penrose diagram. The learner sends an outward light ray before and after crossing.
-   The former reaches future null infinity; the latter ends at the classical \(r=0\) boundary.
-   A dashed FTL line is explicitly counterfactual. A bounce/new-region path appears only behind
-   `SHOW BOUNCE HYPOTHESIS` and is stamped as speculation outside classical GR.
-4. **Afterglow — Run the long goodbye.** The learner changes mass, sees \(T_H\propto1/M\), and
-   progressively draws the idealized \(M/M_0=(1-t/T)^{1/3}\) curve. The particle-pair picture is an
-   animated heuristic, not Hawking's derivation. The endpoint burst is a prediction, not an
-   observation.
-5. **Bend light — Find the edge by bracketing it.** The learner changes impact parameter and fires
-   light until one path escapes and another is captured. Only then is the analytic Schwarzschild
-   threshold revealed.
+1. **Approach — orbit the lens.** The learner approaches a rapidly spinning black hole, drags the
+   sky to change the view, and switches between two disclosed display mappings:
+   - `CINEMA`: (a_*=0.60), symmetric amber grading, frequency shifts suppressed;
+   - `PHYSICS`: (a_*=0.985), asymmetric beaming/redshift restored.
 
-The chapter prompts are distilled from the learner's real question sequence: how distant and local
-observers can both be right; why outward light still fails; whether FTL changes the causal answer;
-and where a bounce hypothesis belongs. Personal chat content and unsupported Gemini claims do not
-ship.
+   The WebGL2 view draws a procedural thin disk, distorted celestial sphere, capture silhouette,
+   and critical-curve layer at the live drawing-buffer resolution. `SAVE 4K FRAME` re-renders the
+   current view at exactly (3840\times2160).
+2. **Last exit — choose while choice still exists.** At approximately (16M), the learner chooses
+   `ESCAPE · TURN AWAY NOW` or `STAY · CROSS THE HORIZON`. The telescope/probe ledger distinguishes
+   delayed, redshifted received light from locally ordinary free fall.
+3. **Inside — test causality, then change the premise.** The same probe becomes a worldline on a
+   collapsing-Schwarzschild Penrose diagram. An outward light ray sent after crossing still ends on
+   the classical (r=0) boundary. Only then may the learner open `WHAT IF I CHANGE SPACETIME?`, an
+   animated Alcubierre counterfactual showing contraction, expansion, a negative-energy wall, and
+   the ordinary light cone. It is labeled metric surgery, not escape technology. If a completed
+   geometry permits escape, the former surface was not the final global event horizon.
+4. **Hawking — run the long goodbye.** The learner changes mass and sees
+   (T_H\propto M^{-1}), (P\propto M^{-2}), and (t_{\rm evap}\propto M^3). The idealized mass
+   curve, radiation particles, heuristic pair cartoon, and late-time acceleration animate. The
+   endpoint is explicitly unknown quantum-gravity territory, not an observed explosion.
+5. **Paradox — distinguish a quantum from the whole pattern.** The learner drops a triangle or wave
+   into the hole, compares thermal-only output with a unitary-correlation target, and watches the
+   semiclassical entropy curve diverge from a Page curve. An optional island changes the entropy
+   bookkeeping. Page curves, replica-wormhole/island calculations, and holography are controlled
+   theoretical results, not observations of an evaporating astrophysical black hole.
+6. **Bend light — bracket the edge.** A deterministic Schwarzschild integrator lets the learner fire
+   rays until one escapes and one is captured. Only then is
+   (b_{\rm crit}=3\sqrt3M\approx2.598r_s) revealed.
 
-## Computed instrument
+## Exterior rendering boundary
+
+The real-time exterior is project-authored WebGL2 code. It is a **Kerr-inspired teaching display**,
+not the DNGR renderer used for *Interstellar*, not a full Kerr ray-bundle calculation, and not a
+GRMHD/radiative-transfer plasma model. It deliberately exposes the film-style and physics-style
+display choices rather than pretending that one color grade is reality.
+
+It does encode these bounded relationships:
+
+- a spinning black hole produces an asymmetric capture silhouette and frame-dragging effects;
+- the apparent capture shadow is larger than the event-horizon scale;
+- near-critical light accumulates around an unstable photon region;
+- far-side disk light can appear above and below the shadow;
+- frequency shifts and relativistic beaming can make the approaching side brighter; and
+- a 2-D exterior image cannot answer an interior causal question, so the lesson changes instruments.
+
+The procedural disk is intentionally legible rather than a claim about a particular plasma. The
+generated social-preview artwork is promotional art and never appears as computed evidence inside
+the room.
+
+## Deterministic physics instrument
 
 `app/lib/gravity/light-bending.ts` integrates the spatial shape of an equatorial Schwarzschild null
-geodesic in units \(G=c=M=1\):
+geodesic in units (G=c=M=1):
 
 \[
 \frac{d^2u}{d\phi^2}+u=3Mu^2,\qquad u=\frac1r.
@@ -49,67 +74,70 @@ The equivalent Cartesian central acceleration used by the bounded visualizer is
 \]
 
 The analytic capture threshold is
-\(b_\mathrm{crit}=3\sqrt3M=(3\sqrt3/2)r_s\approx2.598r_s\). Tests require a captured and escaped
-path on opposite sides of the edge. This computes path shape; it does not compute coordinate-time
-arrival, polarization, plasma, spin, magnetohydrodynamics, or full radiative transfer.
+(b_{\rm crit}=3\sqrt3M=(3\sqrt3/2)r_s\approx2.598r_s). Tests require captured and escaped paths on
+opposite sides of the edge. This computes path shape; it does not compute coordinate-time arrival,
+polarization, plasma, spin, magnetohydrodynamics, or full radiative transfer.
 
-## Visual model boundary
+## Hawking and information boundary
 
-The cinematic renderer is project-authored code. It does not copy a NASA, EHT, film, shader,
-texture, or third-party asset. Every pixel in the WebGL2 view is produced at the displayed canvas
-resolution, capped at 1600×900, so the old low-resolution upscale path is gone.
+For a non-rotating, neutral black hole, the displayed teaching relations are
 
-It accurately encodes these bounded relationships:
+\[
+T_H=\frac{\hbar c^3}{8\pi Gk_BM},\qquad
+P\approx\frac{\hbar c^6}{15360\pi G^2M^2},\qquad
+t_{\rm evap}\approx\frac{5120\pi G^2M^3}{\hbar c^4}.
+\]
 
-- the apparent Schwarzschild capture shadow is larger than the event-horizon scale;
-- near-critical paths accumulate around an unstable photon orbit near \(r=3M\);
-- a non-rotating thin disk begins at the Schwarzschild ISCO, \(r=6M=3r_s\);
-- light from the far side can appear above and below the shadow;
-- relativistic/gravitational frequency shifts alter observed brightness; and
-- the exterior image becomes insufficient for causal questions, requiring a Penrose diagram.
+Greybody factors, spin, charge, accretion, and particle-species changes are outside this idealized
+readout. A solar-mass black hole is far colder than the cosmic microwave background, so present-day
+astrophysical holes absorb more ambient radiation than they emit through Hawking radiation.
 
-The renderer is **Schwarzschild, not Kerr**. Gargantua in *Interstellar* is a rapidly spinning Kerr
-black hole and required a substantially richer ray-bundle/radiative model. NOETHER aims for the
-same legibility and awe while labeling its smaller domain instead of impersonating that calculation.
+The information chapter makes one narrow distinction: a single emitted quantum can look thermal
+while correlations in the full radiation state can still carry structure. It does not claim that
+NOETHER resolves the information paradox. The Page curve is a unitarity target; islands/replica
+wormholes are a powerful controlled-theory development; direct experimental confirmation is absent.
 
-## Evidence layers
+## Alcubierre boundary
 
-- **Observed exterior:** gravitational lensing, binary-black-hole gravitational waves, and
-  horizon-scale ring/shadow structure.
-- **Classical-GR prediction:** the illustrated collapsing-Schwarzschild interior and spacelike
-  singularity.
-- **Quantum-field prediction:** Hawking temperature and the idealized evaporation relationship;
-  astrophysical Hawking glow has not been measured.
-- **Unknown endpoint:** the terminal quantum-gravity regime.
-- **Speculation:** bounce/white-hole/new-region continuations.
+The warp display visualizes the sign and geometry of the original Alcubierre construction. Its
+energy-density readout is normalized for teaching; it is not an engineering estimate. The original
+metric requires negative energy, superluminal variants create horizon/control problems, and return
+legs expose causality problems. The chapter therefore asks a counterfactual question — “what must
+the spacetime itself change?” — rather than claiming a vehicle can leave a black-hole interior.
 
-## Primary/official sources
+## Evidence labels
 
-- S. W. Hawking, [Particle Creation by Black Holes](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-43/issue-3/Particle-creation-by-black-holes/cmp/1103899181.pdf), *Communications in Mathematical Physics* 43 (1975).
+- **Observed:** exterior lensing, black-hole merger gravitational waves, and horizon-scale ring/shadow
+  structure.
+- **Classical-GR calculation:** the light-bending threshold and the illustrated collapsing interior.
+- **Quantum-field prediction:** Hawking temperature and the idealized evaporation relationships.
+- **Controlled theory:** Page-curve targets, holographic dictionaries, and island calculations.
+- **Counterfactual:** Alcubierre metric surgery and superluminal return-leg causality.
+- **Unknown:** the actual late evaporation endpoint and a complete theory of quantum gravity.
+
+## Primary sources
+
 - O. James et al., [Gravitational Lensing by Spinning Black Holes in Astrophysics, and in the Movie Interstellar](https://arxiv.org/abs/1502.03808), *Classical and Quantum Gravity* 32 (2015).
-- Event Horizon Telescope Collaboration,
-  [M87 Results I](https://arxiv.org/abs/1906.11238) and
-  [IV](https://arxiv.org/abs/1906.11241).
-- LIGO/Virgo Collaboration,
-  [Observation of Gravitational Waves from a Binary Black Hole Merger](https://arxiv.org/abs/1602.03837).
+- S. W. Hawking, [Particle Creation by Black Holes](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-43/issue-3/Particle-creation-by-black-holes/cmp/1103899181.pdf), *Communications in Mathematical Physics* 43 (1975).
+- D. N. Page, [Information in Black Hole Radiation](https://arxiv.org/abs/hep-th/9306083) (1993).
+- A. Almheiri et al., [The Entropy of Hawking Radiation](https://arxiv.org/abs/1908.10996) (2019).
+- G. Penington et al., [Replica Wormholes and the Black Hole Interior](https://arxiv.org/abs/1911.11977) (2019).
+- J. Maldacena, [The Large N Limit of Superconformal Field Theories and Supergravity](https://arxiv.org/abs/hep-th/9711200) (1997).
+- M. Alcubierre, [The Warp Drive: Hyper-Fast Travel Within General Relativity](https://arxiv.org/abs/gr-qc/0009013) (1994/2000).
+- Event Horizon Telescope Collaboration, [M87 Results I](https://arxiv.org/abs/1906.11238) and [IV](https://arxiv.org/abs/1906.11241).
 
 ## Acceptance boundary
 
-Code and numerical tests establish implementation evidence, not educational success. The room is
-accepted only when an unbriefed learner can state:
+Mechanical acceptance requires clean typecheck, lint, production build, and the complete automated
+suite. Public visual acceptance additionally requires the deployed desktop and mobile room to show:
 
-1. why `ESCAPE` is offered before the horizon;
-2. why an outward light ray can still end at the singularity;
-3. which displayed claims are observed, classically derived, quantum-predicted, or speculative; and
-4. how two outcomes bracket the light-capture edge.
+1. a sharp exterior without masked/globe artifacts or a black fallback;
+2. visible motion in the disk, Hawking line/particles, paradox reconstruction, warp grid, and fired
+   light ray;
+3. all six chapters reachable without overlapping chrome;
+4. correct static meaning under reduced motion; and
+5. honest display boundaries present at the moment each speculative or unobserved claim appears.
 
-## Motion and accessibility contract
-
-- Approach, retreat, crossing, Penrose descent, light signals, particle pairs, evaporation curve,
-  endpoint burst, and fired light rays visibly animate while their chapter is active.
-- Pause freezes lesson motion. Hidden-tab return wakes the renderer without silently completing a
-  stale animation.
-- `prefers-reduced-motion` presents complete static diagrams and keeps every decision and result
-  available.
-- No instructional control is below 44 CSS pixels. Course chrome occupies 56 pixels; the simulated
-  world owns the remaining viewport.
+Educational success remains an OWNER/human outcome: after an unbriefed run, the learner should be
+able to explain why escape is offered before the horizon, why an outward ray can still fail inside,
+what Hawking radiation does not yet establish, and why changing the metric changes the question.

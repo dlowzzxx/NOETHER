@@ -53,8 +53,13 @@
 .stage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 
 .relativisticRender { position: absolute; inset: 0; overflow: hidden; background: #020508; }
-.relativisticRender canvas { display: block; width: 100%; height: 100%; }
+.relativisticRender canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.relativisticRender canvas:active { cursor: grabbing; }
 .renderBoundary { position: absolute; right: 14px; bottom: 10px; color: rgb(196 211 217 / 76%); font-family: var(--mono); font-size: 10px; letter-spacing: .045em; }
+.cameraHint { position: absolute; z-index: 4; right: 14px; bottom: 104px; padding: 7px 9px; border: 1px solid rgb(112 132 141 / 62%); color: rgb(221 231 234 / 82%); background: rgb(2 5 8 / 66%); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; pointer-events: none; }
+.capture4k { position: absolute; z-index: 5; right: 14px; bottom: 62px; min-height: 36px; padding: 0 10px; border: 1px solid rgb(112 132 141 / 68%); color: var(--paper); background: rgb(2 5 8 / 78%); font-family: var(--mono); font-size: 10px; letter-spacing: .05em; }
+.capture4k:hover,
+.capture4k:focus-visible { color: #071014; background: var(--engine); }
 
 .probe {
   --probe-progress: 0;
@@ -90,13 +95,15 @@
 .choice,
 .penroseDirector,
 .hawkingDirector,
+.informationDirector,
+.warpDirector,
 .benderDirector {
   position: absolute;
   z-index: 20;
   display: grid;
   align-content: start;
-  width: min(410px, 34vw);
-  padding: 18px 20px;
+  width: min(380px, 30vw);
+  padding: 16px 18px;
   border-left: 3px solid var(--learner);
   background: rgb(3 7 10 / 88%);
   backdrop-filter: blur(2px);
@@ -107,23 +114,33 @@
 .choice > span,
 .penroseDirector > span,
 .hawkingDirector > span,
+.informationDirector > span,
+.warpDirector > span,
 .benderDirector > span { color: var(--learner); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; }
 .director h1,
 .choice h1,
 .penroseDirector h1,
 .hawkingDirector h1,
-.benderDirector h1 { margin: 9px 0 10px; font-family: var(--serif); font-size: clamp(36px, 4.5vw, 64px); font-weight: 380; letter-spacing: -.045em; line-height: .88; }
+.informationDirector h1,
+.warpDirector h1,
+.benderDirector h1 { margin: 9px 0 10px; font-family: var(--serif); font-size: clamp(32px, 3.7vw, 52px); font-weight: 380; letter-spacing: -.045em; line-height: .91; }
 .director p,
 .choice p,
 .penroseDirector p,
 .hawkingDirector p,
+.informationDirector p,
+.warpDirector p,
 .benderDirector p { margin: 0 0 15px; color: #c1cdd2; font-size: 16px; line-height: 1.48; }
 .director > button,
 .penroseDirector > button,
 .benderDirector > button,
 .hawkingNext { display: grid; place-items: center; min-height: 54px; padding: 0 16px; color: #071014; background: var(--learner); font-family: var(--mono); font-size: 16px; font-weight: 750; text-decoration: none; }
 
-.hotspots { position: absolute; z-index: 24; top: 22px; right: 22px; display: flex; border: 1px solid #30404a; background: rgb(3 7 10 / 78%); }
+.displayMode { position: absolute; z-index: 25; top: 22px; right: 22px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #4d5f68; background: rgb(3 7 10 / 82%); }
+.displayMode button { min-height: 44px; padding: 6px 11px; border-right: 1px solid #4d5f68; color: #b7c5cb; background: transparent; font-family: var(--mono); font-size: 10px; }
+.displayMode button:last-child { border-right: 0; }
+.displayMode button[aria-pressed="true"] { color: #071014; background: var(--learner); font-weight: 750; }
+.hotspots { position: absolute; z-index: 24; top: 74px; right: 22px; display: flex; border: 1px solid #30404a; background: rgb(3 7 10 / 78%); }
 .hotspots button { min-height: 44px; padding: 0 13px; border-right: 1px solid #30404a; color: #c0cbd0; background: transparent; font-family: var(--mono); font-size: 11px; }
 .hotspots button:last-child { border-right: 0; }
 .hotspots button[aria-pressed="true"] { color: #071014; background: var(--engine); }
@@ -152,14 +169,28 @@
 .penroseActions { display: grid; grid-template-columns: 1fr 1.2fr; gap: 7px; }
 .penroseActions button { min-height: 54px; padding: 8px 12px; border: 1px solid #50626b; color: var(--paper); background: transparent; font-family: var(--mono); font-size: 13px; }
 .penroseActions button[data-primary-action] { color: #071014; background: var(--learner); border-color: var(--learner); font-weight: 750; }
+.warpLaunch { width: 100%; min-height: 48px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--gpt); color: var(--gpt); background: rgb(3 7 10 / 72%); font-family: var(--mono); font-size: 12px; }
 .counterfactual { margin-top: 10px; border-top: 1px solid #30404a; color: #91a3ab; }
 .counterfactual summary { min-height: 42px; padding: 11px 0; cursor: pointer; font-family: var(--mono); font-size: 11px; }
 .counterfactual button { min-height: 42px; padding: 0 12px; border: 1px dashed var(--vermilion); color: var(--vermilion); background: transparent; font-family: var(--mono); font-size: 11px; }
 .counterfactual p { margin-top: 8px; font-size: 13px; }
+.warpCanvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: #020407; }
+.warpDirector { top: 20px; left: 20px; width: min(400px, 31vw); border-left-color: var(--gpt); }
+.warpDirector > span { color: var(--gpt); }
+.warpDirector h1 { font-size: clamp(32px, 3.7vw, 50px); }
+.warpDirector label { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 2px 0 12px; color: var(--gpt); font-family: var(--mono); font-size: 11px; }
+.warpDirector label input { grid-column: 1 / -1; width: 100%; accent-color: var(--gpt); }
+.warpActions { display: grid; grid-template-columns: .9fr 1.25fr; gap: 7px; }
+.warpActions button { min-height: 52px; padding: 7px 10px; border: 1px solid #52636b; color: var(--paper); background: transparent; font-family: var(--mono); font-size: 11px; }
+.warpActions button:disabled { color: #6f7d83; cursor: not-allowed; }
+.warpActions button[data-primary-action] { color: #071014; background: var(--gpt); border-color: var(--gpt); font-weight: 750; }
+.warpDirector .warpDebt { margin: 10px 0 0; padding: 9px 10px; border-left: 2px solid var(--vermilion); color: #e0e7e9; background: rgb(3 7 10 / 74%); font-family: var(--mono); font-size: 11px; }
+.warpDirector .warpFootnote { margin: 7px 0 0; color: var(--paper-muted); font-size: 12px; }
 .evidenceStrip { position: absolute; z-index: 22; bottom: 16px; left: 18px; display: flex; border: 1px solid #30404a; background: #03070a; }
 .evidenceStrip span { padding: 9px 12px; border-right: 1px solid #30404a; color: var(--paper-muted); font-family: var(--mono); font-size: 10px; }
 .evidenceStrip span:first-child { color: var(--engine); }
 .evidenceStrip span:nth-child(2) { color: var(--learner); }
+.evidenceStrip span:nth-child(3) { color: var(--gpt); }
 .evidenceStrip span:last-child { color: var(--vermilion); border-right: 0; }
 
 .hawkingStage { position: absolute; inset: 0; }
@@ -176,7 +207,35 @@
 .hawkingDirector > div button { min-height: 52px; padding: 7px 11px; border: 1px solid #50626b; color: var(--paper); background: transparent; font-family: var(--mono); font-size: 12px; }
 .hawkingDirector > div button[data-primary-action] { color: #071014; background: var(--learner); border-color: var(--learner); font-weight: 750; }
 .hawkingDirector .heuristic { margin: 10px 0 0; color: var(--gpt); font-family: var(--mono); font-size: 10px; }
-.hawkingNext { margin-top: 9px; min-height: 48px; font-size: 13px; }
+.hawkingNext { margin-top: 9px; min-height: 48px; border: 0; font-size: 13px; cursor: pointer; }
+.hawkingTimeline { position: absolute; z-index: 22; right: 18px; bottom: 18px; display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); width: min(750px, 58vw); border: 1px solid #30404a; background: rgb(3 7 10 / 86%); }
+.hawkingTimeline span { display: grid; align-items: center; min-height: 44px; padding: 8px 10px; border-right: 1px solid #30404a; color: var(--paper-muted); font-family: var(--mono); font-size: 9px; line-height: 1.35; }
+.hawkingTimeline span:last-child { border-right: 0; color: var(--vermilion); }
+
+.informationStage { position: absolute; inset: 0; }
+.informationStage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.informationLegend { position: absolute; right: 18px; bottom: 18px; display: flex; border: 1px solid #30404a; background: rgb(3 7 10 / 82%); }
+.informationLegend span { min-height: 38px; padding: 11px 10px; border-right: 1px solid #30404a; color: var(--paper-muted); font-family: var(--mono); font-size: 9px; }
+.informationLegend span:last-child { border-right: 0; }
+.informationDirector { top: 20px; left: 20px; width: min(390px, 31vw); border-left-color: var(--engine); }
+.informationDirector h1 { font-size: clamp(34px, 4vw, 54px); }
+.informationDirector > button[data-primary-action] { display: grid; place-items: center; width: 100%; min-height: 52px; border: 0; color: #071014; background: var(--engine); font-family: var(--mono); font-size: 14px; font-weight: 750; }
+.messagePicker,
+.channelPicker { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+.messagePicker button,
+.channelPicker button,
+.islandButton { min-height: 46px; padding: 7px 10px; border: 1px solid #50626b; color: var(--paper); background: transparent; font-family: var(--mono); font-size: 11px; }
+.messagePicker button[aria-pressed="true"],
+.channelPicker button[aria-pressed="true"] { color: #071014; background: var(--engine); border-color: var(--engine); }
+.islandButton { width: 100%; border-color: var(--gpt); color: var(--gpt); }
+.informationDirector .islandNote { margin: 8px 0 0; color: var(--gpt); font-family: var(--mono); font-size: 10px; line-height: 1.4; }
+.paradoxReceipt { position: absolute; z-index: 28; right: 20px; top: 20px; width: min(420px, 34vw); padding: 15px 17px; border: 1px solid var(--engine); background: rgb(3 7 10 / 91%); }
+.paradoxReceipt > span { color: var(--engine); font-family: var(--mono); font-size: 11px; }
+.paradoxReceipt p { margin: 7px 0 11px; color: #d1dade; font-size: 14px; line-height: 1.45; }
+.paradoxReceipt > div { display: grid; grid-template-columns: .7fr 1.3fr; gap: 7px; }
+.paradoxReceipt button,
+.paradoxReceipt a { display: grid; place-items: center; min-height: 48px; padding: 8px; border: 1px solid var(--engine); color: #071014; background: var(--engine); font-family: var(--mono); font-size: 11px; font-weight: 750; text-align: center; text-decoration: none; }
+.paradoxReceipt a { border-color: var(--gpt); color: var(--paper); background: transparent; }
 
 .benderDirector { top: 22px; left: 22px; width: min(390px, 32vw); }
 .benderDirector h1 { font-size: clamp(38px, 4.5vw, 62px); }
@@ -202,11 +261,14 @@
 .realLensControls { display: none; }
 
 @media (max-width: 900px) {
-  .topbar { grid-template-columns: auto minmax(150px, 1fr) auto; }
-  .topbar nav { display: none; }
+  .topbar { grid-template-columns: auto minmax(150px, 1fr) auto auto; }
+  .topbar nav button { min-width: 44px; padding-inline: 8px; }
+  .topbar nav button span { display: none; }
   .director,
   .penroseDirector,
   .hawkingDirector,
+  .informationDirector,
+  .warpDirector,
   .benderDirector { width: min(390px, 42vw); }
   .hotspots { top: auto; right: 14px; bottom: 18px; flex-direction: column; }
   .hotspots button { border-right: 0; border-bottom: 1px solid #30404a; }
@@ -216,17 +278,25 @@
 }
 
 @media (max-width: 680px) {
-  .lab { grid-template-rows: 44px minmax(0, 1fr); padding-top: 56px; }
+  .lab { grid-template-rows: 88px minmax(0, 1fr); padding-top: 56px; }
+  .topbar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 44px 44px; }
+  .topbar nav { grid-row: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid #30404a; border-left: 0; }
+  .topbar nav button { min-width: 0; padding: 0; border-right: 1px solid #30404a; }
+  .topbar nav button span { display: block; overflow: hidden; max-width: 56px; text-overflow: ellipsis; }
   .topbar > div span { display: none; }
   .topbar > a { padding-inline: 10px; font-size: 11px; }
   .topbar .pause { min-width: 62px; padding-inline: 7px; font-size: 11px; }
   .renderBoundary { right: 7px; bottom: 5px; max-width: 58vw; font-size: 8px; text-align: right; }
-  .flightRange { right: 8px; bottom: 28px; width: 150px; }
+  .flightRange { right: 8px; bottom: 44px; width: 150px; }
+  .cameraHint,
+  .capture4k { display: none; }
   .probe { left: 58%; }
   .director,
   .choice,
   .penroseDirector,
   .hawkingDirector,
+  .informationDirector,
+  .warpDirector,
   .benderDirector {
     top: auto;
     right: 10px;
@@ -243,29 +313,44 @@
   .choice h1,
   .penroseDirector h1,
   .hawkingDirector h1,
+  .informationDirector h1,
+  .warpDirector h1,
   .benderDirector h1 { font-size: 38px; }
   .director p,
   .choice p,
   .penroseDirector p,
   .hawkingDirector p,
+  .informationDirector p,
+  .warpDirector p,
   .benderDirector p { font-size: 14px; }
   .hotspots { top: 10px; right: 10px; bottom: auto; left: 10px; display: grid; grid-template-columns: repeat(3, 1fr); }
   .hotspots button { min-height: 42px; padding: 4px; border-right: 1px solid #30404a; border-bottom: 0; font-size: 9px; }
   .fact { top: 60px; right: 10px; bottom: auto; left: 10px; width: auto; }
+  .displayMode { top: 10px; right: 10px; left: 10px; }
+  .hotspots { top: 62px; }
+  .fact { top: 112px; }
   .exposure { display: none; }
   .choice { transform: none; text-align: left; }
   .choice > div,
   .penroseActions,
   .hawkingDirector > div,
+  .warpActions,
+  .paradoxReceipt > div,
   .finalReceipt > div { grid-template-columns: 1fr; }
   .choice .clockLedger { grid-template-columns: 1fr 1fr; }
-  .evidenceStrip { top: 8px; right: 8px; bottom: auto; left: 8px; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .evidenceStrip { top: 8px; right: 8px; bottom: auto; left: 8px; display: grid; grid-template-columns: repeat(4, 1fr); }
   .evidenceStrip span { padding: 6px; border-right: 1px solid #30404a; font-size: 8px; text-align: center; }
   .hawkingReadout { top: 8px; right: 8px; left: 8px; grid-template-columns: repeat(2, 1fr); width: auto; }
   .hawkingReadout div { padding: 7px; }
   .hawkingReadout dt { font-size: 8px; }
   .hawkingReadout dd { font-size: 10px; }
   .hawkingDirector { max-height: 56%; }
+  .hawkingTimeline { right: 8px; bottom: 8px; left: 8px; grid-template-columns: repeat(2, 1fr); width: auto; }
+  .hawkingTimeline span { min-height: 34px; padding: 5px 7px; font-size: 8px; }
+  .informationLegend { display: none; }
+  .paradoxReceipt { top: 8px; right: 8px; left: 8px; width: auto; }
+  .informationDirector { max-height: 54%; }
+  .warpDirector { max-height: 58%; }
   .finalReceipt { right: 10px; bottom: 10px; left: 10px; width: auto; }
 }
 

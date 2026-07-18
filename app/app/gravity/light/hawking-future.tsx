@@ -9,11 +9,13 @@ import styles from "./black-hole.module.css";
 const SOLAR_MASS_KG = 1.98847e30;
 const HAWKING_SOLAR_K = 6.17e-8;
 const EVAPORATION_SOLAR_YEARS = 2.10e67;
+const HAWKING_SOLAR_POWER_W = 9.00e-29;
 
-export function hawkingValues(massSolar: number): { temperatureK: number; lifetimeYears: number; massKg: number } {
+export function hawkingValues(massSolar: number): { temperatureK: number; lifetimeYears: number; powerW: number; massKg: number } {
   return {
     temperatureK: HAWKING_SOLAR_K / massSolar,
     lifetimeYears: EVAPORATION_SOLAR_YEARS * massSolar ** 3,
+    powerW: HAWKING_SOLAR_POWER_W / massSolar ** 2,
     massKg: massSolar * SOLAR_MASS_KG,
   };
 }
@@ -48,9 +50,9 @@ export function HawkingFuture({ massSolar, progress, showCartoon, reducedMotion,
 
     const draw = (now: number) => {
       const bounds = canvas.getBoundingClientRect();
-      const scale = Math.min(window.devicePixelRatio || 1, 1.5);
-      const pixelWidth = Math.max(2, Math.round(bounds.width * scale));
-      const pixelHeight = Math.max(2, Math.round(bounds.height * scale));
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelWidth = Math.max(2, Math.min(3000, Math.round(bounds.width * scale)));
+      const pixelHeight = Math.max(2, Math.min(1800, Math.round(bounds.height * scale)));
       if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
         canvas.width = pixelWidth;
         canvas.height = pixelHeight;
@@ -126,6 +128,21 @@ export function HawkingFuture({ massSolar, progress, showCartoon, reducedMotion,
       context.arc(holeX, holeY, radius, 0, Math.PI * 2);
       context.fill();
 
+      const radiationStrength = .08 + (1 - massRatio) ** 3 * .92;
+      for (let index = 0; index < 54; index += 1) {
+        const angle = index / 54 * Math.PI * 2 + index * .73;
+        const speed = .42 + (index % 9) * .06;
+        const phase = state.reducedMotion ? .64 : (now * .00007 * speed + index * .071 + run * .8) % 1;
+        const distance = Math.max(radius * 1.15, baseRadius * (.30 + phase * (1.7 + radiationStrength * 2.1)));
+        const particleX = holeX + Math.cos(angle) * distance;
+        const particleY = holeY + Math.sin(angle) * distance;
+        const alpha = (.12 + radiationStrength * .66) * Math.sin(phase * Math.PI);
+        context.fillStyle = index % 4 === 0 ? `rgba(255,187,95,${alpha})` : `rgba(177,205,255,${alpha})`;
+        context.beginPath();
+        context.arc(particleX, particleY, 1 + radiationStrength * 2.2, 0, Math.PI * 2);
+        context.fill();
+      }
+
       if (state.showCartoon) {
         for (let pair = 0; pair < 3; pair += 1) {
           const phase = state.reducedMotion ? .62 : (now * .00024 + pair * .34) % 1;
@@ -164,7 +181,7 @@ export function HawkingFuture({ massSolar, progress, showCartoon, reducedMotion,
         }
         context.fillStyle = DESIGN_COLORS.vermilion;
         context.font = "12px IBM Plex Mono, monospace";
-        context.fillText("PREDICTED ENDPOINT · NOT OBSERVED", holeX - baseRadius, holeY + baseRadius * 2.75);
+        context.fillText("SEMICLASSICAL MODEL ENDS · QUANTUM-GRAVITY ENDPOINT UNKNOWN", Math.max(18, holeX - baseRadius * 1.65), holeY + baseRadius * 2.75);
       }
 
       context.font = "12px IBM Plex Mono, monospace";
@@ -198,8 +215,9 @@ export function HawkingFuture({ massSolar, progress, showCartoon, reducedMotion,
     <dl className={styles.hawkingReadout}>
       <div><dt>MASS</dt><dd>{massSolar.toPrecision(3)} M☉</dd></div>
       <div><dt>HAWKING TEMPERATURE</dt><dd>{scientific(values.temperatureK)} K</dd></div>
+      <div><dt>IDEALIZED POWER</dt><dd>{scientific(values.powerW)} W</dd></div>
       <div><dt>IDEALIZED LIFETIME</dt><dd>{scientific(values.lifetimeYears)} years</dd></div>
-      <div><dt>NIGHT SKY</dt><dd>2.725 K · hotter than this hole</dd></div>
+      <div><dt>MICROWAVE BACKGROUND</dt><dd>2.725 K · {values.temperatureK < 2.725 ? "hotter than this hole" : "colder than this hole"}</dd></div>
     </dl>
   </section>;
 }

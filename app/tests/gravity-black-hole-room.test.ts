@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import {
+  alcubierreShape,
+  estimatePageTransition,
+  normalizedWarpEnergyDensity,
+  radiationEntropyAt,
+} from "../lib/gravity/black-hole-concepts.ts";
 
 const route = new URL("../app/gravity/light/page.tsx", import.meta.url);
 const lab = new URL("../app/gravity/light/black-hole-lab.tsx", import.meta.url);
@@ -8,72 +14,108 @@ const canvas = new URL("../app/gravity/light/black-hole-canvas.tsx", import.meta
 const renderer = new URL("../app/gravity/light/relativistic-renderer.tsx", import.meta.url);
 const penrose = new URL("../app/gravity/light/penrose-descent.tsx", import.meta.url);
 const hawking = new URL("../app/gravity/light/hawking-future.tsx", import.meta.url);
+const information = new URL("../app/gravity/light/information-paradox.tsx", import.meta.url);
+const warp = new URL("../app/gravity/light/alcubierre-counterfactual.tsx", import.meta.url);
 const css = new URL("../app/gravity/light/black-hole.module.css", import.meta.url);
 
-test("Black-Hole Flight is one continuous five-chapter lesson with a learner receipt", async () => {
-  const [routeSource, labSource] = await Promise.all([
-    readFile(route, "utf8"),
-    readFile(lab, "utf8"),
-  ]);
+test("Black-Hole Flight is one continuous six-chapter lesson with causal counterfactuals and receipts", async () => {
+  const [routeSource, labSource] = await Promise.all([readFile(route, "utf8"), readFile(lab, "utf8")]);
   assert.match(routeSource, /<BlackHoleLab \/>/);
-  assert.match(labSource, /APPROACH/);
-  assert.match(labSource, /LAST EXIT/);
-  assert.match(labSource, /INSIDE/);
-  assert.match(labSource, /AFTERGLOW/);
-  assert.match(labSource, /BEND LIGHT/);
+  for (const chapter of ["APPROACH", "LAST EXIT", "INSIDE", "HAWKING", "PARADOX", "BEND LIGHT"]) {
+    assert.match(labSource, new RegExp(chapter));
+  }
   assert.match(labSource, /<RelativisticRenderer/);
   assert.match(labSource, /<PenroseDescent/);
+  assert.match(labSource, /<AlcubierreCounterfactual/);
   assert.match(labSource, /<HawkingFuture/);
+  assert.match(labSource, /<InformationParadox/);
   assert.match(labSource, /YOU BRACKETED THE CAPTURE EDGE/);
   assert.match(labSource, /ESCAPE · TURN AWAY NOW/);
   assert.match(labSource, /STAY · CROSS THE HORIZON/);
+  assert.match(labSource, /COUNTERFACTUAL METRIC SURGERY · NOT AN ESCAPE TECHNOLOGY/);
 });
 
-test("the room separates a bounded Schwarzschild image, causal diagram, Hawking prediction, and computed beam paths", async () => {
-  const [labSource, canvasSource, rendererSource, penroseSource, hawkingSource] = await Promise.all([
-    readFile(lab, "utf8"),
-    readFile(canvas, "utf8"),
-    readFile(renderer, "utf8"),
-    readFile(penrose, "utf8"),
-    readFile(hawking, "utf8"),
-  ]);
-  assert.match(labSource, /non-rotating black hole/i);
-  assert.match(labSource, /PAIR-SPLITTING CARTOON · HEURISTIC, NOT HAWKING&apos;S DERIVATION/);
-  assert.match(labSource, /simulateSchwarzschildLightRay\(impactParameterRs\)/);
-  assert.match(labSource, /INTERIOR · CLASSICAL-GR PREDICTION/);
-  assert.match(labSource, /ENDPOINT · UNKNOWN/);
-  assert.match(canvasSource, /DISK INNER EDGE · ISCO = 3 rₛ/);
-  assert.match(canvasSource, /CAPTURE SHADOW · bcrit ≈ 2\.60 rₛ/);
-  assert.match(canvasSource, /HORIZON SCALE · rₛ \(NOT DIRECTLY VISIBLE\)/);
-  assert.match(rendererSource, /void traceRay/);
-  assert.match(rendererSource, /float force = -3\.0 \* h2/);
-  assert.match(rendererSource, /pow\(max\(0\.02, shift\), 4\.0\)/);
-  assert.match(rendererSource, /BOUNDED MODEL · SCHWARZSCHILD · NON-ROTATING/);
-  assert.match(rendererSource, /distance = mix\(12\.0, 2\.12/);
-  assert.match(rendererSource, /CRITICAL-CURVE DISPLAY/);
-  assert.match(penroseSource, /EVENT HORIZON/);
-  assert.match(penroseSource, /SPECULATIVE BOUNCE \/ NEW REGION/);
-  assert.match(hawkingSource, /PREDICTED ENDPOINT · NOT OBSERVED/);
+test("the exterior offers cinematic and physics display mappings without claiming DNGR or GRMHD", async () => {
+  const [labSource, rendererSource] = await Promise.all([readFile(lab, "utf8"), readFile(renderer, "utf8")]);
+  assert.match(labSource, /CINEMA · INTERSTELLAR CHOICES/);
+  assert.match(labSource, /PHYSICS · RESTORE SHIFTS/);
+  assert.match(rendererSource, /Kerr-inspired lens display/);
+  assert.match(rendererSource, /It is not DNGR/);
+  assert.match(rendererSource, /uMode/);
+  assert.match(rendererSource, /SHIFTS SUPPRESSED/);
+  assert.match(rendererSource, /BEAMING \+ REDSHIFT/);
+  assert.match(rendererSource, /Math\.min\(3840/);
+  assert.match(rendererSource, /Math\.min\(2160/);
+  assert.match(rendererSource, /devicePixelRatio/);
+  assert.doesNotMatch(rendererSource, /Math\.min\(1600/);
 });
 
-test("evidence status, reduced motion, and readable controls survive the spectacle", async () => {
-  const [labSource, canvasSource, rendererSource, penroseSource, hawkingSource, styleSource] = await Promise.all([
+test("Hawking, information, warp, and light-bending claims keep distinct evidence labels", async () => {
+  const [labSource, canvasSource, penroseSource, hawkingSource, informationSource, warpSource] = await Promise.all([
     readFile(lab, "utf8"),
     readFile(canvas, "utf8"),
-    readFile(renderer, "utf8"),
     readFile(penrose, "utf8"),
     readFile(hawking, "utf8"),
-    readFile(css, "utf8"),
+    readFile(information, "utf8"),
+    readFile(warp, "utf8"),
   ]);
   assert.match(labSource, /QUANTUM-FIELD PREDICTION · ASTROPHYSICAL GLOW NOT OBSERVED/);
+  assert.match(labSource, /PAIR-SPLITTING CARTOON · HEURISTIC, NOT HAWKING&apos;S DERIVATION/);
+  assert.match(labSource, /CONTROLLED THEORY, NOT OBSERVATION/);
+  assert.match(labSource, /This is not a photographed region/);
+  assert.match(labSource, /If a complete geometry permits escape, the old surface was not the final global event horizon/);
+  assert.match(labSource, /simulateSchwarzschildLightRay\(impactParameterRs\)/);
+  assert.match(canvasSource, /CAPTURE SHADOW/);
+  assert.match(penroseSource, /EVENT HORIZON/);
+  assert.match(penroseSource, /SPECULATIVE BOUNCE \/ NEW REGION/);
+  assert.match(hawkingSource, /QUANTUM-GRAVITY ENDPOINT UNKNOWN/);
+  assert.match(hawkingSource, /IDEALIZED POWER/);
+  assert.match(informationSource, /PAGE TRANSITION/);
+  assert.match(informationSource, /ISLAND · ENTROPY BOOKKEEPING REGION/);
+  assert.match(warpSource, /NEGATIVE-ENERGY REGION · ORIGINAL METRIC/);
+});
+
+test("normalized Page teaching curves separate semiclassical growth from a unitary return", () => {
+  const start = radiationEntropyAt(0);
+  const middle = radiationEntropyAt(.60);
+  const end = radiationEntropyAt(1);
+  const transition = estimatePageTransition();
+  assert.equal(start.hawkingSemiclassical, 0);
+  assert.equal(start.unitaryPage, 0);
+  assert.ok(middle.hawkingSemiclassical > start.hawkingSemiclassical);
+  assert.ok(middle.unitaryPage > 0);
+  assert.equal(end.hawkingSemiclassical, 1);
+  assert.equal(end.unitaryPage, 0);
+  assert.ok(transition.lifetimeFraction > .3 && transition.lifetimeFraction < .8);
+  assert.ok(Math.abs(transition.hawkingSemiclassical - transition.remainingAreaFraction) < .001);
+});
+
+test("the Alcubierre teaching profile is flat inside, decays outside, and exposes negative wall energy", () => {
+  assert.ok(alcubierreShape(0) > .99);
+  assert.ok(alcubierreShape(3) < .001);
+  assert.ok(Math.abs(normalizedWarpEnergyDensity(0, 1, 1.5)) < 1e-12);
+  assert.ok(normalizedWarpEnergyDensity(1, 1, 1.5) < 0);
+  assert.ok(normalizedWarpEnergyDensity(1, 1, 2) < normalizedWarpEnergyDensity(1, 1, 1));
+});
+
+test("motion, mobile chapter access, and reduced-motion fallbacks survive the spectacle", async () => {
+  const [labSource, rendererSource, penroseSource, hawkingSource, informationSource, warpSource, styleSource] = await Promise.all([
+    readFile(lab, "utf8"),
+    readFile(renderer, "utf8"),
+    readFile(penrose, "utf8"),
+    readFile(hawking, "utf8"),
+    readFile(information, "utf8"),
+    readFile(warp, "utf8"),
+    readFile(css, "utf8"),
+  ]);
   assert.match(labSource, /useReducedMotion/);
-  assert.match(canvasSource, /reducedMotion \? 12_000/);
-  assert.match(canvasSource, /traceElapsedRef\.current = 0/);
   assert.match(rendererSource, /document\.hidden/);
-  assert.match(rendererSource, /Math\.min\(1600/);
+  assert.match(rendererSource, /onPointerDown/);
   assert.match(penroseSource, /data-motion-animates="true"/);
   assert.match(hawkingSource, /startVisibilitySafeLoop/);
-  assert.match(hawkingSource, /state\.showCartoon/);
+  assert.match(informationSource, /startVisibilitySafeLoop/);
+  assert.match(warpSource, /startVisibilitySafeLoop/);
+  assert.match(styleSource, /grid-template-columns: repeat\(6, 1fr\)/);
   assert.match(styleSource, /min-height: 54px/);
   assert.match(styleSource, /@media \(prefers-reduced-motion: reduce\)/);
 });

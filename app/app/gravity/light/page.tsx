@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { BlackHoleLab } from "./black-hole-lab";
 
 export const metadata: Metadata = {
-  title: "The One-Way Sky · NOETHER",
-  description: "Learn the difference between an accretion disk, photon ring, event horizon, and Hawking radiation—then bend Schwarzschild light paths yourself.",
+  title: "Black-Hole Flight · NOETHER",
+  description: "Fly a Kerr lens, cross a horizon, test an Alcubierre counterfactual, animate Hawking evaporation, and confront the information paradox.",
 };
 
 export default function BlackHolePage() {
