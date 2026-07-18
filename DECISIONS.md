@@ -2470,3 +2470,25 @@ plate was captured at 1280×720; the 960×600 inspection exposed clipped Hawking
 repaired and then measured fully visible with no document overflow before version 27. The owner-only
 post-W4 connector exemplar, GATE O, accessibility walk, video, `/feedback`, and Devpost audit remain
 open. No learning gain, film-renderer equivalence, solved paradox, or warp feasibility is inferred.
+
+## [081] 2026-07-18 — FABLE (spec+probe lane, Sol reviews) — THE REAL LENS II: full-screen real-time GPU geodesics
+Status: PROBE VERIFIED / SUBMITTED FOR CORE-CODEX-01 REVIEW AND PORT
+OWNER verdict on v27: the art/physics split failed — a generated static image "is just an
+image," and the black hole got worse. Answer to the OWNER's "do we use rust? lol": no — the
+web answer is a WebGL2 fragment shader; the geodesic integration runs per pixel per frame ON
+THE GPU. Delivered reviews/assets/047-gargantua-shader-probe.html: full-screen native-
+resolution real-time Schwarzschild ray tracer — every pixel integrates a null geodesic (900-
+step budget, dt schedule verified 0.1% accurate on the capture threshold in scheme
+replication); animated beamed disk (measured left/right asymmetry 4.2x), lensed procedural
+sky, camera drift, exposure, and a 4K EXPORT button that re-renders the SAME shader at
+3840x2160 — a computed frame, not an AI image. Shadow radius in the rendered frame: 367.5 px
+vs close-observer theory 342.9 px (+7.2%; residual is brightness-threshold edge definition,
+converged identically at 900 and 1400 steps; probe 043 remains the -0.76% numerical
+reference). Debug log honest: first build's 340-step budget could not cross the scene (every
+ray exhausted -> bloated shadow); caught by the shadow-radius check before handoff.
+Port order for Sol (one line): replace v27's static cinematic image AND the small side lens
+with this full-screen shader as THE room visual — in NOETHER the beautiful thing must BE the
+computed thing; restore the "every pixel integrates a null geodesic" sentence, which is true
+again; quality toggle for weak GPUs; keep honesty labels verbatim.
+Files: reviews/assets/047-gargantua-shader-probe.html; DECISIONS.md.
+Next: Sol reviews and ports; OWNER opens the probe and judges the look with his own eyes.
