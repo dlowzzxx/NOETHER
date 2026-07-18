@@ -72,7 +72,7 @@
 .rail a:hover small, .rail a:focus-visible small, .rail a:hover span, .rail a:focus-visible span { color: #11171b; }
 
 @media (max-width: 1050px) {
-  .rail { grid-template-columns: 132px minmax(500px, 1fr) 112px; overflow-x: auto; }
+  .rail { grid-template-columns: 124px minmax(0, 1fr) 108px; }
   .brand { padding-inline: 14px; }
   .brand span { display: none; }
   .rail li a > small { display: none; }
@@ -80,10 +80,11 @@
 }
 
 @media (max-width: 760px) {
-  .rail { grid-template-columns: 110px minmax(480px, 1fr) 108px; height: 56px; }
-  .brand b { font-size: 16px; }
-  .rail li a { grid-template-columns: auto minmax(0, 1fr); padding-inline: 10px; }
-  .rail li a > b { font-size: 14px; }
-  .rail li a > span { font-size: 12px; }
-  .freePlay { font-size: 11px; }
+  .rail { grid-template-columns: 92px minmax(0, 1fr) 92px; height: 56px; }
+  .brand { padding-inline: 10px; }
+  .brand b { font-size: 13px; }
+  .rail li a { grid-template-columns: 1fr; place-items: center; padding-inline: 3px; }
+  .rail li a > b { max-width: 100%; font-size: 10px; }
+  .rail li a > span { display: none; }
+  .freePlay { min-width: 0; padding-inline: 6px; font-size: 9px; text-align: center; }
 }

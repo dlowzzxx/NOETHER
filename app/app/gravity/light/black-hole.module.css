@@ -55,9 +55,9 @@
 .relativisticRender { position: absolute; inset: 0; overflow: hidden; background: #020508; }
 .relativisticRender canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .relativisticRender canvas:active { cursor: grabbing; }
-.renderBoundary { position: absolute; right: 14px; bottom: 10px; color: rgb(196 211 217 / 76%); font-family: var(--mono); font-size: 10px; letter-spacing: .045em; }
+.renderBoundary { position: absolute; right: 250px; bottom: 10px; left: min(430px, 34vw); padding: 5px 8px; color: rgb(196 211 217 / 82%); background: rgb(2 5 8 / 64%); font-family: var(--mono); font-size: 9px; letter-spacing: .045em; text-align: center; }
 .cameraHint { position: absolute; z-index: 4; right: 14px; bottom: 104px; padding: 7px 9px; border: 1px solid rgb(112 132 141 / 62%); color: rgb(221 231 234 / 82%); background: rgb(2 5 8 / 66%); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; pointer-events: none; }
-.capture4k { position: absolute; z-index: 5; right: 14px; bottom: 62px; min-height: 36px; padding: 0 10px; border: 1px solid rgb(112 132 141 / 68%); color: var(--paper); background: rgb(2 5 8 / 78%); font-family: var(--mono); font-size: 10px; letter-spacing: .05em; }
+.capture4k { position: absolute; z-index: 5; right: 14px; bottom: 62px; min-height: 36px; padding: 0 10px; border: 1px solid rgb(112 132 141 / 68%); color: var(--paper); background: rgb(2 5 8 / 78%); font-family: var(--mono); font-size: 9px; letter-spacing: .04em; }
 .capture4k:hover,
 .capture4k:focus-visible { color: #071014; background: var(--engine); }
 
@@ -144,10 +144,10 @@
 .hotspots button { min-height: 44px; padding: 0 13px; border-right: 1px solid #30404a; color: #c0cbd0; background: transparent; font-family: var(--mono); font-size: 11px; }
 .hotspots button:last-child { border-right: 0; }
 .hotspots button[aria-pressed="true"] { color: #071014; background: var(--engine); }
-.fact { position: absolute; z-index: 24; right: 22px; bottom: 76px; width: min(330px, 27vw); padding: 13px 15px; border-left: 2px solid var(--engine); background: rgb(3 7 10 / 84%); }
+.fact { position: absolute; z-index: 24; top: 174px; right: 22px; width: min(330px, 27vw); padding: 13px 15px; border-left: 2px solid var(--engine); background: rgb(3 7 10 / 88%); }
 .fact b { color: var(--engine); font-family: var(--mono); font-size: 12px; }
 .fact p { margin: 5px 0 0; color: #bac7cc; font-size: 14px; line-height: 1.4; }
-.exposure { position: absolute; z-index: 24; right: 22px; bottom: 26px; display: grid; grid-template-columns: auto 150px; gap: 10px; align-items: center; color: #9baeb6; font-family: var(--mono); font-size: 11px; }
+.exposure { position: absolute; z-index: 24; top: 126px; right: 22px; display: grid; grid-template-columns: auto 150px; gap: 10px; align-items: center; color: #9baeb6; font-family: var(--mono); font-size: 11px; }
 .exposure input { width: 150px; accent-color: var(--learner); }
 
 .choice { bottom: 24px; left: 24px; width: min(440px, 36vw); border-left: 3px solid var(--learner); border-top: 0; text-align: left; }
@@ -195,7 +195,7 @@
 
 .hawkingStage { position: absolute; inset: 0; }
 .hawkingStage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.hawkingReadout { position: absolute; top: 22px; right: 22px; display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); width: min(460px, 38vw); margin: 0; border-top: 1px solid #30404a; border-left: 1px solid #30404a; background: rgb(3 7 10 / 78%); }
+.hawkingReadout { position: absolute; top: 22px; right: 22px; display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); width: min(460px, 38vw); margin: 0; border-top: 1px solid #30404a; border-left: 1px solid #30404a; background: rgb(3 7 10 / 96%); }
 .hawkingReadout div { min-width: 0; padding: 12px; border-right: 1px solid #30404a; border-bottom: 1px solid #30404a; }
 .hawkingReadout dt { color: var(--gpt); font-family: var(--mono); font-size: 10px; }
 .hawkingReadout dd { margin: 5px 0 0; overflow-wrap: anywhere; font-family: var(--mono); font-size: 13px; }
@@ -260,6 +260,40 @@
 .realLensLegend,
 .realLensControls { display: none; }
 
+@media (max-width: 1100px) {
+  .topbar { grid-template-columns: auto minmax(112px, 1fr) auto auto; }
+  .topbar > div { padding-inline: 10px; }
+  .topbar > div span { display: none; }
+  .topbar nav button { min-width: 52px; padding-inline: 8px; }
+  .topbar nav button span { display: none; }
+  .director,
+  .choice,
+  .penroseDirector,
+  .hawkingDirector,
+  .informationDirector,
+  .warpDirector,
+  .benderDirector { max-height: calc(100% - 32px); overflow-y: auto; }
+  .penroseDirector,
+  .hawkingDirector,
+  .informationDirector,
+  .warpDirector,
+  .benderDirector { max-height: calc(100% - 86px); }
+  .director h1,
+  .choice h1,
+  .penroseDirector h1,
+  .hawkingDirector h1,
+  .informationDirector h1,
+  .warpDirector h1,
+  .benderDirector h1 { font-size: clamp(31px, 4.2vw, 43px); }
+  .director p,
+  .choice p,
+  .penroseDirector p,
+  .hawkingDirector p,
+  .informationDirector p,
+  .warpDirector p,
+  .benderDirector p { font-size: 14px; }
+}
+
 @media (max-width: 900px) {
   .topbar { grid-template-columns: auto minmax(150px, 1fr) auto auto; }
   .topbar nav button { min-width: 44px; padding-inline: 8px; }
@@ -273,7 +307,7 @@
   .hotspots { top: auto; right: 14px; bottom: 18px; flex-direction: column; }
   .hotspots button { border-right: 0; border-bottom: 1px solid #30404a; }
   .hotspots button:last-child { border-bottom: 0; }
-  .fact { right: 146px; bottom: 18px; width: min(300px, 30vw); }
+  .fact { top: 174px; right: 16px; width: min(300px, 30vw); }
   .exposure { display: none; }
 }
 

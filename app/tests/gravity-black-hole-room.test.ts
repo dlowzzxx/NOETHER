@@ -37,12 +37,14 @@ test("Black-Hole Flight is one continuous six-chapter lesson with causal counter
 
 test("the exterior offers cinematic and physics display mappings without claiming DNGR or GRMHD", async () => {
   const [labSource, rendererSource] = await Promise.all([readFile(lab, "utf8"), readFile(renderer, "utf8")]);
-  assert.match(labSource, /CINEMA · INTERSTELLAR CHOICES/);
-  assert.match(labSource, /PHYSICS · RESTORE SHIFTS/);
+  assert.match(labSource, /CINEMA · ART PLATE/);
+  assert.match(labSource, /PHYSICS · LIVE LENS/);
+  assert.match(labSource, /The exact experiment waits in Bend Light/);
   assert.match(rendererSource, /Kerr-inspired lens display/);
   assert.match(rendererSource, /It is not DNGR/);
+  assert.match(rendererSource, /CINEMA PLATE · ART-DIRECTED · NOT NUMERICAL EVIDENCE/);
+  assert.match(rendererSource, /og-black-hole-v2\.png/);
   assert.match(rendererSource, /uMode/);
-  assert.match(rendererSource, /SHIFTS SUPPRESSED/);
   assert.match(rendererSource, /BEAMING \+ REDSHIFT/);
   assert.match(rendererSource, /Math\.min\(3840/);
   assert.match(rendererSource, /Math\.min\(2160/);

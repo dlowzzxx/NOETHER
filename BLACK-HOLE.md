@@ -8,25 +8,26 @@ cinematic appearance as numerical evidence.
 
 ## Learner arc
 
-1. **Approach — orbit the lens.** The learner approaches a rapidly spinning black hole, drags the
-   sky to change the view, and switches between two disclosed display mappings:
-   - `CINEMA`: (a_*=0.60), symmetric amber grading, frequency shifts suppressed;
-   - `PHYSICS`: (a_*=0.985), asymmetric beaming/redshift restored.
+1. **Approach — compare spectacle with calculation.** The learner approaches a rapidly spinning
+   black hole, drags the view, and switches between two disclosed surfaces:
+   - `CINEMA`: an art-directed raster plate, animated in WebGL and stamped `NOT NUMERICAL EVIDENCE`;
+   - `PHYSICS`: a live Kerr-inspired procedural display with asymmetric beaming/redshift.
 
-   The WebGL2 view draws a procedural thin disk, distorted celestial sphere, capture silhouette,
-   and critical-curve layer at the live drawing-buffer resolution. `SAVE 4K FRAME` re-renders the
-   current view at exactly (3840\times2160).
-2. **Last exit — choose while choice still exists.** At approximately (16M), the learner chooses
+   The live display draws a procedural thin disk, distorted celestial sphere, capture silhouette,
+   and critical-curve layer at the drawing-buffer resolution. `EXPORT 3840×2160 FRAME` re-renders
+   the current display into an image with exactly those pixel dimensions. The cinema plate itself
+   has a 1672×941 source and is not mislabeled as native 4K detail.
+2. **Last exit — choose while choice still exists.** At approximately $16M$, the learner chooses
    `ESCAPE · TURN AWAY NOW` or `STAY · CROSS THE HORIZON`. The telescope/probe ledger distinguishes
    delayed, redshifted received light from locally ordinary free fall.
 3. **Inside — test causality, then change the premise.** The same probe becomes a worldline on a
    collapsing-Schwarzschild Penrose diagram. An outward light ray sent after crossing still ends on
-   the classical (r=0) boundary. Only then may the learner open `WHAT IF I CHANGE SPACETIME?`, an
+   the classical $r=0$ boundary. Only then may the learner open `WHAT IF I CHANGE SPACETIME?`, an
    animated Alcubierre counterfactual showing contraction, expansion, a negative-energy wall, and
    the ordinary light cone. It is labeled metric surgery, not escape technology. If a completed
    geometry permits escape, the former surface was not the final global event horizon.
 4. **Hawking — run the long goodbye.** The learner changes mass and sees
-   (T_H\propto M^{-1}), (P\propto M^{-2}), and (t_{\rm evap}\propto M^3). The idealized mass
+   $T_H\propto M^{-1}$, $P\propto M^{-2}$, and $t_{\rm evap}\propto M^3$. The idealized mass
    curve, radiation particles, heuristic pair cartoon, and late-time acceleration animate. The
    endpoint is explicitly unknown quantum-gravity territory, not an observed explosion.
 5. **Paradox — distinguish a quantum from the whole pattern.** The learner drops a triangle or wave
@@ -36,14 +37,15 @@ cinematic appearance as numerical evidence.
    theoretical results, not observations of an evaporating astrophysical black hole.
 6. **Bend light — bracket the edge.** A deterministic Schwarzschild integrator lets the learner fire
    rays until one escapes and one is captured. Only then is
-   (b_{\rm crit}=3\sqrt3M\approx2.598r_s) revealed.
+   $b_{\rm crit}=3\sqrt3M\approx2.598r_s$ revealed.
 
 ## Exterior rendering boundary
 
-The real-time exterior is project-authored WebGL2 code. It is a **Kerr-inspired teaching display**,
-not the DNGR renderer used for *Interstellar*, not a full Kerr ray-bundle calculation, and not a
-GRMHD/radiative-transfer plasma model. It deliberately exposes the film-style and physics-style
-display choices rather than pretending that one color grade is reality.
+The exterior contains two intentionally different surfaces. `CINEMA` animates a project-generated
+art plate for composition and awe; the UI labels it as non-evidence. `PHYSICS` is project-authored
+WebGL2 code: a **Kerr-inspired teaching display**, not the DNGR renderer used for *Interstellar*,
+not a full Kerr ray-bundle calculation, and not a GRMHD/radiative-transfer plasma model. Presenting
+both makes the distinction between a visual target and a calculation part of the lesson.
 
 It does encode these bounded relationships:
 
@@ -55,13 +57,13 @@ It does encode these bounded relationships:
 - a 2-D exterior image cannot answer an interior causal question, so the lesson changes instruments.
 
 The procedural disk is intentionally legible rather than a claim about a particular plasma. The
-generated social-preview artwork is promotional art and never appears as computed evidence inside
-the room.
+generated raster is reused as the cinema plate and social preview, always separated from computed
+evidence by its on-canvas label.
 
 ## Deterministic physics instrument
 
 `app/lib/gravity/light-bending.ts` integrates the spatial shape of an equatorial Schwarzschild null
-geodesic in units (G=c=M=1):
+geodesic in units $G=c=M=1$:
 
 \[
 \frac{d^2u}{d\phi^2}+u=3Mu^2,\qquad u=\frac1r.
@@ -74,7 +76,7 @@ The equivalent Cartesian central acceleration used by the bounded visualizer is
 \]
 
 The analytic capture threshold is
-(b_{\rm crit}=3\sqrt3M=(3\sqrt3/2)r_s\approx2.598r_s). Tests require captured and escaped paths on
+$b_{\rm crit}=3\sqrt3M=(3\sqrt3/2)r_s\approx2.598r_s$. Tests require captured and escaped paths on
 opposite sides of the edge. This computes path shape; it does not compute coordinate-time arrival,
 polarization, plasma, spin, magnetohydrodynamics, or full radiative transfer.
 

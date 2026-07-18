@@ -335,18 +335,18 @@ export function BlackHoleLab() {
 
       {chapter === "approach" && <>
         <article className={styles.director}>
-          <span>ONE CONTINUOUS FLIGHT · {renderer === "webgl2" ? "LIVE LENS" : "CANVAS FALLBACK"}</span>
+          <span>ONE CONTINUOUS FLIGHT · {displayMode === "cinema" ? "ART-DIRECTED OPENING" : renderer === "webgl2" ? "LIVE LENS" : "CANVAS FALLBACK"}</span>
           <h1>Ride the light<br />toward the dark.</h1>
-          <p>Follow a probe toward a rapidly spinning Kerr black hole. Every pixel launches a light ray backward through curved spacetime; the disk and the sky appear only where that ray lands.</p>
+          <p>Begin with the cinematic target, then switch on the live lens and restore the asymmetry that movie display choices can hide. The exact experiment waits in Bend Light.</p>
           <button type="button" data-primary-action onClick={lastExit}>{motionProgress >= 1 || reducedMotion ? "CONTINUE · LAST EXIT" : "SKIP APPROACH"}</button>
         </article>
         {motionProgress > .32 && <div className={styles.hotspots} aria-label="Black-hole image guide">
           {(Object.keys(FACTS) as (keyof typeof FACTS)[]).map((key) => <button key={key} type="button" aria-pressed={fact === key} onClick={() => setFact((current) => current === key ? null : key)}>{FACTS[key][0]}</button>)}
         </div>}
         {factCopy && <aside className={styles.fact}><b>{factCopy[0]}</b><p>{factCopy[1]}</p></aside>}
-        <div className={styles.displayMode} aria-label="Compare the movie display with restored relativistic shifts">
-          <button type="button" aria-pressed={displayMode === "cinema"} onClick={() => setDisplayMode("cinema")}>CINEMA · INTERSTELLAR CHOICES</button>
-          <button type="button" aria-pressed={displayMode === "physics"} onClick={() => setDisplayMode("physics")}>PHYSICS · RESTORE SHIFTS</button>
+        <div className={styles.displayMode} aria-label="Compare the art-directed cinema plate with the live procedural physics display">
+          <button type="button" aria-pressed={displayMode === "cinema"} onClick={() => setDisplayMode("cinema")}>CINEMA · ART PLATE</button>
+          <button type="button" aria-pressed={displayMode === "physics"} onClick={() => setDisplayMode("physics")}>PHYSICS · LIVE LENS</button>
         </div>
         <label className={styles.exposure}><span>EXPOSURE</span><input type="range" min=".55" max="2.2" step=".05" value={exposure} onChange={(event) => setExposure(Number(event.target.value))} /></label>
       </>}

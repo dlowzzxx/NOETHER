@@ -52,6 +52,9 @@ uniform float uView;
 uniform float uExposure;
 uniform float uMode;
 uniform vec2 uOrbit;
+uniform sampler2D uCinemaPlate;
+uniform float uHasCinemaPlate;
+uniform float uCinemaAspect;
 
 const float PI = 3.141592653589793;
 
@@ -130,6 +133,35 @@ vec3 sky(vec2 source) {
 void main() {
   vec2 pixel = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
   float eased = uProgress * uProgress * (3.0 - 2.0 * uProgress);
+
+  // The default cinematic view is an explicitly labeled art-directed plate.
+  // It is animated here, but it is never used as numerical evidence. The
+  // learner can switch to the live procedural display at any time.
+  if (uMode < 0.5 && uHasCinemaPlate > 0.5) {
+    vec2 uv = gl_FragCoord.xy / uResolution;
+    vec2 plate = uv - 0.5;
+    float viewAspect = uResolution.x / uResolution.y;
+    if (viewAspect > uCinemaAspect) plate.y *= uCinemaAspect / viewAspect;
+    else plate.x *= viewAspect / uCinemaAspect;
+    float breathing = 0.965 + 0.012 * sin(uTime * 0.075);
+    plate *= breathing;
+    plate += vec2(sin(uOrbit.x) * 0.018, sin(uOrbit.y) * 0.012);
+    vec2 plateUv = clamp(plate + 0.5, 0.001, 0.999);
+    vec3 plateColor = texture(uCinemaPlate, plateUv).rgb;
+    float luminance = dot(plateColor, vec3(0.2126, 0.7152, 0.0722));
+    float flow = 0.94 + 0.075 * sin(uTime * 0.48 + plateUv.x * 31.0 - plateUv.y * 9.0);
+    plateColor *= mix(1.0, flow, smoothstep(0.18, 0.88, luminance));
+    float scan = noise2(plateUv * vec2(920.0, 510.0) + vec2(uTime * 0.035, 0.0));
+    plateColor += vec3(0.018, 0.032, 0.042) * smoothstep(0.985, 1.0, scan);
+    if (uView > 2.5) {
+      float redshiftFade = smoothstep(0.10, 1.0, eased);
+      plateColor *= mix(vec3(1.0), vec3(1.0, 0.18, 0.02), redshiftFade * .68);
+      plateColor *= 1.0 - 0.96 * smoothstep(0.66, 1.0, eased);
+    }
+    outColor = vec4(plateColor, 1.0);
+    return;
+  }
+
   float distance = 42.0;
   if (uView < 0.5) distance = mix(42.0, 16.0, eased);
   else if (uView < 1.5) distance = 16.0;
@@ -320,6 +352,8 @@ export function RelativisticRenderer({ view, progress, paused, reducedMotion, ex
     let active = true;
     let gl: WebGL2RenderingContext | null = null;
     let program: WebGLProgram | null = null;
+    let cinemaTexture: WebGLTexture | null = null;
+    let hasCinemaPlate = 0;
     const start = performance.now();
 
     const resize = () => {
@@ -349,6 +383,26 @@ export function RelativisticRenderer({ view, progress, paused, reducedMotion, ex
       const location = gl.getAttribLocation(program, "aPosition");
       gl.enableVertexAttribArray(location);
       gl.vertexAttribPointer(location, 2, gl.FLOAT, false, 0, 0);
+      cinemaTexture = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, cinemaTexture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+      const cinemaImage = new Image();
+      cinemaImage.decoding = "async";
+      cinemaImage.onload = () => {
+        if (!active || !gl || !cinemaTexture) return;
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, cinemaTexture);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cinemaImage);
+        hasCinemaPlate = 1;
+        canvas.dispatchEvent(new Event("noether-render-request"));
+      };
+      cinemaImage.src = "/og-black-hole-v2.png";
       queueMicrotask(() => setRenderer("webgl2"));
     } catch {
       gl = null;
@@ -372,6 +426,11 @@ export function RelativisticRenderer({ view, progress, paused, reducedMotion, ex
         gl.uniform1f(gl.getUniformLocation(program, "uExposure"), current.exposure);
         gl.uniform1f(gl.getUniformLocation(program, "uMode"), current.mode === "physics" ? 1 : 0);
         gl.uniform2f(gl.getUniformLocation(program, "uOrbit"), orbitRef.current.yaw, orbitRef.current.pitch);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, cinemaTexture);
+        gl.uniform1i(gl.getUniformLocation(program, "uCinemaPlate"), 0);
+        gl.uniform1f(gl.getUniformLocation(program, "uHasCinemaPlate"), hasCinemaPlate);
+        gl.uniform1f(gl.getUniformLocation(program, "uCinemaAspect"), 1672 / 941);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         recordCanvasMotionFrame(canvas);
       } else drawCanvasFallback(canvas, current.view, current.progress, time);
@@ -421,6 +480,7 @@ export function RelativisticRenderer({ view, progress, paused, reducedMotion, ex
       canvas.removeEventListener("noether-render-request", wake);
       captureRef.current = null;
       disarm();
+      if (gl && cinemaTexture) gl.deleteTexture(cinemaTexture);
       if (gl && program) gl.deleteProgram(program);
     };
   }, []);
@@ -442,8 +502,8 @@ export function RelativisticRenderer({ view, progress, paused, reducedMotion, ex
     />
     <div className={styles.probe} style={{ "--probe-progress": probeProgress } as CSSProperties} aria-hidden="true"><i /><b /><span /><em /></div>
     <div className={styles.flightRange}><span>PROBE RANGE</span><b>{radiusM.toFixed(radiusM < 8 ? 2 : 1)}M</b><i style={{ "--range": Math.max(0, Math.min(1, (42 - radiusM) / 41)) } as CSSProperties} /></div>
-    <div className={styles.cameraHint}>{cameraMoved ? "CAMERA RELEASED · DRAG AGAIN TO ORBIT" : "DRAG THE SKY · ORBIT THE LENS"}</div>
-    <button type="button" className={styles.capture4k} onClick={() => captureRef.current?.()} disabled={captureStatus === "rendering"}>{captureStatus === "rendering" ? "RENDERING 4K…" : captureStatus === "saved" ? "4K FRAME SAVED" : "SAVE 4K FRAME"}</button>
-    <div className={styles.renderBoundary}>{mode === "cinema" ? "CINEMA · KERR a*=0.60 · SHIFTS SUPPRESSED" : "PHYSICS DISPLAY · KERR a*=0.985 · BEAMING + REDSHIFT"} · PROCEDURAL THIN DISK · UP TO 3840×2160 · {renderer === "webgl2" ? "WEBGL2" : "CANVAS FALLBACK"}</div>
+    <div className={styles.cameraHint}>{cameraMoved ? "VIEW MOVED · DRAG AGAIN" : mode === "cinema" ? "DRAG · PARALLAX THE CINEMA PLATE" : "DRAG · ORBIT THE LIVE LENS"}</div>
+    <button type="button" className={styles.capture4k} onClick={() => captureRef.current?.()} disabled={captureStatus === "rendering"}>{captureStatus === "rendering" ? "RENDERING 3840×2160…" : captureStatus === "saved" ? "FRAME SAVED" : "EXPORT 3840×2160 FRAME"}</button>
+    <div className={styles.renderBoundary}>{mode === "cinema" ? "CINEMA PLATE · ART-DIRECTED · NOT NUMERICAL EVIDENCE" : "LIVE PHYSICS DISPLAY · KERR-INSPIRED · BEAMING + REDSHIFT"} · {renderer === "webgl2" ? "WEBGL2" : "CANVAS FALLBACK"}</div>
   </section>;
 }

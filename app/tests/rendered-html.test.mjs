@@ -21,7 +21,9 @@ test("server-renders the first-visit Bottleneck gate before the Curiosity Engine
 
   const html = await response.text();
   assert.match(html, /<title>NOETHER[^<]*Curiosity Engine<\/title>/i);
-  assert.match(html, /property="og:image" content="https:\/\/noether-intuition-lab\.aanisakrasniqi\.chatgpt\.site\/og\.png"/i);
+  assert.match(html, /property="og:image" content="https:\/\/noether-intuition-lab\.aanisakrasniqi\.chatgpt\.site\/og-black-hole-v2\.png"/i);
+  assert.match(html, /property="og:image:width" content="1672"/i);
+  assert.match(html, /property="og:image:height" content="941"/i);
   assert.match(html, /name="twitter:card" content="summary_large_image"/i);
   assert.match(html, /aria-label="Opening NOETHER"/);
   assert.match(html, /CuriosityWorkbench/);

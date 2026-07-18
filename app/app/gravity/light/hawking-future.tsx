@@ -83,7 +83,7 @@ export function HawkingFuture({ massSolar, progress, showCartoon, reducedMotion,
 
       const chartLeft = width < 760 ? 28 : width * .44;
       const chartRight = width - 34;
-      const chartTop = height * .20;
+      const chartTop = height * (width < 1_100 ? .44 : .24);
       const chartBottom = height * .78;
       context.strokeStyle = "#34464f";
       context.lineWidth = 1;
