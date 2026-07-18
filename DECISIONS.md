@@ -2412,3 +2412,13 @@ Local evidence: `npm.cmd test` built production and passed 204/204; `npm.cmd run
 evidence, and release contracts passed. This establishes implementation evidence only. W7.6 remains
 open until the exact commit is pushed, deployed through Sites, and inspected for WebGL compilation,
 motion, overlap, legibility, and the chapter handoffs in the public browser.
+
+## [079] 2026-07-18 — CORE-CODEX-01 — Sites artifact boundary corrected; public gate still open
+Status: PACKAGING FIXED / PRODUCTION INSPECTION PENDING
+
+Sites version 16 correctly rejected the repository-root deployment because NOETHER's deployable
+package lives in `app/`, not at the repository root. The validated `app/dist` output is now packaged
+with the Sites hosting manifest as the authoritative deployment artifact. This is a release-boundary
+correction only: no product source changed after the 204/204, lint, and typecheck gates. W7.6 remains
+open until the packaged build is live and the real public WebGL, motion, legibility, and handoff paths
+are inspected in-browser.
