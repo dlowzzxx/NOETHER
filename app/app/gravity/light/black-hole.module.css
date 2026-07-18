@@ -278,6 +278,8 @@
   .informationDirector,
   .warpDirector,
   .benderDirector { max-height: calc(100% - 86px); }
+  .hawkingDirector { width: min(420px, 42vw); max-height: calc(100% - 44px); }
+  .hawkingTimeline { width: min(530px, 55vw); }
   .director h1,
   .choice h1,
   .penroseDirector h1,
