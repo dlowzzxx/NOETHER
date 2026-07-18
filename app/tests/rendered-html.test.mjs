@@ -44,19 +44,20 @@ test("server-renders the moved Intuition Lab with evidence sealed", async () => 
   assert.doesNotMatch(html, /Position RMSE|20\.2°|NON-DISCRIMINATING|DISCRIMINATING · ABOVE/);
 });
 
-test("COSMOS server-renders the causal exhibit with dominance sealed", async () => {
+test("COSMOS server-renders THE BOUNDARY before the learner-authored encoder reveal", async () => {
   const response = await render("/cosmos");
-  const source = await readFile(new URL("../app/cosmos/cosmos-lab.tsx", import.meta.url), "utf8");
+  const source = await readFile(new URL("../app/cosmos/boundary-lab.tsx", import.meta.url), "utf8");
+  const preservedLegacy = await readFile(new URL("../app/cosmos/cosmos-lab.tsx", import.meta.url), "utf8");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Hallucination Horizon/i);
-  assert.match(html, /Planning fixture · deterministic SVG · no live model call/i);
-  assert.match(html, /Three semantic seeds sealed until release/i);
-  assert.match(source, /nextHref="\/lab\?demo=orbit-v1&tour=1"/);
-  assert.match(source, /phase >= 1[\s\S]*styles\.routes/);
-  assert.match(source, /phase >= 3|revealed = phase >= 3/);
-  assert.match(source, /ASK AGAIN[\s\S]*ADD A TEST/);
-  assert.doesNotMatch(html, /SOURCE IS WEAKER|DISTANCE LAW CHANGES|ENVIRONMENT INTERFERES|MODEL CONTINUATION \/ RELEASED FOR TEST/);
+  assert.match(html, /The Boundary/i);
+  assert.match(html, /HONEST CINEMA 02 · THE BOUNDARY/);
+  assert.match(html, /A VOLUME/);
+  assert.match(html, /VISUAL: PHYSICS-INSPIRED ANALOGY · NOT A CLAIM ABOUT MODEL INTERNALS/);
+  assert.match(source, /YOU ARE THE ENCODER/);
+  assert.match(source, /ADD A SHARED DICTIONARY/);
+  assert.match(preservedLegacy, /Hallucination Horizon/);
+  assert.doesNotMatch(html, /SEAL THE BOUNDARY|CODEBOOK BTL-ΔP-2500|YOU NOW KNOW/);
   assert.doesNotMatch(html, /Position RMSE|20\.2°|CIRCULAR TRAP|DISCRIMINATING EXPERIMENT/);
 });
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { CANVAS_EASING, drawStateGlow } from "@/lib/design/canvas-kit";
 import { DESIGN_COLORS, DESIGN_CSS_VARIABLES, withAlpha } from "@/lib/design/tokens";
@@ -558,6 +559,7 @@ export function BottleneckOpening({ onEnter, onContinueCourse }: BottleneckOpeni
       <p>Predict first, let a world or bounded probe answer, then inspect the difference. Apply any question in the Question Lab — ChatGPT app.</p>
       <div>
         <button type="button" data-free-play onClick={onEnter}>FREE PLAY · KEYWORD DOORS</button>
+        <Link href="/cosmos">GO DEEPER · THE BOUNDARY</Link>
         <button type="button" data-primary-action className={styles.mirrorAction} onClick={onContinueCourse}>START · FIRE ONE SHOT →</button>
       </div>
     </section>}

@@ -30,7 +30,7 @@ const ROOM_LINKS: readonly Readonly<{
   question: string;
 }>[] = [
   { id: "lobby", href: "/", number: "00", name: "Lobby", question: "Where do I begin?" },
-  { id: "cosmos", href: "/cosmos", number: "01", name: "Hallucination Horizon", question: "Why can fluency feel inevitable?" },
+  { id: "cosmos", href: "/cosmos", number: "01", name: "The Boundary", question: "Can fewer dimensions preserve everything?" },
   { id: "lab", href: "/lab", number: "02", name: "Intuition Lab", question: "What did my sentence mean?" },
   { id: "conservation", href: "/conservation", number: "03", name: "Conservation Landscape", question: "Which part of the evidence failed?" },
   { id: "mission", href: "/mission", number: "04", name: "Artemis Mission Room", question: "What can five metres per second change?" },

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { CosmosLab } from "./cosmos-lab";
+import { BoundaryLab } from "./boundary-lab";
 
 export const metadata: Metadata = {
-  title: "Hallucination Horizon — NOETHER",
+  title: "The Boundary — NOETHER",
   description:
-    "Predict which fluent route will dominate, then see why repetition is not evidence and a named test changes the field.",
+    "An interactive, honestly bounded lesson on black-hole area entropy, AdS/CFT, M-theory, and what a token stream cannot promise.",
 };
 
 export default function CosmosPage() {
-  return <CosmosLab />;
+  return <BoundaryLab />;
 }

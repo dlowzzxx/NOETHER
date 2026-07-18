@@ -457,7 +457,7 @@ export function CuriosityWorkbench() {
     <header className={styles.workbenchHeader}>
       <button type="button" className={styles.wordmark} onClick={() => { setSurface("world"); setPhase("free"); }}><b>NOETHER</b><span>THE CURIOSITY ENGINE</span></button>
       {question && <p className={styles.currentQuestion}>{question}</p>}
-      <nav aria-label="Opening controls"><button type="button" className={styles.replayOpening} onClick={() => setOpeningState("visible")}>▶ Replay the Keyhole</button></nav>
+      <nav aria-label="Opening controls"><Link href="/cosmos">▶ CINEMAS · THE BOUNDARY</Link><button type="button" className={styles.replayOpening} onClick={() => setOpeningState("visible")}>▶ Replay the Keyhole</button></nav>
     </header>
 
     {phase === "free" && <section className={styles.freeStage}><LivingOrbit onInteract={touchRootObject} /><div className={styles.questionDock} data-mirror={mirrorIntent}>
