@@ -18,7 +18,8 @@
 <canvas id="gl"></canvas>
 <div class="ui" id="brand"><b>NOETHER</b> · PROBE 047 · THE REAL LENS II</div>
 <div class="ui" id="hon">REAL-TIME SCHWARZSCHILD RAY TRACER — EVERY PIXEL INTEGRATES A NULL GEODESIC, IN YOUR GPU, EVERY FRAME.
-NON-SPINNING (GARGANTUA WAS KERR) · THIN DISK r&gt;6M (ISCO) · δ⁴ BEAMING + GRAVITATIONAL SHIFT, DISPLAY-COMPRESSED · PROCEDURAL SKY</div>
+NON-SPINNING (GARGANTUA WAS KERR) · THIN DISK r&gt;6M (ISCO) · δ⁴ BEAMING + GRAVITATIONAL SHIFT, DISPLAY-COMPRESSED ·
+PROCEDURAL STAR/NEBULA SKY (LENSED) · SPACETIME GRID = COORDINATE GRID ON THE EQUATORIAL PLANE, BENT BY THE SAME GEODESICS</div>
 <div class="ui" id="stat"></div>
 <div class="ui" id="ctl">
   <button class="btn" id="drift">DRIFT: ON</button>
@@ -50,15 +51,18 @@ vec3 ramp(float t){ t=clamp(t,0.,1.);
   if(t<.78)return mix(c3,c4,(t-.55)/.23); return mix(c4,c5,(t-.78)/.22); }
 vec3 sky(vec3 d){
   float th=asin(clamp(d.y,-1.,1.)), ph=atan(d.z,d.x);
-  vec3 col=vec3(.008,.011,.020);
-  float band=exp(-pow((th+.16*sin(ph*1.3))*3.0,2.));
-  col+=vec3(.045,.042,.038)*band;
-  vec2 cell=vec2(ph*57.29578/1.4, (th+1.6)*57.29578/1.4);
+  vec3 col=vec3(.012,.016,.028);
+  float band=exp(-pow((th+.16*sin(ph*1.3))*2.6,2.));
+  col+=vec3(.10,.088,.078)*band;                                   // milky band
+  float nb=vnoise(vec2(ph*2.1,th*3.2))*vnoise(vec2(ph*4.7+8.,th*6.1));
+  col+=vec3(.11,.05,.13)*pow(nb,2.2)*1.7;                          // warm nebula
+  col+=vec3(.03,.065,.11)*pow(vnoise(vec2(ph*3.3+19.,th*4.4)),3.)*1.4; // cold nebula
+  vec2 cell=vec2(ph*57.29578/1.1, (th+1.6)*57.29578/1.1);
   float u=h21(floor(cell));
-  if(u>.93){ float m=pow((u-.93)/.07,3.)* (0.55+0.45*sin(T*.7+u*40.));
+  if(u>.86){ float m=pow((u-.86)/.14,3.)* (0.6+0.4*sin(T*.6+u*40.));
     float warm=h21(floor(cell)+7.7);
-    vec2 fc=fract(cell)-.5; float dot2=exp(-dot(fc,fc)*38.);
-    col+=m*dot2*mix(vec3(.7,.8,1.15),vec3(1.15,.95,.7),warm); }
+    vec2 fc=fract(cell)-.5; float dot2=exp(-dot(fc,fc)*30.);
+    col+=1.6*m*dot2*mix(vec3(.75,.85,1.2),vec3(1.2,1.,.72),warm); } // dense stars: lensing arcs become visible
   return col; }
 void main(){
   vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;
@@ -69,12 +73,12 @@ void main(){
   vec3 rd=normalize(fw*1.35 + uv.x*rt + uv.y*up);
   vec3 p=ro, v=rd;
   vec3 hv=cross(p,v); float h2=dot(hv,hv);
-  vec3 col=vec3(0); bool hit=false;
+  vec3 col=vec3(0); vec3 acc=vec3(0.); bool hit=false;
   float prevY=p.y;
   for(int i=0;i<900;i++){
     float r2=dot(p,p), r=sqrt(r2);
-    if(r<RCAP){ hit=true; break; }
-    if(r>RESC && dot(p,v)>0.){ col=sky(normalize(v)); hit=true; break; }
+    if(r<RCAP){ col=acc*.6; hit=true; break; }
+    if(r>RESC && dot(p,v)>0.){ col=sky(normalize(v))+acc; hit=true; break; }
     float dt = r<4.0 ? 0.028 : (r<9.0 ? 0.07 : 0.22);
     float f=-3.0*h2/(r2*r2*r);
     vec3 a=f*p;
@@ -99,18 +103,25 @@ void main(){
         float un=phi/6.2831853 - om*T*.05;
         float vv=(hr-RIN)/(ROUT-RIN);
         float nz=vnoise(vec2(un*22.,vv*7.))*.65+vnoise(vec2(un*61.+9.7,vv*15.))*.35;
-        float emis=pow(RIN/hr,2.4)*(0.5+1.1*nz*nz);
+        float ps=pow(vnoise(vec2(un*260.,vv*44.)),5.)*2.2+pow(vnoise(vec2(un*90.+4.2,vv*18.)),3.)*.8; // particulate clumps
+        float emis=pow(RIN/hr,2.4)*(0.42+0.95*nz*nz+0.55*ps);
         float I=g4*emis;
         float Tn=clamp(0.62*g*pow(RIN/hr,0.75),0.,1.);
         float tone=1.-exp(-I*EXPO*2.6);
-        col=ramp(Tn)*tone;
+        col=ramp(Tn)*tone+acc;
         col+=vec3(1.0,1.0,1.08)*max(0.,tone-.78)*2.6;
+        col+=vec3(1.,.97,.9)*ps*tone*.3;
         hit=true; break;
+      } else if((hr>2.15&&hr<RIN-0.15)||(hr>ROUT+0.4&&hr<34.)){
+        // spacetime: coordinate grid on the equatorial plane, lensed by the SAME geodesics (translucent — ray continues)
+        float phig=atan(hp.z,hp.x);
+        float gr=step(fract(hr*0.5),0.05)+step(fract(phig*3.8197),0.05);
+        acc+=vec3(.16,.28,.40)*gr*0.32*exp(-hr*0.028);
       }
     }
     p=pn; v=vn; prevY=p.y;
   }
-  if(!hit) col=vec3(0.);
+  if(!hit) col=acc*.6;
   col=pow(col,vec3(0.92));
   O=vec4(col,1.);
 }`;

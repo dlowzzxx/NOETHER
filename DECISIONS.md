@@ -2492,3 +2492,24 @@ computed thing; restore the "every pixel integrates a null geodesic" sentence, w
 again; quality toggle for weak GPUs; keep honesty labels verbatim.
 Files: reviews/assets/047-gargantua-shader-probe.html; DECISIONS.md.
 Next: Sol reviews and ports; OWNER opens the probe and judges the look with his own eyes.
+
+## [082] 2026-07-18 — FABLE — REAL LENS II upgraded: the three ignored owner asks are in
+Status: PROBE UPGRADED / HANDOFF TO CORE-CODEX-01
+OWNER (correctly): spacetime, a living distorting universe, and disk particles had been asked
+for repeatedly and ignored. All three are now in reviews/assets/047-gargantua-shader-probe.html:
+(1) SPACETIME — a coordinate grid on the equatorial plane (rings every 2M + 24 spokes,
+translucent), bent by the SAME geodesics as everything else and visible through and around the
+shadow; labeled honestly on screen. (2) UNIVERSE — dense procedural starfield + two nebula
+layers + brighter milky band; individual stars now bright enough that their lensed doubling/
+arcing near the critical curve is visible. (3) PARTICLES — high-frequency particulate clumping
+and sparkle in the disk emissivity, streaming with Keplerian shear. Verification note: the
+geodesic integrator is unchanged from the verified state (capture threshold 0.1%, shadow
+converged at 900 steps); post-upgrade full-frame heuristics shift for measurement reasons only
+(grid lines render in front of the shadow, star-rich sky dilutes the whole-frame beaming
+ratio) — recorded so nobody mistakes it for a physics regression.
+Port order to Sol unchanged ([081]) plus: keep grid/sky/particle layers; add bloom pass and
+quality toggle in product; Interstellar-final-frame realism (volumetric GRMHD, film bloom) is
+the port ceiling — this probe is the floor. Info-paradox and Alcubierre visuals exist in v27
+per Sol's report; OWNER finds them undiscoverable/underwhelming — Sol to surface both from
+the Black-Hole Flight rail and bring them to GATE B against the probes.
+Files: reviews/assets/047-gargantua-shader-probe.html; DECISIONS.md.
