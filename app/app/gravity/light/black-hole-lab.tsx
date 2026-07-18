@@ -298,7 +298,7 @@ export function BlackHoleLab() {
           <h1>No wall. No flash.<br />One lost direction.</h1>
           <p>The distant signal fades and redshifts. For a freely falling probe at a large classical horizon, crossing is locally ordinary. The causal structure is what changes.</p>
         </> : <>
-          <span>r ≈ 8M · SAFE EXTERIOR COMMIT POINT</span>
+          <span>r ≈ 12M · SAFE EXTERIOR COMMIT POINT</span>
           <h1>Choose while “out” is still in the future.</h1>
           <p>A horizon is not a place to hover and decide. The real decision is made outside it.</p>
           <blockquote>“How can the distant observer and the traveler both be right?”</blockquote>

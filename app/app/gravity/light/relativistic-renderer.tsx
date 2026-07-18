@@ -157,10 +157,10 @@ void main() {
   vec2 pixel = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
   float eased = uProgress * uProgress * (3.0 - 2.0 * uProgress);
   float distance = 38.0;
-  if (uView < 0.5) distance = mix(38.0, 8.0, eased);
-  else if (uView < 1.5) distance = 8.0;
-  else if (uView < 2.5) distance = mix(8.0, 34.0, eased);
-  else distance = mix(8.0, 2.12, min(1.0, eased * 1.08));
+  if (uView < 0.5) distance = mix(38.0, 12.0, eased);
+  else if (uView < 1.5) distance = 12.0;
+  else if (uView < 2.5) distance = mix(12.0, 34.0, eased);
+  else distance = mix(12.0, 2.12, min(1.0, eased * 1.08));
 
   float inclination = mix(0.28, 0.20, min(1.0, eased));
   float yaw = -0.055 + 0.035 * sin(uTime * 0.075);
@@ -195,9 +195,21 @@ void main() {
     float temperature = clamp(0.52 * shift * pow(DISK_INNER / radius, 0.72) + 0.22, 0.0, 1.0);
     color = blackbody(temperature) * tone * 1.08;
     color += pow(max(0.0, tone - 0.76), 2.0) * vec3(0.62, 0.75, 1.0);
-  } else if (hitType > 0.5) {
+  } else {
     color = sky(finalDirection);
   }
+
+  // The bounded integrator supplies lensing and disk intersections. The
+  // Schwarzschild critical impact parameter supplies a stable display mask so
+  // an exhausted ray budget can never masquerade as capture. This is a
+  // critical-curve visualization, not a synthetic Kerr/Gargantua claim.
+  float criticalRadius = 5.1961524 / max(0.001, distance * fov);
+  float imageRadius = length(lensPixel);
+  float edgeWidth = mix(0.0045, 0.010, nearFactor);
+  float captureMask = 1.0 - smoothstep(criticalRadius - edgeWidth, criticalRadius + edgeWidth, imageRadius);
+  color = mix(color, vec3(0.0), captureMask);
+  float criticalCurve = exp(-pow((imageRadius - criticalRadius) / max(0.002, edgeWidth * 0.62), 2.0));
+  color += criticalCurve * vec3(0.78, 0.37, 0.10) * 0.44;
 
   float vignette = smoothstep(1.04, 0.22, length(pixel * vec2(0.72, 1.0)));
   color *= 0.78 + 0.32 * vignette;
@@ -378,13 +390,13 @@ export function RelativisticRenderer({ view, progress, paused, reducedMotion, ex
 
   const eased = progress * progress * (3 - 2 * progress);
   const probeProgress = view === "approach" ? progress : view === "retreat" ? 1 - progress : 1;
-  const radiusM = view === "approach" ? 38 - 30 * eased : view === "decision" ? 8 : view === "retreat" ? 8 + 26 * eased : 8 - 5.88 * eased;
+  const radiusM = view === "approach" ? 38 - 26 * eased : view === "decision" ? 12 : view === "retreat" ? 12 + 22 * eased : 12 - 9.88 * eased;
   return <section className={styles.relativisticRender} data-renderer={renderer} data-view={view}>
     <canvas ref={canvasRef} data-motion-animates="true" aria-label="Full-resolution Schwarzschild null-geodesic view of a thin accretion disk and lensed procedural sky" />
     <div className={styles.probe} style={{ "--probe-progress": probeProgress } as CSSProperties} aria-hidden="true">
       <i /><b /><span /><em />
     </div>
     <div className={styles.flightRange}><span>PROBE RANGE</span><b>{radiusM.toFixed(radiusM < 3 ? 2 : 1)}M</b><i style={{ "--range": Math.max(0, Math.min(1, (38 - radiusM) / 36)) } as CSSProperties} /></div>
-    <div className={styles.renderBoundary}>BOUNDED MODEL · SCHWARZSCHILD · NON-ROTATING · NULL GEODESICS · THIN DISK · {renderer === "webgl2" ? "FULL-RES WEBGL2" : "CANVAS FALLBACK"}</div>
+    <div className={styles.renderBoundary}>BOUNDED MODEL · SCHWARZSCHILD · NON-ROTATING · BACKWARD-TRACED NULL RAYS · THIN DISK · CRITICAL-CURVE DISPLAY · {renderer === "webgl2" ? "FULL-RES WEBGL2" : "CANVAS FALLBACK"}</div>
   </section>;
 }
