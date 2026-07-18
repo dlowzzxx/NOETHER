@@ -108,13 +108,13 @@ void traceRay(vec3 origin, vec3 direction, out float hitType, out vec4 hitData, 
       hitData.w = r;
       return;
     }
-    if (r > 105.0 && dot(p, v) > 0.0) {
+    if (r > 78.0 && dot(p, v) > 0.0) {
       hitType = 1.0;
       finalDirection = normalize(v);
       return;
     }
 
-    float dt = r < 4.5 ? 0.018 : (r < 8.0 ? 0.032 : (r < 16.0 ? 0.075 : (r < 34.0 ? 0.20 : 0.60)));
+    float dt = r < 4.5 ? 0.018 : (r < 8.0 ? 0.032 : (r < 16.0 ? 0.075 : (r < 34.0 ? 0.24 : 1.20)));
     float force = -3.0 * h2 / max(0.001, r2 * r2 * r);
     vec3 a = force * p;
     vec3 nextP = p + v * dt + 0.5 * a * dt * dt;
