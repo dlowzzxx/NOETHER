@@ -188,8 +188,8 @@
   display: grid;
   gap: 14px;
   width: min(510px, calc(100vw - 36px));
-  max-height: calc(100vh - 240px);
-  max-height: calc(100svh - 240px);
+  max-height: calc(100vh - 300px);
+  max-height: calc(100svh - 300px);
   overflow-y: auto;
   padding: clamp(18px, 2.6vw, 30px);
   border: 1px solid var(--learner);
@@ -298,7 +298,7 @@
   .sceneRail { top: auto; right: 12px; bottom: 50px; left: 12px; grid-template-columns: repeat(6, minmax(0, 1fr)); width: auto; transform: none; }
   .sceneRail button { display: grid; place-items: center; min-height: 44px; }
   .sceneRail span { display: none; }
-  .encoder { top: 184px; right: 14px; left: 14px; width: auto; max-height: calc(100svh - 272px); }
+  .encoder { top: 184px; right: 14px; left: 14px; width: auto; max-height: calc(100svh - 306px); }
   .lab[data-scene="5"] .caption { display: none; }
   .truthLine span:nth-child(2) { display: none; }
 }
