@@ -2249,3 +2249,60 @@ The public scene streams non-identical pixels on arrival, rebuilds when tilt cha
 static reduced-motion path, includes hidden-tab and zero-viewport guards, has under16=0 with one
 primary handoff plus Free Play, and emits a 26.1 KiB route chunk—well below the 256 KiB limit.
 W5.2 is now the active dependency; W5.3 remains forbidden until this live checkpoint, now satisfied.
+
+## [075] 2026-07-18 — CORE-CODEX-01 — W5 spectacle complete and public
+Status: W5 CLOSED / SITES VERSION 15 LIVE / OWNER GATE O UNLOCKED
+
+W5.2 shipped the ChatGPT-facing Apps SDK branch-card surface instead of its locked text-only
+fallback. `map_question` now attaches the versioned resource
+`ui://noether/question-map-v1.html`; each branch exposes one **THIS IS WHAT I MEAN** action, the
+learner can add a missing meaning, the host receives an explicit follow-up message, selection state
+persists, and the tool's ordinary `content` remains a complete numbered transcript when a client
+does not render widgets. The 13.8 KiB resource is self-contained, renders untrusted values through
+text nodes, and preserves the same world-or-probe authority boundary. Commit `ace7cfb`; Sites
+version 14 verified the hosted metadata and resource.
+
+W5.3 then replaced the public `/cosmos` presentation with **THE BOUNDARY** while preserving the
+legacy lab in source. Six auto-paced, skippable scenes move from Bekenstein's area law through a
+bounded AdS/CFT comparison and an honest M-theory cameo to **YOU ARE THE ENCODER**. The learner sends
+five visible labels through a bounded channel, measures lost graph relations, then adds a shared
+dictionary and discovers where the apparent compression moved the complexity. The receipt is:
+“Fewer dimensions do not force loss. Exact recovery needs enough capacity and a shared structure.
+Without that guarantee: predict, measure, diff.” The footer states verbatim that the AI comparison
+is a physics-inspired analogy, not a claim about model internals.
+
+The Boundary code includes a deterministic encoder/decoder contract, reduced-motion manual path,
+hidden-tab and zero-viewport guards, visibility-safe timing, and canvas motion instrumentation. Its
+focused tests pass 4/4; the full application suite passes 204/204; MCP passes 15/15; app and MCP
+typechecks, ESLint, and production build pass. On the public route, the capable browser observed
+automatic scene progression, an animated canvas, zero visible interactive labels below 16 px,
+exactly one primary action plus Free Play, and no console errors. It reached the final encoder and
+measured enabled 50 px concept targets; its locator click timed out in the browser automation layer,
+so no OWNER-comprehension claim is inferred from that harness. Commit
+`6c0c2256465c6e0d45e5c6fc28dd1ba9360a9c1b`; Sites version 15; deployment
+`appgdep_6a5ac4acc3648191851fa519c5184cce`.
+
+## [076] 2026-07-18 — CORE-CODEX-01 — W6 claim boundary bound; hosted route recommended closed
+Status: EXECUTOR WAKE ORDER COMPLETE / TWO OWNER RECORDS OPEN
+
+`EVIDENCE.md` is now the release claim registry. It binds the sealed PINN-H-3 run, the June benchmark
+audit, the pre-W4 hosted trace, the W4 never-dead-end matrix, the Apps SDK widget, and public W4/W5
+gates. The sealed-run verifier was executed again and passed 6/6 with classifier
+`STRUCTURED_ADVANTAGE` and browser manifest
+`909525a26c0e86291244a6c8efb459711942979f5e780822b640e4068cd222b3`. Its limitations remain
+explicit: synthetic altered central force, no new gravity law, no exact-conservation claim, and no
+general HNN victory.
+
+`SUBMISSION.md` now describes the shipped four-act Education product rather than the rejected
+museum. Its novelty sentence uses only Grok-041's qualified chain wording. “Harder to fool,” learner
+improvement, and learning-gain copy remain locked unless a stranger produces an unprompted retell;
+the allowed fallback is a design goal. Prior-work disclosure and scientific limit labels remain
+mandatory.
+
+H4-DECISION-3 recommendation is **CLOSE on the hosted ChatGPT route**. The OWNER's pre-W4 trace
+proved the developer app, hosted model/tool path, and learner branch authority, so an API-key,
+cookie-relay, or ChatGPT-account-login fallback is neither necessary nor authorized. The trace's
+poor ending is retained as the evidence that caused W4; it is not video material. The post-W4
+five-tool exemplar and unbriefed GATE O are explicit empty OWNER records in `EVIDENCE.md`, with an
+exact runbook in `OWNER-RUNBOOK.md`. Empty cells are not passes. No external submission, `/feedback`
+action, video upload, account mutation, or learner result was fabricated by this close.

@@ -1,18 +1,18 @@
 # NOETHER app
 
-This directory contains the standalone four-act Curiosity Engine and the production Worker that
+This directory contains the standalone four-act NOETHER course and the production Worker that
 mounts the official MCP companion at `/api/noether` (`/mcp` remains a local compatibility alias).
 For the product story, architecture, room map, evidence boundaries, and
 provenance, start with the repository [README](../README.md).
 
 NOETHER preserves an unfinished physical intuition, exposes competing meanings, runs deterministic
 experiments, and records exactly what compression lost. The current course routes are `/` (Keyhole
-and Mirror), `/gravity` plus `/gravity/light` (Detector), and `/orbit` (Case), with `/mission` as
-Free Play. Historical fixed exhibits remain reachable at `/museum`, `/cosmos`, `/lab`, and
-`/conservation`.
+and Mirror), `/gravity` plus `/gravity/light` (Detector), `/orbit` (Case), `/mission` (Artemis Free
+Play), and `/cosmos` (THE BOUNDARY). Historical fixed exhibits remain reachable at `/museum`, `/lab`,
+and `/conservation`.
 
-The standalone instrument runs the checked-in canonical planning fixture. It makes no live model
-call, needs no secret, and uses no account or persistence layer. GPT-authored fixture content,
+The standalone instrument runs checked-in examples and deterministic worlds. It makes no live model
+call, needs no secret, and uses no account or persistence layer. GPT-authored prepared content,
 learner-owned commitments, and deterministic engine evidence remain visibly distinct throughout the
 five-act loop.
 
@@ -47,12 +47,13 @@ smoke on Windows for the pinned vinext version.
 
 ## Current boundaries
 
-- The standalone route is a canonical fixture; a live GPT-5.6 hosted trace remains an external
-  Developer Mode milestone.
+- The standalone route is deterministic; the pre-W4 hosted GPT-5.6 trace closed transport only, and
+  the post-W4 five-tool exemplar remains an OWNER video/evidence milestone.
 - The Intuition Lab compiler remains central-force mechanics only, with two frozen experiments.
-- COSMOS is explicitly a structural analogy, not a measured Transformer loss landscape.
+- THE BOUNDARY is explicitly a physics-inspired analogy, not a claim about model internals.
 - Mission and Conservation use fixed scoped models/evidence; neither is a general simulator.
-- The One-Way Sky's accretion image is a code-native visual approximation, not radiative transfer;
-  its Light Bender integrates bounded Schwarzschild null-geodesic path shapes.
+- The One-Way Sky's illustrative accretion scene is not radiative transfer; Light Bender integrates
+  bounded path shapes, and THE REAL THING classifies pixels with Schwarzschild null geodesics under
+  its displayed thin-disk/procedural-sky limits.
 - No persistence, authentication, database, or hidden network dependency.
 - Numerical coherence is reported separately from agreement with the named synthetic reference.

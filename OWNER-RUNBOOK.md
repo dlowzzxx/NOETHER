@@ -1,20 +1,22 @@
 # OWNER runbook — from Curiosity Engine to submitted NOETHER
 
-Status: **RESET-3 IMPLEMENTATION IS PUBLIC; H4a AND HUMAN GATES ARE OPEN.** Sites version 6 serves
-the Curiosity Engine from commit `9158587073000b327a04105f8bc703cf319d3c8c`. Its public MCP
-endpoint completed a protocol `2025-06-18` initialize request and advertised the four Reset-3 tools.
-This proves reachability and typed-tool discovery; it does **not** prove a hosted GPT-5.6 trace,
-OWNER satisfaction, naive-learner comprehension, or release-candidate status.
+Status: **W4 + W5 ARE PUBLIC; H4 HOSTED ROUTE CHOSEN; POST-W4 EXEMPLAR AND GATE O ARE OPEN.**
+Sites version 15 serves release commit `6c0c2256465c6e0d45e5c6fc28dd1ba9360a9c1b`. Its public MCP
+endpoint advertises five tools and a versioned Apps SDK branch-card resource. The OWNER's pre-W4
+hosted trace closed connector feasibility but failed as a learning exemplar; the W4 replacement must
+be recorded once, not sent through another implementation loop.
 
-## Current Reset-3 OWNER path
+## Current W6 OWNER path
 
-1. Turn on ChatGPT Developer mode and connect the exact official endpoint in Section D. This path
-   uses the ChatGPT-hosted model and requires no NOETHER API key or application-side model spend.
-2. Capture the genuine GPT-5.6 Sol trace in Section D; do not substitute the public handshake for it.
-3. Compare the new Artemis and Orbit Law Duel against the prior projects, then run the ten-minute
-   naive-human think-aloud and three `OBSERVATIONS.md` sessions. Record exact behavior, not “good.”
-4. Resolve reproduced defects, freeze the exact public build, record the protected video, run
-   `/feedback` in this Codex task, and complete SUBMIT-3.
+1. Refresh or recreate the existing ChatGPT developer app using the exact endpoint in Section D.
+   Confirm all five tools appear, including `design_learning_probe`, and that `map_question` either
+   renders branch cards or supplies the complete numbered text fallback.
+2. Record the post-W4 GPT-5.6 Sol exemplar in Section D. This path uses the ChatGPT-hosted model and
+   requires no NOETHER API key or application-side model spend.
+3. Run GATE O from `EVIDENCE.md` with no briefing. Record exact words, not “good.” A failure reopens
+   the smallest failed teaching beat; it does not authorize another feature wave.
+4. Freeze the accepted public build, record the protected video, run `/feedback` in this Codex task,
+   and complete the final Devpost audit.
 
 ## Operating law
 
@@ -35,35 +37,45 @@ historical museum process once allowed Luna to create only the named report/DECI
 If Luna reports an unavailable browser capability, perform that row once in the real browser; do not
 send the same unchanged build through another Luna cycle.
 
-## B. OWNER visual acceptance and three real observations
+## B. GATE O and optional human evidence
 
-Review the working product once at 1440×900 and 390×844. Complete Bottleneck → learner question →
-branch → playable world with keyboard only, then exercise custom Artemis and the Orbit Law Duel.
-Repeat at 200% zoom and with reduced motion. Record only reproduced defects; use H7 to accept or
-reject the working product rather than commissioning another static design reference.
+Use the public product once with **no script and no explanation**. Then fill `EVIDENCE.md` B from
+memory: retell the June case in one sentence, state one earned receipt in your own words, and name
+what any room is for. A pass requires all three. If Mirror still fails, record
+`DEMOTE TO ADVANCED`; do not explain it into a pass or commission another mode.
 
-Run `OBSERVATIONS.md` with three real target learners. Do not teach the interface first, invent
-quotes, or convert three formative observations into a learning-gain percentage. Commit only the
-anonymous evidence sheet and the smallest resulting copy/layout correction, if one is supported.
+Separately perform one bounded RC accessibility walk at desktop and mobile widths, 200% zoom,
+keyboard-only, and reduced motion. Record only reproduced defects; a missing automation capability
+is not a defect and does not trigger a Luna loop.
 
-## C. Publish the integrated Curiosity Engine — COMPLETE 2026-07-17
+A stranger retell is optional gold, not a build blocker. If one is available, use
+`OBSERVATIONS.md` without briefing them and preserve exact anonymous behavior. Do not invent quotes
+or convert a formative observation into a learning-gain percentage. Without this record, keep
+“harder to fool” and learner-improvement claims out of Devpost and the video.
+
+## C. Publish W4 + W5 — COMPLETE 2026-07-18
 
 The OWNER approved public Sites deployment. Codex published tested commit
-`9158587073000b327a04105f8bc703cf319d3c8c` as Sites version 6 at
+`6c0c2256465c6e0d45e5c6fc28dd1ba9360a9c1b` as Sites version 15 at
 <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>.
 
-1. **Done:** tested commit SHA and public HTTPS origin recorded.
-2. **Done:** the Curiosity Engine root, Mirror, Cannonball, guided/custom Artemis, and Orbit Law Duel
-   are public; the public `/api/noether` endpoint returned HTTP 200 for initialize and `tools/list`.
-3. **OWNER open:** repeat the smoke path once in an incognito window with no account.
+1. **Done:** exact release SHA and public HTTPS origin recorded.
+2. **Done:** W4's course and never-dead-end MCP contract, W5's Apps SDK branch cards, the real
+   Schwarzschild lens, and THE BOUNDARY are public.
+3. **Done:** public motion and legibility gates passed; release tests are bound in `EVIDENCE.md`.
 4. **Done:** Sites access mode is `public`; OWNER must keep it available through 2026-08-05.
-5. **Done:** Sites version 6; deployment `appgdep_6a5a462990fc819192cf5ab18b25bdb5`.
+5. **Done:** Sites version 15; deployment `appgdep_6a5ac4acc3648191851fa519c5184cce`.
 
-## D. Capture H4a — genuine hosted GPT-5.6 trace
+## D. Record the post-W4 hosted exemplar
+
+The hosted architecture is chosen. The existing pre-W4 trace proved connector creation, tool calls,
+and learner choice; it is deliberately classified **MECHANICAL PASS / EXEMPLAR FAIL** in
+`EVIDENCE.md`. Do not reopen an application-side API or account-login workaround.
 
 Current official OpenAI instructions place the toggle at **ChatGPT → Settings → Security and login →
-Developer mode** and developer apps at **Settings → Plugins**. They require a reachable HTTPS MCP
-URL, then the plus button, app name/description, and the public MCP endpoint:
+Developer mode** and developer apps at **Settings → Plugins**. Refresh the existing app first. If
+ChatGPT continues to cache the old four-tool contract, remove and recreate only the developer app
+using the same public endpoint:
 
 - <https://developers.openai.com/apps-sdk/deploy/connect-chatgpt>
 - <https://developers.openai.com/apps-sdk/build/mcp-server>
@@ -72,50 +84,52 @@ Use the exact release endpoint, not localhost:
 
 ```text
 Name: NOETHER — The Curiosity Engine
-Description: Turn a learner's exact question into source-anchored competing branches, bounded
-concept bridges, and a validated pressure, mission, or orbit world configuration—without letting
-the model invent evidence or verdicts.
+Description: Apply NOETHER's learning method to any question: preserve the learner's words, expose
+materially different meanings, let the learner choose, then end with a playable world or a bounded
+Learning Probe—never a silent Orbit default or an evidence verdict.
 MCP server URL: https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/api/noether
 ```
 
 Then:
 
-1. Create the developer-mode app and confirm these four advertised tools appear:
-   `map_question`, `bridge_concepts`, `configure_world`, and `challenge_claim`.
+1. Confirm these five advertised tools appear: `map_question`, `bridge_concepts`,
+   `configure_world`, `challenge_claim`, and `design_learning_probe`.
 2. Open a **new** ChatGPT conversation, visibly select **GPT-5.6 Sol**, use `+ → More`, and enable
    NOETHER for that conversation.
-3. Paste this source-safe opening prompt:
+3. Paste this source-safe, stranger-legible opening prompt:
 
-   > Use NOETHER's `map_question` tool to map—not answer—this exact learner question: “Why did my
-   > sealed plastic bottle cave inward after I drove from a mountain to the coast?” Preserve my exact
-   > text as the learner source. Propose at least three materially different, source-anchored branches,
-   > keep unsupported branches visible, and do not choose for me.
+   > Use NOETHER to map—not answer—this exact learner question: “Does studying with background music
+   > help me remember more?” Preserve my words, show the materially different meanings, then stop and
+   > ask which one I mean. Do not choose a world for me and do not default to Orbit.
 
-4. Inspect the exact anchors and choose the pressure branch yourself. Then ask for one bounded
-   `bridge_concepts` call using this second learner source: “A soft bottle wall may keep changing
-   shape after the pressure stops changing.” Require the shared structure, break point, and a named
-   discriminator; do not let GPT call the analogy true.
-5. In a new message, paste the exact active branch id and ask `configure_world` to validate
-   `pressure.v1` / `bottle-mountain-drive.v1` with the material patch `{ "altitudeM": 0 }`, linked
-   only to active source nodes. The tool validates a proposal; it does not run evidence.
-6. In a second tab, run the matching prepared pressure world on the public Curiosity Engine. Copy the
-   exact engine result back as a new source document, then ask `challenge_claim` to separate source,
-   inference, and speculation and name the next test. Do not request or accept a truth verdict.
+4. Choose one branch yourself, either through the branch card's **THIS IS WHAT I MEAN** action or a
+   one-line numbered reply. Then say:
+
+   > Keep that exact branch active. If NOETHER has a genuinely matching checked-in world, configure
+   > it. Otherwise call `design_learning_probe`. End with PLAY THIS: what I change, what I hold fixed,
+   > what I measure, two separating outcomes, what it cannot establish, my prediction, and one
+   > reflection question. Do not substitute an unrelated experiment.
+
+5. Inspect the activity. Reject it if it ends in a capability notice, silently changes the branch,
+   supplies the learner's prediction, invents evidence, or substitutes Orbit.
 
 Preserve one redacted trace containing:
 
 - timestamp, public origin, deployment id, and commit SHA;
 - GPT-5.6 Sol visibly selected and NOETHER enabled;
 - raw learner question and typed `map_question` input/result;
-- learner branch decision and typed `bridge_concepts` input/result;
-- typed `configure_world` proposal/result with changed-field and source lineage visible;
-- separately run deterministic public-world result, copied back as an exact source document;
-- typed `challenge_claim` separation and next-test result;
+- branch-card render or the complete numbered fallback;
+- learner branch decision;
+- typed `configure_world` or `design_learning_probe` input/result with exact branch lineage;
+- final **PLAY THIS** activity and its stated limit;
 - approximate latency per tool call and confirmation that no OpenAI key or ChatGPT credential was
   supplied to NOETHER.
 
 Save screenshots/video outside git first. If a redacted JSON replay is later added to the product, it
 must validate against the shipped schemas and say `RECORDED HOSTED LIVE RUN`, never `LIVE`.
+
+**H4-DECISION-3 recommendation:** CLOSE on the hosted route now. The exemplar remains a video and
+quality gate, not an architecture gate.
 
 ## E. Preserve H6 `/feedback` evidence in this task
 
@@ -137,7 +151,7 @@ Record:
 The checked-in `app/lib/demo/rehearsal.ts` contract already protects the 2:55 edit budget and maps
 each planned local shot to a real product control. It is not timing evidence and it cannot close H4a.
 
-Only after Luna/owner defects, H4a, H5, and public RC are resolved:
+Only after the post-W4 hosted exemplar, GATE O, and public RC are resolved:
 
 1. Rehearse `DEMO.md` three times with a stopwatch. Record all three durations; target 2:50–2:57.
 2. Freeze feature code at **2026-07-20 18:00 CEST**. Through **2026-07-21 18:00 CEST**, change only

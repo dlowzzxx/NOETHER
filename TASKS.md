@@ -1,9 +1,10 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **W4 IS PUBLIC-GREEN; W5.1 IS LIVE; OWNER GATE O REMAINS LOCKED.**
-Sites version 13 runs MCP 0.3.1, the never-dead-end activity contract, the readable four-act course,
-and the ray-traced eighth black-hole scene. Public Gates M/L and the complete app/MCP suites are
-green. W5.2 is the active dependency; no OWNER walkthrough occurs before the ordered work completes.
+Status: **W4 + W5 ARE PUBLIC-GREEN; W6 IS BOUND; OWNER GATE O IS UNLOCKED AND OPEN.**
+Sites version 15 runs the never-dead-end five-tool contract, the Apps SDK branch-card widget, the
+readable four-act course, the ray-traced eighth black-hole scene, and THE BOUNDARY. Public Gates M/L,
+the complete app/MCP suites, and the sealed PINN verifier are green. Executor work is complete;
+post-W4 hosted-exemplar and unbriefed GATE O records remain OWNER actions.
 
 ## FINAL ROAD — reviews 043/044 and DECISIONS [069]/[070]
 
@@ -35,16 +36,34 @@ green. W5.2 is the active dependency; no OWNER walkthrough occurs before the ord
   - Port `reviews/assets/043-gargantua-probe.html` as scene 8 after Light Bender, preserving the
     honesty labels, bake narration, tilt presets, still/reduced-motion path, hidden-tab and zero-
     viewport guards, ≤256 KiB client budget, and disk-streaming GATE M. This is the last W5 cut.
-- [ ] **W5.2 APPS SDK BRANCH CARD** `[CORE-CODEX-01 / EXEC-PRODUCT]`
-  - Four-hour timebox after W5.1; ship a tool-attached branch-card widget or the locked readable text
-    fallback. It may not weaken the deterministic/tool authority boundary.
-- [ ] **W5.3 THE BOUNDARY** `[CORE-CODEX-01 / EXEC-PRODUCT]`
-  - Only after W5.1 is live. Build the honest boundary-encoding comparison and end with the learner
-    acting as the encoder; cut before W5.2 and W5.1 if necessary.
-- [ ] **W6 EVIDENCE / SUBMISSION / H4 CLOSE** `[CORE-CODEX-01 + OWNER]`
-  - Bind sealed PINN, June audit, hosted trace, and GATE O; use Grok-041 chain wording only; keep
-    “harder to fool” out unless a stranger passes retell; recommend hosted-route close after the
-    post-W4 exemplar trace. W6 never cuts.
+- [R] **W5.2 APPS SDK BRANCH CARD** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - `map_question` attaches `ui://noether/question-map-v1.html`: one **THIS IS WHAT I MEAN** action
+    per branch, an add-my-own-meaning path, host follow-up messaging, persisted selection, safe text
+    rendering, and a complete numbered fallback. Public Sites version 14 verified both metadata and
+    the 13.8 KiB self-contained resource; commit `ace7cfb`.
+- [R] **W5.3 THE BOUNDARY** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - Six auto-paced scenes move from Bekenstein's area law through bounded AdS/CFT and M-theory
+    context to **YOU ARE THE ENCODER**. The learner's raw five-label reconstruction loses graph
+    relations; the shared dictionary recovers the full graph while exposing where the complexity
+    went. The AI comparison is visibly labeled analogy, not mechanism. Public Sites version 15;
+    commit `6c0c225`.
+- [R] **W6.1 EVIDENCE BINDING** `[CORE-CODEX-01]`
+  - `EVIDENCE.md` binds the sealed PINN result, exact June audit, pre-W4 mechanical hosted trace,
+    W4/W5 release gates, and explicit empty records for the post-W4 exemplar and GATE O. The sealed
+    verifier passes 6/6 on 2026-07-18. Empty OWNER cells are not passes.
+- [R] **W6.2 SUBMISSION CLAIM BOUNDARY** `[CORE-CODEX-01]`
+  - `SUBMISSION.md` now describes the actual four-act course, five-tool Question Lab, Apps SDK
+    widget, real lens, Boundary, June case, and sealed neural duel. It uses only Grok-041's qualified
+    chain novelty wording. “Harder to fool” and learning-gain claims remain locked without a stranger
+    retell; the design-goal fallback is explicit.
+- [R] **W6.3 H4-DECISION-3** `[CORE-CODEX-01 / RECOMMENDATION]`
+  - Recommend **CLOSE on hosted ChatGPT route**: the OWNER's mechanical trace proved the connector
+    path and no-API-spend architecture. The post-W4 exemplar remains required for the video/evidence
+    package, but does not reopen API-key, cookie-relay, or account-login fallbacks.
+- [ ] **W6 OWNER CLOSE — POST-W4 EXEMPLAR + GATE O** `[H:OWNER]`
+  - Follow `OWNER-RUNBOOK.md` and fill `EVIDENCE.md` without briefing: record one five-tool hosted
+    exemplar ending in **PLAY THIS**, then retell June, one receipt, and one room's purpose in your
+    own words. A Mirror refail demotes it to ADVANCED. W6 never cuts.
 
 ## Major Update 2 — THE COURSE (authoritative after reviews 040/042)
 
@@ -685,19 +704,19 @@ No task may silently change SPEC/DESIGN frozen matter.
   → Developer mode and Settings → Plugins. Record only available/unavailable and date; never record
   cookies, session tokens, or credentials. OWNER reported both the account-level Developer Mode
   toggle and the Plugins Developer Mode surface available on 2026-07-14. The public endpoint is now
-  verified; enabling and connecting it remains an OWNER action. **Blocks:** H4a/M1-2 only.
-- [ ] **H4a** `[H]` In ChatGPT with GPT-5.6 Sol visibly selected, connect the official NOETHER
-  Apps SDK/MCP endpoint and capture one real map → learner decision → bridge → validated world patch
-  → separately run deterministic world → challenge trace.
-  Record model selection, timestamp, typed tool arguments/results, latency, and commit SHA; redact
-  user-private text and all tokens. Label it `RECORDED LIVE GPT-5.6 HOSTED RUN`. **Blocks:** M1-2.
-  Public transport is ready at
-  `https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/api/noether`; public deployment alone does not
-  close H4a.
-- [ ] **H4b** `[H/CONDITIONAL]` Only if Developer Mode is unavailable or Devpost/OpenAI requires a
-  literal API call, create separately billed API access and benchmark `gpt-5.6-sol` schema success,
-  tokens, cost, and latency. Freeze the smallest reliable cap and global-budget formula; never
-  record the key. **Blocks:** M1-F1 only.
+  verified, and the OWNER subsequently created and used the developer app. **Blocks:** none.
+- [R] **H4a-MECHANICAL** `[H/OWNER]` In ChatGPT with GPT-5.6 Sol selected, the OWNER created the
+  official NOETHER app, ran `map_question`, made a learner branch decision, and confirmed there was
+  no silent Orbit substitution. The pre-W4 trace ended at a capability boundary, so it closes the
+  hosted-route architecture only—not the video exemplar. Evidence: DECISIONS [069]/[070].
+- [ ] **H4a-EXEMPLAR** `[H/OWNER]` Refresh the app to the five-tool W4 contract and record one real
+  map → learner choice → compatible world or `design_learning_probe` → **PLAY THIS** trace. Record
+  visible model selection, timestamp, typed tool arguments/results, latency, release SHA, and the
+  activity limit; redact private text and tokens. Label it `RECORDED LIVE GPT-5.6 HOSTED RUN`.
+  Exact script and record cells: `OWNER-RUNBOOK.md` D and `EVIDENCE.md` A.
+- [x] **H4b** `[CLOSED / NOT NEEDED]` The hosted ChatGPT route works and requires no NOETHER-side
+  OpenAI key, API budget, cookie relay, or account-login workaround. Reopen only if an official
+  requirement changes; ordinary exemplar quality does not reopen architecture.
 - [x] **H4c** `[H/OWNER-WAIVED]` OWNER explicitly declined a Devpost support email on 2026-07-14.
   NOETHER will make no claim that a support answer exists. Final qualification evidence must instead
   be either H4a (GPT-5.6 Sol visibly selected while the official MCP app performs the semantic work)
