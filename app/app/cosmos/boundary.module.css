@@ -135,16 +135,19 @@
 
 .sceneRail {
   position: absolute;
-  top: 50%;
-  left: clamp(10px, 1.5vw, 24px);
+  right: 18px;
+  bottom: 44px;
+  left: 18px;
   z-index: 4;
   display: grid;
-  gap: 4px;
-  width: 180px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  width: auto;
   margin: 0;
   padding: 0;
+  border: 1px solid rgba(108, 145, 160, .22);
+  background: rgba(4, 6, 12, .68);
   list-style: none;
-  transform: translateY(-50%);
 }
 
 .sceneRail button {
@@ -152,15 +155,18 @@
   grid-template-columns: 16px minmax(0, 1fr);
   align-items: center;
   width: 100%;
-  min-height: 38px;
-  padding: 0;
+  min-height: 40px;
+  padding: 0 9px;
+  border-right: 1px solid rgba(108, 145, 160, .16);
   color: rgba(158, 192, 207, .44);
   background: transparent;
   font-family: var(--mono);
-  font-size: 14px;
-  letter-spacing: .05em;
+  font-size: 11px;
+  letter-spacing: .035em;
   text-align: left;
 }
+
+.sceneRail li:last-child button { border-right: 0; }
 
 .sceneRail i {
   width: 5px;

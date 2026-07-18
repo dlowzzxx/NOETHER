@@ -49,7 +49,8 @@ test("the room separates a bounded Schwarzschild image, causal diagram, Hawking 
   assert.match(rendererSource, /float force = -3\.0 \* h2/);
   assert.match(rendererSource, /pow\(max\(0\.02, shift\), 4\.0\)/);
   assert.match(rendererSource, /BOUNDED MODEL · SCHWARZSCHILD · NON-ROTATING/);
-  assert.match(rendererSource, /distance = mix\(8\.0, 2\.12/);
+  assert.match(rendererSource, /distance = mix\(12\.0, 2\.12/);
+  assert.match(rendererSource, /CRITICAL-CURVE DISPLAY/);
   assert.match(penroseSource, /EVENT HORIZON/);
   assert.match(penroseSource, /SPECULATIVE BOUNCE \/ NEW REGION/);
   assert.match(hawkingSource, /PREDICTED ENDPOINT · NOT OBSERVED/);
