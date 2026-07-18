@@ -1,10 +1,29 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **W7 PUBLIC RUNTIME PASS / OWNER LEARNING GATE OPEN.** Sites version 24 serves the
-owner-directed replacement at commit `3cc3346d3bb47349bbb36abcc4b31d0c8ecd206e`. The build compiles,
-lints, typechecks, and passes 204/204 application tests. Public browser inspection covered the full
-Black-Hole Flight, Hawking endpoint, moving light rays, Boundary, June case, Orbit launch, Artemis,
-and the deterministic front door. No mechanical pass is promoted into an owner-learning claim.
+Status: **W8 SPECTACLE RELEASE PUBLIC / OWNER LEARNING GATE OPEN.** Sites version 27 serves commit
+`e45e3a21ec86361a16998450e74eabec6141d8ae`. The build compiles, lints, typechecks, and passes
+207/207 application tests. Public inspection covered the sharp cinema plate and its evidence label,
+the six-chapter Black-Hole Flight, animated Hawking controls at compact desktop width, and the exact
+Schwarzschild Light Bender. No mechanical pass is promoted into an owner-learning claim.
+
+## W8 — BLACK-HOLE SPECTACLE + PARADOX LAB — DECISIONS [081]
+
+- [R] **W8.1 HONEST TWO-SURFACE EXTERIOR** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - `CINEMA` uses a project-generated 1672×941 art plate animated in WebGL and stamped `NOT
+    NUMERICAL EVIDENCE`; `PHYSICS` uses the project-authored live Kerr-inspired procedural display
+    with beaming/redshift. Neither is labeled DNGR, full Kerr ray tracing, GRMHD, or native 4K.
+  - `EXPORT 3840×2160 FRAME` guarantees output pixel dimensions, not additional source detail.
+- [R] **W8.2 SIX-CHAPTER LEARNING FLIGHT** `[CORE-CODEX-01 / EXEC-PRODUCT + EXEC-ENGINE]`
+  - Approach → Last Exit → Inside → Hawking → Paradox → Bend Light now keeps the pre-horizon choice,
+    causal Penrose experiment, bounded Alcubierre metric counterfactual, live Hawking scaling,
+    Page-curve/island bookkeeping experiment, and deterministic Schwarzschild capture-edge bracket
+    in one route with evidence labels at the point of use.
+- [R] **W8.3 POLISH + PUBLIC RELEASE** `[CORE-CODEX-01]`
+  - False per-pixel ray-tracing copy removed; chapter chrome and course rail reflowed; Hawking chart
+    moved clear of readouts and its actions remain fully visible at 960×600; Open Graph art updated.
+  - **Evidence:** lint, typecheck, production build, and 207/207 application tests passed; commits
+    `25fa727`, `487cca0`, and `e45e3a2` pushed; Sites version 27 deployed as
+    `appgdep_6a5bbde343648191911820078a4c8aee`; public desktop cinema and compact Hawking checks passed.
 
 ## W7 — THE FALL / OWNER EXPERIENCE REBUILD — reviews 047 and DECISIONS [077]
 
@@ -16,9 +35,10 @@ and the deterministic front door. No mechanical pass is promoted into an owner-l
     demote Mirror to Advanced; expose Artemis, Orbit, Cannonball, and Boundary in one obvious action;
     make phenomenon ≥78% and normal chrome ≤22%; remove learner-facing `owner`.
 - [R] **W7.2 FULL-RES APPROACH + LAST EXIT**
-  - Ship full-CSS-resolution WebGL2 Schwarzschild ray integration with Canvas fallback, thin disk,
+  - Ship a full-CSS-resolution WebGL2 exterior teaching display with Canvas fallback, thin disk,
     procedural sky, lensed far side, Doppler/gravitational shift, photon/capture structure, probe
-    approach, and an honest pre-horizon TURN AWAY / CROSS THE HORIZON decision.
+    approach, and an honest pre-horizon TURN AWAY / CROSS THE HORIZON decision. W8 binds the exact
+    distinction between this procedural surface and the deterministic Schwarzschild Light Bender.
 - [R] **W7.3 SYNCHRONIZED PENROSE DESCENT**
   - Preserve the same probe worldline across image → causal diagram; learner sends light before/after
     horizon; classical stellar-collapse result leads to the singularity; FTL/maximal-extension/

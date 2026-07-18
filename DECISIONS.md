@@ -2441,3 +2441,32 @@ and focused Boundary/Black-Hole contracts. This closes W7.6 as an implementation
 The post-W4 hosted ChatGPT exemplar, unbriefed OWNER GATE O, optional stranger retell, final mobile and
 reduced-motion owner walk, video, `/feedback`, and Devpost audit remain open and must not be inferred
 from this pass.
+
+## [081] 2026-07-18 — CORE-CODEX-01 — W8 spectacle rebuilt; renderer claims corrected; Sites version 27 public
+Status: IMPLEMENTATION/RUNTIME PASS / OWNER LEARNING EVIDENCE STILL OPEN
+
+The OWNER rejected the W7 exterior as visually underwhelming, required Hawking radiation restored,
+and asked for the information paradox, holography connection, and an Alcubierre escape idea to be
+made visible without turning speculative physics into a claim. CORE-CODEX-01 rebuilt
+`/gravity/light` as a six-chapter route: Approach, Last Exit, Inside, Hawking, Paradox, and Bend
+Light. Hawking temperature/power/lifetime scaling, radiation motion, pair heuristic, and unknown
+endpoint are restored. The new Paradox chapter compares thermal-only output with a unitary Page
+target and optional island bookkeeping. The Alcubierre chapter is explicitly metric surgery with a
+negative-energy wall, horizon/control limits, and the global-event-horizon caveat—not a feasible
+escape vehicle.
+
+The exterior evidence boundary is corrected. `CINEMA` is a project-generated 1672×941 raster plate
+animated in WebGL and stamped `NOT NUMERICAL EVIDENCE`; its 3840×2160 export guarantees pixel
+dimensions, not native source detail. `PHYSICS` is a live project-authored Kerr-inspired procedural
+display with beaming/redshift. It is not DNGR, full Kerr geodesic integration, GRMHD, or radiative
+transfer. Exact deterministic physics remains the separate Schwarzschild Light Bender, which
+brackets the analytic capture threshold. Earlier language implying every exterior pixel launched an
+integrated ray is superseded by this decision and removed from current product/submission copy.
+
+Release evidence: application lint and typecheck passed; production build and 207/207 tests passed;
+commits `25fa727`, `487cca0`, and `e45e3a2` were pushed to GitHub and the Sites source; Sites version
+27 deployed successfully as `appgdep_6a5bbde343648191911820078a4c8aee`. The public desktop cinema
+plate was captured at 1280×720; the 960×600 inspection exposed clipped Hawking actions, which were
+repaired and then measured fully visible with no document overflow before version 27. The owner-only
+post-W4 connector exemplar, GATE O, accessibility walk, video, `/feedback`, and Devpost audit remain
+open. No learning gain, film-renderer equivalence, solved paradox, or warp feasibility is inferred.

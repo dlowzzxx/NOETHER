@@ -1,8 +1,8 @@
 # NOETHER evidence register
 
-Status: **W7 PUBLIC RUNTIME BOUND / TWO OWNER RECORDS OPEN**
+Status: **W8 PUBLIC SPECTACLE BOUND / TWO OWNER RECORDS OPEN**
 
-Release source: `3cc3346d3bb47349bbb36abcc4b31d0c8ecd206e`
+Release source: `e45e3a21ec86361a16998450e74eabec6141d8ae`
 
 Public product: <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>
 
@@ -22,6 +22,7 @@ claim written in its row. An empty OWNER cell is not a soft pass.
 | Apps SDK branch cards | **PASS** | `map_question` attaches a versioned `ui://` branch-card resource with one choice verb, an add-my-own-meaning path, follow-up messaging, persisted selection, and a complete numbered transcript fallback. | That every ChatGPT client version renders the widget; the text path remains authoritative when it does not. | Commit `ace7cfb`; hosted `tools/list` and resource read on Sites version 14. |
 | Public W4/W5 product gates | **PASS** | The public course, Keyhole, Case File, black-hole lesson, real Schwarzschild lens, and THE BOUNDARY are live. Motion probes changed pixels; visible interactive labels measured at least 16 px; first views expose one primary action plus Free Play; browser console was clean. | OWNER comprehension, stranger learning gains, or final video quality. | `DECISIONS.md` [074]/[075]; release commit `6c0c225`; Sites version 15; application 204/204, MCP 15/15, both typechecks, lint, and build passed before release. |
 | W7 owner-directed public runtime | **PASS** | The default site has no arbitrary-question input; Black-Hole Flight is one continuous approach/choice/Penrose/Hawking/light-bending lesson; the capture shadow and critical curve remain visible beside the lesson; Hawking's line, pair heuristic, and predicted endpoint visibly animate; fired light visibly travels; the June case explains itself before the law duel; Artemis is one click away; Boundary and its encoder do not collide with their scene rail at the inspected desktop viewport. | A Kerr/Gargantua-quality radiative-transfer simulation, a measurement of Hawking radiation, proof of an interior endpoint, OWNER comprehension, stranger learning gains, final mobile/reduced-motion certification, or video quality. | `DECISIONS.md` [077]–[080]; release commit `3cc3346`; Sites version 24; application 204/204, typecheck, lint, build, and direct public-browser chapter walk on 2026-07-18. |
+| W8 black-hole spectacle and paradox release | **PASS** | The public route opens on a sharp art-directed cinema plate visibly labeled non-evidence, offers a separate live Kerr-inspired procedural display, restores the animated Hawking scaling/endpoint lesson, adds a Page-curve/island information-paradox experiment and bounded Alcubierre metric counterfactual, and retains the deterministic Schwarzschild capture-edge instrument. The compact 960×600 Hawking actions are fully visible. | DNGR or the proprietary *Interstellar* renderer; full Kerr geodesic/radiative-transfer or GRMHD plasma simulation; native-4K detail in the 1672×941 art source; observed Hawking radiation; a solution to the information paradox; feasible warp escape; OWNER comprehension, stranger learning gains, or final video quality. | `BLACK-HOLE.md`; `DECISIONS.md` [081]; release commit `e45e3a2`; Sites version 27; deployment `appgdep_6a5bbde343648191911820078a4c8aee`; lint, typecheck, build, and application 207/207 on 2026-07-18. |
 
 ## OWNER records — deliberately open
 

@@ -9,7 +9,7 @@ It turns that missing thinking step into a playable method.
 **ChatGPT Apps SDK/MCP endpoint:**
 <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/api/noether>
 
-**Release:** Sites version 24 · commit `3cc3346d3bb47349bbb36abcc4b31d0c8ecd206e`
+**Release:** Sites version 27 · commit `e45e3a21ec86361a16998450e74eabec6141d8ae`
 
 > **Course promise:** See what a linear answer can lose, learn how measurement catches the break,
 > investigate a real broken answer sheet, then apply the detector to any question in ChatGPT.
@@ -61,7 +61,7 @@ constitution.**
 - **Sealed PINN-H-3 run:** a preregistered synthetic altered-central-force comparison ran structured
   and baseline lanes at seeds 17/29/43. The frozen classifier returned `STRUCTURED_ADVANTAGE`; no
   escaped baseline rollout was dropped. It is not a general HNN victory or a new law of gravity.
-- **Release gates:** 204/204 application tests, 15/15 MCP tests, both typechecks, lint, production
+- **Release gates:** 207/207 application tests, 15/15 MCP tests, both typechecks, lint, production
   build, a ten-question zero-dead-end matrix, public motion probes, and public legibility checks.
 
 The exact claim limits, hashes, and two still-open OWNER records are in
@@ -69,12 +69,17 @@ The exact claim limits, hashes, and two still-open OWNER records are in
 
 ## Spectacle with labels
 
-- **The One-Way Sky** teaches horizons, the limits of the pair-particle Hawking cartoon, black-hole
-  temperature, and the difference between derived and directly measured evidence.
-- **The Light Bender** integrates Schwarzschild null-geodesic path shapes.
-- **THE REAL THING** classifies every final pixel through an integrated Schwarzschild null geodesic,
-  with a thin disk, procedural sky, tilt presets, a reduced-motion path, and visible approximation
-  labels. It is not a Kerr/Gargantua renderer.
+- **Black-Hole Flight** opens on a sharp art-directed cinema plate, then lets the learner switch to
+  a separate live Kerr-inspired procedural lens. The UI labels art and calculation at the moment of
+  comparison; neither surface claims DNGR, GRMHD, or native-4K source detail.
+- **The One-Way Sky** restores the animated Hawking temperature/power/lifetime lesson, the bounded
+  pair-particle heuristic, and the unknown-endpoint label.
+- **The Paradox** lets the learner compare thermal-only output with a unitary Page-curve target and
+  change entropy bookkeeping with an island. It teaches the live question; it does not solve it.
+- **The Light Bender** is the exact deterministic instrument: it integrates bounded Schwarzschild
+  null-geodesic path shapes and lets the learner bracket the analytic capture edge.
+- **The Alcubierre counterfactual** visualizes metric surgery, negative-energy requirements, and
+  the distinction between changing geometry and escaping an already-defined global event horizon.
 - **THE BOUNDARY** lets the learner become the encoder and measure what five bare labels lose before
   adding the shared codebook that makes exact reconstruction possible.
 
@@ -82,7 +87,7 @@ The exact claim limits, hashes, and two still-open OWNER records are in
 
 | Route | Purpose |
 |---|---|
-| `/` | Keyhole opening, course spine, local keyword doors, Mirror worked example |
+| `/` | Keyhole opening and deterministic course/world launcher; Mirror is an advanced surface |
 | `/gravity` | Bottle pressure world and Newton's Cannonball |
 | `/gravity/light` | The One-Way Sky, Light Bender, and the real Schwarzschild lens |
 | `/orbit` | June Case File and neural Orbit Law Duel |
