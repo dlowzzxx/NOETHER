@@ -2574,3 +2574,16 @@ observed environment, not a universal performance guarantee. Commit
 `b7e2e37f914da9776d0c421524e5e1fad34129eb` was pushed and published as Sites version 29,
 deployment `appgdep_6a5bdcca70c88191a0238c1b6c39eecf`. OWNER GATE O, hosted exemplar,
 accessibility walk, video, `/feedback`, and Devpost audit remain open.
+
+## [086] 2026-07-19 — FABLE — Video script draft delivered (owner lane); /feedback timing answered
+
+Status: DRAFT FOR OWNER / NOT A BUILD ITEM
+
+reviews/049-fable-video-script.md: eight-beat, 145-wpm-budgeted script (~360 words, 2:45–2:55)
+keeping the owner's suit + string-theory cold open as an honesty reversal; June on camera at the
+center; claim locks from SUBMISSION.md distilled into the "never said" list; optional Gemini
+"next Tuesday" beat gated on the approved-quote law and flagged as the owner's call. Measured
+defect in the external (Grok) draft recorded: ~230 wpm speaking slots — unrecordable as written.
+/feedback guidance per OWNER-RUNBOOK §E: run in CORE-CODEX-01 after the last core Codex work,
+before Devpost; preserve the returned Session ID; review any include-logs choice. H6 due
+2026-07-20 18:00 CEST.
