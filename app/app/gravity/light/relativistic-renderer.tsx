@@ -145,7 +145,12 @@ void traceRay(vec3 origin, vec3 direction, out float hitType, out vec4 hitData, 
     p = nextP;
     v = nextV;
   }
-  hitType = 0.0;
+  // A ray that survives the bounded integration without crossing the horizon
+  // or disk is an unresolved background ray, not a captured ray. Returning the
+  // last propagated direction keeps the capture shadow distinct from the
+  // integration budget boundary.
+  hitType = 1.0;
+  finalDirection = normalize(v);
 }
 
 void main() {
