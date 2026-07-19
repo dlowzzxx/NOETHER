@@ -23,6 +23,13 @@ the shadow is larger than the horizon, the pair-splitting picture is a heuristic
 derivation, and astrophysical Hawking radiation remains predicted rather than observed. It is not
 used as a metaphorical mechanism for AI hallucination.
 
+THE BOUNDARY's prepared claim audit teaches a second, explicit literacy move: never grade a
+beautiful sentence as one block. The learner sees one founding hypothesis split into supported
+representation geometry, bounded ReLU mathematics, an analogy, and a claim that is not established.
+The payoff is not “the intuition was wrong.” It is **the intuition survived while its explanation
+changed type**. The following encoder toy supplies the counterexample to automatic-loss language:
+fewer dimensions can preserve structure when capacity and a shared codebook are sufficient.
+
 ## Reset-3 learning amendment — exploration before instruction
 
 Status: **AUTHORITATIVE WITH `CURIOSITY-ENGINE.md`; THE MUSEUM SEQUENCE BELOW IS HISTORICAL.**

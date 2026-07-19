@@ -2683,3 +2683,30 @@ shader failed to compile and the app silently fell back to Canvas 2D (that fallb
 "trash" black frame); loop var renamed. Verified: WEBGL2 active, 45 FPS @ 640 steps @ 1080p,
 frame shows the 047 look (blazing beamed disk, photon ring, lensed stars). Room tests 6/6
 (MAX_STEPS pin updated). Recorder doc: --headful required for motion clips. Sol publishes.
+
+## [093] 2026-07-19 — CORE-CODEX-01 — Boundary claim audit + final film release candidate
+
+Status: IMPLEMENTED / MECHANICALLY VALIDATED / PUBLICATION PENDING
+
+The OWNER explicitly authorized both geometric-bottleneck lines for the video, approved a short
+prepared lesson inside THE BOUNDARY, and authorized publishing Fable's final implementation pass.
+The product now treats the lines as a hypothesis to audit rather than a conclusion to repeat.
+
+`THE BEAUTIFUL WRONG ANSWER` is a new prepared Boundary scene. It separates four claims that the
+original sentence compressed together: representation geometry survives; the ReLU/CPWL statement
+survives only in a bounded form and is not a description of the whole modern transformer; a
+"geodesic through human thought" is an analogy, not the model's mechanism; and physics does not
+establish that hallucination is inevitable. The refined receipt is: `YOUR INTUITION SURVIVED. THE
+EXPLANATION DIDN'T.` The final working claim is that the danger is under-specified compression
+followed by confident reconstruction without a check—not compression alone.
+
+`reviews/052-core-codex-final-film.md` is the final spoken-copy authority. It preserves the OWNER's
+voice, opens on the beautiful false geodesic claim, shows the audit, connects token projection and
+black-hole projection without claiming identical mathematics, names Codex/GPT-5.6 implementation
+truthfully, and contains a no-fabrication fallback if a usable hosted trace is not recorded.
+
+Fable's late Hawking, Alcubierre, and probe-047 shader commits were independently inspected and
+integrated rather than merely credited. The exact candidate passes the production build, lint,
+application typecheck, 208/208 application tests, MCP typecheck, and 15/15 MCP tests. These are
+mechanical gates only; no new OWNER-comprehension, stranger-learning, hosted-trace, or visual-QA
+claim is inferred. The next entry must record the exact pushed commit and Sites deployment.

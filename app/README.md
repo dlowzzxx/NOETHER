@@ -50,7 +50,10 @@ smoke on Windows for the pinned vinext version.
 - The standalone route is deterministic; the pre-W4 hosted GPT-5.6 trace closed transport only, and
   the post-W4 five-tool exemplar remains an OWNER video/evidence milestone.
 - The Intuition Lab compiler remains central-force mechanics only, with two frozen experiments.
-- THE BOUNDARY is explicitly a physics-inspired analogy, not a claim about model internals.
+- THE BOUNDARY is explicitly a physics-inspired analogy, not a claim about model internals. Its
+  prepared Beautiful Wrong Answer case separates supported representation geometry, bounded ReLU
+  CPWL structure, a thought-geodesic analogy, and the unsupported claim that physics makes
+  hallucination inevitable before the learner runs the shared-codebook counterexample.
 - Mission and Conservation use fixed scoped models/evidence; neither is a general simulator.
 - Black-Hole Flight uses one live WebGL2 Schwarzschild surface: bounded per-fragment null-geodesic
   spatial paths sample a procedural sky and simplified volumetric disk, followed by a bloom pass.

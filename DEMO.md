@@ -1,4 +1,9 @@
-# DEMO.md — protected 2:55 film path
+# DEMO.md — final film authority and retired prototype path
+
+> **FINAL AUTHORITY:** record from `reviews/052-core-codex-final-film.md` after the release named in
+> `RELEASE.md` is public. Its claim-audit cut, Codex/GPT-5.6 attribution, hosted-trace fallback, and
+> 2:57 hard ceiling supersede every spoken line below. The remainder of this document is retained as
+> timing and rejected-prototype history only.
 
 > **RESET-3 HOLD:** This museum path is superseded and must not be recorded. VIDEO-3 is written only
 > after the Curiosity Engine vertical slice, playable Artemis parity, Neural Orbit Lab, and hosted

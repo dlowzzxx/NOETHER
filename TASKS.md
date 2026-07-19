@@ -1,9 +1,28 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **W9 LIVE-GEODESIC FLIGHT PUBLIC / OWNER LEARNING GATE OPEN.** Sites version 29 serves commit
-`b7e2e37f914da9776d0c421524e5e1fad34129eb`. The build compiles, lints, typechecks, and passes
-207/207 application tests. Public inspection covered the adaptive live ray field and seven-chapter
-rail; no mechanical pass is promoted into an owner-learning claim.
+Status: **W10 CLAIM AUDIT + FINAL FILM VALIDATED / PUBLIC RELEASE PENDING.** The exact candidate
+build compiles, lints, typechecks, and passes 208/208 application tests plus 15/15 MCP tests. Sites
+version 29 still serves the prior W9 commit until this candidate is committed and published. No
+mechanical pass is promoted into an owner-learning claim.
+
+## W10 — THE INTUITION SURVIVES; THE EXPLANATION EARNS A VERDICT — DECISIONS [093]
+
+- [R] **W10.1 PREPARED BOUNDARY CLAIM AUDIT** `[CORE-CODEX-01 / EXEC-PRODUCT]`
+  - Add one worked lesson before the free-form encoder. It preserves the learner's compression
+    intuition, then types four materially different claims as `SURVIVES`, `SURVIVES · BOUNDED`,
+    `ANALOGY · NOT MECHANISM`, or `NOT ESTABLISHED`.
+  - The earned receipt is: **YOUR INTUITION SURVIVED. THE EXPLANATION DIDN'T.** The refined claim is
+    narrower and testable: under-specified compression followed by confident reconstruction without
+    a check is dangerous; compression alone does not prove hallucination.
+- [R] **W10.2 FINAL FILM AUTHORITY** `[CORE-CODEX-01 + OWNER]`
+  - `reviews/052-core-codex-final-film.md` supersedes earlier spoken copy. It uses the owner's two
+    geometric-bottleneck lines without promoting literal thought-geodesics, universal CPWL claims,
+    or physical inevitability. Target runtime is 2:42–2:55 with an honest hosted-trace fallback.
+- [R] **W10.3 INTEGRATE FABLE'S FINAL VISUAL PASS** `[CORE-CODEX-01]`
+  - Preserve Fable's animated Hawking/Alcubierre changes and the wholesale probe-047 shader
+    transplant, review their honesty boundary, and release them with the Codex-authored claim audit.
+  - **Candidate evidence:** application build, lint, typecheck, 208/208 tests; MCP typecheck and
+    15/15 tests. Public deployment and exact version/deployment IDs remain open in this row.
 
 ## W9 — THE BEAUTIFUL THING IS THE COMPUTED THING — DECISIONS [085]
 

@@ -6,6 +6,29 @@ replaces it with a graph-compression and adversarial-claim experiment inside the
 Black holes return only through a literal, separately scoped astrophysics model. Preserve this file
 as rejected-design history.
 
+## 0. 2026-07-19 bounded successor inside THE BOUNDARY
+
+The retired Hallucination Horizon does not return. The live `/cosmos` route now contains one short
+prepared claim audit, **THE BEAUTIFUL WRONG ANSWER**, between the keyhole analogy and the learner's
+encoder experiment. It applies NOETHER's method to the hypothesis that inspired the product:
+
+> Hallucination can emerge when a rich, multidimensional representation is forced through a narrow
+> one-dimensional keyhole and missing structure is confidently reconstructed.
+
+The audit preserves four separate outcomes instead of collapsing them into one answer:
+
+- high-dimensional representation geometry: **supported analytical lens**;
+- ReLU piecewise-linear regions: **supported but bounded to relevant subnetworks**, not the whole
+  modern Transformer;
+- “geodesic through human thought”: **analogy, not an established inference mechanism**;
+- “physics makes hallucination inevitable”: **not established**.
+
+Its receipt is the refined thesis: **the danger is not compression alone; it is under-specified
+compression followed by confident reconstruction without a check.** The next encoder experiment is
+the counterexample: a lower-dimensional boundary can support exact reconstruction when capacity
+and a shared codebook carry the missing structure. This is a prepared educational case, not a
+claim to visualize GPT-5.6 internals.
+
 Historical status: **OWNER-RESET CORE ROOM.** The repaired v1 route remains useful code, but its polite SVG
 diagram is not the final experience. This contract replaces the former luxury/gated framing. It
 adds a visceral terrain and black-hole/lensing phenomenon without claiming a Transformer mechanism.

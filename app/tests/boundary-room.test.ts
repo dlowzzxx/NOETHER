@@ -9,6 +9,11 @@ import {
   decodeSharedBoundary,
   measureRawBoundary,
 } from "../lib/boundary/encoder.ts";
+import {
+  BOUNDARY_CLAIM_AUDIT,
+  BOUNDARY_HYPOTHESIS,
+  BOUNDARY_REFINED_CLAIM,
+} from "../lib/boundary/claim-audit.ts";
 
 test("raw boundary reconstruction counts only labels and relations that crossed", () => {
   const result = measureRawBoundary(["bottle", "outside", "inside", "sealed", "wall"]);
@@ -40,11 +45,25 @@ test("shared dictionary discloses where exact reconstruction stores its complexi
   assert.throws(() => decodeSharedBoundary("mystery-code"), /Unknown/);
 });
 
+test("the prepared audit preserves the intuition while bounding every mechanism claim", () => {
+  assert.match(BOUNDARY_HYPOTHESIS, /can emerge/i);
+  assert.doesNotMatch(BOUNDARY_HYPOTHESIS, /must|just a natural byproduct/i);
+  assert.deepEqual(
+    BOUNDARY_CLAIM_AUDIT.map((claim) => claim.label),
+    ["SURVIVES", "SURVIVES · BOUNDED", "ANALOGY · NOT MECHANISM", "NOT ESTABLISHED"],
+  );
+  assert.match(BOUNDARY_REFINED_CLAIM, /not compression alone/i);
+  assert.match(BOUNDARY_REFINED_CLAIM, /without a check/i);
+});
+
 test("THE BOUNDARY keeps every honesty label and a learner-authored ending", () => {
   const source = readFileSync(new URL("../app/cosmos/boundary-lab.tsx", import.meta.url), "utf8");
   const page = readFileSync(new URL("../app/cosmos/page.tsx", import.meta.url), "utf8");
   assert.match(page, /<BoundaryLab/);
   assert.match(source, /YOU ARE THE ENCODER/);
+  assert.match(source, /THE BEAUTIFUL WRONG ANSWER/);
+  assert.match(source, /AUDIT THE CLAIM/);
+  assert.match(source, /YOUR INTUITION SURVIVED\. THE EXPLANATION DIDN’T\./);
   assert.match(source, /not a proven model of our universe/i);
   assert.match(source, /different kinds of dimension/i);
   assert.match(source, /AI ANALOGY · NOT MECHANISM/);

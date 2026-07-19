@@ -57,6 +57,8 @@ test("COSMOS server-renders THE BOUNDARY before the learner-authored encoder rev
   assert.match(html, /A VOLUME/);
   assert.match(html, /VISUAL: PHYSICS-INSPIRED ANALOGY · NOT A CLAIM ABOUT MODEL INTERNALS/);
   assert.match(source, /YOU ARE THE ENCODER/);
+  assert.match(source, /THE BEAUTIFUL WRONG ANSWER/);
+  assert.match(source, /AUDIT THE CLAIM/);
   assert.match(source, /ADD A SHARED DICTIONARY/);
   assert.match(preservedLegacy, /Hallucination Horizon/);
   assert.doesNotMatch(html, /SEAL THE BOUNDARY|CODEBOOK BTL-ΔP-2500|YOU NOW KNOW/);

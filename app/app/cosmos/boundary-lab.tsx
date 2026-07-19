@@ -12,6 +12,11 @@ import {
   decodeSharedBoundary,
   measureRawBoundary,
 } from "@/lib/boundary/encoder";
+import {
+  BOUNDARY_CLAIM_AUDIT,
+  BOUNDARY_HYPOTHESIS,
+  BOUNDARY_REFINED_CLAIM,
+} from "@/lib/boundary/claim-audit";
 import { CourseRail } from "@/components/course/course-rail";
 import styles from "./boundary.module.css";
 
@@ -47,12 +52,21 @@ const SCENES = [
     caption: "A token stream is sequential, but it is not an AdS boundary and no holographic theorem guarantees that a reader can recover every relationship. Serialization and under-specification can contribute to some failures; they do not explain every hallucination.",
   },
   {
+    title: "THE BEAUTIFUL WRONG ANSWER",
+    truth: "PREPARED CLAIM AUDIT",
+    durationMs: Number.POSITIVE_INFINITY,
+    caption: "A compelling analogy can contain several different claims. Audit them separately before turning any of them into a mechanism.",
+  },
+  {
     title: "YOU ARE THE ENCODER",
     truth: "INTERACTIVE TOY · NOT AN LLM",
     durationMs: Number.POSITIVE_INFINITY,
     caption: "Choose what crosses the boundary. Reconstruct from those symbols alone. Then add the structure that makes an exact code possible—and see where the missing information was hiding.",
   },
 ] as const;
+
+const CLAIM_AUDIT_SCENE = 5;
+const ENCODER_SCENE = 6;
 
 const CONCEPTS = [
   { id: "bottle", label: "BOTTLE", x: -.78, y: -.18, z: .24 },
@@ -430,6 +444,105 @@ function drawKeyholeScene(context: CanvasRenderingContext2D, width: number, heig
   text(context, "1-D TOKEN ORDER", slitX + 20, graphY + 165, DESIGN_COLORS.engine, "left", compact ? 8 : 10);
 }
 
+function drawClaimAuditScene(
+  context: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  now: number,
+  revealed: boolean,
+) {
+  const compact = width < 820;
+  const centerX = width * (compact ? .5 : .68);
+  const centerY = height * .47;
+  const radius = Math.min(width, height) * (compact ? .22 : .30);
+  const phase = now * .00024;
+
+  context.save();
+  context.translate(centerX, centerY);
+  context.rotate(-.12);
+
+  for (let row = -6; row <= 6; row += 1) {
+    context.beginPath();
+    for (let stepIndex = 0; stepIndex <= 72; stepIndex += 1) {
+      const t = stepIndex / 72;
+      const localX = (t - .5) * radius * 2.1;
+      const crease = Math.abs(localX) * .16 * Math.sign(row || 1);
+      const wave = Math.sin(t * Math.PI * 3 + phase + row * .38) * radius * .035;
+      const localY = row * radius * .085 + crease + wave;
+      if (stepIndex === 0) context.moveTo(localX, localY);
+      else context.lineTo(localX, localY);
+    }
+    context.strokeStyle = withAlpha(row === 0 ? DESIGN_COLORS.learner : DESIGN_COLORS.gpt, row === 0 ? .62 : .13);
+    context.lineWidth = row === 0 ? 1.8 : .75;
+    context.stroke();
+  }
+
+  for (let column = -8; column <= 8; column += 1) {
+    const localX = column / 8 * radius;
+    context.beginPath();
+    for (let row = -6; row <= 6; row += 1) {
+      const localY = row * radius * .085 + Math.abs(localX) * .16 * Math.sign(row || 1);
+      if (row === -6) context.moveTo(localX, localY);
+      else context.lineTo(localX, localY);
+    }
+    context.strokeStyle = withAlpha(DESIGN_COLORS.paperMuted, .08);
+    context.lineWidth = .65;
+    context.stroke();
+  }
+
+  const traveler = ((now * .00012) % 1) * Math.PI * 2;
+  const travelerX = Math.cos(traveler) * radius * .74;
+  const travelerY = Math.sin(traveler * 1.5) * radius * .16 + Math.abs(travelerX) * .12;
+  context.shadowColor = DESIGN_COLORS.learner;
+  context.shadowBlur = 18;
+  context.fillStyle = DESIGN_COLORS.learner;
+  context.beginPath();
+  context.arc(travelerX, travelerY, 4, 0, Math.PI * 2);
+  context.fill();
+  context.shadowBlur = 0;
+  context.restore();
+
+  const slitX = centerX + radius * 1.32;
+  const slitHeight = radius * 1.1;
+  const slit = context.createLinearGradient(0, centerY - slitHeight, 0, centerY + slitHeight);
+  slit.addColorStop(0, "transparent");
+  slit.addColorStop(.2, withAlpha(DESIGN_COLORS.learner, .9));
+  slit.addColorStop(.8, withAlpha(DESIGN_COLORS.learner, .9));
+  slit.addColorStop(1, "transparent");
+  context.fillStyle = slit;
+  context.fillRect(slitX, centerY - slitHeight, 2, slitHeight * 2);
+
+  const labels = revealed
+    ? [
+      ["REPRESENTATION GEOMETRY", DESIGN_COLORS.engine],
+      ["RELU FOLDS · BOUNDED", DESIGN_COLORS.engine],
+      ["THOUGHT GEODESIC · ANALOGY", DESIGN_COLORS.gpt],
+      ["PHYSICS FORCES IT · NOT ESTABLISHED", DESIGN_COLORS.vermilion],
+    ] as const
+    : [["ONE BEAUTIFUL SENTENCE", DESIGN_COLORS.paperMuted]] as const;
+
+  labels.forEach(([label, color], index) => {
+    const y = centerY + (index - (labels.length - 1) / 2) * (compact ? 30 : 42);
+    const pulse = .55 + .35 * Math.sin(now * .0013 + index * .9);
+    context.strokeStyle = withAlpha(color, pulse);
+    context.lineWidth = 1.2;
+    context.beginPath();
+    context.moveTo(slitX + 8, centerY);
+    context.bezierCurveTo(slitX + 34, centerY, slitX + 52, y, slitX + 82, y);
+    context.stroke();
+    context.fillStyle = color;
+    context.beginPath();
+    context.arc(slitX + 82, y, revealed ? 3.5 : 4.5, 0, Math.PI * 2);
+    context.fill();
+    if (!compact) text(context, label, slitX + 96, y + 4, color, "left", 9);
+  });
+
+  if (!compact) {
+    text(context, "ANALYSIS CAN MEASURE GEOMETRY", centerX, centerY + radius + 54, DESIGN_COLORS.gpt, "center", 10);
+    text(context, "≠ THE MODEL SOLVES A GEODESIC THROUGH HUMAN THOUGHT", centerX, centerY + radius + 75, DESIGN_COLORS.vermilion, "center", 10);
+  }
+}
+
 function drawEncoderScene(
   context: CanvasRenderingContext2D,
   width: number,
@@ -501,6 +614,7 @@ function drawScene(
   selectedIds: ReadonlySet<string>,
   sealed: boolean,
   dictionary: boolean,
+  auditRevealed: boolean,
 ) {
   drawBackground(context, width, height, now);
   if (scene === 0) drawVolumeScene(context, width, height, now, progress);
@@ -508,7 +622,8 @@ function drawScene(
   if (scene === 2) drawAdsScene(context, width, height, now, progress);
   if (scene === 3) drawDimensionsScene(context, width, height, now, progress);
   if (scene === 4) drawKeyholeScene(context, width, height, now, progress);
-  if (scene === 5) drawEncoderScene(context, width, height, now, selectedIds, sealed, dictionary);
+  if (scene === CLAIM_AUDIT_SCENE) drawClaimAuditScene(context, width, height, now, auditRevealed);
+  if (scene === ENCODER_SCENE) drawEncoderScene(context, width, height, now, selectedIds, sealed, dictionary);
 }
 
 export function BoundaryLab() {
@@ -520,12 +635,14 @@ export function BoundaryLab() {
   const selectedRef = useRef<ReadonlySet<string>>(new Set());
   const sealedRef = useRef(false);
   const dictionaryRef = useRef(false);
+  const auditRevealedRef = useRef(false);
   const [scene, setScene] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [selected, setSelected] = useState<readonly string[]>([]);
   const [sealed, setSealed] = useState(false);
   const [dictionary, setDictionary] = useState(false);
+  const [auditRevealed, setAuditRevealed] = useState(false);
 
   const selectedSet = useMemo(() => new Set(selected), [selected]);
   const rawDiff = useMemo(() => selected.length === 5 ? measureRawBoundary(selected) : null, [selected]);
@@ -534,6 +651,7 @@ export function BoundaryLab() {
   useEffect(() => { selectedRef.current = selectedSet; }, [selectedSet]);
   useEffect(() => { sealedRef.current = sealed; }, [sealed]);
   useEffect(() => { dictionaryRef.current = dictionary; }, [dictionary]);
+  useEffect(() => { auditRevealedRef.current = auditRevealed; }, [auditRevealed]);
   useEffect(() => {
     const canvas = canvasRef.current;
     return canvas ? armCanvasMotionGate(canvas) : undefined;
@@ -621,6 +739,7 @@ export function BoundaryLab() {
         selectedRef.current,
         sealedRef.current,
         dictionaryRef.current,
+        auditRevealedRef.current,
       );
       recordCanvasMotionFrame(canvas);
     };
@@ -644,6 +763,7 @@ export function BoundaryLab() {
       togglePause();
     } else if (event.key.toLowerCase() === "r") {
       event.preventDefault();
+      setAuditRevealed(false);
       goTo(0);
     }
   };
@@ -664,7 +784,9 @@ export function BoundaryLab() {
   };
 
   const definition = SCENES[scene];
-  const isEncoder = scene === SCENES.length - 1;
+  const isAudit = scene === CLAIM_AUDIT_SCENE;
+  const isEncoder = scene === ENCODER_SCENE;
+  const isInteractive = isAudit || isEncoder;
 
   return <main className={styles.lab} style={DESIGN_CSS_VARIABLES} data-scene={scene}>
     <CourseRail active="boundary" />
@@ -673,8 +795,8 @@ export function BoundaryLab() {
       className={styles.canvas}
       data-motion-animates="true"
       tabIndex={0}
-      aria-label={`THE BOUNDARY scene ${scene + 1} of ${SCENES.length}. ${isEncoder ? "Use the encoder controls." : "Press Enter or Right Arrow for the next scene."}`}
-      onClick={isEncoder ? undefined : advance}
+      aria-label={`THE BOUNDARY scene ${scene + 1} of ${SCENES.length}. ${isEncoder ? "Use the encoder controls." : isAudit ? "Use the claim-audit controls." : "Press Enter or Right Arrow for the next scene."}`}
+      onClick={isInteractive ? undefined : advance}
       onKeyDown={handleCanvasKey}
     />
 
@@ -689,9 +811,9 @@ export function BoundaryLab() {
       {scene === 1 && <code>S<sub>BH</sub> = k<sub>B</sub>c³A / (4Gℏ)</code>}
     </section>
 
-    <nav className={styles.playback} aria-label="Boundary playback">
-      {!reducedMotion && <button type="button" onClick={togglePause}>{paused ? "PLAY" : "PAUSE"}</button>}
-      {!isEncoder && <button type="button" data-primary-action onClick={advance}>{reducedMotion ? "NEXT SCENE" : "SKIP TO NEXT"}</button>}
+    <nav className={styles.playback} aria-label="Boundary playback" data-interactive={isInteractive}>
+      {!isInteractive && !reducedMotion && <button type="button" onClick={togglePause}>{paused ? "PLAY" : "PAUSE"}</button>}
+      {!isInteractive && <button type="button" data-primary-action onClick={advance}>{reducedMotion ? "NEXT SCENE" : "SKIP TO NEXT"}</button>}
       <Link href="/?free=1" data-free-play>FREE PLAY</Link>
     </nav>
 
@@ -702,6 +824,29 @@ export function BoundaryLab() {
         </button>
       </li>)}
     </ol>
+
+    {isAudit && <section className={styles.claimAudit} aria-label="Prepared claim audit">
+      <span>YOUR HYPOTHESIS · PREPARED CASE</span>
+      <h2>{auditRevealed ? "A good question. A mixed answer." : "Does this beautiful sentence survive?"}</h2>
+      {!auditRevealed ? <>
+        <blockquote>“{BOUNDARY_HYPOTHESIS}”</blockquote>
+        <p>Do not accept or reject it as one block. Split the sentence into claims, then ask what each one actually establishes.</p>
+        <button className={styles.primary} type="button" data-primary-action onClick={() => setAuditRevealed(true)}>AUDIT THE CLAIM</button>
+      </> : <>
+        <div className={styles.claimGrid}>
+          {BOUNDARY_CLAIM_AUDIT.map((claim) => <article key={claim.id} data-verdict={claim.label}>
+            <span>{claim.label}</span>
+            <b>{claim.title}</b>
+            <p>{claim.detail}</p>
+          </article>)}
+        </div>
+        <aside className={styles.receipt}>
+          <span>YOUR INTUITION SURVIVED. THE EXPLANATION DIDN’T.</span>
+          <p>{BOUNDARY_REFINED_CLAIM}</p>
+        </aside>
+        <button className={styles.primary} type="button" data-primary-action onClick={advance}>TEST THE KEYHOLE YOURSELF →</button>
+      </>}
+    </section>}
 
     {isEncoder && <section className={styles.encoder} aria-label="You are the encoder">
       <span>BOUNDARY CAPACITY · FIVE VISIBLE LABELS</span>

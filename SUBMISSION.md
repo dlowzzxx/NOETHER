@@ -10,14 +10,20 @@ exemplar, the `/feedback` Session ID, and the public video. Product facts below 
 
 ## Short tagline — under 200 characters
 
-An AI literacy lab where learners predict, test, and trace what a confident answer lost—through
-playable physics, a real benchmark failure, and a GPT-powered Question Lab.
+Turn beautiful AI answers into testable claims. Predict, play, and inspect what survived through
+computed physics, a real broken benchmark, and a GPT-5.6 Question Lab.
 
 ## Inspiration
 
 AI can answer a student before the student has had time to form a model of their own. That speed is
 useful, but it can collapse several possible meanings into one polished response and make fluency
 feel like evidence.
+
+The project began with exactly that failure. I asked an AI whether string theory, geometry, and
+neural-network hallucination might connect. It replied that transformers calculate geodesics
+through the curvature of human thought: a beautiful explanation that collapsed supported facts,
+bounded mathematics, metaphor, and an unsupported mechanism into one sentence. The question was
+valuable. The answer had erased the labels needed to evaluate it.
 
 The problem became personal during an audit of an earlier orbital PINN project. A result that looked
 like a dramatic model failure turned out to be a worse failure in the answer sheet: the legacy
@@ -39,8 +45,12 @@ The public course moves through four connected acts:
 1. **The Keyhole** makes serialization visible. A cinematic thought graph is forced into a
    one-dimensional token stream; relationships are lost, merged, or reconstructed. **THE BOUNDARY**
    then contrasts lossy encoding with the structured boundary descriptions studied in black-hole
-   thermodynamics and holography. It explicitly labels the AI comparison as an analogy, not a claim
-   about model internals.
+   thermodynamics and holography. A prepared case, **THE BEAUTIFUL WRONG ANSWER**, audits the
+   hypothesis that inspired NOETHER: high-dimensional representation geometry survives; ReLU
+   piecewise-linear regions survive only as a bounded statement; a “geodesic through human thought”
+   remains analogy; and physics-forced hallucination is not established. The learner then runs a
+   counterexample showing that fewer dimensions need not lose information when capacity and a
+   shared codebook make exact reconstruction possible.
 2. **The Detector** turns intuition into play. Learners predict before changing a sealed bottle,
    firing Newton's cannonball, steering an Artemis-inspired mission, or bending light around a
    Schwarzschild black hole. Every success forks into **VARY IT / CARRY IT / FREE PLAY** instead of
@@ -54,10 +64,9 @@ The public course moves through four connected acts:
    specifying what to change, hold fixed, measure, predict, and reflect on. “Unsupported” is never
    the final activity, and an unrelated Orbit experiment is never substituted.
 
-Our deliberately narrow novelty claim is the one we can defend: **NOETHER is the only Build Week /
-public Education product we know that chains keyhole compression → prediction in a physics world →
-a named, audited real benchmark lie → live host-model tools under a constitution.** If a
-counterexample demonstrates that full chain, we will retreat from the claim.
+Our deliberately narrow novelty is the complete chain: **keyhole compression → an audit separating
+analogy from mechanism → prediction in a physics world → a named, audited real benchmark lie → live
+host-model tools under a constitution.**
 
 NOETHER does not decide that an idea is true, grade a learner's intelligence, or treat GPT prose as
 numerical evidence. The learner owns the question and prediction; GPT owns interpretations and
@@ -86,6 +95,12 @@ instrument, and a sealed CPU-float64 PINN/Hamiltonian comparison. The black-hole
 inside a live GPU-computed Schwarzschild ray field; the exact capture-edge experiment remains a
 separate measurement instrument with its own limits.
 
+Fable and Grok contributed adversarial planning and review. During an explicit, owner-authorized
+late polish window, Fable also implemented a bounded visual/copy pass for Hawking motion,
+Alcubierre flow, and the black-hole shader. `CORE-CODEX-01` reviewed and integrated that work, added
+the final Boundary claim audit, and owns the validated release. Codex with GPT-5.6 remains the
+primary implementation task and model for the majority of the core functionality.
+
 ## Challenges we ran into
 
 The hardest challenge was not adding features; it was making every feature teach. Early builds were
@@ -110,6 +125,8 @@ deployment instead of trusting local screenshots.
   ending at “unsupported.”
 - An Apps SDK branch-card widget with one-tap learner choice and a complete text fallback.
 - A prediction-before-reveal architecture enforced by code, not motivational copy.
+- A prepared claim audit that attacks the project's own founding hypothesis and preserves a useful
+  intuition without promoting its false mechanism.
 - A real audited benchmark failure presented as Case File No. 1, with the exciting but unsupported
   legacy headline quarantined.
 - A preregistered six-run neural dynamics comparison whose frozen classifier returned
@@ -122,8 +139,10 @@ deployment instead of trusting local screenshots.
 
 ## What we learned
 
-Prediction-before-reveal is not a slogan; it has to be a state transition. A model can conserve
-energy and still learn the wrong thing. A low numerical error can hide a bad domain. A benchmark can
+Prediction-before-reveal is not a slogan; it has to be a state transition. A useful analogy is not
+a mechanism, and a lower-dimensional representation is not automatically lossy. The danger is
+under-specified compression followed by confident reconstruction without a check. A model can
+conserve energy and still learn the wrong thing. A low numerical error can hide a bad domain. A benchmark can
 be the weakest part of an evaluation. Fewer dimensions do not automatically imply loss: exact
 recovery can exist when enough capacity and a shared code are present. Without such a guarantee,
 the honest response is not panic or blind trust—it is to predict, measure, and inspect the diff.
@@ -139,7 +158,9 @@ After Build Week, we want to test the course with students and teachers, study w
 transfer to unfamiliar AI answers, and publish new Question Lab adapters only when they have honest
 measurement contracts. We also want to extend the scientific worlds carefully: Kerr rotation,
 stronger Hamiltonian baselines, richer mission dynamics, and educator-authored Learning Probe
-templates. These are directions, not claims about the current release.
+templates. A quote-backed Thought Atlas would preserve the source questions as a branching graph of
+derivations, analogies, conflicts, and open experiments instead of collapsing months of thought into
+one canonical summary. These are directions, not claims about the current release.
 
 ## Built with
 
@@ -173,8 +194,10 @@ and new work are itemized in `PROVENANCE.md`.
 - Allowed fallback: NOETHER is **built to train the reflex** to predict, measure, and inspect what an
   answer left out.
 - Do not call the boundary cinema a model-internals visualization, string theory an explanation of
-  transformers, the Hawking cartoon a derivation, or the live exterior DNGR, Kerr/Gargantua,
-  GRMHD, full covariant radiative transfer, or an astrophysical plasma forecast.
+  transformers, the complete transformer CPWL, representation trajectories literal thought
+  geodesics, physics a proof that hallucination is inevitable, the Hawking cartoon a derivation, or
+  the live exterior DNGR, Kerr/Gargantua, GRMHD, full covariant radiative transfer, or an
+  astrophysical plasma forecast.
 - Do not call the PINN a discovered law, the sealed result a general HNN victory, or the quarantined
   legacy case a catastrophic model failure.
 - Do not call the Apps SDK trace “live GPT-5.6” in the video until the post-W4 exemplar is recorded

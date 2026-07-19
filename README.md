@@ -1,4 +1,4 @@
-# NOETHER — Compression breaks information. Measurement catches the breaks.
+# NOETHER — When compression breaks information, measurement catches the break.
 
 NOETHER is an Education project for a specific AI-era problem: a confident answer can arrive before
 a learner has formed a prediction, compared meanings, or asked what evidence would separate them.
@@ -18,7 +18,9 @@ It turns that missing thinking step into a playable method.
 
 1. **The Keyhole** — watch a structured thought become a one-dimensional stream. THE BOUNDARY then
    contrasts lossy encoding with physics cases where exact recovery depends on enough capacity and a
-   shared structure. The AI comparison is labeled analogy, not mechanism.
+   shared structure. Its prepared **Beautiful Wrong Answer** case audits the project's own origin
+   hypothesis—representation geometry survives, ReLU folds stay bounded, “thought geodesics” remain
+   analogy, and physics-forced hallucination is not established.
 2. **The Detector** — predict before changing a sealed bottle, firing Newton's cannonball, steering
    an Artemis-inspired mission, or bending light around a Schwarzschild black hole.
 3. **The Case** — investigate a real June audit in which the “correct answer” was the broken part,
@@ -51,9 +53,9 @@ OpenAI API key, ChatGPT cookie, or account credential; ChatGPT hosts the model.
 
 ## The evidence spine
 
-The project's narrow novelty is the complete chain, not any one visual: **keyhole compression →
-prediction in a physics world → a named, audited real benchmark lie → live host-model tools under a
-constitution.**
+The project's narrow novelty is the complete chain, not any one visual: **keyhole compression → a
+claim audit that separates analogy from mechanism → prediction in a physics world → a named,
+audited real benchmark lie → live host-model tools under a constitution.**
 
 - **June Case File:** a legacy orbital scenario placed periapsis about 3,197 km inside Earth. At one
   nominal orbit the exported hybrid was about 1.02 km from analytic Kepler, while the coarse legacy
@@ -81,8 +83,9 @@ The exact claim limits, hashes, and two still-open OWNER records are in
   null-geodesic path shapes and lets the learner bracket the analytic capture edge.
 - **The Alcubierre counterfactual** visualizes metric surgery, negative-energy requirements, and
   the distinction between changing geometry and escaping an already-defined global event horizon.
-- **THE BOUNDARY** lets the learner become the encoder and measure what five bare labels lose before
-  adding the shared codebook that makes exact reconstruction possible.
+- **THE BOUNDARY** first attacks the project's own geometry/hallucination hypothesis, then lets the
+  learner become the encoder and measure what five bare labels lose before adding the shared
+  codebook that makes exact reconstruction possible.
 
 ## Routes
 
@@ -112,8 +115,24 @@ boundaries, and repeated unbriefed product verdicts into:
 - the sealed neural-dynamics pipeline, provenance manifests, and evidence quarantine;
 - public Sites releases, regression suites, release gates, and this claim registry.
 
-Fable and Grok served as planning/review voices. They did not replace the primary Codex build. The
-append-only rationale is in `DECISIONS.md`; executable status is in `TASKS.md`.
+Fable and Grok contributed adversarial planning and review. Under an explicit late owner grant,
+Fable also implemented a bounded final visual/copy pass covering Hawking motion, Alcubierre flow,
+and the black-hole shader transplant. `CORE-CODEX-01` reviewed and integrated that pass, added the
+prepared Boundary claim audit, and owns the final validated release. This does not change the
+majority-core Codex attribution. The append-only rationale is in `DECISIONS.md`; executable status
+is in `TASKS.md`.
+
+## Repository guide
+
+The judge-facing repository keeps the executable product and the records needed to audit it:
+
+- `README.md`, `SUBMISSION.md`, and `OWNER-RUNBOOK.md` explain setup, judging, and the final close;
+- `EVIDENCE.md`, `PROVENANCE.md`, and `RELEASE.md` bind claims to artifacts and release state;
+- `DECISIONS.md`, `TASKS.md`, and the curated `reviews/` records preserve the build rationale.
+
+Raw private chats, credentials, local assistant state, temporary recordings, and unrelated design
+drafts are deliberately excluded. More files are not more evidence when they expose private context
+or contradict the final release.
 
 ## Run locally
 

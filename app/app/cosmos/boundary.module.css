@@ -140,7 +140,7 @@
   left: 18px;
   z-index: 4;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 0;
   width: auto;
   margin: 0;
@@ -149,6 +149,78 @@
   background: rgba(4, 6, 12, .68);
   list-style: none;
 }
+
+.claimAudit {
+  position: absolute;
+  top: 176px;
+  right: clamp(18px, 4vw, 58px);
+  z-index: 8;
+  display: grid;
+  gap: 14px;
+  width: min(610px, calc(100vw - 36px));
+  max-height: calc(100vh - 286px);
+  max-height: calc(100svh - 286px);
+  overflow-y: auto;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid var(--gpt);
+  background: rgba(4, 6, 12, .95);
+  box-shadow: 0 22px 80px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(14px);
+}
+
+.claimAudit > span {
+  color: var(--gpt);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.claimAudit h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(30px, 3.4vw, 50px);
+  font-weight: 460;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+
+.claimAudit blockquote {
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--learner);
+  color: var(--paper);
+  background: rgba(238, 176, 84, .07);
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.32;
+}
+
+.claimAudit > p { margin: 0; color: #c4d2d9; font-size: 17px; line-height: 1.5; }
+
+.claimGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+.claimGrid article {
+  display: grid;
+  gap: 6px;
+  min-height: 148px;
+  padding: 13px;
+  border: 1px solid #334955;
+  background: rgba(13, 25, 32, .72);
+}
+
+.claimGrid article > span {
+  color: var(--gpt);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .07em;
+}
+
+.claimGrid article[data-verdict^="SURVIVES"] > span { color: var(--engine); }
+.claimGrid article[data-verdict^="NOT"] > span { color: var(--vermilion); }
+.claimGrid b { color: var(--paper); font-size: 17px; line-height: 1.22; }
+.claimGrid p { margin: 0; color: #aebfc7; font-size: 14px; line-height: 1.4; }
 
 .sceneRail button {
   display: grid;
@@ -279,12 +351,15 @@
   letter-spacing: .05em;
 }
 
-.lab[data-scene="5"] .caption { width: min(440px, 40vw); }
-.lab[data-scene="5"] .caption h1 { font-size: clamp(36px, 5vw, 72px); }
+.lab[data-scene="5"] .caption,
+.lab[data-scene="6"] .caption { width: min(440px, 40vw); }
+.lab[data-scene="5"] .caption h1,
+.lab[data-scene="6"] .caption h1 { font-size: clamp(36px, 5vw, 72px); }
 
 @media (max-width: 1050px) {
   .caption { width: min(470px, calc(55vw - 30px)); }
   .caption h1 { font-size: clamp(36px, 5vw, 68px); }
+  .claimAudit { top: 198px; width: min(520px, 50vw); }
   .encoder { top: 198px; width: min(470px, 48vw); }
 }
 
@@ -295,11 +370,15 @@
   .caption p { max-width: 560px; }
   .playback { top: 124px; right: 10px; left: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .playback button, .playback a { padding: 0 8px; }
-  .sceneRail { top: auto; right: 12px; bottom: 50px; left: 12px; grid-template-columns: repeat(6, minmax(0, 1fr)); width: auto; transform: none; }
+  .playback[data-interactive="true"] { display: block; }
+  .playback[data-interactive="true"] a { min-height: 48px; }
+  .sceneRail { top: auto; right: 12px; bottom: 50px; left: 12px; grid-template-columns: repeat(7, minmax(0, 1fr)); width: auto; transform: none; }
   .sceneRail button { display: grid; place-items: center; min-height: 44px; }
   .sceneRail span { display: none; }
+  .claimAudit { top: 184px; right: 14px; left: 14px; width: auto; max-height: calc(100svh - 306px); }
   .encoder { top: 184px; right: 14px; left: 14px; width: auto; max-height: calc(100svh - 306px); }
-  .lab[data-scene="5"] .caption { display: none; }
+  .lab[data-scene="5"] .caption,
+  .lab[data-scene="6"] .caption { display: none; }
   .truthLine span:nth-child(2) { display: none; }
 }
 
@@ -312,6 +391,8 @@
   .playback { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .playback button:first-child { display: none; }
   .conceptGrid { grid-template-columns: 1fr; }
+  .claimGrid { grid-template-columns: 1fr; }
+  .claimGrid article { min-height: 0; }
   .diff { grid-template-columns: 1fr; }
   .diff article { min-height: 70px; }
   .encoderActions { grid-template-columns: 1fr; }
