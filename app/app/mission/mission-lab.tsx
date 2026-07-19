@@ -405,8 +405,7 @@ export function MissionLab() {
       >
       <header className={styles.topBar} data-started={missionStarted}>
         <Link className={styles.wordmark} href="/" aria-label="Return to the NOETHER workbench">
-          <b>NOETHER</b>
-          <span>ARTEMIS LIVE</span>
+          <b>ARTEMIS LIVE</b>
         </Link>
         {missionStarted ? <><div className={styles.phaseReadout}>
           <span>PHASE {guidedPhaseOrdinal(runtime.phase)} / {GUIDED_PHASE_ORDER.length}</span>

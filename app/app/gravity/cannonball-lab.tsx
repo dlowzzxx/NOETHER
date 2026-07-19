@@ -154,7 +154,6 @@ export function CannonballLab() {
   return <main className={styles.lab} style={DESIGN_CSS_VARIABLES} data-fired={shots > 0}>
     <CourseRail active="detector" />
     <header className={styles.topbar}>
-      <Link href="/" className={styles.wordmark}><b>NOETHER</b><span>THE CURIOSITY ENGINE</span></Link>
       <div className={styles.routeTitle}><span>PLAYABLE WORLD</span><b>NEWTON&apos;S CANNONBALL</b></div>
       <nav aria-label="Other NOETHER worlds"><Link href="/mission">Artemis</Link><Link href="/orbit">Orbit Lab</Link></nav>
     </header>

@@ -679,7 +679,6 @@ export function BoundaryLab() {
     />
 
     <header className={styles.wordmark}>
-      <Link href="/">NOETHER</Link>
       <span>M-THEORY + HOLOGRAPHY · THE BOUNDARY</span>
     </header>
 
@@ -741,7 +740,7 @@ export function BoundaryLab() {
         </aside>
         <div className={styles.encoderActions}>
           <button type="button" onClick={resetEncoder}>RUN AGAIN</button>
-          <Link href="/gravity" data-primary-action>CARRY IT · TEST A WORLD →</Link>
+          <Link href="/" data-primary-action>FREE PLAY →</Link>
         </div>
       </>}
     </section>}

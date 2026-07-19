@@ -124,7 +124,7 @@ function viewDistance(view: RelativisticView, progress: number): number {
   const eased = progress * progress * (3 - 2 * progress);
   if (view === "approach") return 40 - 14 * eased;
   if (view === "retreat") return 26 + 16 * eased;
-  if (view === "crossing") return 26 - 17.5 * eased;
+  if (view === "crossing") return 26 - 23.4 * eased;
   return 26;
 }
 
@@ -279,7 +279,7 @@ export function RelativisticRenderer({ view, progress, paused, reducedMotion, on
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uDistance"), viewDistance(current.view, current.progress));
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uTilt"), 0.155 + orbitRef.current.pitch);
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uYaw"), orbitRef.current.yaw);
-        gl.uniform1f(gl.getUniformLocation(rayProgram, "uExposure"), 1.55);
+        gl.uniform1f(gl.getUniformLocation(rayProgram, "uExposure"), 1.9);
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uStepBudget"), stepBudget);
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uGrid"), current.gridVisible ? 1 : 0);
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uCrossing"), current.view === "crossing" ? current.progress : 0);
@@ -350,7 +350,6 @@ export function RelativisticRenderer({ view, progress, paused, reducedMotion, on
 
   useEffect(() => { requestFrame(); }, [gridVisible, paused, progress, quality, reducedMotion, requestFrame, view]);
 
-  const probeProgress = view === "approach" ? progress : view === "retreat" ? 1 - progress : 1;
   const radiusM = viewDistance(view, progress);
   return <section className={styles.relativisticRender} data-renderer={renderer} data-view={view} data-quality={quality}>
     <canvas
@@ -372,8 +371,7 @@ export function RelativisticRenderer({ view, progress, paused, reducedMotion, on
       <button type="button" aria-pressed={gridVisible} onClick={() => setGridVisible((visible) => !visible)}>{gridVisible ? "HIDE CURVATURE" : "REVEAL CURVATURE"}</button>
     </div>
     <div className={styles.rendererStatus} ref={statusRef}>INITIALIZING GPU PATHS…</div>
-    <div className={styles.probe} style={{ "--probe-progress": probeProgress } as CSSProperties} aria-hidden="true"><i /><b /><span /><em /></div>
-    <div className={styles.flightRange}><span>PROBE RANGE</span><b>{radiusM.toFixed(radiusM < 10 ? 2 : 1)}M</b><i style={{ "--range": Math.max(0, Math.min(1, (42 - radiusM) / 41)) } as CSSProperties} /></div>
+    <div className={styles.flightRange}><span>YOUR DISTANCE</span><b>{radiusM.toFixed(radiusM < 10 ? 2 : 1)}M</b><i style={{ "--range": Math.max(0, Math.min(1, (42 - radiusM) / 41)) } as CSSProperties} /></div>
     <div className={styles.cameraHint}>{cameraMoved ? "VIEW MOVED · DRAG AGAIN" : "DRAG · ORBIT THE COMPUTED SKY"}</div>
     <div className={styles.renderBoundary}>COMPUTED LIGHT PATHS · SCHWARZSCHILD · SIMPLIFIED VOLUMETRIC DISK · {renderer === "webgl2" ? "WEBGL2" : "CANVAS FALLBACK"}</div>
   </section>;

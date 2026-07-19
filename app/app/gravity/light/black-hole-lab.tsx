@@ -86,7 +86,7 @@ export function BlackHoleLab() {
 
   useEffect(() => {
     if (paused || view === "decision") return;
-    const duration = view === "approach" ? 18_000 : view === "retreat" ? 7_000 : 9_000;
+    const duration = view === "approach" ? 18_000 : view === "retreat" ? 7_000 : 14_000;
     if (reducedMotion) {
       motionProgressRef.current = 1;
       queueMicrotask(() => setMotionProgress(1));
@@ -322,7 +322,7 @@ export function BlackHoleLab() {
         <article className={styles.director}>
           <span>LIVE GPU LENS · {renderer === "webgl2" ? "COMPUTED LIGHT PATHS" : "CANVAS FALLBACK"}</span>
           <h1>Ride the light<br />toward the dark.</h1>
-          <p>Stars and moving plasma follow the same bounded curved-light paths. Drag the sky, then enter. In Bend Light, you will test one ray yourself.</p>
+          <p>Every pixel is a light path, bent by the hole. Drag to look around. Then fly in.</p>
           <button type="button" data-primary-action onClick={lastExit}>{motionProgress >= 1 || reducedMotion ? "CONTINUE · LAST EXIT" : "SKIP APPROACH"}</button>
         </article>
       </>}
@@ -340,7 +340,7 @@ export function BlackHoleLab() {
         </> : view === "crossing" ? <>
           <span>CHANGING OBSERVER · DISTANT IMAGE → INFALLER</span>
           <h1>No wall. No flash.<br />One lost direction.</h1>
-          <p>The distant signal fades and redshifts. For a freely falling probe at a large classical horizon, crossing is locally ordinary. The causal structure is what changes.</p>
+          <p>Home sees you slow, redden, freeze. You feel nothing — your clock just ticks. But every direction now points inward.</p>
         </> : <>
           <span>r ≈ 16M · SAFE EXTERIOR COMMIT POINT</span>
           <h1>Choose while “out” is still in the future.</h1>
@@ -361,14 +361,14 @@ export function BlackHoleLab() {
           <h1>{penroseStep === "entering" ? "The image becomes a worldline." : penroseStep === "complete" ? "Classical GR ends the line here." : "Try to send light home."}</h1>
           <blockquote>“If light is the fastest thing, why can’t it leave?”</blockquote>
           <p>{penroseStep === "entering"
-            ? "The green point is the same probe. We changed representation because an exterior image cannot show which futures remain possible."
+            ? "Same fall, new map. This diagram shows the one thing an image cannot: which futures are still possible."
             : penroseStep === "complete"
-              ? "The singularity is a spacelike future boundary in this classical model—not a location you can steer around. Quantum gravity must replace the endpoint."
+              ? "The singularity is not a place. It is a moment — everywhere in your future, like next Tuesday. What happens there needs physics nobody has yet."
               : signal === "inside" && signalProgress >= 1
-                ? "Your outward light ray still ends at r=0. It was not too slow; future null infinity is no longer in its causal future."
+                ? "Your light still ends at r=0. It was not too slow — the outside simply left its future."
                 : signal === "outside" && signalProgress >= 1
-                  ? "The earlier signal reached future null infinity because it was emitted before crossing. Same action, different causal future."
-                  : "After the horizon, even the outward-directed light cone points toward the classical singularity."}</p>
+                  ? "The earlier flash made it home. It left while home was still in its future. Same light, different future."
+                  : "Past the horizon, even outward points at the center."}</p>
           {penroseStep === "inside" && <button type="button" data-primary-action onClick={() => sendSignal("inside")}>SEND LIGHT OUT</button>}
           {penroseStep === "signal-done" && <>
             <div className={styles.penroseActions}>
@@ -390,7 +390,7 @@ export function BlackHoleLab() {
         <article className={styles.warpDirector}>
           <span>COUNTERFACTUAL METRIC SURGERY · NOT AN ESCAPE TECHNOLOGY</span>
           <h1>Can a warp bubble<br />beat the horizon?</h1>
-          <p>Not by outrunning light locally. The Alcubierre proposal changes the geometry around a bubble. That move inherits negative-energy, horizon-control, stability, and causality debts.</p>
+          <p>Nothing outruns light through space. The warp trick bends space itself around a bubble. The price: negative energy nobody has found in bulk — and a move that, aimed right, is also a time machine.</p>
           <label><span>ASSUMED BUBBLE SPEED</span><output>{warpSpeedC.toFixed(2)}c</output><input type="range" min=".25" max="2.5" step=".05" value={warpSpeedC} onChange={(event) => { setWarpSpeedC(Number(event.target.value)); setShowWarpReturn(false); }} /></label>
           <div className={styles.warpActions}>
             <button type="button" onClick={() => setShowWarpReturn((current) => !current)} disabled={warpSpeedC <= 1}>{showWarpReturn ? "HIDE RETURN LEG" : "ADD A RETURN LEG"}</button>
@@ -398,7 +398,7 @@ export function BlackHoleLab() {
           </div>
           <p className={styles.warpDebt}>{warpSpeedC <= 1
             ? "SUBLUMINAL · the path remains inside the ordinary light cone."
-            : "SUPERLUMINAL ASSUMPTION · the path leaves the old light cone. If a complete geometry permits escape, the old surface was not the final global event horizon."}</p>
+            : "SUPERLUMINAL ASSUMPTION · the path breaks out of the light cone. If a geometry truly allowed this escape, that surface was never the real horizon."}</p>
           {showWarpReturn && <p className={styles.warpFootnote}>With a suitable relative frame, controllable superluminal legs can form a closed causal loop. The picture exposes the price; it does not build the drive.</p>}
         </article>
         <div className={styles.evidenceStrip}><span>ALCUBIERRE METRIC · DERIVED</span><span>MACROSCOPIC NEGATIVE ENERGY · NOT AVAILABLE</span><span>BLACK-HOLE ESCAPE · NOT DEMONSTRATED</span></div>
@@ -409,7 +409,7 @@ export function BlackHoleLab() {
         <article className={styles.hawkingDirector}>
           <span>QUANTUM-FIELD PREDICTION · ASTROPHYSICAL GLOW NOT OBSERVED</span>
           <h1>The glow is real theory.<br />The ending is unknown.</h1>
-          <p>A solar-mass hole is about 6×10⁻⁸ K—far colder than the 2.725 K microwave background. Known holes absorb more from today&apos;s sky than this idealized Hawking output.</p>
+          <p>Black holes glow. Barely. A sun-mass hole runs sixty billionths of a degree — colder than empty space. Today every known hole drinks more light than it leaks. Wait long enough, and the glow wins.</p>
           <label><span>LOG₁₀ MASS / M☉</span><output>{Math.log10(massSolar).toFixed(1)}</output><input type="range" min="-10" max="2" step=".1" value={Math.log10(massSolar)} onChange={(event) => setMassSolar(10 ** Number(event.target.value))} /></label>
           <div><button type="button" onClick={() => setShowCartoon((current) => !current)}>{showCartoon ? "HIDE PAIR CARTOON" : "SHOW PAIR CARTOON"}</button><button type="button" data-primary-action onClick={runEvaporation}>{evaporationProgress >= 1 ? "REPLAY THE LONG GOODBYE" : evaporationRunning ? "RUNNING…" : "RUN THE LONG GOODBYE"}</button></div>
           {showCartoon && <p className={styles.heuristic}>PAIR-SPLITTING CARTOON · HEURISTIC, NOT HAWKING&apos;S DERIVATION</p>}
@@ -433,10 +433,10 @@ export function BlackHoleLab() {
           <span>THE INFORMATION PARADOX · CONTROLLED THEORY, NOT OBSERVATION</span>
           <h1>Random alone.<br />Structured together.</h1>
           <p>{informationProgress < 1
-            ? "Drop a recognizable pattern in. Hawking's semiclassical calculation makes each outgoing quantum look thermal. If the hole vanishes and nothing else carries the pattern, pure quantum evolution appears to become mixed."
+            ? "Drop a shape in. Every particle that leaks back out looks random — no trace of the shape. If the hole evaporates and the shape is truly gone, quantum mechanics itself breaks. That is the paradox."
             : informationChannel === "thermal"
-              ? "THERMAL-ONLY TOY · every quantum looks plausible, but the complete radiation never reconstructs what fell in. Entropy keeps rising."
-              : "UNITARY-SCRAMBLE TOY · no single quantum contains the answer. Late global correlations reconstruct the pattern while the Page curve falls."}</p>
+              ? "THERMAL-ONLY TOY · the radiation stays noise forever. The shape never comes back. This is Hawking's original alarm."
+              : "UNITARY TOY · no single particle knows the shape — but the whole radiation, read together, does. Late particles secretly correlate with early ones."}</p>
           <div className={styles.messagePicker} aria-label="Choose a message to drop into the teaching model">
             <button type="button" aria-pressed={informationMessage === "triangle"} onClick={() => setInformationMessage("triangle")}>△ TRIANGLE</button>
             <button type="button" aria-pressed={informationMessage === "wave"} onClick={() => setInformationMessage("wave")}>∿ WAVE</button>

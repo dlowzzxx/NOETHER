@@ -12,7 +12,7 @@ export function LearningLaunch({ onReplay }: { readonly onReplay: () => void }) 
     <section className={styles.launcher}>
       <span>NOETHER · LEARN BY TESTING</span>
       <h1>Choose a world.<br />Change one thing.</h1>
-      <p>Make a prediction, touch the model, and inspect what survives. No dashboard. No answer before your move.</p>
+      <p>Predict first. Then let the world answer.</p>
 
       <Link className={styles.primary} data-primary-action href="/gravity/light">
         <small>GUIDED COURSE · 8 MIN</small>
@@ -29,15 +29,9 @@ export function LearningLaunch({ onReplay }: { readonly onReplay: () => void }) 
 
       <details className={styles.advanced}>
         <summary>ADVANCED · APPLY YOUR OWN QUESTION WITH GPT-5.6</summary>
-        <p>The any-question Question Lab lives inside the NOETHER ChatGPT app. The public site contains the deterministic worlds; it does not pretend a keyword box understands you.</p>
+        <p>The any-question Lab lives in the NOETHER ChatGPT app. This site holds the deterministic worlds.</p>
       </details>
       <button className={styles.replay} type="button" onClick={onReplay}>REPLAY THE KEYHOLE</button>
     </section>
-
-    <aside className={styles.worldHint}>
-      <span>LIVE WORLD</span>
-      <b>Drag the amber velocity arrow.</b>
-      <p>The orbit behind the menu is already running.</p>
-    </aside>
   </section>;
 }

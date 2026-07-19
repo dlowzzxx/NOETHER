@@ -387,7 +387,6 @@ export function LawDuelLab({ onOpenCaseFile }: { readonly onOpenCaseFile: () => 
 
   return <main className={styles.lab} style={DESIGN_CSS_VARIABLES} data-complete={complete}>
     <header className={styles.topbar}>
-      <Link href="/" className={styles.wordmark}><b>NOETHER</b><span>THE CURIOSITY ENGINE</span></Link>
       <div className={styles.routeTitle}><span>NEURAL ORBIT LAB</span><b>LAW DUEL</b></div>
       <nav aria-label="Other NOETHER worlds">
         <Link href="/gravity">Cannonball</Link>

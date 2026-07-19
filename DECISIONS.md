@@ -2587,3 +2587,22 @@ defect in the external (Grok) draft recorded: ~230 wpm speaking slots — unreco
 /feedback guidance per OWNER-RUNBOOK §E: run in CORE-CODEX-01 after the last core Codex work,
 before Devpost; preserve the returned Session ID; review any include-logs choice. H6 due
 2026-07-20 18:00 CEST.
+
+## [087] 2026-07-19 — FABLE (temporary executor, owner grant) — Owner defect list closed on seven fronts
+
+Status: IMPLEMENTED / VERIFIED IN DEV / OWNER WALK PENDING
+
+Owner granted temporary executor ("i give you permission to be executor temporarily. fix them
+now."). Fixed and verified in the running dev app: (1) DOUBLE NOETHER — per-lab wordmarks
+removed on every screen that renders CourseRail (home, cannonball, law duel, case file,
+mission, boundary); the rail brand is now the single NOETHER; home wordmark button relabeled
+FREE PLAY · THE LIVE ORBIT. (2) LIVE WORLD hint aside deleted — it covered the free-play orbit.
+(3) BOUNDARY ending CARRY IT · TEST A WORLD → FREE PLAY → "/". (4) Black hole brightness:
+uExposure 1.55 → 1.9. (5) Rover/probe sprite removed — the camera is the traveler; PROBE RANGE
+→ YOUR DISTANCE. (6) The crossing is now a real dive: 26M → 2.6M over 14s (was → 8.5M over
+9s); shader fade holds until the last 10% so the growing shadow tells the story; verified
+in-browser to 3.80M then Penrose handoff. (7) Plain-language copy pass on approach, crossing,
+Penrose (incl. the owner's kept "next Tuesday" line), warp, Hawking, paradox; launcher copy cut
+to "Predict first. Then let the world answer." Three copy-pin tests updated to the new
+sentences; suite 207/207 green. Alcubierre + Hawking VISUAL upgrades remain open (copy now
+teaches; pixels still below the bar) — flagged for Sol.

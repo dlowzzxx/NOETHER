@@ -24,8 +24,8 @@ test("root opens on honest cinema then a deterministic learning-world launcher",
   assert.match(launch, /Fly Artemis/);
   assert.match(launch, /Catch the broken answer sheet/);
   assert.match(launch, /M-THEORY \+ HOLOGRAPHY/);
-  assert.match(launch, /The any-question Question Lab lives inside the NOETHER ChatGPT app/);
-  assert.match(launch, /does not pretend a keyword box understands you/);
+  assert.match(launch, /The any-question Lab lives in the NOETHER ChatGPT app/);
+  assert.match(launch, /This site holds the deterministic worlds/);
   assert.doesNotMatch(source, /MuseumShell|RoomThresholds|START THE GUIDED TOUR|confidence/i);
 });
 

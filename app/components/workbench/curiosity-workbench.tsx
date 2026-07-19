@@ -456,7 +456,7 @@ export function CuriosityWorkbench() {
   return <main className={styles.workbench} style={DESIGN_CSS_VARIABLES} data-surface={surface} data-phase={phase}>
     <CourseRail active="keyhole" />
     <header className={styles.workbenchHeader}>
-      <button type="button" className={styles.wordmark} onClick={() => { setSurface("world"); setPhase("free"); }}><b>NOETHER</b><span>THE CURIOSITY ENGINE</span></button>
+      <button type="button" className={styles.wordmark} onClick={() => { setSurface("world"); setPhase("free"); }}><b>FREE PLAY</b><span>THE LIVE ORBIT</span></button>
       {question && <p className={styles.currentQuestion}>{question}</p>}
       <nav aria-label="Opening controls"><Link href="/cosmos">M-THEORY + HOLOGRAPHY</Link><button type="button" className={styles.replayOpening} onClick={() => setOpeningState("visible")}>REPLAY KEYHOLE</button></nav>
     </header>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { assertFixedPinnExport, type FixedPinnExport } from "@/lib/conservation";
 import {
   BROKEN_EARTH_CASE_SCENARIO,
@@ -248,9 +247,6 @@ function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
   return (
     <main className={styles.lab} style={DESIGN_CSS_VARIABLES} data-domain={physicalDomain} data-prior-status={prior.status} data-started={experimentStarted}>
       <header className={styles.topbar}>
-        <Link href="/" className={styles.wordmark} aria-label="NOETHER Curiosity Engine home">
-          <b>NOETHER</b><span>Curiosity Engine</span>
-        </Link>
         <div className={styles.routeTitle}><span>CASE FILE №1</span><b>Catch the broken benchmark</b></div>
         <div className={styles.caseActions}>
           <button type="button" onClick={onBack}>Return to law duel</button>

@@ -43,7 +43,7 @@ test("the exterior computes the beautiful frame from bounded geodesics and an ad
     readFile(geodesicShaders, "utf8"),
   ]);
   assert.match(labSource, /LIVE GPU LENS/);
-  assert.match(labSource, /Stars and moving plasma follow the same bounded curved-light paths/);
+  assert.match(labSource, /Every pixel is a light path, bent by the hole/);
   assert.match(rendererSource, /GEODESIC_RAY_SHADER/);
   assert.match(rendererSource, /GEODESIC_BLOOM_SHADER/);
   assert.match(rendererSource, /performance: \{ label: "PERFORMANCE"/);
@@ -77,7 +77,7 @@ test("Hawking, information, warp, and light-bending claims keep distinct evidenc
   assert.match(labSource, /PAIR-SPLITTING CARTOON · HEURISTIC, NOT HAWKING&apos;S DERIVATION/);
   assert.match(labSource, /CONTROLLED THEORY, NOT OBSERVATION/);
   assert.match(labSource, /This is not a photographed region/);
-  assert.match(labSource, /If a complete geometry permits escape, the old surface was not the final global event horizon/);
+  assert.match(labSource, /If a geometry truly allowed this escape, that surface was never the real horizon/);
   assert.match(labSource, /simulateSchwarzschildLightRay\(impactParameterRs\)/);
   assert.match(canvasSource, /CAPTURE SHADOW/);
   assert.match(penroseSource, /EVENT HORIZON/);

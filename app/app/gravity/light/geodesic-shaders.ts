@@ -205,8 +205,8 @@ void main() {
   if (!escaped && !captured) color += emission * 0.45;
   if (captured) color = emission * 0.22;
   if (uCrossing > 0.0) {
-    color *= mix(vec3(1.0), vec3(1.0, 0.10, 0.008), uCrossing * 0.72);
-    color *= 1.0 - 0.985 * smoothstep(0.62, 1.0, uCrossing);
+    color *= mix(vec3(1.0), vec3(1.0, 0.22, 0.04), smoothstep(0.35, 0.95, uCrossing) * 0.55);
+    color *= 1.0 - 0.985 * smoothstep(0.90, 1.0, uCrossing);
   }
   float vignette = clamp(1.0 - 0.24 * dot(screen * vec2(0.72, 1.0), screen * vec2(0.72, 1.0)), 0.48, 1.0);
   color *= vignette;
