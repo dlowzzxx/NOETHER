@@ -20,9 +20,10 @@ import {
 } from "./information-paradox";
 import { PenroseDescent, type SignalMode } from "./penrose-descent";
 import { RelativisticRenderer, type RelativisticView } from "./relativistic-renderer";
+import { ErEprBridge, type BridgePhase } from "./er-epr-bridge";
 import styles from "./black-hole.module.css";
 
-type Chapter = "approach" | "choice" | "penrose" | "warp" | "hawking" | "paradox" | "bender";
+type Chapter = "approach" | "choice" | "penrose" | "warp" | "hawking" | "paradox" | "bridge" | "bender";
 type PenroseStep = "entering" | "inside" | "signal-done" | "endpoint" | "complete";
 
 const CHAPTERS: readonly Readonly<{ id: Chapter; number: string; title: string }>[] = [
@@ -32,7 +33,8 @@ const CHAPTERS: readonly Readonly<{ id: Chapter; number: string; title: string }
   { id: "warp", number: "04", title: "WARP" },
   { id: "hawking", number: "05", title: "HAWKING" },
   { id: "paradox", number: "06", title: "PARADOX" },
-  { id: "bender", number: "07", title: "BEND LIGHT" },
+  { id: "bridge", number: "07", title: "BRIDGE" },
+  { id: "bender", number: "08", title: "BEND LIGHT" },
 ];
 
 function useReducedMotion(): boolean {
@@ -72,6 +74,8 @@ export function BlackHoleLab() {
   const [informationProgress, setInformationProgress] = useState(.04);
   const [informationRunning, setInformationRunning] = useState(false);
   const [showIsland, setShowIsland] = useState(false);
+  const [bridgePhase, setBridgePhase] = useState<BridgePhase>("pair");
+  const [bridgeMeasures, setBridgeMeasures] = useState(0);
   const [impactParameterRs, setImpactParameterRs] = useState(3.4);
   const [traces, setTraces] = useState<readonly LightRayTrace[]>([]);
 
@@ -223,12 +227,16 @@ export function BlackHoleLab() {
   const goChapter = (next: Chapter) => {
     setChapter(next);
     setPaused(false);
+    if (next !== "approach") {
+      // Kill any in-flight approach/crossing animation so its completion cannot
+      // hijack the chapter the learner explicitly chose.
+      motionProgressRef.current = 1;
+      setMotionProgress(1);
+      setView("decision");
+    }
     if (next === "approach") {
       setChoiceOutcome(null);
       beginView("approach");
-    } else if (next === "choice") {
-      setView("decision");
-      setMotionProgress(1);
     } else if (next === "penrose") {
       setPenroseStep("inside");
       setDescentProgress(.72);
@@ -236,6 +244,9 @@ export function BlackHoleLab() {
       setEvaporationRunning(true);
     } else if (next === "paradox" && informationProgress < 1) {
       setInformationRunning(true);
+    } else if (next === "bridge") {
+      setBridgePhase("pair");
+      setBridgeMeasures(0);
     }
   };
 
@@ -308,7 +319,7 @@ export function BlackHoleLab() {
 
     <header className={styles.topbar}>
       <Link href="/gravity">← CANNONBALL</Link>
-      <div><b>BLACK-HOLE FLIGHT</b><span>{CHAPTERS[chapterIndex]?.number} / 07 · {CHAPTERS[chapterIndex]?.title}</span></div>
+      <div><b>BLACK-HOLE FLIGHT</b><span>{CHAPTERS[chapterIndex]?.number} / 08 · {CHAPTERS[chapterIndex]?.title}</span></div>
       <nav aria-label="Black-hole flight chapters">
         {CHAPTERS.map((item) => <button key={item.id} type="button" data-current={item.id === chapter} onClick={() => goChapter(item.id)} aria-label={`Open chapter ${item.number}: ${item.title}`}><b>{item.number}</b><span>{item.title}</span></button>)}
       </nav>
@@ -435,7 +446,7 @@ export function BlackHoleLab() {
           <p>{informationProgress < 1
             ? "Drop a shape in. Every particle that leaks back out looks random — no trace of the shape. If the hole evaporates and the shape is truly gone, quantum mechanics itself breaks. That is the paradox."
             : informationChannel === "thermal"
-              ? "THERMAL-ONLY TOY · the radiation stays noise forever. The shape never comes back. This is Hawking's original alarm."
+              ? "THERMAL-ONLY TOY · the radiation stays noise forever. The shape never comes back. This is Hawking's original alarm. Now switch to UNITARY · CORRELATIONS — the story continues there."
               : "UNITARY TOY · no single particle knows the shape — but the whole radiation, read together, does. Late particles secretly correlate with early ones."}</p>
           <div className={styles.messagePicker} aria-label="Choose a message to drop into the teaching model">
             <button type="button" aria-pressed={informationMessage === "triangle"} onClick={() => setInformationMessage("triangle")}>△ TRIANGLE</button>
@@ -444,7 +455,7 @@ export function BlackHoleLab() {
           {informationProgress < 1 ? <button type="button" data-primary-action onClick={replayInformation}>{informationRunning ? "EVAPORATING…" : "DROP THE PATTERN · RUN"}</button> : <>
             <div className={styles.channelPicker}>
               <button type="button" aria-pressed={informationChannel === "thermal"} onClick={() => { setInformationChannel("thermal"); setShowIsland(false); }}>HAWKING · THERMAL ONLY</button>
-              <button type="button" aria-pressed={informationChannel === "unitary"} onClick={() => setInformationChannel("unitary")}>UNITARY · CORRELATIONS</button>
+              <button type="button" data-primary-action={informationChannel === "thermal" ? true : undefined} aria-pressed={informationChannel === "unitary"} onClick={() => setInformationChannel("unitary")}>UNITARY · CORRELATIONS</button>
             </div>
             {informationChannel === "unitary" && <button type="button" className={styles.islandButton} onClick={() => setShowIsland((current) => !current)}>{showIsland ? "HIDE ISLAND BOOKKEEPING" : "SHOW THE ISLAND RESULT"}</button>}
             {showIsland && <p className={styles.islandNote}>ISLANDS · controlled semiclassical/holographic models can recover Page-curve entropy bookkeeping. This is not a photographed region inside an astrophysical black hole, and not a complete microscopic story.</p>}
@@ -453,8 +464,46 @@ export function BlackHoleLab() {
         {informationProgress >= 1 && informationChannel === "unitary" && <aside className={styles.paradoxReceipt}>
           <span>YOU NOW KNOW</span>
           <p>“Thermal-looking” locally does not prove “information destroyed” globally. The unresolved question is what physical quantum-gravity mechanism preserves the correlations.</p>
-          <div><button type="button" onClick={() => setChapter("bender")}>BEND LIGHT</button><Link href="/cosmos">HOLOGRAPHY · CAN A BOUNDARY KEEP A VOLUME?</Link></div>
+          <div><button type="button" data-primary-action onClick={() => goChapter("bridge")}>WHAT ARE CORRELATIONS MADE OF? · ER = EPR →</button><Link href="/cosmos">HOLOGRAPHY · CAN A BOUNDARY KEEP A VOLUME?</Link></div>
         </aside>}
+      </>}
+
+      {chapter === "bridge" && <>
+        <ErEprBridge phase={bridgePhase} measureCount={bridgeMeasures} reducedMotion={reducedMotion} paused={paused} />
+        <article className={styles.informationDirector}>
+          <span>ER = EPR · A CONJECTURE, A THEOREM, AND A TOY WORMHOLE</span>
+          <h1>{bridgePhase === "pair" ? "Two particles. One state."
+            : bridgePhase === "bridge" ? "Maybe entanglement is geometry."
+            : bridgePhase === "drop" ? "Drop one behind the horizon."
+            : bridgePhase === "read" ? "Correlation is not communication."
+            : "The only way through is together."}</h1>
+          <blockquote>“What does quantum entanglement have to do with everything we talked about?”</blockquote>
+          <p>{bridgePhase === "pair"
+            ? "Measure one and the other answers instantly — every time, at any distance. No signal traveled: the correlation was packed in when the pair was born. That much is TESTED physics."
+            : bridgePhase === "bridge"
+              ? "ER = EPR (Maldacena–Susskind, 2013): every entangled pair may be a microscopic, non-traversable wormhole — space itself stitched from entanglement. Beautiful, unproven. CONJECTURE."
+              : bridgePhase === "drop"
+                ? "One partner falls in. The bridge survives — the interior stays stitched to the particle in your hand. If the conjecture is right, you are holding one end of a black hole."
+                : bridgePhase === "read"
+                  ? "So can you watch the inside from out here? No. Your particle's answers stay 50/50 noise — the correlation only shows when both records meet, and the interior record cannot come to the meeting. No-communication THEOREM."
+                  : "Couple the two sides on purpose — the Gao–Jafferis–Wall move — and in toy models the throat opens: one message crosses. It is quantum teleportation wearing a wormhole costume: it needs both sides, a classical channel, and negative energy. DERIVED IN TOY MODELS."}</p>
+          {bridgePhase === "pair" && <div className={styles.penroseActions}>
+            <button type="button" onClick={() => setBridgeMeasures((count) => count + 1)}>MEASURE YOUR PARTICLE</button>
+            <button type="button" data-primary-action={bridgeMeasures > 0 ? true : undefined} onClick={() => setBridgePhase("bridge")} disabled={bridgeMeasures === 0}>WHAT CONNECTS THEM? →</button>
+          </div>}
+          {bridgePhase === "bridge" && <button type="button" data-primary-action onClick={() => setBridgePhase("drop")}>DROP ONE IN →</button>}
+          {bridgePhase === "drop" && <button type="button" data-primary-action onClick={() => { setBridgePhase("read"); setBridgeMeasures((count) => count + 1); }}>TRY TO READ THE INSIDE</button>}
+          {bridgePhase === "read" && <div className={styles.penroseActions}>
+            <button type="button" onClick={() => setBridgeMeasures((count) => count + 1)}>MEASURE AGAIN</button>
+            <button type="button" data-primary-action onClick={() => setBridgePhase("open")}>FORCE THE BRIDGE OPEN →</button>
+          </div>}
+        </article>
+        {bridgePhase === "open" && <aside className={styles.paradoxReceipt}>
+          <span>YOU NOW KNOW</span>
+          <p>Correlation is free; communication costs. Entanglement may be the stitching of space itself — and the only message that ever crosses is a teleport, sent with both hands on the bridge.</p>
+          <div><button type="button" data-primary-action onClick={() => setChapter("bender")}>BEND LIGHT</button><Link href="/cosmos">HOLOGRAPHY · CAN A BOUNDARY KEEP A VOLUME?</Link></div>
+        </aside>}
+        <div className={styles.evidenceStrip}><span>ENTANGLED CORRELATIONS · TESTED</span><span>NO-COMMUNICATION · THEOREM</span><span>ER = EPR · CONJECTURE</span><span>TRAVERSABLE THROAT · TOY MODELS</span></div>
       </>}
 
       {chapter === "bender" && <>

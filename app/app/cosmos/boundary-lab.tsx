@@ -885,7 +885,7 @@ export function BoundaryLab() {
         </aside>
         <div className={styles.encoderActions}>
           <button type="button" onClick={resetEncoder}>RUN AGAIN</button>
-          <Link href="/" data-primary-action>FREE PLAY →</Link>
+          <Link href="/?free=1" data-primary-action>FREE PLAY →</Link>
         </div>
       </>}
     </section>}

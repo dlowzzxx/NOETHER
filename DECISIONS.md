@@ -2747,3 +2747,32 @@ SHEET WAS WRONG. They were generated through Codex's built-in image-generation w
 explicitly classified as campaign art, not runtime screenshots or scientific evidence. The upload
 order requires real product captures between the posters so the gallery cannot imply that generated
 art is the runnable interface.
+
+## [093] 2026-07-19 — FABLE (executor) — Three owner UX defects closed + THE BRIDGE (ER=EPR) shipped as chapter 07
+
+Status: IMPLEMENTED / WALKTHROUGH-VERIFIED / 208-TEST SUITE GREEN
+
+Owner-reported fixes, all verified in the running app: (1) PARADOX now guides forward — the
+thermal result names the next move ("switch to UNITARY · CORRELATIONS — the story continues
+there") and the UNITARY button becomes the primary action; (2) THE BOUNDARY's claim-audit
+panel ("Does this beautiful sentence survive?") no longer covers the scene — narrowed to
+470px, bottom-anchored, 54vh cap; (3) end-of-course FREE PLAY now lands in free play
+(/?free=1, the param the workbench already honored) instead of replaying the keyhole cinema.
+Bonus defect found by the walkthrough: chapter jumps during the approach were hijacked back
+to LAST EXIT when the flight animation completed — goChapter now kills in-flight view
+animations.
+
+NEW — THE BRIDGE (owner's ER=EPR ask, from his own Gemini question "what does quantum
+entanglement have to do with everything we talked about?"): chapter 07 of 08 in Black-Hole
+Flight, between PARADOX and BEND LIGHT, continuing the unitary-correlations thread. Five
+beats: entangled pair (measure, correlated collapse — TESTED) → ER=EPR hourglass wormhole
+(CONJECTURE, Maldacena–Susskind 2013) → drop one partner behind a horizon → TRY TO READ THE
+INSIDE (vermilion NO SIGNAL CROSSES stamp — no-communication THEOREM; the owner's "watch the
+inside from outside" idea answered honestly) → FORCE THE BRIDGE OPEN (Gao–Jafferis–Wall
+coupling, throat widens, one quantum teleports across — DERIVED IN TOY MODELS) → receipt:
+"correlation is free; communication costs… a teleport, sent with both hands on the bridge."
+Canvas 2D, design tokens, GATE M motion hooks, reduced-motion path. Two bugs caught by the
+in-browser frame checks before commit: a GLSL-style negative-radius crash from rAF timestamps
+trailing performance.now() (clamped), and the chapter-hijack above. Video script BEATs 2/6
+updated with the owner's two requested lines (hallucination-as-geometry; model/light-beam
+bottleneck) with compensating cuts, ≈2:56. Suite 208/208 (bridge included). Pushed.

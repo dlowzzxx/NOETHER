@@ -152,14 +152,15 @@
 
 .claimAudit {
   position: absolute;
-  top: 176px;
+  top: auto;
+  bottom: 92px;
   right: clamp(18px, 4vw, 58px);
   z-index: 8;
   display: grid;
   gap: 14px;
-  width: min(610px, calc(100vw - 36px));
-  max-height: calc(100vh - 286px);
-  max-height: calc(100svh - 286px);
+  width: min(470px, calc(100vw - 36px));
+  max-height: 54vh;
+  max-height: 54svh;
   overflow-y: auto;
   padding: clamp(18px, 2.4vw, 28px);
   border: 1px solid var(--gpt);

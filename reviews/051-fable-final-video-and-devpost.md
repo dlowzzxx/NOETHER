@@ -21,15 +21,16 @@ mention it. Look at the lens.
 > Honestly? They don't. Not the way the internet sells it.
 > But they share one enemy: **compression.**
 
-### BEAT 2 · 0:18–0:42 · THE KEYHOLE — YOURS
+### BEAT 2 · 0:18–0:42 · THE KEYHOLE — YOURS (owner's line №1, polished)
 **DO:** Cut to screen: Bottleneck cinema (scenes 1→3), full screen.
 **SAY:**
 > Last week I typed a message to an AI and wrote this mid-sentence:
 > "A keyboard is nothing. I just thought of a hundred ideas writing this —
 > and they all vanished."
-> A thought is high-dimensional. Language is a keyhole.
-> My ideas break in that squeeze — and so do the machine's.
-> The difference is: the machine keeps talking.
+> Hallucination is not a bug. It's geometry:
+> force a massive, multi-dimensional thought through a one-dimensional keyhole —
+> information must break.
+> Mine breaks. So does the machine's.
 
 ### BEAT 3 · 0:42–1:04 · PROVENANCE + NAME
 **DO:** Screen: course map / foyer. (Optional: 1s flash of the real chat file, physics line
@@ -67,12 +68,17 @@ OUT of frame; hold on the glowing ring 1s; MATCH CUT to the renderer's photon ri
 **SAY (on camera):**
 > By the way — you're probably wondering why this light is behind me.
 > If you've watched Interstellar… you already know.
-**SAY (VO over the renderer):**
+**SAY (VO over the renderer — owner's line №2, polished, lands as the film's thesis):**
 > Theirs took a render farm.
 > This one runs live in your browser — a non-spinning black hole
 > where every pixel is a computed light path.
-> The labels say what's tested, what's derived —
-> and what no one has ever seen.
+> A model choosing its next word… light grazing an event horizon…
+> it's the same picture: high-dimensional geometry,
+> squeezed through a bottleneck so humans can look at it.
+
+*(Timing: BEATs 2+6 grew by ~20 words. Pay for it: cut BEAT 3's "at two in the morning,"
+and BEAT 4's "This isn't theoretical for me." Total lands ≈2:56 — inside the AC, but
+stopwatch BEATs 2/6 twice; if either runs +4s, cut its last sentence.)*
 
 ### BEAT 7 · 2:10–2:24 · THE GEMINI LINE
 **DO:** Screen: STAY branch — the dive ends, the causal diagram rises, the escape ray dies

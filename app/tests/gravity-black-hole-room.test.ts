@@ -19,10 +19,10 @@ const information = new URL("../app/gravity/light/information-paradox.tsx", impo
 const warp = new URL("../app/gravity/light/alcubierre-counterfactual.tsx", import.meta.url);
 const css = new URL("../app/gravity/light/black-hole.module.css", import.meta.url);
 
-test("Black-Hole Flight is one continuous seven-chapter lesson with causal counterfactuals and receipts", async () => {
+test("Black-Hole Flight is one continuous eight-chapter lesson with causal counterfactuals and receipts", async () => {
   const [routeSource, labSource] = await Promise.all([readFile(route, "utf8"), readFile(lab, "utf8")]);
   assert.match(routeSource, /<BlackHoleLab \/>/);
-  for (const chapter of ["APPROACH", "LAST EXIT", "INSIDE", "WARP", "HAWKING", "PARADOX", "BEND LIGHT"]) {
+  for (const chapter of ["APPROACH", "LAST EXIT", "INSIDE", "WARP", "HAWKING", "PARADOX", "BRIDGE", "BEND LIGHT"]) {
     assert.match(labSource, new RegExp(chapter));
   }
   assert.match(labSource, /<RelativisticRenderer/);
