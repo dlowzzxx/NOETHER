@@ -129,18 +129,21 @@ export function HawkingFuture({ massSolar, progress, showCartoon, reducedMotion,
       context.fill();
 
       const radiationStrength = .08 + (1 - massRatio) ** 3 * .92;
-      for (let index = 0; index < 54; index += 1) {
-        const angle = index / 54 * Math.PI * 2 + index * .73;
+      for (let index = 0; index < 84; index += 1) {
+        const angle = index / 84 * Math.PI * 2 + index * .73;
         const speed = .42 + (index % 9) * .06;
-        const phase = state.reducedMotion ? .64 : (now * .00007 * speed + index * .071 + run * .8) % 1;
+        const phase = state.reducedMotion ? .64 : (now * .00011 * speed + index * .071 + run * .8) % 1;
         const distance = Math.max(radius * 1.15, baseRadius * (.30 + phase * (1.7 + radiationStrength * 2.1)));
         const particleX = holeX + Math.cos(angle) * distance;
         const particleY = holeY + Math.sin(angle) * distance;
         const alpha = (.12 + radiationStrength * .66) * Math.sin(phase * Math.PI);
-        context.fillStyle = index % 4 === 0 ? `rgba(255,187,95,${alpha})` : `rgba(177,205,255,${alpha})`;
+        const streak = (2.5 + radiationStrength * 11) * (0.4 + phase);
+        context.strokeStyle = index % 4 === 0 ? `rgba(255,187,95,${alpha})` : `rgba(177,205,255,${alpha})`;
+        context.lineWidth = 1 + radiationStrength * 1.8;
         context.beginPath();
-        context.arc(particleX, particleY, 1 + radiationStrength * 2.2, 0, Math.PI * 2);
-        context.fill();
+        context.moveTo(particleX, particleY);
+        context.lineTo(particleX + Math.cos(angle) * streak, particleY + Math.sin(angle) * streak);
+        context.stroke();
       }
 
       if (state.showCartoon) {
@@ -201,7 +204,7 @@ export function HawkingFuture({ massSolar, progress, showCartoon, reducedMotion,
     draw(performance.now());
     const stop = startVisibilitySafeLoop((now) => {
       const state = renderRef.current;
-      if (!state.paused && state.showCartoon && !state.reducedMotion) draw(now);
+      if (!state.paused && !state.reducedMotion) draw(now);
     });
     return () => {
       stop();

@@ -2622,3 +2622,17 @@ and has never said its physics half out loud. Landing spots ranked for Sol (copy
 + Hawking lines first; THE TRADE room only if W-time exists). [049] v3 addendum rewrites video
 BEATs 2–3 from the owner's own dated words. Approved-quote law: new quotes eligible but ship
 only with explicit owner sign-off.
+
+## [089] 2026-07-19 — FABLE (executor) — Hawking + Alcubierre no longer static
+
+Status: IMPLEMENTED / VERIFIED ANIMATING IN DEV
+
+Root causes found and fixed. HAWKING: the canvas only redrew while the pair cartoon was open —
+the scene the owner called underwhelming was literally a still image. The loop now runs
+whenever unpaused; Hawking quanta are radial streaks (84, length/width scale with evaporation
+strength) instead of faint dots. WARP: the bubble sat in motionless space — no drive to see.
+Added a 120-streak spacetime flow field, warped through the same warpPoint metric as the grid,
+speed scaling with bubble speed: the universe now visibly streams past the stationary ship
+(the conveyor IS the lesson). Typecheck/lint clean; room tests 6/6; frame-delta verified for
+both canvases in the running app. NOT YET PUBLIC — publish runs through the owner's Codex
+(Sol); this repo's main is ready at this commit.

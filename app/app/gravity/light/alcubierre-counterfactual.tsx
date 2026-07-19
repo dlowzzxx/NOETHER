@@ -92,6 +92,26 @@ export function AlcubierreCounterfactual({ speedC, showReturnLeg, reducedMotion,
         context.stroke();
       }
 
+      for (let index = 0; index < 120; index += 1) {
+        const seedX = ((Math.sin(index * 127.1) * 43758.5453 % 1) + 1) % 1;
+        const seedY = ((Math.sin(index * 311.7 + 1) * 26951.3 % 1) + 1) % 1;
+        const lane = seedY * height;
+        const flowSpeed = worldWidth * (.05 + .11 * Math.min(2.5, state.speedC)) * (.55 + seedX * .9);
+        const travel = state.reducedMotion ? seedX * worldWidth : (seedX * worldWidth + now * .001 * flowSpeed) % worldWidth;
+        const x = worldRight - travel;
+        const streakLength = 5 + 9 * Math.min(2.5, state.speedC);
+        const head = warpPoint(x, lane);
+        const tail = warpPoint(Math.min(worldRight, x + streakLength), lane);
+        const nearBubble = Math.exp(-(((lane - bubbleY) / (bubbleRadius * 2.2)) ** 2));
+        const alpha = .08 + .30 * nearBubble + .10 * seedX;
+        context.strokeStyle = `rgba(147,183,255,${alpha})`;
+        context.lineWidth = index % 11 === 0 ? 1.6 : 1;
+        context.beginPath();
+        context.moveTo(head[0], head[1]);
+        context.lineTo(tail[0], tail[1]);
+        context.stroke();
+      }
+
       const blackHoleX = worldLeft + worldWidth * .10;
       const blackHoleRadius = bubbleRadius * .47;
       const holeGlow = context.createRadialGradient(blackHoleX, bubbleY, blackHoleRadius * .6, blackHoleX, bubbleY, blackHoleRadius * 2.2);
