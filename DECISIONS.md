@@ -2649,3 +2649,19 @@ mapped to state with deadlines. Headless-Chrome+ffmpeg recorder (owner-requested
 proven in scratchpad/recorder: puppeteer-core screencast + ffmpeg-static → webm+mp4 at
 1920×1080; first capture of /gravity/light succeeded. Publish authority remains with the
 owner's Codex (Sol) — repo main is release-ready; deploy is one paste.
+
+## [091] 2026-07-19 — FABLE (executor) — Product black hole ported to the 047 look (owner: "not the same as 047… too dark")
+
+Status: IMPLEMENTED / FRAME-VERIFIED IN DEV
+
+Owner compared the deployed renderer with probe 047 and rejected the difference. Three causes
+found in W9's shader and closed: (1) Doppler display clamp [0.78,1.35] flattened the beaming
+asymmetry that gives the disk its character — widened to [0.45,1.9] (bounded, comment kept
+honest); (2) linear exposure compose replaced with 047's filmic knee `1−exp(−E·expo·2.2)` +
+0.92 gamma — the "too dark" fix; exposure default back to 1.55; (3) camera: focal 1.05→1.35
+and hold distance 26M→15.5M (approach 40→15.5, crossing 15.5→2.6 unchanged in feel; the LAST
+EXIT copy's "r ≈ 16M" is now literally true). Also: emission gain 0.86→1.15, self-glow
+0.55→2.2, absorption 0.24→0.40, disk temperature coefficient 0.62 (047 values). Typecheck,
+lint, room tests 6/6; 1080p headless frame shows the beaming blaze, photon-ring arcs, 55 FPS
+at HIGH/420 steps. Bloom pass and all of Sol's perf guards untouched. NOT public until Sol
+publishes main.

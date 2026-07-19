@@ -122,10 +122,10 @@ function drawCanvasFallback(canvas: HTMLCanvasElement, view: RelativisticView, p
 
 function viewDistance(view: RelativisticView, progress: number): number {
   const eased = progress * progress * (3 - 2 * progress);
-  if (view === "approach") return 40 - 14 * eased;
-  if (view === "retreat") return 26 + 16 * eased;
-  if (view === "crossing") return 26 - 23.4 * eased;
-  return 26;
+  if (view === "approach") return 40 - 24.5 * eased;
+  if (view === "retreat") return 15.5 + 20 * eased;
+  if (view === "crossing") return 15.5 - 12.9 * eased;
+  return 15.5;
 }
 
 export function RelativisticRenderer({ view, progress, paused, reducedMotion, onRenderer }: Props) {
@@ -279,7 +279,7 @@ export function RelativisticRenderer({ view, progress, paused, reducedMotion, on
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uDistance"), viewDistance(current.view, current.progress));
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uTilt"), 0.155 + orbitRef.current.pitch);
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uYaw"), orbitRef.current.yaw);
-        gl.uniform1f(gl.getUniformLocation(rayProgram, "uExposure"), 1.9);
+        gl.uniform1f(gl.getUniformLocation(rayProgram, "uExposure"), 1.55);
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uStepBudget"), stepBudget);
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uGrid"), current.gridVisible ? 1 : 0);
         gl.uniform1f(gl.getUniformLocation(rayProgram, "uCrossing"), current.view === "crossing" ? current.progress : 0);

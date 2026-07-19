@@ -112,7 +112,7 @@ void main() {
   vec3 forward = normalize(-observer);
   vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), forward));
   vec3 up = normalize(cross(forward, right));
-  vec3 velocity = normalize(forward * 1.05 + screen.x * right + screen.y * up);
+  vec3 velocity = normalize(forward * 1.35 + screen.x * right + screen.y * up);
   vec3 position = observer;
   vec3 angularMomentum = cross(position, velocity);
   float angularMomentumSquared = dot(angularMomentum, angularMomentum);
@@ -161,17 +161,17 @@ void main() {
         float doppler = sqrt(max(1.0 - beta * beta, 0.0)) / max(0.18, 1.0 - beta * directionCosine);
         float gravitationalShift = sqrt(max(1.0 - 2.0 / radial, 0.0));
         float shift = clamp(doppler * gravitationalShift, 0.15, 2.6);
-        // Compress the enormous physical dynamic range into a teaching display;
-        // the direction of beaming is retained without erasing the receding flow.
-        float displayShift = clamp(shift, 0.78, 1.35);
+        // Display clamp keeps the enormous physical dynamic range bounded while
+        // preserving the strong approaching/receding beaming asymmetry.
+        float displayShift = clamp(shift, 0.45, 1.9);
         float shift4 = displayShift * displayShift * displayShift * displayShift;
         float emissivity = pow(INNER_DISK / radial, 2.25);
-        float temperature = clamp(0.56 * displayShift * pow(INNER_DISK / radial, 0.72), 0.0, 1.0);
+        float temperature = clamp(0.62 * displayShift * pow(INNER_DISK / radial, 0.72), 0.0, 1.0);
         float localStep = radius < 4.0 ? 0.025 : radius < 9.0 ? 0.07 : radius < 17.0 ? 0.17 : 0.42;
-        float contribution = shift4 * emissivity * density * localStep * transmission * 0.86;
+        float contribution = shift4 * emissivity * density * localStep * transmission * 1.15;
         emission += heatRamp(temperature) * contribution;
-        emission += vec3(1.0, 0.92, 0.72) * contribution * contribution * 0.55;
-        transmission *= exp(-density * localStep * 0.24);
+        emission += vec3(1.0, 0.92, 0.72) * contribution * contribution * 2.2;
+        transmission *= exp(-density * localStep * 0.40);
       }
     }
 
@@ -201,9 +201,10 @@ void main() {
     previousY = position.y;
   }
 
-  vec3 color = skyColor * transmission + emission * uExposure;
-  if (!escaped && !captured) color += emission * 0.45;
-  if (captured) color = emission * 0.22;
+  if (!escaped && !captured) emission *= 1.45;
+  if (captured) emission *= 0.22;
+  vec3 color = skyColor * transmission + (1.0 - exp(-emission * uExposure * 2.2));
+  color = pow(max(color, vec3(0.0)), vec3(0.92));
   if (uCrossing > 0.0) {
     color *= mix(vec3(1.0), vec3(1.0, 0.22, 0.04), smoothstep(0.35, 0.95, uCrossing) * 0.55);
     color *= 1.0 - 0.985 * smoothstep(0.90, 1.0, uCrossing);
