@@ -99,8 +99,10 @@ The exact claim limits, hashes, and two still-open OWNER records are in
 
 ## How Codex was used
 
-`CORE-CODEX-01` is the primary implementation task and contains the majority of the core build.
-Codex converted the OWNER's learning problem, scientific intuition, prior experiments, evidence
+`CORE-CODEX-01` is the primary implementation task and contains the majority of the core build;
+the task ran GPT-5.6 as its implementing model, and GPT-5.6 also powers the in-product Question
+Lab through the Apps SDK. Codex converted the OWNER's learning problem, scientific intuition,
+prior experiments, evidence
 boundaries, and repeated unbriefed product verdicts into:
 
 - typed learner state machines and prediction-before-reveal gates;
