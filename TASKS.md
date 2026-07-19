@@ -1,8 +1,9 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **W11 ER=EPR SCIENCE REPAIR IN EXECUTION / W10 PUBLIC.** Sites version 30 still serves runtime
-commit `a431ee93689708dcefb2cc15beb2a232be455fb5` until W11 validation and publication complete. No
-mechanical pass is promoted into an owner-learning claim.
+Status: **W11 ER=EPR SCIENCE REPAIR PUBLIC / OWNER CLOSE OPEN.** Sites version 31 serves runtime
+commit `a928915bb30d79646fc8e9bc6f4656a05abbd054`. The exact release passes 209/209 application tests,
+15/15 MCP tests, both typechecks, lint, and production build. No mechanical pass is promoted into
+an owner-learning claim.
 
 ## W11 — CORRELATION IS NOT A TELESCOPE OR A DETONATOR — DECISIONS [096]–[097]
 
@@ -15,9 +16,11 @@ mechanical pass is promoted into an owner-learning claim.
     the ER=EPR conjecture, and Gao–Jafferis–Wall's specially coupled two-sided AdS result.
   - The learner must try both prohibited inferences: reading the interior from the outside partner
     and remotely destroying the hole. Both fail before the traversable toy-model beat unlocks.
-- [ ] **W11.3 VALIDATE + PUBLISH** `[CORE-CODEX-01]`
+- [R] **W11.3 VALIDATE + PUBLISH** `[CORE-CODEX-01]`
   - App build, lint, typecheck, full tests, mobile eight-column rail contract, exact commit/push/Sites
     version, and evidence update. No OWNER-learning or public visual result may be inferred.
+  - **Evidence:** runtime commit `a928915`; Sites version 31; deployment
+    `appgdep_6a5d5c1b35688191b4cdb212e336aee7`.
 
 ## W10 — THE INTUITION SURVIVES; THE EXPLANATION EARNS A VERDICT — DECISIONS [093]
 

@@ -2803,3 +2803,18 @@ caught by Fable's original test pin.
 Mechanical evidence: focused Black-Hole Flight 7/7; application build and 209/209 tests; app
 typecheck and lint; MCP 15/15 and typecheck. No new browser, OWNER-learning, hosted-trace, or video
 claim is inferred. Exact commit and Sites release remain the next entry.
+
+## [098] 2026-07-20 — CORE-CODEX-01 — W11 published as Sites version 31
+
+Status: PUBLIC / EXACT RUNTIME SOURCE BOUND / OWNER CLOSE STILL OPEN
+
+The integrated ER=EPR and UX repair was committed as
+`a928915bb30d79646fc8e9bc6f4656a05abbd054`, synchronized to the approved private GitHub remote and
+the existing Sites source repository, packaged from that exact state, saved as Sites version 31
+(`appgprj_6a5563ffa27c819192ea772b946d6909~appgver_83a9efcb1ef881919896a7b90699ef5e`), and deployed
+successfully as `appgdep_6a5d5c1b35688191b4cdb212e336aee7` at the existing public origin.
+
+Validation remains application build + 209/209, app typecheck and lint, MCP 15/15 and typecheck. No
+public browser inspection or OWNER-learning result is inferred from deployment success. Review 052
+remains the final recording script; Fable's edited review 051 is retained only as historical workflow
+and Devpost material.

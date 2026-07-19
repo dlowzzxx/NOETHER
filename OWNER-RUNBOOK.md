@@ -1,7 +1,7 @@
 # OWNER runbook — from Curiosity Engine to submitted NOETHER
 
-Status: **W4–W10 ARE PUBLIC; H4 HOSTED ROUTE CHOSEN; POST-W4 EXEMPLAR AND GATE O ARE OPEN.**
-Sites version 30 serves runtime commit `a431ee93689708dcefb2cc15beb2a232be455fb5`. Its public MCP
+Status: **W4–W11 ARE PUBLIC; H4 HOSTED ROUTE CHOSEN; POST-W4 EXEMPLAR AND GATE O ARE OPEN.**
+Sites version 31 serves runtime commit `a928915bb30d79646fc8e9bc6f4656a05abbd054`. Its public MCP
 endpoint advertises five tools and a versioned Apps SDK branch-card resource. The OWNER's pre-W4
 hosted trace closed connector feasibility but failed as a learning exemplar; the W4 replacement must
 be recorded once, not sent through another implementation loop.
@@ -53,20 +53,19 @@ A stranger retell is optional gold, not a build blocker. If one is available, us
 or convert a formative observation into a learning-gain percentage. Without this record, keep
 “harder to fool” and learner-improvement claims out of Devpost and the video.
 
-## C. Publish W4–W10 — COMPLETE 2026-07-19
+## C. Publish W4–W11 — COMPLETE 2026-07-20
 
 The OWNER approved public Sites deployment. Codex published tested commit
-`a431ee93689708dcefb2cc15beb2a232be455fb5` as Sites version 30 at
+`a928915bb30d79646fc8e9bc6f4656a05abbd054` as Sites version 31 at
 <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>.
 
 1. **Done:** exact release SHA and public HTTPS origin recorded.
-2. **Done:** W4's course and never-dead-end MCP contract, W5's Apps SDK branch cards, W9's live
-   GPU-computed Flight, Hawking, paradox, Alcubierre, exact Light Bender, and W10's prepared Boundary
-   claim audit are public alongside Artemis and the June case.
-3. **Done:** 208/208 application and 15/15 MCP release tests are bound in `EVIDENCE.md`; prior public
-   spectacle checks remain evidence for W9 and are not silently promoted to a W10 visual inspection.
+2. **Done:** the prior course plus W11's guided Paradox handoff, ER=EPR/no-signalling Bridge,
+   remote-destruction counterexample, and eight-column chapter rail are public.
+3. **Done:** 209/209 application and 15/15 MCP release tests are bound in `EVIDENCE.md`; prior public
+   spectacle checks remain evidence for W9 and are not silently promoted to a W11 visual inspection.
 4. **Done:** Sites access mode is `public`; OWNER must keep it available through 2026-08-05.
-5. **Done:** Sites version 30; deployment `appgdep_6a5d0b86715881918821a3faa20b7f46`.
+5. **Done:** Sites version 31; deployment `appgdep_6a5d5c1b35688191b4cdb212e336aee7`.
 
 ## D. Record the post-W4 hosted exemplar
 
