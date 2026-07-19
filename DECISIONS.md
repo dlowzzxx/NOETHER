@@ -2636,3 +2636,16 @@ speed scaling with bubble speed: the universe now visibly streams past the stati
 (the conveyor IS the lesson). Typecheck/lint clean; room tests 6/6; frame-delta verified for
 both canvases in the running app. NOT YET PUBLIC — publish runs through the owner's Codex
 (Sol); this repo's main is ready at this commit.
+
+## [090] 2026-07-19 — FABLE — Final film + Devpost package (reviews/051); recorder pipeline built
+
+Status: PACKAGE DELIVERED / OWNER EXECUTION LANE
+
+reviews/051 consolidates: the final 9-beat script (~367 words, ≈2:51, owner's dated words as
+the spine), per-beat DO/SAY shot plan, recording workflow, and every Devpost field — two
+≤200-char pitches, About = SUBMISSION.md with three named edits, 24 Built-With tags, the
+35MB evidence-pack plan, plugin/connector test instructions, and the final-reminder checklist
+mapped to state with deadlines. Headless-Chrome+ffmpeg recorder (owner-requested) built and
+proven in scratchpad/recorder: puppeteer-core screencast + ffmpeg-static → webm+mp4 at
+1920×1080; first capture of /gravity/light succeeded. Publish authority remains with the
+owner's Codex (Sol) — repo main is release-ready; deploy is one paste.
