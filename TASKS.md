@@ -1,9 +1,9 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **W10 CLAIM AUDIT + FINAL FILM VALIDATED / PUBLIC RELEASE PENDING.** The exact candidate
-build compiles, lints, typechecks, and passes 208/208 application tests plus 15/15 MCP tests. Sites
-version 29 still serves the prior W9 commit until this candidate is committed and published. No
-mechanical pass is promoted into an owner-learning claim.
+Status: **W10 CLAIM AUDIT + FINAL FILM PUBLIC / OWNER CLOSE OPEN.** Sites version 30 serves runtime
+commit `a431ee93689708dcefb2cc15beb2a232be455fb5`. The exact build compiles, lints, typechecks, and
+passes 208/208 application tests plus 15/15 MCP tests. No mechanical pass is promoted into an
+owner-learning claim.
 
 ## W10 — THE INTUITION SURVIVES; THE EXPLANATION EARNS A VERDICT — DECISIONS [093]
 
@@ -21,8 +21,9 @@ mechanical pass is promoted into an owner-learning claim.
 - [R] **W10.3 INTEGRATE FABLE'S FINAL VISUAL PASS** `[CORE-CODEX-01]`
   - Preserve Fable's animated Hawking/Alcubierre changes and the wholesale probe-047 shader
     transplant, review their honesty boundary, and release them with the Codex-authored claim audit.
-  - **Candidate evidence:** application build, lint, typecheck, 208/208 tests; MCP typecheck and
-    15/15 tests. Public deployment and exact version/deployment IDs remain open in this row.
+  - **Release evidence:** application build, lint, typecheck, 208/208 tests; MCP typecheck and 15/15
+    tests. Runtime commit `a431ee9` is public as Sites version 30, deployment
+    `appgdep_6a5d0b86715881918821a3faa20b7f46`.
 
 ## W9 — THE BEAUTIFUL THING IS THE COMPUTED THING — DECISIONS [085]
 

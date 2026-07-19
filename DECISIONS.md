@@ -2710,3 +2710,23 @@ integrated rather than merely credited. The exact candidate passes the productio
 application typecheck, 208/208 application tests, MCP typecheck, and 15/15 MCP tests. These are
 mechanical gates only; no new OWNER-comprehension, stranger-learning, hosted-trace, or visual-QA
 claim is inferred. The next entry must record the exact pushed commit and Sites deployment.
+
+## [094] 2026-07-19 — CORE-CODEX-01 — W10 published as Sites version 30
+
+Status: PUBLIC / EXACT RUNTIME SOURCE BOUND / OWNER CLOSE STILL OPEN
+
+The validated candidate was committed as `a431ee93689708dcefb2cc15beb2a232be455fb5`, pushed to the
+existing Sites source repository, packaged from that exact state, saved as Sites version 30
+(`appgprj_6a5563ffa27c819192ea772b946d6909~appgver_f4ca46337e9881918dde28ebb0f488dd`), and deployed
+successfully as `appgdep_6a5d0b86715881918821a3faa20b7f46` at the existing public origin.
+
+The release contains Fable's final owner-authorized Hawking, Alcubierre, and probe-047 shader pass,
+plus CORE-CODEX-01's prepared Boundary claim audit and final film authority. Validation remains
+208/208 application tests, 15/15 MCP tests, both typechecks, lint, and production build. No W10
+browser inspection or OWNER-learning result is inferred from deployment success. The hosted
+exemplar, GATE O, `/feedback`, actual video, repository judge access, and Devpost submit remain
+OWNER-only records.
+
+The local commit is not yet synchronized to the configured GitHub remote: the outbound safety gate
+requires a fresh explicit confirmation because it could not independently verify that remote's
+privacy. This does not affect the public Sites runtime, whose exact source chain above is complete.

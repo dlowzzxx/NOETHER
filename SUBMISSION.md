@@ -6,7 +6,7 @@ Category: **Education**
 
 Do not paste the final claims to Devpost until `EVIDENCE.md` records GATE O, the post-W4 hosted
 exemplar, the `/feedback` Session ID, and the public video. Product facts below match release commit
-`e45e3a21ec86361a16998450e74eabec6141d8ae` (Sites version 27).
+`a431ee93689708dcefb2cc15beb2a232be455fb5` (Sites version 30).
 
 ## Short tagline — under 200 characters
 
@@ -134,7 +134,7 @@ deployment instead of trusting local screenshots.
 - A seven-chapter Black-Hole Flight spanning a live lensed universe and volumetric disk,
   pre-horizon decision, causal diagram, explicit Alcubierre counterfactual, animated Hawking future,
   Page-curve/island experiment, and deterministic Schwarzschild capture-edge instrument.
-- **207/207 application tests and 15/15 MCP tests**, plus clean typechecks, lint, production build,
+- **208/208 application tests and 15/15 MCP tests**, plus clean typechecks, lint, production build,
   public motion probes, legibility checks, and a ten-question zero-dead-end matrix on the W5 release.
 
 ## What we learned

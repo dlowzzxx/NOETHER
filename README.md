@@ -9,7 +9,7 @@ It turns that missing thinking step into a playable method.
 **ChatGPT Apps SDK/MCP endpoint:**
 <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site/api/noether>
 
-**Release:** Sites version 27 · commit `e45e3a21ec86361a16998450e74eabec6141d8ae`
+**Release:** Sites version 30 · runtime commit `a431ee93689708dcefb2cc15beb2a232be455fb5`
 
 > **Course promise:** See what a linear answer can lose, learn how measurement catches the break,
 > investigate a real broken answer sheet, then apply the detector to any question in ChatGPT.
@@ -63,7 +63,7 @@ audited real benchmark lie → live host-model tools under a constitution.**
 - **Sealed PINN-H-3 run:** a preregistered synthetic altered-central-force comparison ran structured
   and baseline lanes at seeds 17/29/43. The frozen classifier returned `STRUCTURED_ADVANTAGE`; no
   escaped baseline rollout was dropped. It is not a general HNN victory or a new law of gravity.
-- **Release gates:** 207/207 application tests, 15/15 MCP tests, both typechecks, lint, production
+- **Release gates:** 208/208 application tests, 15/15 MCP tests, both typechecks, lint, production
   build, a ten-question zero-dead-end matrix, public motion probes, and public legibility checks.
 
 The exact claim limits, hashes, and two still-open OWNER records are in
