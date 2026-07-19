@@ -17,6 +17,7 @@ const penrose = new URL("../app/gravity/light/penrose-descent.tsx", import.meta.
 const hawking = new URL("../app/gravity/light/hawking-future.tsx", import.meta.url);
 const information = new URL("../app/gravity/light/information-paradox.tsx", import.meta.url);
 const warp = new URL("../app/gravity/light/alcubierre-counterfactual.tsx", import.meta.url);
+const bridge = new URL("../app/gravity/light/er-epr-bridge.tsx", import.meta.url);
 const css = new URL("../app/gravity/light/black-hole.module.css", import.meta.url);
 
 test("Black-Hole Flight is one continuous eight-chapter lesson with causal counterfactuals and receipts", async () => {
@@ -89,6 +90,17 @@ test("Hawking, information, warp, and light-bending claims keep distinct evidenc
   assert.match(warpSource, /NEGATIVE-ENERGY REGION · ORIGINAL METRIC/);
 });
 
+test("ER equals EPR stays a conjecture and entanglement never becomes a remote telescope or detonator", async () => {
+  const [labSource, bridgeSource] = await Promise.all([readFile(lab, "utf8"), readFile(bridge, "utf8")]);
+  assert.match(labSource, /highly quantum — not a smooth tunnel/);
+  assert.match(labSource, /Entanglement alone cannot remotely destroy a black hole/);
+  assert.match(labSource, /specially prepared two-sided AdS model/);
+  assert.match(labSource, /not a telescope into, or detonator for, an astrophysical black hole/);
+  assert.match(bridgeSource, /NO REMOTE DETONATION/);
+  assert.doesNotMatch(labSource, /every entangled pair may be a microscopic/);
+  assert.doesNotMatch(labSource, /only message that ever crosses/);
+});
+
 test("normalized Page teaching curves separate semiclassical growth from a unitary return", () => {
   const start = radiationEntropyAt(0);
   const middle = radiationEntropyAt(.60);
@@ -129,7 +141,7 @@ test("motion, mobile chapter access, and reduced-motion fallbacks survive the sp
   assert.match(hawkingSource, /startVisibilitySafeLoop/);
   assert.match(informationSource, /startVisibilitySafeLoop/);
   assert.match(warpSource, /startVisibilitySafeLoop/);
-  assert.match(styleSource, /grid-template-columns: repeat\(7, 1fr\)/);
+  assert.match(styleSource, /grid-template-columns: repeat\(8, 1fr\)/);
   assert.match(styleSource, /min-height: 54px/);
   assert.match(styleSource, /@media \(prefers-reduced-motion: reduce\)/);
 });

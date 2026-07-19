@@ -63,7 +63,7 @@ audited real benchmark lie → live host-model tools under a constitution.**
 - **Sealed PINN-H-3 run:** a preregistered synthetic altered-central-force comparison ran structured
   and baseline lanes at seeds 17/29/43. The frozen classifier returned `STRUCTURED_ADVANTAGE`; no
   escaped baseline rollout was dropped. It is not a general HNN victory or a new law of gravity.
-- **Release gates:** 208/208 application tests, 15/15 MCP tests, both typechecks, lint, production
+- **Release gates:** 209/209 application tests, 15/15 MCP tests, both typechecks, lint, production
   build, a ten-question zero-dead-end matrix, public motion probes, and public legibility checks.
 
 The exact claim limits, hashes, and two still-open OWNER records are in
@@ -79,6 +79,9 @@ The exact claim limits, hashes, and two still-open OWNER records are in
   pair-particle heuristic, and the unknown-endpoint label.
 - **The Paradox** lets the learner compare thermal-only output with a unitary Page-curve target and
   change entropy bookkeeping with an island. It teaches the live question; it does not solve it.
+- **The Bridge** follows those correlations into ER=EPR. The learner discovers that entanglement is
+  neither an outside telescope nor a remote black-hole detonator, then opens a traversable window
+  only inside a specially coupled two-sided AdS teaching model.
 - **The Light Bender** is the exact deterministic instrument: it integrates bounded Schwarzschild
   null-geodesic path shapes and lets the learner bracket the analytic capture edge.
 - **The Alcubierre counterfactual** visualizes metric surgery, negative-energy requirements, and

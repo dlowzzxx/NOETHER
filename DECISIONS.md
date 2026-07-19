@@ -2748,7 +2748,7 @@ explicitly classified as campaign art, not runtime screenshots or scientific evi
 order requires real product captures between the posters so the gallery cannot imply that generated
 art is the runnable interface.
 
-## [093] 2026-07-19 — FABLE (executor) — Three owner UX defects closed + THE BRIDGE (ER=EPR) shipped as chapter 07
+## [096] 2026-07-19 — FABLE (executor) — Three owner UX defects closed + THE BRIDGE (ER=EPR) shipped as chapter 07
 
 Status: IMPLEMENTED / WALKTHROUGH-VERIFIED / 208-TEST SUITE GREEN
 
@@ -2776,3 +2776,30 @@ in-browser frame checks before commit: a GLSL-style negative-radius crash from r
 trailing performance.now() (clamped), and the chapter-hijack above. Video script BEATs 2/6
 updated with the owner's two requested lines (hallucination-as-geometry; model/light-beam
 bottleneck) with compensating cuts, ≈2:56. Suite 208/208 (bridge included). Pushed.
+
+## [097] 2026-07-20 — CORE-CODEX-01 — ER=EPR scientific close and integrated release candidate
+
+Status: IMPLEMENTED / 209 APP + 15 MCP TESTS GREEN / PUBLICATION PENDING
+
+Fable [096]'s four owner UX repairs and animated Bridge are retained, and its claim that Sol's work
+never reached origin is corrected by repository ancestry: `a431ee9`, `ea7c5c2`, and `ee0e3dd` are
+all ancestors of `fecffab` on `origin/main`. Review 052 remains the final spoken-copy authority;
+review 051 is explicitly retired for narration.
+
+The Bridge science was retyped against Maldacena–Susskind (2013), Gao–Jafferis–Wall (2016), and
+Susskind–Zhao (2017). Tested Bell correlations no longer imply that one particle “answers
+instantly”; each local result remains random. ER=EPR is presented as a conjectured relation whose
+generic-particle bridge need not have a smooth geometric interpretation. Dropping one partner behind
+a horizon preserves a joint state only under the stated idealization and does not create an outside
+window or controllable mouth.
+
+The OWNER's remote-destruction idea is now a required failed experiment: after the no-signalling
+test, the learner applies a local operation to the outside partner and sees no remote detonation.
+The final traversability beat is restricted to a specially prepared two-sided AdS model with an
+explicit boundary coupling and negative average null energy; it is not an astrophysical escape
+device. The mobile chapter rail was also corrected from seven to eight columns, a real defect not
+caught by Fable's original test pin.
+
+Mechanical evidence: focused Black-Hole Flight 7/7; application build and 209/209 tests; app
+typecheck and lint; MCP 15/15 and typecheck. No new browser, OWNER-learning, hosted-trace, or video
+claim is inferred. Exact commit and Sites release remain the next entry.

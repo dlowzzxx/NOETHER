@@ -131,10 +131,11 @@ deployment instead of trusting local screenshots.
   legacy headline quarantined.
 - A preregistered six-run neural dynamics comparison whose frozen classifier returned
   `STRUCTURED_ADVANTAGE`, including all baseline escapes rather than dropping failed rollouts.
-- A seven-chapter Black-Hole Flight spanning a live lensed universe and volumetric disk,
+- An eight-chapter Black-Hole Flight spanning a live lensed universe and volumetric disk,
   pre-horizon decision, causal diagram, explicit Alcubierre counterfactual, animated Hawking future,
-  Page-curve/island experiment, and deterministic Schwarzschild capture-edge instrument.
-- **208/208 application tests and 15/15 MCP tests**, plus clean typechecks, lint, production build,
+  Page-curve/island experiment, ER=EPR/no-signalling lesson, and deterministic Schwarzschild
+  capture-edge instrument.
+- **209/209 application tests and 15/15 MCP tests**, plus clean typechecks, lint, production build,
   public motion probes, legibility checks, and a ten-question zero-dead-end matrix on the W5 release.
 
 ## What we learned

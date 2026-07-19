@@ -1,7 +1,7 @@
 # BLACK-HOLE.md — Black-Hole Flight scientific and product contract
 
-Status: **W9 LIVE-GEODESIC FLIGHT PUBLIC / OWNER LEARNING GATE OPEN.** `/gravity/light` is one
-continuous seven-chapter experience. The exterior is no longer a static art plate beside a separate
+Status: **W11 ER=EPR SCIENCE REPAIR VALIDATED / PUBLIC RELEASE PENDING.** `/gravity/light` is one
+continuous eight-chapter experience. The exterior is no longer a static art plate beside a separate
 physics widget: the beautiful surface is the computed surface. A live WebGL2 fragment shader traces
 bounded Schwarzschild null-geodesic spatial paths for the sky and a simplified volumetric disk,
 then hands the learner through a pre-horizon choice, causal interior, Alcubierre counterfactual,
@@ -35,7 +35,12 @@ Hawking future, information paradox, and exact light-bending instrument.
    semiclassical entropy curve diverge from a Page curve. An optional island changes the entropy
    bookkeeping. Page curves, replica-wormhole/island calculations, and holography are controlled
    theoretical results, not observations of an evaporating astrophysical black hole.
-7. **Bend light — bracket the edge.** A deterministic Schwarzschild integrator lets the learner fire
+7. **Bridge — separate correlation, geometry, and communication.** The learner measures an
+   entangled pair, treats ER=EPR as a conjectured relation rather than a literal particle tunnel,
+   drops one partner behind a horizon, and fails to read or remotely destroy the hole from outside.
+   A final Gao–Jafferis–Wall beat opens a traversable window only in a specially coupled two-sided
+   AdS toy model and labels its teleportation interpretation.
+8. **Bend light — bracket the edge.** A deterministic Schwarzschild integrator lets the learner fire
    rays until one escapes and one is captured. Only then is
    $b_{\rm crit}=3\sqrt3M\approx2.598r_s$ revealed.
 
@@ -97,6 +102,21 @@ while correlations in the full radiation state can still carry structure. It doe
 NOETHER resolves the information paradox. The Page curve is a unitarity target; islands/replica
 wormholes are a powerful controlled-theory development; direct experimental confirmation is absent.
 
+## ER=EPR boundary
+
+The Bridge chapter separates four statements that are often collapsed online:
+
+1. Bell-type correlations are tested, but each local outcome is random and cannot carry a chosen
+   faster-than-light message.
+2. ER=EPR proposes that entanglement and Einstein–Rosen connectivity are related. For generic
+   particle entanglement, any bridge would be a highly quantum object without an established smooth
+   geometric interpretation.
+3. Dropping one member of an entangled pair behind a horizon does not let the outside observer read,
+   control, or remotely destroy the black hole. Entanglement alone is not a telescope or detonator.
+4. Gao–Jafferis–Wall traversability requires a specially prepared two-sided AdS system and an
+   interaction coupling its boundaries. The resulting negative average null energy and teleportation
+   interpretation do not provide an escape device for an ordinary astrophysical one-sided hole.
+
 ## Alcubierre boundary
 
 The warp display visualizes the sign and geometry of the original Alcubierre construction. Its
@@ -122,6 +142,9 @@ the spacetime itself change?” — rather than claiming a vehicle can leave a b
 - D. N. Page, [Information in Black Hole Radiation](https://arxiv.org/abs/hep-th/9306083) (1993).
 - A. Almheiri et al., [The Entropy of Hawking Radiation](https://arxiv.org/abs/1908.10996) (2019).
 - G. Penington et al., [Replica Wormholes and the Black Hole Interior](https://arxiv.org/abs/1911.11977) (2019).
+- J. Maldacena and L. Susskind, [Cool Horizons for Entangled Black Holes](https://arxiv.org/abs/1306.0533) (2013).
+- P. Gao, D. Jafferis, and A. Wall, [Traversable Wormholes via a Double Trace Deformation](https://arxiv.org/abs/1608.05687) (2016).
+- L. Susskind and Y. Zhao, [Teleportation Through the Wormhole](https://arxiv.org/abs/1707.04354) (2017).
 - J. Maldacena, [The Large N Limit of Superconformal Field Theories and Supergravity](https://arxiv.org/abs/hep-th/9711200) (1997).
 - M. Alcubierre, [The Warp Drive: Hyper-Fast Travel Within General Relativity](https://arxiv.org/abs/gr-qc/0009013) (1994/2000).
 - Event Horizon Telescope Collaboration, [M87 Results I](https://arxiv.org/abs/1906.11238) and [IV](https://arxiv.org/abs/1906.11241).
@@ -134,10 +157,11 @@ suite. Public visual acceptance additionally requires the deployed desktop and m
 1. a sharp exterior without masked/globe artifacts or a black fallback;
 2. visible motion in the disk, Hawking line/particles, paradox reconstruction, warp grid, and fired
    light ray;
-3. all seven chapters reachable without overlapping chrome;
+3. all eight chapters reachable without overlapping chrome;
 4. correct static meaning under reduced motion; and
 5. honest display boundaries present at the moment each speculative or unobserved claim appears.
 
 Educational success remains an OWNER/human outcome: after an unbriefed run, the learner should be
 able to explain why escape is offered before the horizon, why an outward ray can still fail inside,
-what Hawking radiation does not yet establish, and why changing the metric changes the question.
+what Hawking radiation does not yet establish, why entanglement cannot signal or remotely detonate a
+black hole, and why changing the metric changes the question.

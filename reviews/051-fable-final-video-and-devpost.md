@@ -1,4 +1,7 @@
-# [051] THE FILM + THE SUBMISSION — final script, shot plan, Devpost package
+# [051] THE FILM + THE SUBMISSION — historical script and Devpost package
+
+> **SPOKEN COPY RETIRED:** `reviews/052-core-codex-final-film.md` supersedes every narration beat in
+> this file. Keep the recorder workflow and Devpost checklist; do not record the claims below.
 
 **Date:** 2026-07-19 (T-2). This file is the single object the owner asked for: the final
 video (words + actions, beat by beat), the recorder tool, and every Devpost field drafted.

@@ -326,7 +326,7 @@
 @media (max-width: 680px) {
   .lab { grid-template-rows: 88px minmax(0, 1fr); padding-top: 56px; }
   .topbar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 44px 44px; }
-  .topbar nav { grid-row: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid #30404a; border-left: 0; }
+  .topbar nav { grid-row: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1px solid #30404a; border-left: 0; }
   .topbar nav button { min-width: 0; padding: 0; border-right: 1px solid #30404a; }
   .topbar nav button span { display: none; }
   .topbar > div span { display: none; }

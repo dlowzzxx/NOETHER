@@ -476,17 +476,20 @@ export function BlackHoleLab() {
             : bridgePhase === "bridge" ? "Maybe entanglement is geometry."
             : bridgePhase === "drop" ? "Drop one behind the horizon."
             : bridgePhase === "read" ? "Correlation is not communication."
+            : bridgePhase === "attack" ? "Entanglement is not a detonator."
             : "The only way through is together."}</h1>
           <blockquote>“What does quantum entanglement have to do with everything we talked about?”</blockquote>
           <p>{bridgePhase === "pair"
-            ? "Measure one and the other answers instantly — every time, at any distance. No signal traveled: the correlation was packed in when the pair was born. That much is TESTED physics."
+            ? "Choose the same measurement basis on both sides, then compare the records: the outcomes carry a Bell-type correlation even though each local result is random. Entanglement does not send a chosen bit. That much is TESTED physics."
             : bridgePhase === "bridge"
-              ? "ER = EPR (Maldacena–Susskind, 2013): every entangled pair may be a microscopic, non-traversable wormhole — space itself stitched from entanglement. Beautiful, unproven. CONJECTURE."
+              ? "ER = EPR (Maldacena–Susskind, 2013) proposes that wormhole connectivity and entanglement may be two descriptions of one structure. For an ordinary particle pair, any ‘bridge’ would be highly quantum — not a smooth tunnel you could enter. Beautiful, unproven. CONJECTURE."
               : bridgePhase === "drop"
-                ? "One partner falls in. The bridge survives — the interior stays stitched to the particle in your hand. If the conjecture is right, you are holding one end of a black hole."
+                ? "Let one partner fall in. Ideal unitary evolution preserves the joint quantum state, but that does not hand you a smooth wormhole, a controllable mouth, or a window into the interior."
                 : bridgePhase === "read"
                   ? "So can you watch the inside from out here? No. Your particle's answers stay 50/50 noise — the correlation only shows when both records meet, and the interior record cannot come to the meeting. No-communication THEOREM."
-                  : "Couple the two sides on purpose — the Gao–Jafferis–Wall move — and in toy models the throat opens: one message crosses. It is quantum teleportation wearing a wormhole costume: it needs both sides, a classical channel, and negative energy. DERIVED IN TOY MODELS."}</p>
+                  : bridgePhase === "attack"
+                    ? "Measure, rotate, or erase the outside partner: no chosen operation appears inside. Entanglement alone cannot remotely destroy a black hole. To change the hole, you must physically interact with it or send energy — a different experiment."
+                    : "In a specially prepared two-sided AdS model, Gao, Jafferis, and Wall couple the two boundaries. Negative average null energy opens a brief traversable window without violating causality. Its quantum-information description is a teleportation protocol — not an escape route from an astrophysical one-sided hole."}</p>
           {bridgePhase === "pair" && <div className={styles.penroseActions}>
             <button type="button" onClick={() => setBridgeMeasures((count) => count + 1)}>MEASURE YOUR PARTICLE</button>
             <button type="button" data-primary-action={bridgeMeasures > 0 ? true : undefined} onClick={() => setBridgePhase("bridge")} disabled={bridgeMeasures === 0}>WHAT CONNECTS THEM? →</button>
@@ -495,15 +498,16 @@ export function BlackHoleLab() {
           {bridgePhase === "drop" && <button type="button" data-primary-action onClick={() => { setBridgePhase("read"); setBridgeMeasures((count) => count + 1); }}>TRY TO READ THE INSIDE</button>}
           {bridgePhase === "read" && <div className={styles.penroseActions}>
             <button type="button" onClick={() => setBridgeMeasures((count) => count + 1)}>MEASURE AGAIN</button>
-            <button type="button" data-primary-action onClick={() => setBridgePhase("open")}>FORCE THE BRIDGE OPEN →</button>
+            <button type="button" data-primary-action onClick={() => setBridgePhase("attack")}>TRY TO DESTROY THE HOLE →</button>
           </div>}
+          {bridgePhase === "attack" && <button type="button" data-primary-action onClick={() => setBridgePhase("open")}>WHAT CAN OPEN A TOY THROAT? →</button>}
         </article>
         {bridgePhase === "open" && <aside className={styles.paradoxReceipt}>
           <span>YOU NOW KNOW</span>
-          <p>Correlation is free; communication costs. Entanglement may be the stitching of space itself — and the only message that ever crosses is a teleport, sent with both hands on the bridge.</p>
+          <p>Entanglement can encode joint structure without carrying a usable signal. In specially coupled holographic models, a traversable window has a teleportation description — not a telescope into, or detonator for, an astrophysical black hole.</p>
           <div><button type="button" data-primary-action onClick={() => setChapter("bender")}>BEND LIGHT</button><Link href="/cosmos">HOLOGRAPHY · CAN A BOUNDARY KEEP A VOLUME?</Link></div>
         </aside>}
-        <div className={styles.evidenceStrip}><span>ENTANGLED CORRELATIONS · TESTED</span><span>NO-COMMUNICATION · THEOREM</span><span>ER = EPR · CONJECTURE</span><span>TRAVERSABLE THROAT · TOY MODELS</span></div>
+        <div className={styles.evidenceStrip}><span>BELL CORRELATIONS · TESTED</span><span>NO-SIGNALLING · THEOREM</span><span>ER = EPR · CONJECTURE</span><span>TRAVERSABILITY · COUPLED ADS TOY MODEL</span></div>
       </>}
 
       {chapter === "bender" && <>

@@ -6,7 +6,7 @@ import { recordCanvasMotionFrame } from "@/lib/qa/canvas-motion-gate";
 import { startVisibilitySafeLoop } from "@/lib/qa/visibility-safe-loop";
 import styles from "./black-hole.module.css";
 
-export type BridgePhase = "pair" | "bridge" | "drop" | "read" | "open";
+export type BridgePhase = "pair" | "bridge" | "drop" | "read" | "attack" | "open";
 
 type Props = Readonly<{
   phase: BridgePhase;
@@ -79,7 +79,7 @@ export function ErEprBridge({ phase, measureCount, reducedMotion, paused }: Prop
       const mouthR = Math.min(width, height) * 0.085;
       const throatX = width * 0.5;
       const wormhole = live.phase !== "pair";
-      const horizon = live.phase === "drop" || live.phase === "read" || live.phase === "open";
+      const horizon = live.phase === "drop" || live.phase === "read" || live.phase === "attack" || live.phase === "open";
       // rAF timestamps can trail performance.now() captured in the props effect —
       // clamp so no time-derived factor ever goes negative (negative radii throw).
       const grow = wormhole ? Math.max(0, Math.min(1, sincePhase / 1.2)) : 0;
@@ -199,7 +199,7 @@ export function ErEprBridge({ phase, measureCount, reducedMotion, paused }: Prop
       }
 
       // The read phase stamps the theorem at the throat on every measurement.
-      if (live.phase === "read" && measured) {
+      if ((live.phase === "read" || live.phase === "attack") && measured) {
         context.strokeStyle = DESIGN_COLORS.vermilion;
         context.lineWidth = 3;
         context.beginPath();
@@ -209,6 +209,29 @@ export function ErEprBridge({ phase, measureCount, reducedMotion, paused }: Prop
         context.fillStyle = DESIGN_COLORS.vermilion;
         context.font = "11px IBM Plex Mono, monospace";
         context.fillText("NO SIGNAL CROSSES · THEOREM", throatX - 96, midY - 24);
+      }
+
+      if (live.phase === "attack") {
+        // A local operation can agitate the outside system, but the no-signalling
+        // boundary prevents it from becoming a chosen remote operation behind the horizon.
+        const localPulse = live.reducedMotion ? 0.65 : 0.35 + 0.3 * Math.sin(t * 5) ** 2;
+        context.strokeStyle = `rgba(255,91,72,${localPulse})`;
+        context.lineWidth = 2.4;
+        for (let ring = 1; ring <= 4; ring += 1) {
+          context.beginPath();
+          context.arc(rightX, midY, 16 + ring * 13 + localPulse * 6, 0, Math.PI * 2);
+          context.stroke();
+        }
+        context.strokeStyle = DESIGN_COLORS.vermilion;
+        context.setLineDash([5, 5]);
+        context.beginPath();
+        context.moveTo(throatX, midY - mouthR * 1.15);
+        context.lineTo(throatX, midY + mouthR * 1.15);
+        context.stroke();
+        context.setLineDash([]);
+        context.fillStyle = DESIGN_COLORS.vermilion;
+        context.font = "11px IBM Plex Mono, monospace";
+        context.fillText("LOCAL OPERATION · NO REMOTE DETONATION", throatX + 16, midY + mouthR * 1.45);
       }
 
       if (live.phase === "open") {
@@ -251,7 +274,7 @@ export function ErEprBridge({ phase, measureCount, reducedMotion, paused }: Prop
 
       context.fillStyle = DESIGN_COLORS.paperMuted;
       context.font = "11px IBM Plex Mono, monospace";
-      context.fillText(live.phase === "pair" ? "TWO PARTICLES · ONE SHARED STATE" : "EVERY ENTANGLED PAIR = A MICRO-WORMHOLE? · ER = EPR, CONJECTURE",
+      context.fillText(live.phase === "pair" ? "TWO PARTICLES · ONE SHARED STATE" : "ENTANGLEMENT ↔ GEOMETRY? · ER = EPR, CONJECTURE",
         18, height - 18);
       recordCanvasMotionFrame(canvas);
     };
@@ -276,6 +299,6 @@ export function ErEprBridge({ phase, measureCount, reducedMotion, paused }: Prop
     ref={canvasRef}
     className={styles.bridgeCanvas}
     data-motion-animates="true"
-    aria-label="ER equals EPR teaching model: an entangled pair drawn as a two-mouth wormhole. Measurements correlate without signaling; a toy coupling briefly opens the throat."
+    aria-label="ER equals EPR teaching model: correlated measurements do not signal or remotely destroy a black hole; a specially coupled holographic toy model briefly opens a two-sided throat."
   />;
 }

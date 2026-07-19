@@ -1,9 +1,23 @@
 # TASKS.md — executable Build Week DAG
 
-Status: **W10 CLAIM AUDIT + FINAL FILM PUBLIC / OWNER CLOSE OPEN.** Sites version 30 serves runtime
-commit `a431ee93689708dcefb2cc15beb2a232be455fb5`. The exact build compiles, lints, typechecks, and
-passes 208/208 application tests plus 15/15 MCP tests. No mechanical pass is promoted into an
-owner-learning claim.
+Status: **W11 ER=EPR SCIENCE REPAIR IN EXECUTION / W10 PUBLIC.** Sites version 30 still serves runtime
+commit `a431ee93689708dcefb2cc15beb2a232be455fb5` until W11 validation and publication complete. No
+mechanical pass is promoted into an owner-learning claim.
+
+## W11 — CORRELATION IS NOT A TELESCOPE OR A DETONATOR — DECISIONS [096]–[097]
+
+- [R] **W11.1 OWNER UX DEFECTS + CHAPTER-HIJACK REPAIR** `[FABLE / EXEC-PRODUCT]`
+  - Guide Paradox from thermal output to unitary correlations; uncover the Boundary visualization;
+    route FREE PLAY to `/?free=1`; cancel background approach/crossing completion on manual chapter
+    navigation.
+- [R] **W11.2 THE BRIDGE, WITH SCIENCE TYPES** `[FABLE + CORE-CODEX-01]`
+  - Preserve Fable's animated ER=EPR chapter, but separate tested Bell correlations, no-signalling,
+    the ER=EPR conjecture, and Gao–Jafferis–Wall's specially coupled two-sided AdS result.
+  - The learner must try both prohibited inferences: reading the interior from the outside partner
+    and remotely destroying the hole. Both fail before the traversable toy-model beat unlocks.
+- [ ] **W11.3 VALIDATE + PUBLISH** `[CORE-CODEX-01]`
+  - App build, lint, typecheck, full tests, mobile eight-column rail contract, exact commit/push/Sites
+    version, and evidence update. No OWNER-learning or public visual result may be inferred.
 
 ## W10 — THE INTUITION SURVIVES; THE EXPLANATION EARNS A VERDICT — DECISIONS [093]
 
