@@ -169,6 +169,13 @@ one canonical summary. These are directions, not claims about the current releas
 `NumPy`, `Velocity Verlet`, `Runge–Kutta`, `Hamiltonian neural networks`, `Physics-Informed Neural
 Networks`, `Schwarzschild null geodesics`, `NASA Artemis II public ephemeris`
 
+## Image gallery
+
+The ordered campaign-art package is in `submission/gallery/`. Use
+`01-noether-devpost-hero.png` as the cover, then alternate real runtime screenshots with the three
+supporting posters. Captions must call the generated images **campaign art**, not product screenshots
+or scientific evidence. Every supplied PNG is exact 3:2, 1536×1024, and below 5 MB.
+
 ## Try it out
 
 - Public product: <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>

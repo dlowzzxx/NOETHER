@@ -2727,6 +2727,23 @@ browser inspection or OWNER-learning result is inferred from deployment success.
 exemplar, GATE O, `/feedback`, actual video, repository judge access, and Devpost submit remain
 OWNER-only records.
 
-The local commit is not yet synchronized to the configured GitHub remote: the outbound safety gate
-requires a fresh explicit confirmation because it could not independently verify that remote's
-privacy. This does not affect the public Sites runtime, whose exact source chain above is complete.
+After the outbound safety gate required a fresh confirmation, the OWNER explicitly confirmed that
+`https://github.com/dlowzzxx/NOETHER.git` is the intended private repository and authorized the
+export. Commits through `ea7c5c2` were then synchronized to `origin/main`. This does not alter the
+public Sites runtime, whose exact source chain above remains `a431ee9`.
+
+## [095] 2026-07-19 — CORE-CODEX-01 — Devpost gallery campaign established
+
+Status: FOUR-ASSET PACKAGE COMPLETE / RUNTIME SCREENSHOTS STILL OWNER-SELECTED
+
+The OWNER supplied the earlier Museum poster as a taste reference and requested a new Devpost image
+gallery. The reference's strongest laws—large NOETHER wordmark, black scientific-instrument field,
+paper texture, and evidence moving left-to-right—were retained without reviving the superseded
+museum product framing.
+
+`submission/gallery/` now contains four exact 3:2 PNGs, each 1536×1024 and below 5 MB: the primary
+NOETHER / THE CURIOSITY ENGINE hero, THE BEAUTIFUL WRONG ANSWER, BLACK-HOLE FLIGHT, and THE ANSWER
+SHEET WAS WRONG. They were generated through Codex's built-in image-generation workflow and are
+explicitly classified as campaign art, not runtime screenshots or scientific evidence. The upload
+order requires real product captures between the posters so the gallery cannot imply that generated
+art is the runnable interface.
