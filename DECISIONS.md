@@ -2665,3 +2665,21 @@ EXIT copy's "r ≈ 16M" is now literally true). Also: emission gain 0.86→1.15,
 lint, room tests 6/6; 1080p headless frame shows the beaming blaze, photon-ring arcs, 55 FPS
 at HIGH/420 steps. Bloom pass and all of Sol's perf guards untouched. NOT public until Sol
 publishes main.
+
+## [092] 2026-07-19 — FABLE (executor) — Owner rejected the parameter port; probe 047 transplanted wholesale
+
+Status: IMPLEMENTED / COMPILED / FRAME-VERIFIED / TESTS GREEN
+
+Owner verdict on [091], verbatim: "this is trash mate… the 047 one is WAY WAY better… just
+delete this one… remake it." Done — GEODESIC_RAY_SHADER is now probe 047's shader with
+product uniforms: 047's thick flared disk (half-height to ~0.94 at the rim vs W9's ~0.22 —
+the realism gap), raw unclamped δ⁴ beaming, 047's exact color ramp, sky (bright nebulas,
+glowing twinkling stars), dt tiers, emission/absorption constants, single filmic tonemap +
+0.92 gamma + 0.36 vignette; camera focal 1.35, hold 14.5M (= CAMD of 047), crossing
+14.5→2.6M. Bloom pass reduced to additive glow only — its Reinhard+gamma double-curve was
+washing the image gray. MAX_STEPS 900; quality tiers 300/640/900. One real bug caught by the
+frame check: the 047 grid block calls GLSL step() while the loop variable was named step —
+shader failed to compile and the app silently fell back to Canvas 2D (that fallback IS the
+"trash" black frame); loop var renamed. Verified: WEBGL2 active, 45 FPS @ 640 steps @ 1080p,
+frame shows the 047 look (blazing beamed disk, photon ring, lensed stars). Room tests 6/6
+(MAX_STEPS pin updated). Recorder doc: --headful required for motion clips. Sol publishes.

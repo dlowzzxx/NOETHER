@@ -55,7 +55,7 @@ test("the exterior computes the beautiful frame from bounded geodesics and an ad
   assert.match(rendererSource, /devicePixelRatio/);
   assert.doesNotMatch(rendererSource, /og-black-hole-v2\.png/);
   assert.doesNotMatch(rendererSource, /3840×2160|EXPORT 3840/);
-  assert.match(shaderSource, /const int MAX_STEPS = 640/);
+  assert.match(shaderSource, /const int MAX_STEPS = 900/);
   assert.match(shaderSource, /float force = -3\.0 \* angularMomentumSquared/);
   assert.match(shaderSource, /proceduralUniverse\(velocity\)/);
   assert.match(shaderSource, /float scaleHeight/);

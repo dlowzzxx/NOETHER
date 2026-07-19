@@ -32,9 +32,9 @@ type Props = Readonly<{
 }>;
 
 const QUALITY: Readonly<Record<RenderQuality, Readonly<{ label: string; scale: number; steps: number }>>> = {
-  performance: { label: "PERFORMANCE", scale: 0.65, steps: 260 },
-  high: { label: "HIGH", scale: 1, steps: 420 },
-  ultra: { label: "ULTRA", scale: 1.5, steps: 640 },
+  performance: { label: "PERFORMANCE", scale: 0.65, steps: 300 },
+  high: { label: "HIGH", scale: 1, steps: 640 },
+  ultra: { label: "ULTRA", scale: 1.5, steps: 900 },
 };
 
 function compileShader(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader {
@@ -122,10 +122,10 @@ function drawCanvasFallback(canvas: HTMLCanvasElement, view: RelativisticView, p
 
 function viewDistance(view: RelativisticView, progress: number): number {
   const eased = progress * progress * (3 - 2 * progress);
-  if (view === "approach") return 40 - 24.5 * eased;
-  if (view === "retreat") return 15.5 + 20 * eased;
-  if (view === "crossing") return 15.5 - 12.9 * eased;
-  return 15.5;
+  if (view === "approach") return 40 - 25.5 * eased;
+  if (view === "retreat") return 14.5 + 20 * eased;
+  if (view === "crossing") return 14.5 - 11.9 * eased;
+  return 14.5;
 }
 
 export function RelativisticRenderer({ view, progress, paused, reducedMotion, onRenderer }: Props) {

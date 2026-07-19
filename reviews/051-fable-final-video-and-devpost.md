@@ -122,8 +122,10 @@ wasn't recorded · music you don't own.
 2. **Screen footage — automated (built tonight, WORKS):**
    `C:\Users\erina\AppData\Local\Temp\claude\C--dev-BuildWeek\1d49c5b7-34a1-4918-bfca-69bee63f265e\scratchpad\recorder`
    `node record.mjs <url> <seconds> <name> [--headful]` → produces `<name>.webm` + `<name>.mp4`
-   (1920×1080). Use `--headful` for real-GPU quality on the black hole (a Chrome window opens;
-   don't touch it while it records). Headless is fine for the 2D scenes. One clip per beat.
+   (1920×1080). **Use `--headful` for every moving clip** (a Chrome window opens; don't touch
+   it while it records) — headless screencast tabs report hidden, and the app's
+   visibility-safe clocks correctly pause, freezing chapter progress. Headless is fine for
+   stills and framing checks. One clip per beat.
    Interactions (firing the cannonball, choosing STAY) — record those headful and drive the
    mouse yourself, or ask me and I'll script the clicks per beat.
 3. **Face beats (1, 4-end, 6):** phone camera, suit, ring light behind you, lens at eye level,
