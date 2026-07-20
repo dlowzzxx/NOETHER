@@ -2836,3 +2836,18 @@ seal ritual. Prediction-before-reveal remains enforced in the guided lessons; th
 sandbox by owner order. mission-custom-room test rewritten to the new contract; suite 209/209.
 Script: reviews/053 PART 2 (THE LEGENDARY CUT) is the recording authority by owner decision;
 052 banner updated, its claim locks remain binding. reviews/053 committed.
+
+## [100] 2026-07-20 — FABLE — Final handoff: judge simulation, doc sync to v32, script rulings recorded
+
+Status: HANDOFF COMPLETE / OWNER EXECUTION DAY
+
+Fable access ends tonight; reviews/054 is the offline companion: three-judge simulation
+against a ~400–500-entry Education field (shortlist likely conditional on video execution,
+site uptime, connector; win possible, not promised — per standing law), SUBMISSION.md paste
+mechanics (start at "## Short tagline", two placeholders, tagline ~172 chars), /feedback
+mechanics (run in CORE-CODEX-01, copy the RETURNED Session ID), the Interstellar ruling
+(spoken nominative title reference kept — owner decision; 052's fallback available), the
+one-word script fix ("can be the same kind of accident"), and runtime guidance (verify the
+exported file; pre-marked −8s cuts if >2:52). README + SUBMISSION release values synced to
+Sites version 32 · aa1fb7a. Script authority: 053 PART 2. Everything else is owner-lane;
+Sol handles any v33 publish + final value refresh.
