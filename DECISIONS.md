@@ -2818,3 +2818,21 @@ Validation remains application build + 209/209, app typecheck and lint, MCP 15/1
 public browser inspection or OWNER-learning result is inferred from deployment success. Review 052
 remains the final recording script; Fable's edited review 051 is retained only as historical workflow
 and Devpost material.
+
+## [099] 2026-07-20 — FABLE (sole agent) — Owner flow fixes: warp+bounce both mandatory, audit box centered, custom mission = live builder; 053 crowned recording authority
+
+Status: IMPLEMENTED / VERIFIED IN DEV / SUITE GREEN
+
+Owner-reported, all verified live: (1) THE FALL sequencing — signal-done's two competing exits
+let learners skip the bounce forever (warp's exit jumped to Hawking). Now sequential and both
+mandatory on the guided path: SEND LIGHT → TEST THE WARP-DRIVE ESCAPE CLAIM (primary) → BACK
+TO THE FALL · CONTINUE INWARD → endpoint → bounce hypothesis → Hawking. (2) BOUNDARY claim
+audit panel repositioned center-top (left 47%, top 17vh) per owner spec after the bottom-right
+placement still covered the scene. (3) Build-a-Flight rebuilt as a LIVE BUILDER: the
+prediction gate is gone from this surface — every plan edit auto-drives the unchanged session
+machine (EDIT_PREDICTION "unsure" → SEAL → AUTHORIZE_PREVIEW) so the −5/EXACT/+5 branches and
+closest-Moon numbers are always visible and update as sliders move; FLY THIS PLAN replaces the
+seal ritual. Prediction-before-reveal remains enforced in the guided lessons; the builder is a
+sandbox by owner order. mission-custom-room test rewritten to the new contract; suite 209/209.
+Script: reviews/053 PART 2 (THE LEGENDARY CUT) is the recording authority by owner decision;
+052 banner updated, its claim locks remain binding. reviews/053 committed.

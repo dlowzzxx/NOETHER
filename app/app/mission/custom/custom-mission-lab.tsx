@@ -5,14 +5,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   CUSTOM_MISSION_LIMITS,
-  CUSTOM_MISSION_PREDICTION_CHOICES,
   createCustomMissionSession,
   getCustomMissionSessionCapabilities,
   reduceCustomMissionSession,
 } from "@/lib/mission/custom-session.ts";
 import type {
   CustomMissionPlan,
-  CustomMissionPredictionChoice,
   CustomMissionSession,
 } from "@/lib/mission/custom-session.ts";
 import {
@@ -36,14 +34,6 @@ const DEFAULT_PLAN = Object.freeze({
 });
 
 const WARP_OPTIONS = Object.freeze([1, 100, 1_000, 10_000] as const);
-
-const PREDICTION_COPY: Readonly<Record<CustomMissionPredictionChoice, string>> = {
-  returns_after_lunar_pass: "It loops past the Moon and returns toward Earth",
-  reaches_moon_no_return: "It reaches the Moon region but does not return",
-  stays_outside_lunar_marker: "It never enters the Moon's marked region",
-  crosses_body_boundary: "It crosses the Earth or Moon boundary",
-  unsure: "I cannot tell yet",
-};
 
 const STATUS_COPY: Readonly<Record<CustomMissionStatus, Readonly<{
   title: string;
@@ -121,6 +111,19 @@ function retryPlan(
     : { ...receiptPlan, burnDeltaVMps: value };
 }
 
+/** Builder mode drives the unchanged session machine straight to an authorized preview,
+ * so the learner always sees where the current plan goes. */
+function advanceSessionToPreview(base: CustomMissionSession): CustomMissionSession {
+  let next = reduceCustomMissionSession(base, {
+    type: "EDIT_PREDICTION",
+    prediction: { choice: "unsure", reason: "Instant builder preview." },
+  });
+  next = reduceCustomMissionSession(next, { type: "SEAL_COMMITMENT" });
+  const sealed = next.activeReceipt;
+  if (!sealed) return next;
+  return reduceCustomMissionSession(next, { type: "AUTHORIZE_PREVIEW", receiptId: sealed.receiptId });
+}
+
 export function CustomMissionLab({
   initialPlan = DEFAULT_PLAN,
   entrySource = "direct",
@@ -129,12 +132,12 @@ export function CustomMissionLab({
   entrySource?: "mission-branch" | "direct";
 }>) {
   const [session, setSession] = useState<CustomMissionSession>(() => (
-    createCustomMissionSession(initialPlan)
+    advanceSessionToPreview(createCustomMissionSession(initialPlan))
   ));
-  const [predictionChoice, setPredictionChoice] = useState<CustomMissionPredictionChoice | "">("");
-  const [predictionReason, setPredictionReason] = useState("");
-  const [predictionDirty, setPredictionDirty] = useState(false);
-  const [preview, setPreview] = useState<CustomMissionPreview | null>(null);
+  const [preview, setPreview] = useState<CustomMissionPreview | null>(() => (
+    simulateCustomMissionPreview(initialPlan)
+  ));
+  const latestPreviewPlanRef = useRef<string | null>(null);
   const [previewComputing, setPreviewComputing] = useState(false);
   const [flight, setFlight] = useState<FlightState | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -147,12 +150,8 @@ export function CustomMissionLab({
 
   const runtime = flight?.runtime ?? null;
   const receipt = session.activeReceipt;
-  const previewVisible = session.activePreview !== null && !predictionDirty && preview !== null;
+  const previewVisible = session.activePreview !== null && preview !== null;
   const capabilities = getCustomMissionSessionCapabilities(session);
-  const predictionComplete = predictionChoice !== "" && predictionReason.trim().length > 0;
-  const canSeal = session.activeFlight === null && predictionComplete && (
-    receipt === null || predictionDirty
-  );
   const isRunning = runtime?.status === "RUNNING";
   const isPlaying = Boolean(playing && isRunning);
   const completed = runtime !== null && runtime.status !== "RUNNING";
@@ -178,6 +177,7 @@ export function CustomMissionLab({
     playingRef.current = isPlaying;
     warpRef.current = warp;
   }, [isPlaying, warp]);
+
 
   useEffect(() => {
     let frame = 0;
@@ -233,6 +233,20 @@ export function CustomMissionLab({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isRunning]);
 
+  const advanceToPreview = (base: CustomMissionSession) => {
+    const next = advanceSessionToPreview(base);
+    setSession(next);
+    const sealed = next.activeReceipt;
+    if (!sealed) return;
+    setPreviewComputing(true);
+    latestPreviewPlanRef.current = sealed.receiptId;
+    requestAnimationFrame(() => {
+      if (latestPreviewPlanRef.current !== sealed.receiptId) return;
+      setPreview(simulateCustomMissionPreview(sealed.plan));
+      setPreviewComputing(false);
+    });
+  };
+
   const editPlan = (field: RetryField, value: number) => {
     if (!capabilities.canEdit) return;
     const plan = { ...session.draftPlan, [field]: value };
@@ -240,65 +254,9 @@ export function CustomMissionLab({
       plan.ignitionDelayMinutes === session.draftPlan.ignitionDelayMinutes
       && plan.burnDeltaVMps === session.draftPlan.burnDeltaVMps
     ) return;
-    const next = reduceCustomMissionSession(session, { type: "EDIT_PLAN", plan });
-    setSession(next);
-    setPredictionChoice("");
-    setPredictionReason("");
-    setPredictionDirty(false);
-    setPreview(null);
-    setPreviewComputing(false);
     setFlight(null);
     setPlaying(false);
-  };
-
-  const editPredictionChoice = (choice: CustomMissionPredictionChoice) => {
-    setPredictionChoice(choice);
-    setPredictionDirty(true);
-    setPreview(null);
-    setPreviewComputing(false);
-  };
-
-  const editPredictionReason = (reason: string) => {
-    setPredictionReason(reason);
-    setPredictionDirty(true);
-    setPreview(null);
-    setPreviewComputing(false);
-  };
-
-  const sealCommitment = () => {
-    if (!canSeal) return;
-    const sealedChoice: CustomMissionPredictionChoice = predictionChoice;
-    let next = session;
-    const predictionChanged = next.draftPrediction?.choice !== sealedChoice
-      || next.draftPrediction?.reason !== predictionReason.trim();
-    if (predictionChanged || next.activeReceipt !== null) {
-      next = reduceCustomMissionSession(next, {
-        type: "EDIT_PREDICTION",
-        prediction: { choice: sealedChoice, reason: predictionReason.trim() },
-      });
-    }
-    next = reduceCustomMissionSession(next, { type: "SEAL_COMMITMENT" });
-    setSession(next);
-    setPredictionDirty(false);
-    setPreview(null);
-    setPreviewComputing(false);
-    setFlight(null);
-    setPlaying(false);
-  };
-
-  const revealPreview = () => {
-    if (!receipt || !capabilities.canPreview) return;
-    const authorized = reduceCustomMissionSession(session, {
-      type: "AUTHORIZE_PREVIEW",
-      receiptId: receipt.receiptId,
-    });
-    setSession(authorized);
-    setPreviewComputing(true);
-    // Give the receipt-bound authorization a paint before doing the deterministic comparison.
-    requestAnimationFrame(() => {
-      setPreview(simulateCustomMissionPreview(receipt.plan));
-      setPreviewComputing(false);
-    });
+    advanceToPreview(reduceCustomMissionSession(session, { type: "EDIT_PLAN", plan }));
   };
 
   const flySealedPlan = () => {
@@ -332,14 +290,10 @@ export function CustomMissionLab({
       type: "RETRY_CHANGE_ONE_THING",
       plan,
     });
-    setSession(next);
-    setPredictionChoice("");
-    setPredictionReason("");
-    setPredictionDirty(false);
     setPreview(null);
-    setPreviewComputing(false);
     setFlight(null);
     setPlaying(false);
+    advanceToPreview(next);
   };
 
   const setRetryControl = (field: RetryField) => {
@@ -386,10 +340,10 @@ export function CustomMissionLab({
           <span>F FIT · O ORION · E EARTH · M MOON</span>
         </div>
 
-        <aside className={styles.customWorkbench} aria-label="Flight plan and prediction">
+        <aside className={styles.customWorkbench} aria-label="Flight plan">
           <div className={styles.customDeskHeading}>
             <span>YOUR FLIGHT DESK</span>
-            <b>{receipt ? "PLAN SEALED" : "DRAFT OPEN"}</b>
+            <b>LIVE PLAN</b>
           </div>
 
           <section className={styles.customStep} data-active={!receipt}>
@@ -429,81 +383,15 @@ export function CustomMissionLab({
             </label>
           </div>
 
-          <section className={styles.customStep} data-active={!receipt}>
-            <span className={styles.customStepNumber}>02</span>
-            <div>
-              <h2>Predict before looking</h2>
-              <p>The three nearby paths stay sealed until your plan and reasoning have a receipt.</p>
-            </div>
-          </section>
-
-          <div className={styles.customPrediction}>
-            <label>
-              <span>WHAT DO YOU EXPECT?</span>
-              <select
-                value={predictionChoice}
-                disabled={!capabilities.canEdit}
-                onChange={(event) => editPredictionChoice(
-                  event.target.value as CustomMissionPredictionChoice,
-                )}
-              >
-                <option value="" disabled>Choose an outcome…</option>
-                {CUSTOM_MISSION_PREDICTION_CHOICES.map((choice) => (
-                  <option key={choice} value={choice}>{PREDICTION_COPY[choice]}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              <span>WHY?</span>
-              <textarea
-                value={predictionReason}
-                maxLength={500}
-                disabled={!capabilities.canEdit}
-                placeholder="Describe what you think the timing and added speed will do…"
-                onChange={(event) => editPredictionReason(event.target.value)}
-              />
-            </label>
-          </div>
-
-          <button
-            type="button"
-            className={styles.customCommit}
-            disabled={!canSeal}
-            onClick={sealCommitment}
-          >
-            LOCK EXACT PLAN + PREDICTION
-          </button>
-
-          {receipt && (
-            <section className={styles.customReceipt} aria-label="Sealed prediction receipt">
-              <div><span>RECEIPT</span><b>{receipt.receiptId}</b></div>
-              <dl>
-                <div><dt>Attempt</dt><dd>{receipt.attempt}</dd></div>
-                <div><dt>Ignition</dt><dd>{receipt.plan.ignitionDelayMinutes} min</dd></div>
-                <div><dt>Δv</dt><dd>{receipt.plan.burnDeltaVMps} m/s</dd></div>
-              </dl>
-            </section>
-          )}
         </aside>
 
         <section className={styles.customEvidenceRail} data-open={previewVisible}>
           <div>
-            <span>03 · NEARBY FUTURES</span>
+            <span>02 · NEARBY FUTURES · −5 / EXACT / +5</span>
             <p>{previewComputing
-              ? "The authorized deterministic engine is tracing the three sealed paths."
-              : previewVisible
-                ? "Same sealed plan. Only the delivered burn differs by five metres per second."
-                : "No future path is available before you lock a prediction."}</p>
+              ? "The deterministic engine is tracing the three paths."
+              : "Live preview of your plan. Only the delivered burn differs by five metres per second."}</p>
           </div>
-          {!previewVisible && receipt && (
-            <button
-              type="button"
-              onClick={revealPreview}
-              disabled={!capabilities.canPreview || previewComputing}
-            >
-              {previewComputing ? "TRACING SEALED PATHS…" : "REVEAL −5 / EXACT / +5"}
-            </button>
-          )}
           {previewVisible && preview && (
             <ol>
               {(["minus", "nominal", "plus"] as const).map((id) => {
@@ -522,7 +410,7 @@ export function CustomMissionLab({
           )}
           {previewVisible && !session.activeFlight && (
             <button type="button" className={styles.customFly} onClick={flySealedPlan}>
-              FLY THE EXACT SEALED PLAN
+              FLY THIS PLAN
             </button>
           )}
         </section>

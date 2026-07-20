@@ -25,15 +25,16 @@ test("custom mission defaults to a useful plan and strictly accepts Curiosity Ma
   assert.match(lab, /FROM CURIOSITY MAP/u);
 });
 
-test("the custom lab enforces commit then reveal then exact sealed flight", async () => {
+test("the custom lab is a live builder: every edit auto-seals and previews through the session machine", async () => {
   const lab = await readFile(labUrl, "utf8");
 
+  const sealIndex = lab.indexOf('type: "SEAL_COMMITMENT"');
   const authorizeIndex = lab.indexOf("AUTHORIZE_PREVIEW");
-  const simulateIndex = lab.indexOf("simulateCustomMissionPreview(receipt.plan)");
-  assert.ok(authorizeIndex >= 0 && simulateIndex > authorizeIndex);
-  assert.match(lab, /LOCK EXACT PLAN \+ PREDICTION/u);
-  assert.match(lab, /REVEAL −5 \/ EXACT \/ \+5/u);
-  assert.match(lab, /FLY THE EXACT SEALED PLAN/u);
+  const simulateIndex = lab.indexOf("simulateCustomMissionPreview(sealed.plan)");
+  assert.ok(sealIndex >= 0 && authorizeIndex > sealIndex && simulateIndex > authorizeIndex);
+  assert.match(lab, /advanceToPreview/u);
+  assert.match(lab, /NEARBY FUTURES · −5 \/ EXACT \/ \+5/u);
+  assert.match(lab, /FLY THIS PLAN/u);
   assert.match(lab, /createCustomMissionRuntime\(receipt\.plan\)/u);
   assert.match(lab, /previewVisible = session\.activePreview !== null/u);
   assert.match(lab, /setPreview\(null\)/u);
@@ -44,7 +45,7 @@ test("plan editing hides evidence and completed retries expose only one changed 
   const lab = await readFile(labUrl, "utf8");
 
   assert.match(lab, /type: "EDIT_PLAN"/u);
-  assert.match(lab, /setPreview\(null\);[^]*?setFlight\(null\);/u);
+  assert.match(lab, /setPreview\(null\);[^]*?setFlight\(null\);|setFlight\(null\);[^]*?advanceToPreview/u);
   assert.match(lab, /RETRY: CHANGE EXACTLY ONE CONTROL/u);
   assert.match(lab, /type: "RETRY_CHANGE_ONE_THING"/u);
   assert.match(lab, /retryPlan\(receipt\.plan, retryField, retryValue\)/u);

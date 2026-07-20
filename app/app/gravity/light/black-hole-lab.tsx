@@ -384,9 +384,8 @@ export function BlackHoleLab() {
           {penroseStep === "signal-done" && <>
             <div className={styles.penroseActions}>
               <button type="button" onClick={() => sendSignal("outside")}>COMPARE AN EARLIER SIGNAL</button>
-              <button type="button" data-primary-action onClick={() => { setSignal("none"); setSignalProgress(0); setPenroseStep("endpoint"); }}>CONTINUE INWARD</button>
+              <button type="button" data-primary-action onClick={() => setChapter("warp")}>TEST THE WARP-DRIVE ESCAPE CLAIM →</button>
             </div>
-            <button type="button" className={styles.warpLaunch} onClick={() => setChapter("warp")}>TEST THE WARP-DRIVE ESCAPE CLAIM →</button>
           </>}
           {penroseStep === "complete" && <div className={styles.penroseActions}>
             <button type="button" onClick={() => setShowSpeculation((current) => !current)}>{showSpeculation ? "HIDE SPECULATION" : "SHOW BOUNCE HYPOTHESIS"}</button>
@@ -405,7 +404,7 @@ export function BlackHoleLab() {
           <label><span>ASSUMED BUBBLE SPEED</span><output>{warpSpeedC.toFixed(2)}c</output><input type="range" min=".25" max="2.5" step=".05" value={warpSpeedC} onChange={(event) => { setWarpSpeedC(Number(event.target.value)); setShowWarpReturn(false); }} /></label>
           <div className={styles.warpActions}>
             <button type="button" onClick={() => setShowWarpReturn((current) => !current)} disabled={warpSpeedC <= 1}>{showWarpReturn ? "HIDE RETURN LEG" : "ADD A RETURN LEG"}</button>
-            <button type="button" data-primary-action onClick={() => { setChapter("hawking"); runEvaporation(); }}>RETURN TO PHYSICS · HAWKING</button>
+            <button type="button" data-primary-action onClick={() => { setChapter("penrose"); setSignal("none"); setSignalProgress(0); setPenroseStep("endpoint"); }}>BACK TO THE FALL · CONTINUE INWARD →</button>
           </div>
           <p className={styles.warpDebt}>{warpSpeedC <= 1
             ? "SUBLUMINAL · the path remains inside the ordinary light cone."

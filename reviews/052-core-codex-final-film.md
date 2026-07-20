@@ -1,5 +1,10 @@
 # [052] NOETHER final film — claim audit cut
 
+> **OWNER DECISION 2026-07-19:** the recording authority is now
+> `reviews/053-fable-legendary-cut-and-judge-audit.md` (PART 2 — THE LEGENDARY CUT), which
+> merges this file's claim locks and audit beat with the owner's human spine. The claim
+> locks and recording-order sections below remain binding.
+
 **Date:** 2026-07-19. **Authority:** final recording script after the public release named in
 `RELEASE.md`. This supersedes the spoken copy in review 051. Target: **2:42–2:55**, including the
 silent end card. Read naturally; do not accelerate the voice to rescue an overlong edit.
