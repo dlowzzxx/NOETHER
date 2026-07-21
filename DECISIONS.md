@@ -2876,3 +2876,19 @@ Regression evidence: the exact legacy adapter and non-world payloads now pass in
 transport tests; application build and 209/209 tests pass; app lint and typecheck pass; MCP 16/16
 and typecheck pass. The existing unrelated deleted design references, `.claude/`, and untracked
 review files remain untouched.
+
+## [102] 2026-07-21 — CORE-CODEX-01 — MCP v0.3.3 compatibility release published
+
+Status: PUBLIC / LIVE OLD-AND-NEW CONTRACT PATHS GREEN
+
+Commit `4935bee4ae28e9438b05c055c3445f719f483704` was synchronized to GitHub and the
+existing Sites source repository, packaged from that exact validated build, saved as Sites version
+33 (`appgprj_6a5563ffa27c819192ea772b946d6909~appgver_52e85592104c8191bf02ebc78fa38719`),
+and deployed successfully as `appgdep_6a5fcccf05f48191b4b015e9bc033f52` at the unchanged public
+origin.
+
+The public endpoint now identifies itself as MCP v0.3.3. Replaying the exact legacy-shaped Orbit
+and non-world branches that failed on v0.3.2 now returns `question_mapped` with both branches and no
+validation error, while preserving the legacy response shape for the cached connector. Current
+contract behavior remains covered by the 16/16 MCP suite. Devpost fields and submission state were
+not mutated.
