@@ -232,6 +232,39 @@ export const configureWorldOutputShape = {
 
 export const configureWorldOutputSchema = z.object(configureWorldOutputShape).strict();
 
+export const runWorldInputShape = configureWorldInputShape;
+export const runWorldInputSchema = z.object(runWorldInputShape).strict();
+
+export const runWorldOutcomeSchema = z.enum([
+  "compressed",
+  "expanded",
+  "unchanged",
+  "impact",
+  "orbit",
+  "escape",
+  "mission_complete",
+]);
+
+export const runWorldOutputShape = {
+  stage: z.literal("world_run_completed"),
+  executed: z.literal(true),
+  adapterId: adapterIdSchema,
+  basePackId: z.enum([
+    "bottle-mountain-drive.v1",
+    "artemis-free-return.v1",
+    "kepler-launch.v1",
+  ]),
+  outcome: runWorldOutcomeSchema,
+  headline: boundedText(240, "Plain-language result of the deterministic run."),
+  measurementLines: z.array(boundedText(200, "One measured or derived quantity with its unit.")).min(2).max(8),
+  scope: boundedText(500, "The declared domain and limits of the deterministic run."),
+  interactiveUrl: z.string().url(),
+  learnerActionRequired: z.literal("inspect_measurements_then_vary_one_input_or_open_world"),
+  authorityNotice: z.string(),
+};
+
+export const runWorldOutputSchema = z.object(runWorldOutputShape).strict();
+
 const selectedProbeBranchSchema = z.object({
   id: stableIdSchema,
   label: boundedText(120, "The learner-selected branch, preserved as a tentative interpretation."),
@@ -326,5 +359,6 @@ export const challengeClaimOutputSchema = z.object(challengeClaimOutputShape).st
 export type MapQuestionInput = z.infer<typeof mapQuestionInputSchema>;
 export type BridgeConceptsInput = z.infer<typeof bridgeConceptsInputSchema>;
 export type ConfigureWorldInput = z.infer<typeof configureWorldInputSchema>;
+export type RunWorldInput = z.infer<typeof runWorldInputSchema>;
 export type DesignLearningProbeInput = z.infer<typeof designLearningProbeInputSchema>;
 export type ChallengeClaimInput = z.infer<typeof challengeClaimInputSchema>;

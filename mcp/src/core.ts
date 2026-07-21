@@ -11,6 +11,7 @@ import {
   PRESSURE_BASE_PACK,
   compileWorldProposal,
 } from "../../app/lib/curiosity/worlds.ts";
+import { runCompiledWorld } from "../../app/lib/curiosity/run-world.ts";
 
 import {
   bridgeConceptsInputSchema,
@@ -23,11 +24,14 @@ import {
   designLearningProbeOutputSchema,
   mapQuestionInputSchema,
   mapQuestionOutputSchema,
+  runWorldInputSchema,
+  runWorldOutputSchema,
   type BridgeConceptsInput,
   type ChallengeClaimInput,
   type ConfigureWorldInput,
   type DesignLearningProbeInput,
   type MapQuestionInput,
+  type RunWorldInput,
 } from "./schemas.ts";
 
 export class CompanionValidationError extends Error {
@@ -280,6 +284,38 @@ export function configureWorld(rawInput: unknown) {
     learnerActionRequired: "review_configuration_then_play_this_world",
     authorityNotice:
       "The deterministic validator accepted this allowlisted patch. It has not opened a world, run evidence, chosen thresholds, or judged the learner's idea.",
+  });
+}
+
+export function runWorld(rawInput: unknown) {
+  const input: RunWorldInput = runWorldInputSchema.parse(rawInput);
+  assertUnique(input.knownNodes.map((node) => node.id), "world run", "KNOWN_NODE_ID_DUPLICATE");
+  const knownNodes = new Map(input.knownNodes.map((node) => [node.id, node.status]));
+  for (const nodeId of input.proposal.sourceNodeIds) {
+    const status = knownNodes.get(nodeId);
+    if (!status) reject("world run", "WORLD_SOURCE_NODE_UNKNOWN");
+    if (status === "rejected") reject("world run", "WORLD_SOURCE_NODE_REJECTED");
+  }
+  assertNoModelVerdict([input.proposal.rationale], "world run");
+  if (changedPatchFields(input).length === 0) reject("world run", "WORLD_PATCH_NO_MATERIAL_CHANGE");
+
+  let result;
+  try {
+    const launch = compileWorldProposal(input.proposal, constellationForNodes(input));
+    result = runCompiledWorld(launch);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "WORLD_RUN_REJECTED";
+    const code = message.split(":", 1)[0]?.replace(/[^A-Z0-9_]/g, "") || "WORLD_RUN_REJECTED";
+    reject("world run", code);
+  }
+
+  return runWorldOutputSchema.parse({
+    stage: "world_run_completed",
+    executed: true,
+    ...result,
+    learnerActionRequired: "inspect_measurements_then_vary_one_input_or_open_world",
+    authorityNotice:
+      "Deterministic code executed the bounded checked-in model. These are scoped model measurements, not a general truth verdict. The interactive URL opens the closest hands-on NOETHER world.",
   });
 }
 

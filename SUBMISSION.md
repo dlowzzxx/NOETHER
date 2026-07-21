@@ -59,8 +59,9 @@ The public course moves through four connected acts:
    preregistered synthetic experiment then compares a structure-preserving Hamiltonian learner with
    a same-data unstructured baseline without choosing the winner in advance.
 4. **The Question Lab** lives in ChatGPT through the official Apps SDK and MCP. GPT-5.6 maps a
-   learner's exact question into materially different meanings. The learner chooses. Five typed,
-   read-only tools must then end with either a compatible playable world or a bounded Learning Probe
+   learner's exact question into materially different meanings. The learner chooses. Six typed,
+   read-only tools must then end with either a compatible deterministic world—validated first and
+   executed only after the learner says play—or a bounded Learning Probe
    specifying what to change, hold fixed, measure, predict, and reflect on. “Unsupported” is never
    the final activity, and an unrelated Orbit experiment is never substituted.
 

@@ -5,9 +5,10 @@
 1. Open a **new** ChatGPT conversation and enable the NOETHER connector from the Apps/Tools menu.
 2. Start with: **“Use NOETHER to map this question. Show me the different meanings and stop before choosing a world: …”**
 3. ChatGPT should show two or more branches and ask which one you mean. Choose one in your next message.
-4. Only then ask it to open a matching playable world or design a bounded learning probe. Every branch must end in an activity labeled **PLAY THIS**—never a capability notice and never a silent orbit substitution.
+4. Only then ask it to open a matching checked-in world or design a bounded learning probe.
+5. For a checked-in world, say **PLAY THIS** (or simply **play**). ChatGPT must call `run_world`, show the deterministic outcome and measurements, and include the hands-on site link. It must never answer that execution is unavailable.
 
-The connector is not a separate chatbot or a login bridge. GPT runs in ChatGPT; these five tools give it NOETHER’s source, choice, activity, and deterministic-authority rules. The public site teaches predict → measure → diff; the ChatGPT Question Lab applies it to any learner question.
+The connector is not a separate chatbot or a login bridge. GPT runs in ChatGPT; these six tools give it NOETHER’s source, choice, activity, execution, and deterministic-authority rules. The public site teaches predict → measure → diff; the ChatGPT Question Lab applies it to any learner question.
 
 This directory is an isolated, stateless ChatGPT Apps SDK companion for NOETHER. It lets the model already hosting the ChatGPT conversation propose typed semantic artifacts, while NOETHER's existing validators and deterministic physics engine retain authority over what is executable and what the evidence says.
 
@@ -17,15 +18,16 @@ It does **not** use an OpenAI API key, impersonate a ChatGPT browser session, re
 
 1. `map_question` accepts one exact learner source plus a question node and two to six materially different, source-anchored branches. Every branch is routed toward either a checked-in world or a bounded learning probe.
 2. `bridge_concepts` keeps a proposed shared structure, the point where the analogy breaks, and a named discriminator visible together. Every source claim carries exact quote offsets.
-3. `configure_world` validates one `pressure.v1`, `mission.v1`, or `orbit.v1` base-pack proposal against the shared Curiosity Engine `WorldProposalSchema` and deterministic compiler. It rejects unknown or rejected source nodes, extra or cross-family fields, unsafe values, and no-op patches. Its output contains only the proposal and changed-field names—never compiled laws, thresholds, trajectories, evidence, or verdicts.
-4. `design_learning_probe` turns a selected non-world branch into a prediction-first activity with one change, held-fixed conditions, one measurement, exactly two separating outcomes, explicit limits, and a reflection prompt.
-5. `challenge_claim` separates exact source items, inferences, and speculations, then proposes a discriminating next test without issuing a truth verdict.
+3. `configure_world` validates one `pressure.v1`, `mission.v1`, or `orbit.v1` base-pack proposal against the shared Curiosity Engine `WorldProposalSchema` and deterministic compiler. It rejects unknown or rejected source nodes, extra or cross-family fields, unsafe values, and no-op patches. Validation deliberately runs no evidence.
+4. `run_world` reuses that exact accepted proposal after learner consent and executes the checked-in deterministic model. It returns a scoped outcome, measured/derived quantities, model limits, and a hands-on public URL. For the example `[0, 0.8]` orbit launch, it computes the conic and reports whether periapsis crosses the declared body surface.
+5. `design_learning_probe` turns a selected non-world branch into a prediction-first activity with one change, held-fixed conditions, one measurement, exactly two separating outcomes, explicit limits, and a reflection prompt.
+6. `challenge_claim` separates exact source items, inferences, and speculations, then proposes a discriminating next test without issuing a truth verdict.
 
-All five tools are strict, read-only, non-destructive, closed-world data tools with exact input and
+All six tools are strict, read-only, non-destructive, closed-world data tools with exact input and
 output schemas. The old hypothesis-ledger resource remains temporarily available for transport
 compatibility but is intentionally not attached to any of them; it is not the Curiosity Engine UI.
 
-MCP v0.3.3 also accepts the cached v0.3.0 `unsupported_useful`/`missingExperiment` branch shape and
+MCP v0.4.0 also accepts the cached v0.3.0 `unsupported_useful`/`missingExperiment` branch shape and
 normalizes it to the current `learning_probe_candidate`/`probeSeed` contract. This compatibility
 path prevents an older ChatGPT connector cache from dead-ending after the public server updates;
 fresh connectors continue to receive the current contract.

@@ -2,14 +2,14 @@
 
 Status: **W4–W11 ARE PUBLIC; H4 HOSTED ROUTE CHOSEN; POST-W4 EXEMPLAR AND GATE O ARE OPEN.**
 Sites version 31 serves runtime commit `a928915bb30d79646fc8e9bc6f4656a05abbd054`. Its public MCP
-endpoint advertises five tools and a versioned Apps SDK branch-card resource. The OWNER's pre-W4
+endpoint now advertises six tools and a versioned Apps SDK branch-card resource. The OWNER's pre-W4
 hosted trace closed connector feasibility but failed as a learning exemplar; the W4 replacement must
 be recorded once, not sent through another implementation loop.
 
 ## Current W6 OWNER path
 
 1. Refresh or recreate the existing ChatGPT developer app using the exact endpoint in Section D.
-   Confirm all five tools appear, including `design_learning_probe`, and that `map_question` either
+   Confirm all six tools appear, including `run_world` and `design_learning_probe`, and that `map_question` either
    renders branch cards or supplies the complete numbered text fallback.
 2. Record the post-W4 GPT-5.6 Sol exemplar in Section D. This path uses the ChatGPT-hosted model and
    requires no NOETHER API key or application-side model spend.

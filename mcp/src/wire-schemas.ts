@@ -266,6 +266,33 @@ export const configureWorldWireOutputShape = {
   authorityNotice: z.string(),
 };
 
+export const runWorldWireInputShape = configureWorldWireInputShape;
+export const runWorldWireOutputShape = {
+  stage: z.enum(["world_run_completed"]),
+  executed: z.boolean(),
+  adapterId: z.enum(["pressure.v1", "mission.v1", "orbit.v1"]),
+  basePackId: z.enum([
+    "bottle-mountain-drive.v1",
+    "artemis-free-return.v1",
+    "kepler-launch.v1",
+  ]),
+  outcome: z.enum([
+    "compressed",
+    "expanded",
+    "unchanged",
+    "impact",
+    "orbit",
+    "escape",
+    "mission_complete",
+  ]),
+  headline: z.string(),
+  measurementLines: z.array(z.string()).min(2).max(8),
+  scope: z.string(),
+  interactiveUrl: z.string(),
+  learnerActionRequired: z.enum(["inspect_measurements_then_vary_one_input_or_open_world"]),
+  authorityNotice: z.string(),
+};
+
 export const designLearningProbeWireInputShape = learningProbeBody();
 export const designLearningProbeWireOutputShape = {
   stage: z.enum(["learning_probe_designed"]),

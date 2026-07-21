@@ -8,6 +8,7 @@ import {
   configureWorld,
   designLearningProbe,
   mapQuestion,
+  runWorld,
 } from "../src/core.ts";
 import {
   challengeClaimInputSchema,
@@ -290,6 +291,35 @@ test("configure_world validates one meaningful allowlisted patch and returns no 
   assert.equal("threshold" in result, false);
   assert.equal("evidence" in result, false);
   assert.equal(result.playLabel, "PLAY THIS");
+});
+
+test("run_world executes the accepted pressure world and returns scoped measurements", () => {
+  const result = runWorld(pressureConfiguration());
+  assert.equal(result.stage, "world_run_completed");
+  assert.equal(result.executed, true);
+  assert.equal(result.adapterId, "pressure.v1");
+  assert.equal(result.outcome, "compressed");
+  assert.ok(result.measurementLines.some((line) => /Volume change/.test(line)));
+  assert.match(result.interactiveUrl, /^https:\/\//);
+  assert.match(result.authorityNotice, /Deterministic code executed/);
+});
+
+test("run_world computes the selected Moon-boundary orbit instead of returning a capability notice", () => {
+  const result = runWorld({
+    knownNodes: [{ id: "branch-boundary", status: "active" }],
+    proposal: {
+      schemaVersion: "noether.world-proposal.v1",
+      adapterId: "orbit.v1",
+      basePackId: "kepler-launch.v1",
+      patch: { initialVelocity: [0, 0.8] },
+      sourceNodeIds: ["branch-boundary"],
+      rationale: "Change sideways speed to test the impact-orbit boundary.",
+    },
+  });
+  assert.equal(result.executed, true);
+  assert.equal(result.outcome, "orbit");
+  assert.ok(result.measurementLines.includes("Periapsis radius: 0.4706"));
+  assert.ok(result.measurementLines.includes("Body-surface radius: 0.250"));
 });
 
 test("design_learning_probe returns a bounded prediction-first activity ending in PLAY THIS", () => {

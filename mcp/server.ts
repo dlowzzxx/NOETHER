@@ -11,6 +11,7 @@ import {
   configureWorld,
   designLearningProbe,
   mapQuestion,
+  runWorld,
   toToolError,
 } from "./src/core.ts";
 import {
@@ -24,6 +25,8 @@ import {
   designLearningProbeWireOutputShape,
   mapQuestionWireInputShape,
   mapQuestionWireOutputShape,
+  runWorldWireInputShape,
+  runWorldWireOutputShape,
 } from "./src/wire-schemas.ts";
 
 const LEGACY_WIDGET_URI = "ui://noether/hypothesis-ledger.html";
@@ -107,11 +110,11 @@ export function createNoetherServer(
   options: ConstructorParameters<typeof McpServer>[1] = {},
 ): McpServer {
   const server = new McpServer(
-    { name: "noether-curiosity-companion", version: "0.3.3" },
+    { name: "noether-curiosity-companion", version: "0.4.0" },
     {
       ...options,
       instructions:
-        "NOETHER has two faces: learn the predict-measure-diff method on the public site, then APPLY IT to any question here in the ChatGPT Question Lab. Follow this state machine. (1) For a new learner question, call map_question only. (2) Present its materially different branches in plain language. (3) STOP and ask which branch the learner means, or whether they want to edit/add one. Never infer that choice and never call another NOETHER tool in the same turn. (4) After an explicit later choice, every branch must reach an activity: call configure_world for a matching checked-in pressure, mission, or orbit world; otherwise call design_learning_probe. Never default to orbit. Never end with a capability notice. A successful activity response must end with the exact action label PLAY THIS. bridge_concepts runs only when the learner explicitly asks to connect two concepts; challenge_claim runs only for an explicit claim. Copy every source quote exactly with offsets. Never generate an executable law, equation, code, tolerance, evidence result, truth verdict, learner decision, or praise. Deterministic code owns measurements.",
+        "NOETHER has two faces: learn the predict-measure-diff method on the public site, then APPLY IT to any question here in the ChatGPT Question Lab. Follow this state machine. (1) For a new learner question, call map_question only. (2) Present its materially different branches in plain language. (3) STOP and ask which branch the learner means, or whether they want to edit/add one. Never infer that choice and never call another NOETHER tool in the same turn. (4) After an explicit later choice, every branch must reach an activity: call configure_world for a matching checked-in pressure, mission, or orbit world; otherwise call design_learning_probe. Never default to orbit. (5) After configure_world, when the learner says play, run, or otherwise accepts the activity, call run_world with the same known nodes and proposal. Present its outcome, measurements, scope, and interactive link. Never claim the model cannot execute a checked-in world. bridge_concepts runs only when the learner explicitly asks to connect two concepts; challenge_claim runs only for an explicit claim. Copy every source quote exactly with offsets. Never generate an executable law, equation, code, tolerance, evidence result, truth verdict, learner decision, or praise. Deterministic code owns measurements.",
     },
   );
 
@@ -235,7 +238,7 @@ export function createNoetherServer(
     {
       title: "Validate a bounded world configuration",
       description:
-        "Use only after the learner explicitly chose one mapped adapter_candidate branch in a later message. Never infer a choice and never default to orbit. Select exactly one matching checked-in adapter/base-pack pair—pressure.v1/bottle-mountain-drive.v1, mission.v1/artemis-free-return.v1, or orbit.v1/kepler-launch.v1—and propose only its allowlisted nonempty patch plus known active source node ids and a rationale. If no world matches, call design_learning_probe instead. The deterministic validator rejects unknown/rejected lineage, cross-family fields, extra fields, unsafe ranges, and no-op patches. End the learner-facing response with PLAY THIS. This tool returns no generated law, code, trajectory, evidence, or verdict.",
+        "Use only after the learner explicitly chose one mapped adapter_candidate branch in a later message. Never infer a choice and never default to orbit. Select exactly one matching checked-in adapter/base-pack pair—pressure.v1/bottle-mountain-drive.v1, mission.v1/artemis-free-return.v1, or orbit.v1/kepler-launch.v1—and propose only its allowlisted nonempty patch plus known active source node ids and a rationale. If no world matches, call design_learning_probe instead. The deterministic validator rejects unknown/rejected lineage, cross-family fields, extra fields, unsafe ranges, and no-op patches. End the learner-facing response with PLAY THIS. When the learner then says play or run, call run_world with these exact knownNodes and proposal; do not merely describe the configuration and do not claim execution is unavailable.",
       inputSchema: configureWorldWireInputShape,
       outputSchema: configureWorldWireOutputShape,
       annotations: commonAnnotations,
@@ -248,7 +251,40 @@ export function createNoetherServer(
       try {
         return success(
           configureWorld(args),
-          "The deterministic validator accepted this allowlisted, source-linked patch. Present the configured activity and end with PLAY THIS. No world or evidence has been run yet.",
+          "The deterministic validator accepted this allowlisted, source-linked patch. Present the configured activity and end with PLAY THIS. When the learner accepts, call run_world using this exact payload; do not say the world cannot run.",
+        );
+      } catch (error) {
+        return toToolError(error);
+      }
+    },
+  );
+
+  registerAppTool(
+    server,
+    "run_world",
+    {
+      title: "Run a checked-in deterministic world",
+      description:
+        "Use after configure_world when the learner says PLAY THIS, play, run, or otherwise accepts the configured activity. Reuse the exact knownNodes and proposal that configure_world accepted. This tool actually executes the checked-in deterministic pressure, mission, or orbit model and returns a scoped outcome, measurements, limits, and an interactive NOETHER URL. Present those results plainly. Do not replace them with a capability notice, infer beyond the declared scope, or call the result a general truth verdict.",
+      inputSchema: runWorldWireInputShape,
+      outputSchema: runWorldWireOutputShape,
+      annotations: commonAnnotations,
+      _meta: {
+        "openai/toolInvocation/invoking": "Running the bounded deterministic world…",
+        "openai/toolInvocation/invoked": "World run complete; measurements ready.",
+      },
+    },
+    async (args) => {
+      try {
+        const result = runWorld(args);
+        return success(
+          result,
+          [
+            result.headline,
+            ...result.measurementLines,
+            `Scope: ${result.scope}`,
+            `Open the hands-on world: ${result.interactiveUrl}`,
+          ].join("\n"),
         );
       } catch (error) {
         return toToolError(error);

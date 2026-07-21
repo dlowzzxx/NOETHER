@@ -129,7 +129,7 @@ function assertConservativeConnectorSchema(value: unknown, path = "schema"): voi
   }
 }
 
-test("MCP v0.3.3 advertises five read-only tools and a branch-card fallback", async () => {
+test("MCP v0.4.0 advertises six read-only tools and a branch-card fallback", async () => {
   const widgets = loadWidgets();
   const server = createNoetherServer(widgets);
   const client = new Client({ name: "noether-test-client", version: "0.2.0" });
@@ -139,7 +139,7 @@ test("MCP v0.3.3 advertises five read-only tools and a branch-card fallback", as
     const tools = await client.listTools();
     assert.deepEqual(
       tools.tools.map((tool) => tool.name),
-      ["map_question", "bridge_concepts", "configure_world", "design_learning_probe", "challenge_claim"],
+      ["map_question", "bridge_concepts", "configure_world", "run_world", "design_learning_probe", "challenge_claim"],
     );
     for (const tool of tools.tools) {
       assert.equal(tool.annotations?.readOnlyHint, true);
@@ -158,12 +158,14 @@ test("MCP v0.3.3 advertises five read-only tools and a branch-card fallback", as
     }
     const mapTool = tools.tools.find((tool) => tool.name === "map_question");
     const worldTool = tools.tools.find((tool) => tool.name === "configure_world");
+    const runTool = tools.tools.find((tool) => tool.name === "run_world");
     const probeTool = tools.tools.find((tool) => tool.name === "design_learning_probe");
     assert.match(mapTool?.description ?? "", /STOP so the learner can choose/);
     assert.match(mapTool?.description ?? "", /default to orbit/);
     assert.match(worldTool?.description ?? "", /explicitly chose one mapped .*branch in a later message/);
     assert.match(worldTool?.description ?? "", /never default to orbit/i);
     assert.match(worldTool?.description ?? "", /PLAY THIS/);
+    assert.match(runTool?.description ?? "", /actually executes/i);
     assert.match(probeTool?.description ?? "", /prediction/i);
     assert.match(probeTool?.description ?? "", /PLAY THIS/);
     assert.doesNotMatch(tools.tools.map((tool) => tool.description).join(" "), /unsupported/i);

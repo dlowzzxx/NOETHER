@@ -2892,3 +2892,25 @@ and non-world branches that failed on v0.3.2 now returns `question_mapped` with 
 validation error, while preserving the legacy response shape for the cached connector. Current
 contract behavior remains covered by the 16/16 MCP suite. Devpost fields and submission state were
 not mutated.
+
+## [103] 2026-07-21 — CORE-CODEX-01 — replace the false PLAY THIS affordance with execution
+
+Status: IMPLEMENTED / REGRESSION GREEN / PUBLICATION PENDING
+
+The owner reproduced a second, independent ChatGPT failure after the schema repair: a matching
+Orbit branch configured successfully, but `PLAY THIS` could not do anything because the five-tool
+surface exposed validation without an execution tool. The model accurately reported that absence,
+then the server instructions forced it to print the same dead action again. This was a product
+contract contradiction, not learner confusion.
+
+MCP v0.4.0 adds `run_world`. After the learner accepts an exact `configure_world` payload, the host
+must call `run_world` with the same lineage and proposal. Deterministic code then executes the
+checked-in pressure, mission, or normalized Kepler model and returns a scoped outcome, measurement
+lines, declared limits, and a hands-on public URL. The reported owner example—initial velocity
+`[0, 0.8]` from normalized radius 1—now computes a bound orbit with periapsis `0.4706`, outside the
+declared body radius `0.250`, instead of returning a capability notice. No GPT-authored equation,
+threshold, trajectory, or verdict is accepted.
+
+The public and repository instructions now state the real two-step contract: configure validates;
+PLAY executes. Cached v0.3.0 question-map compatibility remains intact. Unrelated deleted design
+references, `.claude/`, and untracked reviewer files remain untouched.

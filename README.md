@@ -35,16 +35,21 @@ receipt stating what the learner can now inspect and what the activity cannot es
 ## Why the AI is load-bearing—but not authoritative
 
 The standalone course is account-free and deterministic. The ChatGPT face applies the method to an
-unrehearsed question through five typed, read-only tools:
+unrehearsed question through six typed, read-only tools:
 
 ```text
 map_question
   → learner chooses a branch
-  → configure_world OR design_learning_probe
-  → PLAY THIS
+  → configure_world → PLAY THIS → run_world → measured outcome
+  OR design_learning_probe
 
 optional depth: bridge_concepts · challenge_claim
 ```
+
+`configure_world` only validates a bounded setup; `run_world` is the deliberately separate action
+that executes the checked-in deterministic model after the learner accepts. It returns measurements,
+scope limits, and a link to the closest hands-on public world. “PLAY THIS” is therefore an action,
+not a decorative label or a promise that ChatGPT cannot fulfill.
 
 `map_question` attaches an Apps SDK branch-card widget with a complete text fallback. GPT proposes
 meanings, bridges, and probe structure. It cannot choose the learner's prediction, set numerical
