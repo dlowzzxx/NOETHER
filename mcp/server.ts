@@ -66,12 +66,48 @@ function questionMapFallback(result: ReturnType<typeof mapQuestion>): string {
   ].join("\n");
 }
 
+function usesLegacyQuestionMapContract(args: unknown): boolean {
+  if (!args || typeof args !== "object" || !("branches" in args) || !Array.isArray(args.branches)) return false;
+  return args.branches.some((branch) => {
+    if (!branch || typeof branch !== "object" || !("execution" in branch)) return false;
+    const execution = branch.execution;
+    return Boolean(
+      execution
+      && typeof execution === "object"
+      && (("status" in execution && execution.status === "unsupported_useful") || "missingExperiment" in execution),
+    );
+  });
+}
+
+function legacyQuestionMapResult(result: ReturnType<typeof mapQuestion>) {
+  return {
+    ...result,
+    branches: result.branches.map((branch) => ({
+      ...branch,
+      execution: branch.execution.status === "adapter_candidate"
+        ? {
+          status: "adapter_candidate" as const,
+          adapterId: branch.execution.adapterId,
+          missingExperiment: null,
+        }
+        : {
+          status: "unsupported_useful" as const,
+          adapterId: null,
+          missingExperiment: {
+            name: branch.execution.probeSeed.activityGoal,
+            neededMeasurement: branch.execution.probeSeed.measurementIdea,
+          },
+        },
+    })),
+  };
+}
+
 export function createNoetherServer(
   widgets: NoetherWidgetBundle,
   options: ConstructorParameters<typeof McpServer>[1] = {},
 ): McpServer {
   const server = new McpServer(
-    { name: "noether-curiosity-companion", version: "0.3.2" },
+    { name: "noether-curiosity-companion", version: "0.3.3" },
     {
       ...options,
       instructions:
@@ -156,7 +192,10 @@ export function createNoetherServer(
     async (args) => {
       try {
         const result = mapQuestion(args);
-        return success(result, questionMapFallback(result));
+        const structuredResult = usesLegacyQuestionMapContract(args)
+          ? legacyQuestionMapResult(result)
+          : result;
+        return success(structuredResult, questionMapFallback(result));
       } catch (error) {
         return toToolError(error);
       }

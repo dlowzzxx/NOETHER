@@ -76,6 +76,34 @@ function mapArguments() {
   };
 }
 
+function legacyMapArguments(): Record<string, unknown> {
+  const input = structuredClone(mapArguments()) as any;
+  input.branches = input.branches.map((branch: any) => {
+    if (branch.execution.status === "adapter_candidate") {
+      return {
+        ...branch,
+        execution: {
+          status: "adapter_candidate",
+          adapterId: branch.execution.adapterId,
+          missingExperiment: null,
+        },
+      };
+    }
+    return {
+      ...branch,
+      execution: {
+        status: "unsupported_useful",
+        adapterId: null,
+        missingExperiment: {
+          name: branch.execution.probeSeed?.activityGoal ?? "Bounded comparison",
+          neededMeasurement: branch.execution.probeSeed?.measurementIdea ?? "Record one separating observation.",
+        },
+      },
+    };
+  });
+  return input;
+}
+
 const connectorRejectedKeywords = new Set([
   "$ref",
   "const",
@@ -101,7 +129,7 @@ function assertConservativeConnectorSchema(value: unknown, path = "schema"): voi
   }
 }
 
-test("MCP v0.3.2 advertises five read-only tools and a branch-card fallback", async () => {
+test("MCP v0.3.3 advertises five read-only tools and a branch-card fallback", async () => {
   const widgets = loadWidgets();
   const server = createNoetherServer(widgets);
   const client = new Client({ name: "noether-test-client", version: "0.2.0" });
@@ -160,6 +188,16 @@ test("MCP v0.3.2 advertises five read-only tools and a branch-card fallback", as
     assert.match(fallback, /Outside pressure changed during descent/);
     assert.match(fallback, /Temperature may not have stayed fixed/);
     assert.match(fallback, /no world has been chosen/i);
+
+    const legacyResult = await client.callTool({ name: "map_question", arguments: legacyMapArguments() });
+    assert.equal(legacyResult.isError, undefined);
+    const legacyBranches = (legacyResult.structuredContent as {
+      branches?: Array<{ execution?: { status?: string; missingExperiment?: unknown } }>;
+    } | undefined)?.branches ?? [];
+    assert.equal(legacyBranches[0]?.execution?.status, "adapter_candidate");
+    assert.equal(legacyBranches[0]?.execution?.missingExperiment, null);
+    assert.equal(legacyBranches[1]?.execution?.status, "unsupported_useful");
+    assert.ok(legacyBranches[1]?.execution?.missingExperiment);
 
     const probeBranch = mapArguments().branches[1]!;
     const probeResult = await client.callTool({

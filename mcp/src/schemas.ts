@@ -50,11 +50,16 @@ const questionNodeSchema = z.object({
 
 export const adapterIdSchema = z.enum(["pressure.v1", "mission.v1", "orbit.v1"]);
 
-const branchExecutionSchema = z.discriminatedUnion("status", [
+const branchExecutionSchema = z.union([
   z.object({
     status: z.literal("adapter_candidate"),
     adapterId: adapterIdSchema,
     probeSeed: z.null(),
+  }).strict(),
+  z.object({
+    status: z.literal("adapter_candidate"),
+    adapterId: adapterIdSchema,
+    missingExperiment: z.null(),
   }).strict(),
   z.object({
     status: z.literal("learning_probe_candidate"),
@@ -64,7 +69,34 @@ const branchExecutionSchema = z.discriminatedUnion("status", [
       measurementIdea: boundedText(280, "A bounded observation or comparison that could separate outcomes."),
     }).strict(),
   }).strict(),
-]);
+  z.object({
+    status: z.literal("unsupported_useful"),
+    adapterId: z.null(),
+    missingExperiment: z.object({
+      name: boundedText(140, "Legacy name for the concrete activity this branch needs."),
+      neededMeasurement: boundedText(280, "Legacy description of the observation or comparison needed."),
+    }).strict(),
+  }).strict(),
+]).transform((execution) => {
+  if (execution.status === "unsupported_useful") {
+    return {
+      status: "learning_probe_candidate" as const,
+      adapterId: null,
+      probeSeed: {
+        activityGoal: execution.missingExperiment.name,
+        measurementIdea: execution.missingExperiment.neededMeasurement,
+      },
+    };
+  }
+  if ("missingExperiment" in execution) {
+    return {
+      status: "adapter_candidate" as const,
+      adapterId: execution.adapterId,
+      probeSeed: null,
+    };
+  }
+  return execution;
+});
 
 const branchNodeSchema = z.object({
   id: stableIdSchema,

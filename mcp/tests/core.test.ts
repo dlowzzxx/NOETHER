@@ -223,6 +223,32 @@ test("map_question routes every non-world branch toward a bounded learning probe
   assert.doesNotMatch(JSON.stringify(result), /unsupported/i);
 });
 
+test("map_question normalizes the cached v0.3.0 connector contract", () => {
+  const legacy = structuredClone(mapInput()) as any;
+  for (const branch of legacy.branches) {
+    if (branch.execution.status === "adapter_candidate") {
+      branch.execution = {
+        status: "adapter_candidate",
+        adapterId: branch.execution.adapterId,
+        missingExperiment: null,
+      };
+    } else {
+      branch.execution = {
+        status: "unsupported_useful",
+        adapterId: null,
+        missingExperiment: {
+          name: branch.execution.probeSeed.activityGoal,
+          neededMeasurement: branch.execution.probeSeed.measurementIdea,
+        },
+      };
+    }
+  }
+
+  const result = mapQuestion(legacy);
+  assert.equal(result.branches[0]?.execution.status, "adapter_candidate");
+  assert.equal(result.branches[1]?.execution.status, "learning_probe_candidate");
+});
+
 test("map_question rejects an exact quote with mismatched offsets", () => {
   const input = structuredClone(mapInput()) as any;
   input.branches[0].sourceAnchors[0].start += 1;

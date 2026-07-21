@@ -2851,3 +2851,28 @@ one-word script fix ("can be the same kind of accident"), and runtime guidance (
 exported file; pre-marked −8s cuts if >2:52). README + SUBMISSION release values synced to
 Sites version 32 · aa1fb7a. Script authority: 053 PART 2. Everything else is owner-lane;
 Sol handles any v33 publish + final value refresh.
+
+## [101] 2026-07-21 — CORE-CODEX-01 — MCP cached-contract compatibility repair
+
+Status: IMPLEMENTED / LIVE FAILURE REPRODUCED / RELEASE VALIDATION GREEN / PUBLICATION PENDING
+
+An independent post-submission judge simulation exposed a real connector-generation split. A
+ChatGPT connector cached before W4 still advertised the v0.3.0
+`unsupported_useful`/`missingExperiment` branch shape, while the public v0.3.2 Worker accepted only
+the v0.3.1+ `learning_probe_candidate`/`probeSeed` shape. The public endpoint reproduced the exact
+failure: legacy adapter branches were rejected for `missingExperiment`, and legacy non-world
+branches were rejected for both their status and field name. This also explains the separately
+reported malformed Orbit payload; it was the adapter half of the same migration, not an Orbit
+physics failure.
+
+MCP v0.3.3 is deliberately backward-compatible. The public connector schema accepts both
+generations; strict canonical validation normalizes legacy branches into the current Learning Probe
+contract; and the server replies using the same generation used by the caller so a cached host
+schema cannot reject the response. The current branch-card widget also recognizes the legacy alias.
+The compatibility path changes no solver, evidence, verdict, learner-authority, or world-adapter
+boundary. Fresh connectors continue to receive the current never-dead-end contract.
+
+Regression evidence: the exact legacy adapter and non-world payloads now pass in both core and MCP
+transport tests; application build and 209/209 tests pass; app lint and typecheck pass; MCP 16/16
+and typecheck pass. The existing unrelated deleted design references, `.claude/`, and untracked
+review files remain untouched.

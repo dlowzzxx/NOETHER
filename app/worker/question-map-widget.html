@@ -160,7 +160,9 @@
       const isSafeBranch = (branch) => {
         if (!isRecord(branch) || !isText(branch.id, 80) || !isText(branch.label, 120) || !isText(branch.detail, 420)) return false;
         if (!isText(branch.distinguishingClaim, 280) || !isRecord(branch.execution)) return false;
-        return branch.execution.status === "adapter_candidate" || branch.execution.status === "learning_probe_candidate";
+        return branch.execution.status === "adapter_candidate"
+          || branch.execution.status === "learning_probe_candidate"
+          || branch.execution.status === "unsupported_useful";
       };
       const isSafeMap = (data) => isRecord(data)
         && data.stage === "question_mapped"

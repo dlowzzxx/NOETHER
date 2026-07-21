@@ -73,12 +73,15 @@ const branchNode = () => z.object({
   ]),
   distinguishingClaim: boundedText(280, "What makes this branch materially different."),
   execution: z.object({
-    status: z.enum(["adapter_candidate", "learning_probe_candidate"]),
+    status: z.enum(["adapter_candidate", "learning_probe_candidate", "unsupported_useful"]),
     adapterId: z.unknown().describe(
-      "For adapter_candidate: pressure.v1, mission.v1, or orbit.v1. For learning_probe_candidate: null.",
+      "For adapter_candidate: pressure.v1, mission.v1, or orbit.v1. For probe candidates: null.",
     ),
-    probeSeed: z.unknown().describe(
-      "For adapter_candidate: null. For learning_probe_candidate: {activityGoal, measurementIdea}.",
+    probeSeed: z.unknown().optional().describe(
+      "Current contract: null for adapter_candidate; {activityGoal, measurementIdea} for learning_probe_candidate.",
+    ),
+    missingExperiment: z.unknown().optional().describe(
+      "Legacy compatibility only: null for adapter_candidate; {name, neededMeasurement} for unsupported_useful.",
     ),
   }).strict(),
 }).strict();

@@ -25,6 +25,11 @@ All five tools are strict, read-only, non-destructive, closed-world data tools w
 output schemas. The old hypothesis-ledger resource remains temporarily available for transport
 compatibility but is intentionally not attached to any of them; it is not the Curiosity Engine UI.
 
+MCP v0.3.3 also accepts the cached v0.3.0 `unsupported_useful`/`missingExperiment` branch shape and
+normalizes it to the current `learning_probe_candidate`/`probeSeed` contract. This compatibility
+path prevents an older ChatGPT connector cache from dead-ending after the public server updates;
+fresh connectors continue to receive the current contract.
+
 The endpoint is stateless. Conversation provenance still depends on ChatGPT supplying exact source
 text and offsets; production persistence/authentication is deliberately out of scope for this slice.
 
