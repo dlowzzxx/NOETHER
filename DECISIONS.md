@@ -2914,3 +2914,15 @@ threshold, trajectory, or verdict is accepted.
 The public and repository instructions now state the real two-step contract: configure validates;
 PLAY executes. Cached v0.3.0 question-map compatibility remains intact. Unrelated deleted design
 references, `.claude/`, and untracked reviewer files remain untouched.
+
+## [104] 2026-07-21 — CORE-CODEX-01 — Sites v34 source-only candidate rejected; archive retry authorized
+
+Status: PACKAGING CORRECTION / CURRENT PUBLIC V33 UNAFFECTED
+
+The first saved Sites v34 candidate referenced the correct pushed commit but omitted the required
+Vinext archive. Its deployment failed with `missing package.json` because the repository root is a
+monorepo and the deployable application lives under `app/`. The existing public v33 deployment was
+not replaced or interrupted. A deterministic archive was then staged from the already green
+`app/dist`, with `dist/server/index.js` and `dist/.openai/hosting.json` both verified before upload.
+The archive changes no runtime source and will be saved against this distinct pushed revision so
+Sites cannot deduplicate it with the rejected source-only candidate.
