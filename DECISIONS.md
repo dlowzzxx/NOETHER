@@ -2926,3 +2926,18 @@ not replaced or interrupted. A deterministic archive was then staged from the al
 `app/dist`, with `dist/server/index.js` and `dist/.openai/hosting.json` both verified before upload.
 The archive changes no runtime source and will be saved against this distinct pushed revision so
 Sites cannot deduplicate it with the rejected source-only candidate.
+
+## [105] 2026-07-21 — CORE-CODEX-01 — MCP v0.4.0 world-execution release public
+
+Status: PUBLIC / EXACT OWNER REPRO GREEN
+
+The packaged Vinext build was saved as Sites version 35
+(`appgprj_6a5563ffa27c819192ea772b946d6909~appgver_c54d0aa25d9081919bcd14256942ef5b`)
+and deployed successfully as `appgdep_6a5fd34d4ce08191a7a30ced708529ae` at the unchanged public
+origin. The public endpoint advertises MCP v0.4.0 and exactly six tools, including `run_world`.
+
+The live server then replayed the owner's exact accepted Orbit payload: normalized position `[1,0]`,
+velocity `[0,0.8]`, and body radius `0.25`. It returned `world_run_completed`, `executed: true`,
+outcome `orbit`, periapsis `0.4706`, apoapsis `1.0000`, period `3.9616`, eccentricity `0.3600`,
+and specific energy `-0.68000`. The former “cannot execute” dead end is therefore closed in the
+public tool surface. Devpost submission state and fields were not mutated.

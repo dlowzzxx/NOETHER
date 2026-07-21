@@ -1,12 +1,12 @@
 # NOETHER — Devpost package draft
 
-Status: **CURRENT W6 DRAFT — OWNER EVIDENCE AND VIDEO LINKS STILL OPEN.**
+Status: **SUBMITTED 2026-07-21 — REPOSITORY COPY OF THE DEVPOST PACKAGE.**
 
 Category: **Education**
 
-Do not paste the final claims to Devpost until `EVIDENCE.md` records GATE O, the post-W4 hosted
-exemplar, the `/feedback` Session ID, and the public video. Product facts below match release commit
-`aa1fb7a` (Sites version 32).
+Product facts below match the submitted experience plus the post-submission connector repair in
+runtime commit `a0f0e17` (Sites version 35). The repair makes the existing **PLAY THIS** action
+execute a checked-in deterministic world; it does not broaden the submission's scientific claims.
 
 ## Short tagline — under 200 characters
 
@@ -136,7 +136,7 @@ deployment instead of trusting local screenshots.
   pre-horizon decision, causal diagram, explicit Alcubierre counterfactual, animated Hawking future,
   Page-curve/island experiment, ER=EPR/no-signalling lesson, and deterministic Schwarzschild
   capture-edge instrument.
-- **209/209 application tests and 15/15 MCP tests**, plus clean typechecks, lint, production build,
+- **209/209 application tests and 18/18 MCP tests**, plus clean typechecks, lint, production build,
   public motion probes, legibility checks, and a ten-question zero-dead-end matrix on the W5 release.
 
 ## What we learned

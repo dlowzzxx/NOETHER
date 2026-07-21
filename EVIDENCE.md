@@ -1,8 +1,8 @@
 # NOETHER evidence register
 
-Status: **W11 ER=EPR SCIENCE REPAIR PUBLIC / TWO OWNER RECORDS OPEN**
+Status: **W12 CHATGPT WORLD EXECUTION PUBLIC / TWO OWNER RECORDS OPEN**
 
-Release source: `a928915bb30d79646fc8e9bc6f4656a05abbd054`
+Release source: `a0f0e17d8ca42c41ed3778c3c95f23e82ca61600`
 
 Public product: <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>
 
@@ -26,17 +26,18 @@ claim written in its row. An empty OWNER cell is not a soft pass.
 | W9 live-geodesic Black-Hole Flight | **PASS** | The static cinema/live-widget split is retired. The public Approach renders lensed stars, a simplified volumetric moving disk, capture directions, optional equatorial coordinate overlay, and bloom from one adaptive WebGL2 Schwarzschild ray-path surface. Warp and Paradox are named chapters in a seven-chapter rail; Hawking and the deterministic Light Bender remain intact. A clean public 1280×620 inspection reported HIGH quality, 420 steps per fragment, and 117 FPS. | A universal frame-rate guarantee; DNGR; Kerr/frame dragging; full covariant radiative transfer; GRMHD or an astrophysical plasma forecast; observed Hawking radiation; a solved information paradox; feasible warp escape; OWNER comprehension, stranger learning gains, or final video quality. | `BLACK-HOLE.md`; `DECISIONS.md` [085]; release commit `b7e2e37`; Sites version 29 (`appgver_0dd696f27f908191b5fa5d6867bf9bc3`); deployment `appgdep_6a5bdcca70c88191a0238c1b6c39eecf`; application 207/207, typecheck, lint, build, and direct public-browser inspection on 2026-07-18. |
 | W10 Boundary claim audit + final visual release | **PASS / OWNER LEARNING OPEN** | The deployed Boundary contains a prepared audit that preserves the geometric-compression intuition while separating bounded representation geometry, bounded ReLU/CPWL facts, mechanism-level analogy, and an unestablished inevitability claim. The same release integrates the final owner-authorized Hawking motion, Alcubierre flow, and probe-047 black-hole shader pass. | That all modern transformers are CPWL; that models literally calculate geodesics through human thought; that physics makes confident hallucination inevitable; OWNER comprehension; stranger learning gain; final public video quality; or a usable post-W4 hosted exemplar. | `app/lib/boundary/claim-audit.ts`; `reviews/052-core-codex-final-film.md`; `DECISIONS.md` [093]–[094]; runtime commit `a431ee9`; Sites version 30 (`appgprj_6a5563ffa27c819192ea772b946d6909~appgver_f4ca46337e9881918dde28ebb0f488dd`); deployment `appgdep_6a5d0b86715881918821a3faa20b7f46`; application 208/208, MCP 15/15, both typechecks, lint, and build. |
 | W11 ER=EPR Bridge + owner UX repair | **PASS / OWNER LEARNING OPEN** | The public eight-chapter Flight guides thermal output to unitary correlations, continues into an animated ER=EPR lesson, and requires the learner to fail both outside-interior reading and remote-destruction attempts before seeing a specially coupled traversable AdS toy model. FREE PLAY routing, Boundary-panel placement, chapter-animation hijacking, and the mobile eight-column rail are repaired. | That generic entanglement has a smooth wormhole; that an outside partner reveals, controls, or destroys a black-hole interior; that the GJW construction applies to an ordinary astrophysical one-sided hole; a public visual-quality result; OWNER comprehension; or learning gain. | `BLACK-HOLE.md`; `DECISIONS.md` [096]–[098]; runtime commit `a928915`; Sites version 31 (`appgprj_6a5563ffa27c819192ea772b946d6909~appgver_83a9efcb1ef881919896a7b90699ef5e`); deployment `appgdep_6a5d5c1b35688191b4cdb212e336aee7`; application 209/209, MCP 15/15, both typechecks, lint, and build. |
+| W12 ChatGPT checked-world execution | **PASS / HOSTED LEARNING EXEMPLAR OPEN** | `configure_world` remains a consent-preserving validation step; the new `run_world` tool executes the exact accepted pressure, mission, or normalized Kepler proposal after the learner says play. The public replay of the owner's `[0, 0.8]` orbit case returned `orbit`, periapsis `0.4706`, apoapsis `1.0000`, and declared body radius `0.250`, rather than a capability notice. | A general-purpose simulator for arbitrary generated physics, a real Earth–Moon scale conversion, an observational verdict, or proof that every hosted conversation will preserve the intended pedagogy. | `DECISIONS.md` [103]–[105]; runtime commit `a0f0e17`; Sites version 35 (`appgprj_6a5563ffa27c819192ea772b946d6909~appgver_c54d0aa25d9081919bcd14256942ef5b`); deployment `appgdep_6a5fd34d4ce08191a7a30ced708529ae`; public MCP v0.4.0; application 209/209 and MCP 18/18. |
 
 ## OWNER records — deliberately open
 
 ### A. Post-W4 hosted exemplar
 
-**State: OPEN.** Refresh or recreate the existing ChatGPT developer app until it advertises all five
-tools, including `design_learning_probe`, then record one new GPT-5.6 Sol conversation. It must show:
+**State: OPEN.** Refresh or recreate the existing ChatGPT developer app until it advertises all six
+tools, including `run_world` and `design_learning_probe`, then record one new GPT-5.6 Sol conversation. It must show:
 
 1. the exact learner question and a real `map_question` call;
 2. the learner—not the model—choosing one branch;
-3. either a compatible checked-in world ending in **PLAY THIS**, or a real
+3. either a compatible checked-in world that calls `run_world` after **PLAY THIS**, or a real
    `design_learning_probe` call ending in **PLAY THIS**;
 4. no silent Orbit substitution and no unsupported/capability notice as the final screen;
 5. public origin, release commit, timestamp, visible model selection, approximate latency, and no
@@ -45,7 +46,7 @@ tools, including `design_learning_probe`, then record one new GPT-5.6 Sol conver
 Record outside git first:
 
 - date/time:
-- public app enabled and five tools visible:
+- public app enabled and six tools visible:
 - model visibly selected:
 - question:
 - chosen branch:
