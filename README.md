@@ -11,6 +11,8 @@ It turns that missing thinking step into a playable method.
 
 **Release:** Sites version 35 · runtime commit `a0f0e17`
 
+**Judges:** start with the concise [final release index and 60-second testing path](JUDGES.md).
+
 > **Course promise:** See what a linear answer can lose, learn how measurement catches the break,
 > investigate a real broken answer sheet, then apply the detector to any question in ChatGPT.
 

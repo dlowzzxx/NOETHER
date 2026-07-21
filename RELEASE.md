@@ -1,5 +1,11 @@
 # RELEASE.md — release-candidate evidence matrix
 
+> [!IMPORTANT]
+> **Historical Sites-v31 release-candidate snapshot.** This file is preserved to show the audit
+> trail at that checkpoint; it is not the final submitted-release authority. For the judged Sites
+> v35 / six-tool release, start with [`JUDGES.md`](JUDGES.md), [`README.md`](README.md), and
+> [`EVIDENCE.md`](EVIDENCE.md).
+
 Status: **W11 PUBLIC; NOT FINAL SUBMISSION UNTIL OWNER, HOSTED-TRACE, VIDEO, AND DEVPOST GATES CLOSE.**
 Sites version 31 serves runtime commit `a928915bb30d79646fc8e9bc6f4656a05abbd054`.
 The public product, five-tool MCP transport, prepared Boundary claim audit, and validated release are

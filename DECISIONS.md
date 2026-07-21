@@ -2941,3 +2941,18 @@ velocity `[0,0.8]`, and body radius `0.25`. It returned `world_run_completed`, `
 outcome `orbit`, periapsis `0.4706`, apoapsis `1.0000`, period `3.9616`, eccentricity `0.3600`,
 and specific energy `-0.68000`. The former “cannot execute” dead end is therefore closed in the
 public tool surface. Devpost submission state and fields were not mutated.
+
+## [106] 2026-07-21 — OWNER + CORE-CODEX-01 — final judge index; runtime remains frozen
+
+Status: DOCUMENTATION-ONLY / GITHUB TARGET / NO SITES DEPLOYMENT
+
+The owner accepted one bounded pre-deadline repository clarification and explicitly rejected more
+runtime work. Added `JUDGES.md` as the final release index: one problem sentence, the canonical
+learning path, three proof points, a sixty-second public/ChatGPT testing path, the learner/GPT/code
+authority table, evidence-level labels, current v35/six-tool/test facts, and a repository map.
+`RELEASE.md` now opens with an explicit historical-v31 banner instead of silently competing with
+the current release, and `README.md` links the judge index beside the current release line.
+
+No application, MCP, test, build, Devpost, connector, access, or Sites state changed. Historical
+files remain preserved; this entry changes only how a cold repository reviewer finds the final
+authority.
