@@ -3,6 +3,7 @@
 NOETHER is an Education project for a specific AI-era problem: a confident answer can arrive before
 a learner has formed a prediction, compared meanings, or asked what evidence would separate them.
 It turns that missing thinking step into a playable method.
+It also features black holes, penrose diagrams, ER=EPR conjecture, alcubierre warp drives, M-theory, holography, string theory.
 
 **Public product:** <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>
 
