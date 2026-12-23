@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { OrbitLab } from "./orbit-lab";
 
 export const metadata: Metadata = {
-  title: "Orbit Challenge — NOETHER",
-  description: "Change an orbital launch and test whether an old AI learned gravity or merely replayed one saved orbit.",
+  title: "Two AIs learn gravity",
+  description: "Give two neural networks the same launch and see which one stays in orbit.",
 };
 
-export default function OrbitPage() {
-  return <OrbitLab />;
+export default async function OrbitPage({ searchParams }: Readonly<{ searchParams: Promise<{ view?: string | string[] }> }>) {
+  const { view } = await searchParams;
+  return <OrbitLab view={view === "case" || view === "instrument" ? view : "duel"} />;
 }

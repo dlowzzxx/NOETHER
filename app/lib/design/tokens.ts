@@ -1,17 +1,17 @@
 import type { CSSProperties } from "react";
 
 export const DESIGN_COLORS = Object.freeze({
-  night: "#11171b",
-  nightDeep: "#0a0e11",
-  nightLift: "#192126",
-  nightRule: "#39464e",
-  paper: "#f2eee4",
-  paperMuted: "#b9b5ac",
-  learner: "#f0c96a",
-  gpt: "#7192ff",
-  engine: "#d7f542",
-  vermilion: "#ff715b",
-  mint: "#6ed5b0",
+  night: "#0c0714",
+  nightDeep: "#07040d",
+  nightLift: "#1b1228",
+  nightRule: "#4a3b5c",
+  paper: "#fbf1e6",
+  paperMuted: "#b9acc4",
+  learner: "#ffc02e",
+  gpt: "#9db0ff",
+  engine: "#5fe0f0",
+  vermilion: "#ff7466",
+  mint: "#7fe3b8",
 } as const);
 
 export const DESIGN_CSS_VARIABLES = Object.freeze({

@@ -6,3 +6,11 @@ app/training/pinn-h3/*.json text eol=lf
 app/training/pinn-h3/artifacts/**/*.json text eol=lf
 app/training/pinn-h3/artifacts/**/*.npz binary
 app/training/pinn-h3/artifacts/**/*.pt binary
+# These are checked by fingerprint too, so Windows must not change their line endings.
+app/public/data/**/*.json text eol=lf
+app/lib/conservation/contracts.ts text eol=lf
+app/lib/conservation/analytic-kepler.ts text eol=lf
+app/lib/conservation/fixed-pinn.ts text eol=lf
+app/lib/conservation/parametric-pinn.ts text eol=lf
+app/lib/conservation/reference-audit.ts text eol=lf
+app/lib/conservation/generate-evidence.node.ts text eol=lf

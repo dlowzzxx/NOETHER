@@ -18,28 +18,21 @@ import {
   type PriorPinnRun,
   type ReferenceBundle,
 } from "@/lib/orbit";
-import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
-import { CourseRail } from "@/components/course/course-rail";
-import { OrbitWorld } from "./orbit-world";
+import { Choice, Facts, LineKey, More, Slider, World } from "@/components/ui/kit";
+import { DESIGN_COLORS } from "@/lib/design/tokens";
+import { useStill } from "@/components/scene/stage";
+import { TestScene } from "./test-scene";
 import { LawDuelLab } from "./law-duel-lab";
 import { OrbitCaseStory } from "./orbit-case-story";
-import styles from "./orbit.module.css";
+import { CASE_TABS } from "./tabs";
 
 const DEFAULT_OVERLAYS: OrbitOverlays = {
   errorVectors: true,
   trainingSupport: true,
   collocationPolicy: false,
-  domain: true,
+  domain: false,
   learnerArc: true,
 };
-const ORBIT_TUTORIAL_KEY = "noether.tutorial.orbit.v1";
-
-function OrbitCaseIntro({ onInvestigate, onDuel }: {
-  readonly onInvestigate: () => void;
-  readonly onDuel: () => void;
-}) {
-  return <OrbitCaseStory onContinue={onDuel} onOpenInstrument={onInvestigate} />;
-}
 
 function cloneState(state: OrbitState): OrbitState {
   return { x: state.x, y: state.y, vx: state.vx, vy: state.vy };
@@ -53,7 +46,7 @@ function keepAwayFromPointMassSingularity(state: OrbitState): OrbitState {
 }
 
 function format(value: number | null, digits = 3): string {
-  if (value === null || !Number.isFinite(value)) return "—";
+  if (value === null || !Number.isFinite(value)) return "None";
   return value.toLocaleString(undefined, { maximumFractionDigits: digits });
 }
 
@@ -61,7 +54,7 @@ function normalizedToKm(value: number | null, scenario: OrbitScenarioPack): numb
   return value === null ? null : value * scenario.semiMajorAxisM / 1000;
 }
 
-function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
+function OrbitInstrument() {
   const [priorModel, setPriorModel] = useState<FixedPinnExport | null>(null);
   const [priorLoadError, setPriorLoadError] = useState<string | null>(null);
   const [scenarioId, setScenarioId] = useState(BROKEN_EARTH_CASE_SCENARIO.id);
@@ -75,8 +68,6 @@ function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
   const [overlays, setOverlays] = useState<OrbitOverlays>(DEFAULT_OVERLAYS);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [experimentStarted, setExperimentStarted] = useState(false);
-  const [tutorialStep, setTutorialStep] = useState<0 | 1 | 2 | null>(null);
   const [speed, setSpeed] = useState<1 | 4>(1);
   const [drawing, setDrawing] = useState(false);
   const [learnerArc, setLearnerArc] = useState<readonly Point2[]>([]);
@@ -85,6 +76,8 @@ function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
     y: BROKEN_EARTH_CASE_SCENARIO.initialState.y,
   }));
   const lastFrame = useRef<number | null>(null);
+  const [follow, setFollow] = useState(false);
+  const still = useStill();
 
   const reference = useMemo(
     () => buildReferenceBundle(initialState, scenario, referenceMode),
@@ -126,27 +119,6 @@ function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
 
   useEffect(() => {
     let cancelled = false;
-    let nextStep: 0 | null = null;
-    try {
-      if (window.localStorage.getItem(ORBIT_TUTORIAL_KEY) !== "dismissed") nextStep = 0;
-    } catch {
-      nextStep = 0;
-    }
-    queueMicrotask(() => { if (!cancelled) setTutorialStep(nextStep); });
-    return () => { cancelled = true; };
-  }, []);
-
-  const dismissTutorial = () => {
-    try {
-      window.localStorage.setItem(ORBIT_TUTORIAL_KEY, "dismissed");
-    } catch {
-      // Persistence is optional; the experiment remains available without storage.
-    }
-    setTutorialStep(null);
-  };
-
-  useEffect(() => {
-    let cancelled = false;
     fetch("/data/pinn/models/highly_elliptical.v1.json")
       .then((response) => {
         if (!response.ok) throw new Error(`Frozen weights returned HTTP ${response.status}.`);
@@ -178,7 +150,8 @@ function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
     }
     let animationFrame = 0;
     const tick = (now: number) => {
-      const previous = lastFrame.current ?? now;
+      lastFrame.current ??= now;
+      const previous = lastFrame.current;
       const elapsed = Math.min(80, now - previous);
       const advance = Math.max(1, Math.floor(elapsed / 18) * speed);
       if (elapsed >= 15) {
@@ -233,285 +206,100 @@ function OrbitCaseFile({ onBack }: { readonly onBack: () => void }) {
 
   const launch = () => {
     setDrawing(false);
-    setExperimentStarted(true);
-    setTutorialStep((current) => current === 0 ? 1 : current);
     if (index >= lastIndex) setIndex(0);
     setPlaying((current) => !current);
   };
 
-  const preciseControl = (
-    key: keyof OrbitState,
-    value: number,
-  ) => modifyInitialState({ ...initialState, [key]: value });
+  const isBroken = scenarioId === BROKEN_EARTH_CASE_SCENARIO.id;
+  const throughEarth = physicalDomain === "intersects_earth";
+  const [title, text] = throughEarth
+    ? ["This orbit goes through Earth", "No satellite could fly this, so it can’t be used to judge an AI. Yet this is the path the old test called “correct”."]
+    : prior.status === "ready"
+      ? ["A fair test", "This is the one orbit the old AI learned. Play it and see how closely it follows the physics."]
+      : prior.status === "loading"
+        ? ["Loading the old AI", "This takes a moment."]
+        : ["The old AI has no answer here", "It learned to replay one orbit from the clock alone. It never learned gravity, so a new launch means nothing to it."];
 
-  return (
-    <main className={styles.lab} style={DESIGN_CSS_VARIABLES} data-domain={physicalDomain} data-prior-status={prior.status} data-started={experimentStarted}>
-      <header className={styles.topbar}>
-        <div className={styles.routeTitle}><span>CASE FILE №1</span><b>Catch the broken benchmark</b></div>
-        <div className={styles.caseActions}>
-          <button type="button" onClick={onBack}>Return to law duel</button>
-          <div className={styles.statusPill} data-status={!experimentStarted ? "sealed" : physicalDomain === "exterior" ? "good" : "danger"}>
-            {!experimentStarted ? "CASE SEALED" : physicalDomain === "exterior" ? "ABOVE EARTH" : "CROSSES EARTH"}
-          </div>
-        </div>
-      </header>
-
-      <section className={styles.instrument}
-        aria-labelledby={experimentStarted ? undefined : "orbit-question"}
-        aria-label={experimentStarted ? "Orbit model comparison" : undefined}>
-        <div className={styles.worldPane}>
-          {!experimentStarted && <div className={styles.questionPlate}>
-            <span>CASE FILE №1 · THIS ACTUALLY HAPPENED</span>
-            <h1 id="orbit-question">The AI looked wrong. The benchmark was worse.</h1>
-            <p>June 2026: the reference missed by 1,463 km and put periapsis 3,197 km inside Earth. The corrected model endpoint missed by about 1 km. Launch the case. Catch the broken authority.</p>
-            {tutorialStep === 0 && <button type="button" onClick={dismissTutorial}>SKIP 3-BEAT GUIDE</button>}
-          </div>}
-
-          {supportRun?.status === "ready" ? <OrbitWorld
-            reference={reference.primary}
-            prior={prior.status === "ready" ? prior.trace : null}
-            supportTrace={supportRun.trace}
-            initialState={initialState}
-            earthRadius={earthRadiusNormalized(scenario)}
-            index={index}
-            overlays={overlays}
-            editable
-            drawing={drawing}
-            learnerArc={learnerArc}
-            instrumentsVisible={experimentStarted}
-            onInitialStateChange={modifyInitialState}
-            onLearnerArcChange={setLearnerArc}
-          /> : <div className={styles.modelLoading} role="status">Loading the prior orbit movie…</div>}
-
-          {experimentStarted && <div className={styles.metricHud} aria-label="Live measurements">
-            <div><span>AI VS PHYSICS</span><b>{format(normalizedToKm(metrics.currentPositionError, scenario), 2)} km</b></div>
-            <div><span>PHYSICS ENERGY DRIFT</span><b>{format(metrics.currentReferenceEnergyDriftPct, 4)}%</b></div>
-            <div><span>OLD AI MOMENTUM DRIFT</span><b>{format(metrics.currentPriorMomentumDriftPct, 4)}%</b></div>
-            <div><span>GRAVITY-LAW ERROR</span><b>{format(metrics.currentResidualNorm, 4)}</b></div>
-          </div>}
-
-          {experimentStarted && tutorialStep !== null && tutorialStep > 0 && <aside className={styles.orbitTutorial} role="status" aria-live="polite">
-            <button type="button" onClick={dismissTutorial}>SKIP GUIDE</button>
-            <span>CASE GUIDE · {tutorialStep + 1} / 3</span>
-            <h2>{tutorialStep === 1 ? "The path crossed Earth. Open section 04." : "Now compare the only movie this AI could actually replay."}</h2>
-            <p>{tutorialStep === 1 ? "Open “04 · Test the test itself.” The invalid benchmark is the lesson, not an AI failure score." : "Use the comparison button inside section 04. The old model accepts time, not a new launch."}</p>
-          </aside>}
-
-          <div className={styles.transport} data-started={experimentStarted} aria-label="Orbit playback">
-            <button className={styles.launchButton} type="button" onClick={launch}>
-              {playing ? "Pause" : !experimentStarted ? "Open case file" : index === 0 || index === lastIndex ? "Launch" : "Resume"}
-            </button>
-            {experimentStarted && <>
-              <button type="button" onClick={() => { setPlaying(false); setIndex((current) => Math.min(lastIndex, current + 1)); }}>Step</button>
-              <button type="button" onClick={reset}>Reset</button>
-              <label className={styles.scrubber}>
-              <span>Orbit {format(index / lastIndex * 100, 1)}%</span>
-              <input
-                aria-label="Scrub orbit time"
-                type="range"
-                min="0"
-                max={lastIndex}
-                value={index}
-                onChange={(event) => { setPlaying(false); setIndex(Number(event.target.value)); }}
-              />
-              </label>
-              <label className={styles.speedControl}>
-              <span>Rate</span>
-              <select value={speed} onChange={(event) => setSpeed(Number(event.target.value) as 1 | 4)}>
-                <option value="1">1×</option>
-                <option value="4">4×</option>
-              </select>
-              </label>
-            </>}
-          </div>
-        </div>
-
-        {experimentStarted && <aside className={styles.controlPanel} aria-label="Experiment controls and evidence">
-          <section className={styles.instrumentGuide}>
-            <span>ADVANCED FORENSIC INSTRUMENT</span>
-            <b>This panel changes the launch or attacks the answer sheet.</b>
-            <p>You do not need it to finish the course. Use 01–03 to inspect the old orbit model; use 04 to deliberately break or restore the reference calculation.</p>
-          </section>
-          <details className={styles.controlSection}>
-            <summary className={styles.sectionHeading}><span>01</span><b>Choose another launch</b></summary>
-            <label className={styles.selectLabel}>
-              <span>Scenario</span>
-              <select value={scenarioId} onChange={(event) => selectScenario(event.target.value)}>
-                {ORBIT_SCENARIOS.map((candidate) => (
-                  <option key={candidate.id} value={candidate.id}>{candidate.label}</option>
-                ))}
-              </select>
-            </label>
-            <p className={styles.microcopy}>{scenario.teachingNote}</p>
-          </details>
-
-          <section className={styles.modelCard} data-status={prior.status} aria-live="polite">
-            <span>Old AI orbit predictor</span>
-            <p>A physics-informed neural network (PINN) was trained to replay one orbit from time alone.</p>
-            {prior.status === "ready" ? (
-              <><b>Its saved movie is available</b><p>{prior.limitation}</p></>
-            ) : prior.status === "refused" ? (
-              <><b>It cannot accept this launch</b><code>{prior.code}</code><p>{prior.explanation}</p></>
-            ) : prior.status === "loading" ? (
-              <><b>Loading its saved model</b><code>{prior.code}</code><p>{prior.explanation}</p></>
-            ) : <><b>Its saved model is unavailable</b><code>{prior.code}</code><p>{prior.explanation}</p></>}
-          </section>
-
-          {scenarioId === BROKEN_EARTH_CASE_SCENARIO.id && <section className={styles.caseVerdict} role="status">
-            <span>THE BROKEN LINK</span>
-            <b>REFERENCE GEOMETRY INVALID</b>
-            <p>The June artifact’s coarse reference ended 1,463.753 km from the analytic orbit and placed periapsis 3,197.18 km below Earth’s surface. The corrected saved-model endpoint miss was 1.012 km. Those are audit results from the saved artifacts—not a live model score on this unsupported launch.</p>
-            <div><span>ACT III RECEIPT · YOU NOW KNOW</span><b>A test can be internally precise and physically impossible.</b><p>Audit the answer sheet before using it to judge the learner.</p></div>
-          </section>}
-
-          <details className={styles.metricDefinitions}>
-            <summary>What do these measurements mean?</summary>
-            <dl>
-              <div><dt>AI vs physics</dt><dd>Position error: the distance between the old AI movie and the trusted orbit.</dd></div>
-              <div><dt>Physics energy drift</dt><dd>Relative change in specific orbital energy (ΔE) inside the numerical reference.</dd></div>
-              <div><dt>Old AI momentum drift</dt><dd>Relative change in specific angular momentum (Δh) along the PINN movie.</dd></div>
-              <div><dt>Gravity-law error</dt><dd>The ordinary differential equation (ODE) residual norm: how far the movie misses the stated gravity law.</dd></div>
-            </dl>
-          </details>
-
-          <details className={styles.controlSection}>
-            <summary className={styles.sectionHeading}><span>02</span><b>What was actually saved</b></summary>
-            <label className={styles.selectLabel}>
-              <span>Saved version</span>
-              <select value="final-export" onChange={() => undefined}>
-                <option value="final-export">Final saved model · directly measured</option>
-                <option disabled>No earlier training snapshots were saved</option>
-              </select>
-            </label>
-            <p className={styles.microcopy}>We do not invent missing training stages or replay them as measurements.</p>
-          </details>
-
-          <details className={styles.preciseControls}>
-            <summary>Precise launch controls</summary>
-            {(["x", "y", "vx", "vy"] as const).map((key) => (
-              <label key={key}>
-                <span>{key === "x" ? "Position X" : key === "y" ? "Position Y" : key === "vx" ? "Velocity X" : "Velocity Y"}</span>
-                <input
-                  type="range"
-                  min={key === "x" || key === "y" ? -2.5 : -4.5}
-                  max={key === "x" || key === "y" ? 2.5 : 4.5}
-                  step="0.01"
-                  value={initialState[key]}
-                  onChange={(event) => preciseControl(key, Number(event.target.value))}
-                />
-                <output>{format(initialState[key], 3)}</output>
-              </label>
-            ))}
-          </details>
-
-          <details className={styles.controlSection}>
-            <summary className={styles.sectionHeading}><span>03</span><b>Look closer</b></summary>
-            <div className={styles.toggleGrid}>
-              {([
-                ["errorVectors", "Show where the AI misses"],
-                ["trainingSupport", "Show the AI's learned orbit"],
-                ["collocationPolicy", "Estimate training sample points"],
-                ["domain", "Show Earth safety rings"],
-              ] as const).map(([key, label]) => (
-                <button key={key} type="button" aria-pressed={overlays[key]} onClick={() => toggleOverlay(key)}>{label}</button>
-              ))}
-            </div>
-            {overlays.collocationPolicy && (
-              <p className={styles.policyWarning}>This is only a reconstruction of the training sampling policy; the exact random training batches were not preserved.</p>
-            )}
-            <button
-              className={styles.drawButton}
-              type="button"
-              aria-pressed={drawing}
-              onClick={() => { setDrawing((current) => !current); setPlaying(false); setIndex(0); }}
-            >
-              {drawing ? "Finish my arc" : learnerArc.length ? "Redraw my next arc" : "Draw where I think it goes"}
-            </button>
-            <details className={styles.predictionControls}>
-              <summary>Build my prediction with a keyboard</summary>
-              <p>Choose the next point yourself, then add it to your pink path.</p>
-              {(["x", "y"] as const).map((axis) => (
-                <label key={axis}>
-                  <span>{axis === "x" ? "Next point: left / right" : "Next point: down / up"}</span>
-                  <input
-                    aria-label={axis === "x" ? "Prediction point horizontal position" : "Prediction point vertical position"}
-                    type="range"
-                    min="-2.5"
-                    max="2.5"
-                    step="0.05"
-                    value={predictionPoint[axis]}
-                    onChange={(event) => setPredictionPoint((current) => ({ ...current, [axis]: Number(event.target.value) }))}
-                  />
-                  <output>{format(predictionPoint[axis], 2)}</output>
-                </label>
-              ))}
-              <div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPlaying(false);
-                    setDrawing(false);
-                    setLearnerArc((current) => [...current, predictionPoint].slice(-240));
-                  }}
-                >Add this point</button>
-                <button type="button" onClick={() => setLearnerArc([])} disabled={learnerArc.length === 0}>Clear my prediction</button>
-              </div>
-            </details>
-          </details>
-
-          <details className={styles.sabotageSection} onToggle={(event) => {
-            if (event.currentTarget.open) setTutorialStep((current) => current === 1 ? 2 : current);
-          }}>
-            <summary className={styles.sectionHeading}><span>04</span><b>Test the test itself</b></summary>
-            <button
-              type="button"
-              aria-pressed={referenceMode === "coarse_sabotage"}
-              onClick={() => { setReferenceMode((current) => current === "trusted" ? "coarse_sabotage" : "trusted"); setIndex(0); setPlaying(false); }}
-            >
-              {referenceMode === "trusted" ? "Make the physics calculation too coarse" : "Restore the trusted physics calculation"}
-            </button>
-            <button type="button" onClick={() => {
-              selectScenario(scenarioId === BROKEN_EARTH_CASE_SCENARIO.id ? FITTED_HIGH_E_SCENARIO.id : BROKEN_EARTH_CASE_SCENARIO.id);
-              if (tutorialStep === 2) dismissTutorial();
-            }}>{scenarioId === BROKEN_EARTH_CASE_SCENARIO.id ? "Compare the movie the AI actually learned" : "Reopen case file №1"}</button>
-            <p>{reference.limitation}</p>
-            <dl>
-              <div><dt>Physics cross-check</dt><dd>{format(referenceAuditKm, 3)} km max</dd></div>
-              <div><dt>Calculation steps</dt><dd>{reference.numericalSteps.toLocaleString()}</dd></div>
-              <div><dt>Can we judge the AI?</dt><dd>{physicalDomain === "intersects_earth"
-                ? "NO · TEST INVALID"
-                : prior
-                  ? "YES · COMPARE"
-                  : "NO · AI HAS NO PREDICTION"}</dd></div>
-            </dl>
-          </details>
-
-          <details className={styles.evidenceDrawer}>
-            <summary>How this comparison was made</summary>
-            <table>
-              <caption>Exact normalized state · provenance</caption>
-              <thead><tr><th>Lane</th><th>x</th><th>y</th><th>vx</th><th>vy</th></tr></thead>
-              <tbody>
-                <tr><th>Physics reference</th><td>{format(referenceSample.state.x)}</td><td>{format(referenceSample.state.y)}</td><td>{format(referenceSample.state.vx)}</td><td>{format(referenceSample.state.vy)}</td></tr>
-                <tr><th>Prior PINN (old AI)</th><td>{format(priorSample?.state.x ?? null)}</td><td>{format(priorSample?.state.y ?? null)}</td><td>{format(priorSample?.state.vx ?? null)}</td><td>{format(priorSample?.state.vy ?? null)}</td></tr>
-              </tbody>
-            </table>
-            <p>The cyan reference uses analytic Kepler mechanics and an independent high-resolution Velocity Verlet cross-check. The amber lane runs the prior-project frozen PINN weights in this browser. This is synthetic two-body mechanics, not observational telemetry.</p>
-          </details>
-        </aside>}
-      </section>
-    </main>
-  );
+  return <World id="broken-test" tabs={CASE_TABS} tab="instrument"
+    stage={supportRun?.status === "ready" ? <TestScene
+      reference={reference.primary}
+      prior={prior.status === "ready" ? prior.trace : null}
+      supportTrace={supportRun.trace}
+      initialState={initialState}
+      earthRadius={earthRadiusNormalized(scenario)}
+      index={index}
+      overlays={overlays}
+      drawing={drawing}
+      learnerArc={learnerArc}
+      follow={follow}
+      still={still}
+      onInitialStateChange={modifyInitialState}
+      onLearnerArcChange={setLearnerArc}
+    /> : <p className="stage-note" role="status">{priorLoadError ? "The old AI didn’t load. Reload the page to try again." : "Loading…"}</p>}
+    tools={<>
+      <button type="button" aria-pressed={follow} onClick={() => setFollow((current) => !current)}>Follow the satellite</button>
+      <button type="button" aria-pressed={overlays.domain} onClick={() => toggleOverlay("domain")}>See inside Earth</button>
+      <button type="button" onClick={() => { setPlaying(false); setIndex((current) => Math.min(lastIndex, current + 1)); }}>Step</button>
+      <button type="button" aria-pressed={speed === 4} onClick={() => setSpeed(speed === 4 ? 1 : 4)}>4× speed</button>
+      <button type="button" onClick={reset}>Reset</button>
+    </>}>
+    <div className={throughEarth ? "result" : "intro"} aria-live="polite"><h1>{title}</h1><p>{text}</p></div>
+    <button type="button" className="main" onClick={launch}>{playing ? "Pause" : index === 0 || index === lastIndex ? "Play the orbit" : "Continue"}</button>
+    <button type="button" onClick={() => selectScenario(isBroken ? FITTED_HIGH_E_SCENARIO.id : BROKEN_EARTH_CASE_SCENARIO.id)}>{isBroken ? "Show a fair test instead" : "Back to the broken test"}</button>
+    <Slider label="Time" shown={`${format(index / lastIndex * 100, 0)}% of the orbit`} min={0} max={lastIndex} step={1} value={index} onChange={(value) => { setPlaying(false); setIndex(value); }} />
+    <LineKey items={[[DESIGN_COLORS.engine, "Physics"], [DESIGN_COLORS.gpt, "Old AI"], [DESIGN_COLORS.learner, "Yours"], [DESIGN_COLORS.vermilion, "The AI’s error"]]} />
+    <Facts items={[
+      ["Distance between AI and physics", prior.status === "ready" ? `${format(normalizedToKm(metrics.currentPositionError, scenario), 2)} km` : "No AI path"],
+      ["Can this test judge the AI?", throughEarth ? "No, the orbit is impossible" : prior.status === "ready" ? "Yes" : "No, it has no path"],
+    ]} />
+    <More title="Change the launch">
+      <p>Drag the yellow point or the end of its line on the picture, or use these.</p>
+      <label className="field"><span>Start from</span><select value={scenarioId} onChange={(event) => selectScenario(event.target.value)}>
+        {ORBIT_SCENARIOS.map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.label}</option>)}
+      </select></label>
+      <p>{scenario.teachingNote}</p>
+      {([["x", "Position, left to right"], ["y", "Position, down to up"], ["vx", "Speed, left to right"], ["vy", "Speed, down to up"]] as const).map(([key, label]) => {
+        const limit = key === "x" || key === "y" ? 2.5 : 4.5;
+        return <Slider key={key} label={label} shown={format(initialState[key], 2)} min={-limit} max={limit} step={.01} value={initialState[key]} onChange={(value) => modifyInitialState({ ...initialState, [key]: value })} />;
+      })}
+    </More>
+    <More title="Break the physics on purpose">
+      <p>The old test took steps that were too big, and the error piled up. You can do the same here.</p>
+      <Choice label="The physics calculation" value={referenceMode} onChange={(mode) => { setReferenceMode(mode); setIndex(0); setPlaying(false); }} options={[{ id: "trusted", label: "Careful" }, { id: "coarse_sabotage", label: "Too coarse" }]} />
+      <Facts items={[["Steps", reference.numericalSteps.toLocaleString()], ["Largest error", `${format(referenceAuditKm, 3)} km`]]} />
+      <p>{reference.limitation}</p>
+    </More>
+    <More title="Draw your own prediction">
+      <button type="button" aria-pressed={drawing} onClick={() => { setDrawing((current) => !current); setPlaying(false); setIndex(0); }}>{drawing ? "Finish drawing" : learnerArc.length ? "Draw it again" : "Draw on the picture"}</button>
+      <p>Or build it point by point:</p>
+      {(["x", "y"] as const).map((axis) => <Slider key={axis} label={axis === "x" ? "Next point, left to right" : "Next point, down to up"} shown={format(predictionPoint[axis], 2)} min={-2.5} max={2.5} step={.05} value={predictionPoint[axis]} onChange={(value) => setPredictionPoint((current) => ({ ...current, [axis]: value }))} />)}
+      <div className="row">
+        <button type="button" onClick={() => { setPlaying(false); setDrawing(false); setLearnerArc((current) => [...current, predictionPoint].slice(-240)); }}>Add point</button>
+        <button type="button" disabled={learnerArc.length === 0} onClick={() => setLearnerArc([])}>Clear</button>
+      </div>
+    </More>
+    <More title="Show or hide lines">
+      <div className="row">{([["errorVectors", "The AI’s error"], ["trainingSupport", "The orbit it learned"], ["collocationPolicy", "Training points"]] as const).map(([key, label]) => <button key={key} type="button" aria-pressed={overlays[key]} onClick={() => toggleOverlay(key)}>{label}</button>)}</div>
+      {overlays.collocationPolicy && <p>The exact training points weren’t saved. These are rebuilt from the same rule.</p>}
+    </More>
+    <More title="The numbers">
+      <Facts items={[
+        ["Physics: energy change", `${format(metrics.currentReferenceEnergyDriftPct, 4)}%`],
+        ["Old AI: spin change", metrics.currentPriorMomentumDriftPct === null ? "None" : `${format(metrics.currentPriorMomentumDriftPct, 4)}%`],
+        ["Old AI: how far it breaks gravity’s law", format(metrics.currentResidualNorm, 4)],
+      ]} />
+      <div className="scroll"><table>
+        <thead><tr><th /><th>x</th><th>y</th><th>speed x</th><th>speed y</th></tr></thead>
+        <tbody>{([["Physics", referenceSample.state], ["Old AI", priorSample?.state]] as const).map(([name, state]) => <tr key={name}><th>{name}</th>{(["x", "y", "vx", "vy"] as const).map((key) => <td key={key}>{format(state?.[key] ?? null)}</td>)}</tr>)}</tbody>
+      </table></div>
+    </More>
+    <More title="What is real here?">
+      <p>The physics line is an exact orbit, checked against a separate step-by-step calculation. The old AI is the real saved network, running in your browser. {prior.status === "ready" ? prior.limitation : prior.explanation}</p>
+      <p>Only the final version was saved, so there are no earlier training stages to show. These are simulated orbits, not satellite data.</p>
+    </More>
+  </World>;
 }
 
-export function OrbitLab() {
-  const [surface, setSurface] = useState<"intro" | "duel" | "case-file">("intro");
-  return <>
-    <CourseRail active="case" />
-    {surface === "intro"
-      ? <OrbitCaseIntro onInvestigate={() => setSurface("case-file")} onDuel={() => setSurface("duel")} />
-      : surface === "duel"
-        ? <LawDuelLab onOpenCaseFile={() => setSurface("case-file")} />
-        : <OrbitCaseFile onBack={() => setSurface("duel")} />}
-  </>;
+export function OrbitLab({ view }: Readonly<{ view: "duel" | "case" | "instrument" }>) {
+  return view === "case" ? <OrbitCaseStory /> : view === "instrument" ? <OrbitInstrument /> : <LawDuelLab />;
 }

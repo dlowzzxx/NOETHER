@@ -1,11 +1,36 @@
 import type { Metadata } from "next";
-import { CuriosityWorkbench } from "@/components/workbench/curiosity-workbench";
+import { SiteHeader } from "@/components/ui/kit";
+import { WORLDS } from "@/lib/worlds";
+import { HeroPicture } from "./hero-picture";
 
 export const metadata: Metadata = {
-  title: "NOETHER — The Curiosity Engine",
-  description: "Turn a question into a map you can think through and a world you can touch.",
+  title: "Noether",
+  description: "Physics you can play with: fly into a black hole, go around the Moon, and break the rules of gravity.",
 };
 
-export default function CuriosityEnginePage() {
-  return <CuriosityWorkbench />;
+export default function HomePage() {
+  const [first, ...rest] = WORLDS;
+  return <>
+    <SiteHeader />
+    <main className="home">
+      <a className="hero" href={first!.href}>
+        <HeroPicture />
+        <div>
+          <h1>Physics you can play with</h1>
+          <p>Fly into a black hole, go around the Moon, and break the rules of gravity to see what happens.</p>
+          <span className="button main">Fly into the black hole</span>
+        </div>
+      </a>
+      <h2>Pick a world</h2>
+      <ul className="grid">{rest.map((world) => <li key={world.id}><a href={world.href}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/worlds/${world.id}.jpg`} alt="" loading="lazy" />
+        <h3>{world.name}</h3>
+        <p>{world.line}</p>
+      </a></li>)}</ul>
+      <footer className="foot">
+        <p>Every world says what is measured, what is theory and what was simplified. Named after Emmy Noether, who showed why symmetry keeps things constant. <a href="https://github.com/dlowzzxx/NOETHER">See the code</a></p>
+      </footer>
+    </main>
+  </>;
 }

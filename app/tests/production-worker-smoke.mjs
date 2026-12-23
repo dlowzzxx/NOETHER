@@ -4,7 +4,6 @@ import { existsSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const origin = process.env.NOETHER_SMOKE_ORIGIN ?? "http://127.0.0.1:8787";
-const mcpEndpoint = `${origin}/api/noether`;
 const appRoot = fileURLToPath(new URL("..", import.meta.url));
 const obsoleteGeneratedState = fileURLToPath(new URL("../dist/server/.wrangler", import.meta.url));
 const runtimeConfigPath = fileURLToPath(new URL("../wrangler.runtime.json", import.meta.url));
@@ -55,12 +54,6 @@ async function stopChildTree() {
   child.unref();
 }
 
-const batch = Array.from({ length: 5 }, (_, index) => ({
-  jsonrpc: "2.0",
-  id: index + 1,
-  method: "ping",
-}));
-
 try {
   if (child) {
     let ready = false;
@@ -68,7 +61,7 @@ try {
       if (child.exitCode !== null) break;
       try {
         const response = await fetch(`${origin}/`, { signal: AbortSignal.timeout(500) });
-        ready = response.status === 200 && (await response.text()).includes("NOETHER");
+        ready = response.status === 200 && (await response.text()).includes("Noether");
         if (ready) break;
       } catch {
         await delay(500);
@@ -77,57 +70,33 @@ try {
     assert.ok(ready, `Production Worker did not become ready.\n${output.slice(-4_000)}`);
   }
 
-  const batchResponse = await fetch(mcpEndpoint, {
-    method: "POST",
-    headers: {
-      accept: "application/json, text/event-stream",
-      "content-type": "application/json",
-    },
-    body: JSON.stringify(batch),
-  });
-
-  const batchText = await batchResponse.text();
-  assert.equal(batchResponse.status, 413, batchText);
-  assert.match(batchText, /limited to four messages/);
-
-  const initializeResponse = await fetch(mcpEndpoint, {
-    method: "POST",
-    headers: {
-      accept: "application/json, text/event-stream",
-      "content-type": "application/json",
-      "mcp-protocol-version": "2025-06-18",
-    },
-    body: JSON.stringify({
-      jsonrpc: "2.0",
-      id: 1,
-      method: "initialize",
-      params: {
-        protocolVersion: "2025-06-18",
-        capabilities: {},
-        clientInfo: { name: "noether-production-smoke", version: "0.2.0" },
-      },
-    }),
-  });
-  const initializeText = await initializeResponse.text();
-  assert.equal(initializeResponse.status, 200, initializeText);
-  const initialized = JSON.parse(initializeText);
-  assert.equal(initialized.result?.serverInfo?.name, "noether-curiosity-companion");
-
   const pageResponse = await fetch(`${origin}/`);
+  await pageResponse.text();
   assert.equal(pageResponse.status, 200);
   assert.match(pageResponse.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const routeContracts = [
-    ["/lab", "AI can answer a different question than the one in your head."],
-    ["/cosmos", "Three semantic seeds sealed until release"],
-    ["/conservation", "No measured result exists in this initial view."],
-    ["/mission", "ONE OBJECT · ONE LIVE MODEL"],
+    ["/gravity/light", "Fly into a black hole"],
+    ["/gravity", "Fire sideways"],
+    ["/mission", "Fly Artemis"],
+    ["/mission/custom", "Build a Moon flight"],
+    ["/cosmos", "A region of space"],
+    ["/orbit", "Two AIs learn gravity"],
+    ["/conservation", "First, a fair test"],
+    ["/lab", "Change the rule of gravity"],
+    ["/symmetry", "Every symmetry keeps something constant"],
   ];
   for (const [pathname, marker] of routeContracts) {
     const routeResponse = await fetch(`${origin}${pathname}`);
     const routeHtml = await routeResponse.text();
     assert.equal(routeResponse.status, 200, pathname);
     assert.match(routeHtml, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), pathname);
+  }
+
+  for (const gone of ["/api/noether", "/mcp"]) {
+    const response = await fetch(`${origin}${gone}`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+    await response.text();
+    assert.ok(response.status >= 400, `${gone} should no longer answer, but returned ${response.status}.`);
   }
 
   const assetContracts = [
@@ -146,7 +115,7 @@ try {
     "Production Worker recreated state below dist/server/.wrangler.",
   );
 
-  console.log(`NOETHER production Worker smoke passed at ${origin}: MCP gate, five routes, pinned data, and generated-state are clean.`);
+  console.log(`NOETHER production Worker smoke passed at ${origin}: ten routes, pinned data and generated state are clean.`);
 } finally {
   await stopChildTree();
   rmSync(runtimeConfigPath, { force: true });

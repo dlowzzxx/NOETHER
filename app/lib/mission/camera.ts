@@ -132,17 +132,20 @@ export function zoomMissionCameraAt(
   };
 }
 
+/** `path` is anything else that has to stay in view, such as a planned trajectory. */
 export function fitMissionCamera(
   state: MissionState,
   viewport: MissionViewport,
+  path: readonly Readonly<{ x: number; y: number }>[] = [],
 ): MissionCameraState {
   assertViewport(viewport);
   const earth = { x: 0, y: 0 };
-  const points = [earth, state.moon, state.spacecraft];
-  const minX = Math.min(...points.map((point) => point.x));
-  const maxX = Math.max(...points.map((point) => point.x));
-  const minY = Math.min(...points.map((point) => point.y));
-  const maxY = Math.max(...points.map((point) => point.y));
+  const points = [earth, state.moon, state.spacecraft, ...path];
+  let [minX, maxX, minY, maxY] = [0, 0, 0, 0];
+  for (const { x, y } of points) {
+    minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+    minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+  }
   const minimumSpan = MISSION_CONSTANTS.earthRadiusM * 4;
   const spanX = Math.max(minimumSpan, maxX - minX);
   const spanY = Math.max(minimumSpan, maxY - minY);

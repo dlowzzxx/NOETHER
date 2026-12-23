@@ -46,7 +46,6 @@ test("runtime UI sources contain no remote asset loader, analytics, unsafe HTML,
     path.join(APP_ROOT, "app"),
     path.join(APP_ROOT, "components"),
     path.join(APP_ROOT, "worker"),
-    path.join(REPO_ROOT, "mcp"),
   ];
   const files = (await Promise.all(sourceRoots.map(textFilesBelow))).flat()
     .filter((file) => !file.includes(`${path.sep}tests${path.sep}`));
@@ -63,7 +62,6 @@ test("tracked source contains no plausible secret material", async () => {
     path.join(APP_ROOT, "components"),
     path.join(APP_ROOT, "lib"),
     path.join(APP_ROOT, "worker"),
-    path.join(REPO_ROOT, "mcp"),
   ];
   const files = (await Promise.all(roots.map(textFilesBelow))).flat()
     .filter((file) => !file.includes("package-lock"));
@@ -80,38 +78,20 @@ test("production dependency surface contains no analytics package", async () => 
   assert.equal(dependencyNames.some((name) => /analytics|posthog|segment|sentry|mixpanel/iu.test(name)), false);
 });
 
-test("museum drawers expose a modal keyboard and focus-restoration contract", async () => {
-  const [shell, provenance] = await Promise.all([
-    readFile(path.join(APP_ROOT, "components", "museum", "museum-shell.tsx"), "utf8"),
-    readFile(path.join(APP_ROOT, "components", "museum", "provenance-drawer.tsx"), "utf8"),
-  ]);
-
-  assert.match(shell, /aria-controls="museum-map-drawer"/u);
-  assert.match(shell, /aria-controls="museum-provenance-drawer"/u);
-  assert.match(shell, /aria-haspopup="dialog"/u);
-  assert.match(shell, /aria-modal="true"/u);
-  assert.match(shell, /event\.key === "Escape"/u);
-  assert.match(shell, /event\.key !== "Tab"/u);
-  assert.match(shell, /mapButtonRef\.current\?\.focus/u);
-  assert.match(shell, /provenanceButtonRef\.current\?\.focus/u);
-  assert.match(provenance, /role="dialog"/u);
-  assert.match(provenance, /aria-modal="true"/u);
-});
-
 test("literal product links resolve only to shipped routes and in-page anchors", async () => {
   const sourceRoots = [path.join(APP_ROOT, "app"), path.join(APP_ROOT, "components")];
-  const files = (await Promise.all(sourceRoots.map(textFilesBelow))).flat()
-    .filter((file) => file.endsWith(".tsx"));
+  const files = (await Promise.all([...sourceRoots, path.join(APP_ROOT, "lib")].map(textFilesBelow))).flat()
+    .filter((file) => file.endsWith(".tsx") || /(?:tabs|worlds)\.ts$/u.test(file));
   const source = (await Promise.all(files.map((file) => readFile(file, "utf8")))).join("\n");
   const literalLinks = [
     ...source.matchAll(/(?:href|nextHref)\s*=\s*["'`]([^"'`]+)["'`]/gu),
     ...source.matchAll(/\bhref\s*:\s*["'`]([^"'`]+)["'`]/gu),
   ].map((match) => match[1]);
   const shippedRoutes = new Set([
-    "/", "/cosmos", "/lab", "/conservation", "/gravity", "/gravity/light", "/mission", "/mission/custom", "/museum", "/orbit",
+    "/", "/cosmos", "/lab", "/conservation", "/gravity", "/gravity/light", "/mission", "/mission/custom", "/museum", "/orbit", "/symmetry",
   ]);
 
-  assert.ok(literalLinks.length >= 14, "Expected the complete museum route surface to be audited.");
+  assert.ok(literalLinks.length >= 14, "Expected links across the whole site to be checked.");
   for (const href of literalLinks) {
     if (href.startsWith("#")) {
       const id = href.slice(1);
@@ -124,6 +104,7 @@ test("literal product links resolve only to shipped routes and in-page anchors",
       await assert.doesNotReject(() => stat(asset), `Missing shipped evidence asset: ${href}`);
       continue;
     }
+    if (url.origin !== "https://noether.local") continue;
     assert.ok(shippedRoutes.has(url.pathname), `Unshipped internal route: ${href}`);
   }
 });

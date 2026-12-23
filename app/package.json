@@ -13,21 +13,15 @@
     "start": "node scripts/start-production-worker.mjs",
     "smoke:dev-host": "node tests/dev-host-smoke.mjs",
     "smoke:worker": "node tests/production-worker-smoke.mjs",
-    "test": "npm run build && node --experimental-strip-types --test tests/rendered-html.test.mjs tests/session.test.mjs tests/museum-tour.test.ts tests/noether-contracts.test.ts tests/noether-engine.test.ts tests/cosmos-room.test.ts tests/boundary-room.test.ts tests/mission-engine.test.ts tests/mission-room.test.ts tests/mission-live-runtime.test.ts tests/mission-camera.test.ts tests/mission-camera-director.test.ts tests/mission-custom-runtime.test.ts tests/mission-custom-session.test.ts tests/mission-custom-canvas.test.ts tests/mission-custom-room.test.ts tests/conservation-audit.test.ts tests/conservation-room.test.ts tests/curiosity-contracts.test.ts tests/curiosity-local-world-matcher.test.ts tests/curiosity-mirror.test.ts tests/curiosity-room.test.ts tests/design-tokens.test.ts tests/gravity-cannonball.test.ts tests/gravity-light-bending.test.ts tests/gravity-black-hole-room.test.ts tests/gravity-room.test.ts tests/hamiltonian-law-duel.test.ts tests/hamiltonian-law-duel-room.test.ts tests/orbit-engine.test.ts tests/orbit-hamiltonian-preregistration.test.mjs tests/orbit-room.test.ts tests/release-audit.test.mjs tests/demo-rehearsal.test.ts",
+    "test": "npm run build && node --experimental-strip-types --test tests/rendered-html.test.mjs tests/gravity-river.test.ts tests/symmetry.test.ts tests/session.test.mjs tests/museum-tour.test.ts tests/noether-contracts.test.ts tests/noether-engine.test.ts tests/mission-engine.test.ts tests/mission-room.test.ts tests/mission-live-runtime.test.ts tests/mission-camera.test.ts tests/mission-camera-director.test.ts tests/mission-custom-runtime.test.ts tests/mission-custom-session.test.ts tests/mission-custom-canvas.test.ts tests/conservation-audit.test.ts tests/conservation-room.test.ts tests/gravity-cannonball.test.ts tests/gravity-light-bending.test.ts tests/gravity-black-hole-room.test.ts tests/hamiltonian-law-duel.test.ts tests/hamiltonian-law-duel-room.test.ts tests/orbit-engine.test.ts tests/orbit-hamiltonian-preregistration.test.mjs tests/orbit-room.test.ts tests/release-audit.test.mjs tests/demo-rehearsal.test.ts",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@cfworker/json-schema": "^4.1.1",
-    "@fontsource-variable/ibm-plex-sans": "^5.2.8",
-    "@fontsource-variable/newsreader": "^5.2.10",
-    "@fontsource/ibm-plex-mono": "^5.2.7",
-    "@modelcontextprotocol/ext-apps": "^1.7.4",
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@fontsource-variable/jost": "^5.2.8",
     "next": "16.2.6",
     "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "zod": "^3.25.76"
+    "react-dom": "19.2.6"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.45.0",

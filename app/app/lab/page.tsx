@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { NoetherLab } from "../noether-lab";
+import { GravityRuleLab } from "./gravity-rule-lab";
 
 export const metadata: Metadata = {
-  title: "Intuition Lab — NOETHER",
-  description:
-    "Separate an unfinished physics thought, commit a prediction, and let deterministic evidence attack the model.",
+  title: "Change the rule of gravity",
+  description: "Make gravity fade faster or pull weaker, and compare the orbit with ordinary gravity.",
 };
 
-interface LabPageProps {
-  readonly searchParams?: Promise<Record<string, string | string[] | undefined>>;
-}
-
-export default async function LabPage({ searchParams }: LabPageProps) {
-  const params = searchParams ? await searchParams : {};
-  return <NoetherLab entryContext={params.demo === "orbit-v1" ? "cosmos" : "direct"} />;
+export default function LabPage() {
+  return <GravityRuleLab />;
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -24,14 +23,19 @@ import type {
   CustomMissionRuntime,
   CustomMissionStatus,
 } from "@/lib/mission/custom-runtime.ts";
-import { MISSION_CONSTANTS } from "@/lib/mission/physics.ts";
-import { CustomMissionCanvas } from "./custom-mission-canvas";
-import styles from "../mission.module.css";
+import { MISSION_CONSTANTS, createMissionState } from "@/lib/mission/physics.ts";
+import { useStill } from "@/components/scene/stage";
+import { BLUE, CORAL, CYAN } from "@/lib/scene/color";
+import { FlightScene, type FlightView } from "../flight-scene";
+import { Choice, Facts, LineKey, Slider, Truth, World } from "@/components/ui/kit";
+import { DESIGN_COLORS } from "@/lib/design/tokens";
 
 const DEFAULT_PLAN = Object.freeze({
-  ignitionDelayMinutes: 90,
-  burnDeltaVMps: 3_155,
+  ignitionDelayMinutes: 96,
+  burnDeltaVMps: 3_090,
 });
+
+const TABS = [{ id: "artemis", label: "Fly Artemis", href: "/mission" }, { id: "moon-flight", label: "Build your own" }] as const;
 
 const WARP_OPTIONS = Object.freeze([1, 100, 1_000, 10_000] as const);
 
@@ -40,28 +44,28 @@ const STATUS_COPY: Readonly<Record<CustomMissionStatus, Readonly<{
   detail: string;
 }>>> = {
   RUNNING: {
-    title: "Flight in progress",
-    detail: "The sealed plan is advancing through the same deterministic 2D model used by the preview.",
+    title: "You’re flying",
+    detail: "Orion is following the plan you made.",
   },
   EARTH_RADIUS_CROSSING: {
-    title: "Earth boundary crossed",
-    detail: "The point spacecraft crossed the model's Earth radius. Atmospheric flight and landing are outside this model.",
+    title: "You hit Earth",
+    detail: "The path came down to Earth’s surface. Try a slightly different burn.",
   },
   MOON_RADIUS_CROSSING: {
-    title: "Moon boundary crossed",
-    detail: "The point spacecraft crossed the model's Moon radius. Surface interaction is outside this model.",
+    title: "You hit the Moon",
+    detail: "The path met the lunar surface. Try a slightly different burn.",
   },
   RETURN_300_KM_AFTER_FLYBY: {
-    title: "Returned to the 300 km marker",
-    detail: "After a lunar flyby marker, the path came back to 300 km above the model Earth.",
+    title: "You flew around the Moon and came home",
+    detail: "Orion is back within 300 km of Earth, where this model stops.",
   },
   OUTBOUND_BOUNDARY_REACHED: {
-    title: "Outbound boundary reached",
-    detail: "The path crossed the experiment's outer boundary while moving away with positive Earth-relative energy.",
+    title: "You left for good",
+    detail: "Orion is moving too fast to fall back to Earth.",
   },
   HORIZON_REACHED: {
-    title: "Twelve-day horizon reached",
-    detail: "The experiment stopped at its declared time limit. It does not infer what happens afterward.",
+    title: "Out of time",
+    detail: "The model stops after twelve days, and Orion was still flying.",
   },
 };
 
@@ -70,19 +74,11 @@ interface FlightState {
   readonly caughtUp: boolean;
 }
 
-type RetryField = keyof CustomMissionPlan;
+type PlanField = keyof CustomMissionPlan;
 
-function useReducedMotion(): boolean {
-  const [reducedMotion, setReducedMotion] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  return reducedMotion;
-}
+const START = createMissionState({ perigeeAltitudeM: 400_000, apogeeAltitudeM: 400_000, moonAngleRad: 0 });
+const VIEWS: readonly Readonly<{ id: FlightView; label: string }>[] = [{ id: "fit", label: "Whole trip" }, { id: "orion", label: "Orion" }, { id: "earth", label: "Earth" }, { id: "moon", label: "Moon" }];
+const MARKS: Readonly<Record<string, string>> = { PROGRADE_BURN: "Your burn", LUNAR_FLYBY: "Closest to the Moon" };
 
 function formatClock(seconds: number): string {
   const total = Math.max(0, Math.floor(seconds));
@@ -101,16 +97,6 @@ function formatDistance(metres: number): string {
   return `${kilometres.toLocaleString("en-US", { maximumFractionDigits: 0 })} km`;
 }
 
-function retryPlan(
-  receiptPlan: CustomMissionPlan,
-  field: RetryField,
-  value: number,
-): CustomMissionPlan {
-  return field === "ignitionDelayMinutes"
-    ? { ...receiptPlan, ignitionDelayMinutes: value }
-    : { ...receiptPlan, burnDeltaVMps: value };
-}
-
 /** Builder mode drives the unchanged session machine straight to an authorized preview,
  * so the learner always sees where the current plan goes. */
 function advanceSessionToPreview(base: CustomMissionSession): CustomMissionSession {
@@ -126,10 +112,8 @@ function advanceSessionToPreview(base: CustomMissionSession): CustomMissionSessi
 
 export function CustomMissionLab({
   initialPlan = DEFAULT_PLAN,
-  entrySource = "direct",
 }: Readonly<{
   initialPlan?: CustomMissionPlan;
-  entrySource?: "mission-branch" | "direct";
 }>) {
   const [session, setSession] = useState<CustomMissionSession>(() => (
     advanceSessionToPreview(createCustomMissionSession(initialPlan))
@@ -142,11 +126,11 @@ export function CustomMissionLab({
   const [flight, setFlight] = useState<FlightState | null>(null);
   const [playing, setPlaying] = useState(false);
   const [warp, setWarp] = useState<(typeof WARP_OPTIONS)[number]>(1_000);
-  const [retryField, setRetryField] = useState<RetryField>("burnDeltaVMps");
-  const [retryValue, setRetryValue] = useState(initialPlan.burnDeltaVMps - 5);
   const playingRef = useRef(playing);
   const warpRef = useRef(warp);
-  const reducedMotion = useReducedMotion();
+  const still = useStill();
+  const [view, setView] = useState<FlightView>("fit");
+  const [gravity, setGravity] = useState(false);
 
   const runtime = flight?.runtime ?? null;
   const receipt = session.activeReceipt;
@@ -247,9 +231,19 @@ export function CustomMissionLab({
     });
   };
 
-  const editPlan = (field: RetryField, value: number) => {
-    if (!capabilities.canEdit) return;
+  const startPlan = (plan: CustomMissionPlan) => {
+    setFlight(null);
+    setPlaying(false);
+    advanceToPreview(createCustomMissionSession(plan));
+  };
+
+  const editPlan = (field: PlanField, value: number) => {
     const plan = { ...session.draftPlan, [field]: value };
+    if (!capabilities.canEdit) {
+      // Changing a control after a flight starts a fresh plan with the new value.
+      startPlan(plan);
+      return;
+    }
     if (
       plan.ignitionDelayMinutes === session.draftPlan.ignitionDelayMinutes
       && plan.burnDeltaVMps === session.draftPlan.burnDeltaVMps
@@ -268,8 +262,6 @@ export function CustomMissionLab({
     setSession(authorized);
     setFlight({ runtime: createCustomMissionRuntime(receipt.plan), caughtUp: true });
     setPlaying(true);
-    setRetryField("burnDeltaVMps");
-    setRetryValue(Math.max(0, receipt.plan.burnDeltaVMps - 5));
   };
 
   const stepOnce = () => {
@@ -279,246 +271,62 @@ export function CustomMissionLab({
       : current);
   };
 
-  const startRetry = () => {
-    if (!completed || !receipt) return;
-    const plan = retryPlan(receipt.plan, retryField, retryValue);
-    if (
-      plan.ignitionDelayMinutes === receipt.plan.ignitionDelayMinutes
-      && plan.burnDeltaVMps === receipt.plan.burnDeltaVMps
-    ) return;
-    const next = reduceCustomMissionSession(session, {
-      type: "RETRY_CHANGE_ONE_THING",
-      plan,
-    });
-    setPreview(null);
-    setFlight(null);
-    setPlaying(false);
-    advanceToPreview(next);
-  };
-
-  const setRetryControl = (field: RetryField) => {
-    if (!receipt) return;
-    setRetryField(field);
-    setRetryValue(field === "ignitionDelayMinutes"
-      ? Math.min(180, receipt.plan.ignitionDelayMinutes + 1)
-      : Math.max(0, receipt.plan.burnDeltaVMps - 5));
-  };
-
-  return (
-    <main className={styles.customShell} data-flight-status={runtime?.status ?? "DRAFT"}>
-      <header className={styles.customHeader}>
-        <Link className={styles.customWordmark} href="/" aria-label="Return to the NOETHER workbench">
-          <b>NOETHER</b>
-          <span>FLIGHT FORGE</span>
-        </Link>
-        <div className={styles.customAttempt}>
-          <span>ATTEMPT</span>
-          <b>{String(session.attempt).padStart(2, "0")}</b>
-        </div>
-        <p>
-          {entrySource === "mission-branch" && <b>FROM CURIOSITY MAP · </b>}
-          2D EDUCATIONAL EARTH–MOON MODEL · NOT NASA TELEMETRY
-        </p>
-        <Link className={styles.customModeLink} href="/mission">
-          GUIDED MISSION →
-        </Link>
-      </header>
-
-      <section className={styles.customWorld} aria-label="Custom Earth–Moon flight experiment">
-        <CustomMissionCanvas
-          runtime={runtime}
-          preview={preview}
-          showPreview={previewVisible}
-          reducedMotion={reducedMotion}
-        />
-
-        <div className={styles.customCameraHint} aria-label="Camera controls">
-          <b>CAMERA</b>
-          <span>DRAG / PINCH</span>
-          <span>ARROWS</span>
-          <span>+/− ZOOM</span>
-          <span>F FIT · O ORION · E EARTH · M MOON</span>
-        </div>
-
-        <aside className={styles.customWorkbench} aria-label="Flight plan">
-          <div className={styles.customDeskHeading}>
-            <span>YOUR FLIGHT DESK</span>
-            <b>LIVE PLAN</b>
-          </div>
-
-          <section className={styles.customStep} data-active={!receipt}>
-            <span className={styles.customStepNumber}>01</span>
-            <div>
-              <h1>Shape the burn</h1>
-              <p>Start in a circular 400 km orbit. Choose when to ignite and how much forward speed to add.</p>
-            </div>
-          </section>
-
-          <div className={styles.customSliders}>
-            <label>
-              <span>WAIT BEFORE IGNITION <output>{session.draftPlan.ignitionDelayMinutes} min</output></span>
-              <input
-                type="range"
-                min={CUSTOM_MISSION_LIMITS.ignitionDelayMinutes.minimum}
-                max={CUSTOM_MISSION_LIMITS.ignitionDelayMinutes.maximum}
-                step="1"
-                value={session.draftPlan.ignitionDelayMinutes}
-                disabled={!capabilities.canEdit}
-                onChange={(event) => editPlan("ignitionDelayMinutes", Number(event.target.value))}
-              />
-              <small>Where around Earth the forward burn begins.</small>
-            </label>
-            <label>
-              <span>ADD FORWARD SPEED · Δv <output>{session.draftPlan.burnDeltaVMps} m/s</output></span>
-              <input
-                type="range"
-                min={CUSTOM_MISSION_LIMITS.burnDeltaVMps.minimum}
-                max={CUSTOM_MISSION_LIMITS.burnDeltaVMps.maximum}
-                step="1"
-                value={session.draftPlan.burnDeltaVMps}
-                disabled={!capabilities.canEdit}
-                onChange={(event) => editPlan("burnDeltaVMps", Number(event.target.value))}
-              />
-              <small>Δv means the one-time change in speed delivered by the burn.</small>
-            </label>
-          </div>
-
-        </aside>
-
-        <section className={styles.customEvidenceRail} data-open={previewVisible}>
-          <div>
-            <span>02 · NEARBY FUTURES · −5 / EXACT / +5</span>
-            <p>{previewComputing
-              ? "The deterministic engine is tracing the three paths."
-              : "Live preview of your plan. Only the delivered burn differs by five metres per second."}</p>
-          </div>
-          {previewVisible && preview && (
-            <ol>
-              {(["minus", "nominal", "plus"] as const).map((id) => {
-                const branch = preview.branches[id];
-                return (
-                      <li key={id} data-branch={id}>
-                        <b>{branch.offsetMps > 0 ? "+5" : branch.offsetMps < 0 ? "−5" : "EXACT"}</b>
-                        <span>{formatDistance(
-                          branch.runtime.closestMoonCenterDistanceM - MISSION_CONSTANTS.moonRadiusM,
-                        )} closest Moon</span>
-                        <small>{STATUS_COPY[branch.runtime.status].title}</small>
-                      </li>
-                );
-              })}
-            </ol>
-          )}
-          {previewVisible && !session.activeFlight && (
-            <button type="button" className={styles.customFly} onClick={flySealedPlan}>
-              FLY THIS PLAN
-            </button>
-          )}
-        </section>
-
-        {runtime && (
-          <aside className={styles.customTelemetry} aria-label="Custom flight telemetry">
-            <div>
-              <span>{isPlaying ? "MODEL RUNNING" : runtime.status === "RUNNING" ? "MODEL PAUSED" : "MODEL STOPPED"}</span>
-              <time>{formatClock(runtime.state.elapsedSeconds)}</time>
-            </div>
-            <dl>
-              <div><dt>Speed</dt><dd>{((telemetry?.speedMps ?? 0) / 1_000).toFixed(2)} km/s</dd></div>
-              <div><dt>Earth altitude</dt><dd>{formatDistance(telemetry?.earthAltitudeM ?? 0)}</dd></div>
-              <div><dt>Moon altitude</dt><dd>{formatDistance(telemetry?.moonAltitudeM ?? 0)}</dd></div>
-              <div><dt>Closest Moon</dt><dd>{formatDistance(telemetry?.closestMoonAltitudeM ?? 0)}</dd></div>
-              <div><dt>Burn delivered</dt><dd>{telemetry?.deliveredDeltaVMps ?? 0} m/s</dd></div>
-              <div><dt>Event count</dt><dd>{runtime.events.length}</dd></div>
-            </dl>
-          </aside>
-        )}
-
-        {runtime && (
-          <section className={styles.customFlightControls} aria-label="Custom flight time controls">
-            <button
-              type="button"
-              className={styles.customPlay}
-              disabled={!isRunning}
-              aria-pressed={isPlaying}
-              onClick={() => setPlaying((current) => !current)}
-            >
-              {isPlaying ? "PAUSE" : isRunning ? "PLAY" : "STOPPED"} <kbd>SPACE</kbd>
-            </button>
-            <button type="button" disabled={!isRunning} onClick={stepOnce}>STEP <kbd>.</kbd></button>
-            <div role="group" aria-label="Model time warp">
-              {WARP_OPTIONS.map((option, index) => (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={warp === option}
-                  onClick={() => setWarp(option)}
-                >
-                  {option.toLocaleString("en-US")}× <kbd>{index + 1}</kbd>
-                </button>
-              ))}
-            </div>
-            {!flight?.caughtUp && <span role="status">CATCHING UP</span>}
-          </section>
-        )}
-
-        {completed && runtime && receipt && outcome && (
-          <section className={styles.customResult} role="status">
-            <span>ATTEMPT {session.attempt} · SEALED RUN COMPLETE</span>
-            <h2>{outcome.title}</h2>
-            <p>{outcome.detail}</p>
-            <div className={styles.customResultFacts}>
-              <b>{receipt.plan.ignitionDelayMinutes} min ignition</b>
-              <b>{receipt.plan.burnDeltaVMps} m/s Δv</b>
-              <b>{formatDistance(runtime.closestMoonCenterDistanceM - MISSION_CONSTANTS.moonRadiusM)} closest Moon altitude</b>
-            </div>
-            <fieldset className={styles.customRetry}>
-              <legend>RETRY: CHANGE EXACTLY ONE CONTROL</legend>
-              <div role="group" aria-label="Control to change">
-                <button
-                  type="button"
-                  aria-pressed={retryField === "ignitionDelayMinutes"}
-                  onClick={() => setRetryControl("ignitionDelayMinutes")}
-                >IGNITION</button>
-                <button
-                  type="button"
-                  aria-pressed={retryField === "burnDeltaVMps"}
-                  onClick={() => setRetryControl("burnDeltaVMps")}
-                >Δv</button>
-              </div>
-              <label>
-                <span>{retryField === "ignitionDelayMinutes" ? "NEW IGNITION" : "NEW Δv"}</span>
-                <input
-                  type="range"
-                  min={CUSTOM_MISSION_LIMITS[retryField].minimum}
-                  max={CUSTOM_MISSION_LIMITS[retryField].maximum}
-                  step="1"
-                  value={retryValue}
-                  onChange={(event) => setRetryValue(Number(event.target.value))}
-                />
-                <output>{retryValue} {retryField === "ignitionDelayMinutes" ? "min" : "m/s"}</output>
-              </label>
-              <button
-                type="button"
-                disabled={retryValue === receipt.plan[retryField]}
-                onClick={startRetry}
-              >
-                START ATTEMPT {session.attempt + 1}
-              </button>
-            </fieldset>
-          </section>
-        )}
-      </section>
-
-      <p id="custom-mission-semantic-state" className={styles.srOnly}>
-        Attempt {session.attempt}. Plan {receipt ? "sealed" : "open"}.
-        Preview {previewVisible ? "revealed" : "sealed"}.
-        Flight {runtime?.status ?? "not started"}.
-        {runtime ? ` Model time ${formatClock(runtime.state.elapsedSeconds)}.` : ""}
-      </p>
-      <p className={styles.srOnly} aria-live="polite" aria-atomic="true">
-        {runtime ? `${STATUS_COPY[runtime.status].title}. Last event ${runtime.events.at(-1)?.id ?? "none"}.` : (
-          receipt ? `Attempt ${session.attempt} prediction receipt sealed.` : `Attempt ${session.attempt} draft open.`
-        )}
-      </p>
-    </main>
-  );
+  const plan = session.draftPlan;
+  const state = runtime?.state ?? (previewVisible ? preview?.branches.nominal.runtime.state : undefined) ?? START;
+  // Only a preview that matches this exact plan is ever drawn.
+  const planned = previewVisible && preview && (!runtime || preview.plan.ignitionDelayMinutes === runtime.plan.ignitionDelayMinutes && preview.plan.burnDeltaVMps === runtime.plan.burnDeltaVMps) ? preview : null;
+  const trails = useMemo(() => {
+    if (!planned) return runtime ? [{ points: runtime.trail, color: CYAN }] : [];
+    const { minus, nominal, plus } = planned.branches;
+    return [
+      { points: minus.runtime.trail, color: BLUE, strength: runtime ? .3 : .8 }, { points: plus.runtime.trail, color: CORAL, strength: runtime ? .3 : .8 },
+      { points: nominal.runtime.trail, color: CYAN, strength: runtime ? .35 : 1.1 }, ...(runtime ? [{ points: runtime.trail, color: CYAN, strength: 1.3 }] : []),
+    ];
+  }, [planned, runtime]);
+  const marks = useMemo(() => (runtime?.events ?? []).filter((event) => MARKS[event.id]).map((event) => ({ xM: event.xM, yM: event.yM, name: MARKS[event.id]! })), [runtime?.events]);
+  return <World id="moon-flight" tabs={TABS} tab="moon-flight"
+    stage={<>
+      <FlightScene state={state} trails={trails} marks={marks} view={view} gravity={gravity} still={still} label="Your planned flight round the Moon." />
+      {runtime && <p className="stage-note"><b>{formatClock(runtime.state.elapsedSeconds)}</b>{flight?.caughtUp ? "" : " · catching up"}</p>}
+    </>}
+    tools={<><div className="group" role="group" aria-label="Follow">
+      {VIEWS.map((item) => <button key={item.id} type="button" aria-pressed={view === item.id} onClick={() => setView(item.id)}>{item.label}</button>)}
+    </div><button type="button" aria-pressed={gravity} onClick={() => setGravity((shown) => !shown)}>Show gravity</button></>}>
+    <div className={completed ? "result" : "intro"} aria-live="polite">
+      <h1>{completed && outcome ? outcome.title : runtime ? "You’re flying" : "Build a Moon flight"}</h1>
+      <p>{completed && outcome ? outcome.detail : runtime ? "Orion is following your plan. Change a slider to start over with a new one." : "You’re circling Earth, 400 km up. Choose when to fire the engine and how hard. The lines show where you’ll go."}</p>
+    </div>
+    <Slider label="Wait before firing" shown={`${plan.ignitionDelayMinutes} min`} min={CUSTOM_MISSION_LIMITS.ignitionDelayMinutes.minimum} max={CUSTOM_MISSION_LIMITS.ignitionDelayMinutes.maximum} step={1} value={plan.ignitionDelayMinutes} onChange={(value) => editPlan("ignitionDelayMinutes", value)} />
+    <Slider label="Speed added by the burn" shown={`${plan.burnDeltaVMps.toLocaleString("en-US")} m/s`} min={CUSTOM_MISSION_LIMITS.burnDeltaVMps.minimum} max={CUSTOM_MISSION_LIMITS.burnDeltaVMps.maximum} step={1} value={plan.burnDeltaVMps} onChange={(value) => editPlan("burnDeltaVMps", value)} />
+    <div className="row">
+      <button type="button" onClick={() => editPlan("burnDeltaVMps", Math.max(CUSTOM_MISSION_LIMITS.burnDeltaVMps.minimum, plan.burnDeltaVMps - 1))}>1 m/s less</button>
+      <button type="button" onClick={() => editPlan("burnDeltaVMps", Math.min(CUSTOM_MISSION_LIMITS.burnDeltaVMps.maximum, plan.burnDeltaVMps + 1))}>1 m/s more</button>
+    </div>
+    {!runtime
+      ? <button type="button" className="main" onClick={flySealedPlan} disabled={!capabilities.canFly || previewComputing}>Fly this plan</button>
+      : completed
+        ? <button type="button" className="main" onClick={() => startPlan(plan)}>Back to planning</button>
+        : <button type="button" className="main" onClick={() => setPlaying((current) => !current)}>{isPlaying ? "Pause" : "Continue"}</button>}
+    {runtime && !completed && <>
+      <Choice label="Time speed" value={warp} onChange={setWarp} options={WARP_OPTIONS.map((option) => ({ id: option, label: `${option.toLocaleString("en-US")}×` }))} />
+      <button type="button" onClick={stepOnce}>Move one time step</button>
+    </>}
+    {runtime && telemetry && <Facts items={[
+      ["Speed", `${(telemetry.speedMps / 1_000).toFixed(2)} km/s`],
+      ["Height above Earth", formatDistance(telemetry.earthAltitudeM)],
+      ["Height above the Moon", formatDistance(telemetry.moonAltitudeM)],
+      ["Closest to the Moon so far", formatDistance(telemetry.closestMoonAltitudeM)],
+    ]} />}
+    {!runtime && previewVisible && preview && <section>
+      <h2>Tiny changes matter</h2>
+      <p className="soft">The same burn, and 5 m/s either side of it:</p>
+      <Facts items={(["minus", "nominal", "plus"] as const).map((id) => {
+        const branch = preview.branches[id];
+        return [branch.offsetMps > 0 ? "5 m/s more" : branch.offsetMps < 0 ? "5 m/s less" : "Your burn", STATUS_COPY[branch.runtime.status].title] as const;
+      })} />
+      <LineKey items={[[DESIGN_COLORS.gpt, "5 m/s less"], [DESIGN_COLORS.engine, "Your burn"], [DESIGN_COLORS.vermilion, "5 m/s more"]]} />
+    </section>}
+    <Truth items={[["The paths", "are computed from Newton’s gravity for Earth and the Moon, in one flat plane."], ["Distances", "are to scale. Orion is drawn thousands of times too big, and from far away Earth and the Moon are drawn about three times too big, or you couldn’t see them."], ["Left out:", "the Sun, air, steering and landing."], ["This isn’t", "NASA’s navigation."]]} />
+    <p id="custom-mission-semantic-state" className="sr-only">{runtime ? `${STATUS_COPY[runtime.status].title}. Time ${formatClock(runtime.state.elapsedSeconds)}.` : `Planning. Wait ${plan.ignitionDelayMinutes} minutes, then add ${plan.burnDeltaVMps} metres per second.`}</p>
+  </World>;
 }

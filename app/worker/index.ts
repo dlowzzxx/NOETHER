@@ -1,9 +1,6 @@
 /** Cloudflare Worker entry point for NOETHER. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
-import { handleNoetherMcpRequest } from "../../mcp/worker-handler";
-import noetherWidgetHtml from "./noether-widget.html?raw";
-import questionMapWidgetHtml from "./question-map-widget.html?raw";
 
 interface AssetFetcher {
   fetch(request: Request): Promise<Response>;
@@ -34,18 +31,6 @@ interface ExecutionContext {
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-
-    if (
-      url.pathname === "/api/noether" ||
-      url.pathname.startsWith("/api/noether/") ||
-      url.pathname === "/mcp" ||
-      url.pathname.startsWith("/mcp/")
-    ) {
-      return handleNoetherMcpRequest(request, {
-        legacyLedgerHtml: noetherWidgetHtml,
-        questionMapHtml: questionMapWidgetHtml,
-      });
-    }
 
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];

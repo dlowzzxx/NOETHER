@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DESIGN_CSS_VARIABLES } from "@/lib/design/tokens";
+import { Choice, Facts, LineKey, More, Slider, Truth, World } from "@/components/ui/kit";
+import { DESIGN_COLORS } from "@/lib/design/tokens";
 import {
   PINN_H3_BUNDLE_SCHEMA,
   PINN_H3_SEEDS,
@@ -13,8 +13,7 @@ import {
   type PinnH3Launch,
   type PinnH3Seed,
 } from "@/lib/hamiltonian";
-import { LawDuelCanvas } from "./law-duel-canvas";
-import styles from "./law-duel.module.css";
+import { DuelScene } from "./duel-scene";
 
 type Prediction = "both" | "structured" | "baseline" | "neither";
 type CheckpointLabel = "step-0000" | "step-0250" | "step-1000" | "step-2000" | "step-4000" | "best";
@@ -57,12 +56,12 @@ interface RawEvidence {
 type ModelStore = Readonly<Record<PinnH3Seed, ModelPair>>;
 
 const CHECKPOINTS: readonly Readonly<{ id: CheckpointLabel; label: string }>[] = Object.freeze([
-  Object.freeze({ id: "step-0000", label: "Initialization · step 0" }),
+  Object.freeze({ id: "step-0000", label: "Before training" }),
   Object.freeze({ id: "step-0250", label: "Step 250" }),
   Object.freeze({ id: "step-1000", label: "Step 1,000" }),
   Object.freeze({ id: "step-2000", label: "Step 2,000" }),
   Object.freeze({ id: "step-4000", label: "Step 4,000" }),
-  Object.freeze({ id: "best", label: "Best by frozen validation rule" }),
+  Object.freeze({ id: "best", label: "Best version" }),
 ]);
 
 const DEFAULT_LAUNCH: PinnH3Launch = Object.freeze({
@@ -74,29 +73,29 @@ const DEFAULT_LAUNCH: PinnH3Launch = Object.freeze({
 const PRESETS: readonly Readonly<{ id: string; label: string; hint: string; launch: PinnH3Launch }>[] = Object.freeze([
   Object.freeze({
     id: "edge",
-    label: "EDGE OF THE MAP",
-    hint: "Starts outside the radii used for training.",
+    label: "Far out",
+    hint: "This starts farther out than anything they practised on.",
     launch: DEFAULT_LAUNCH,
   }),
   Object.freeze({
     id: "inside",
-    label: "INSIDE THE LESSONS",
-    hint: "Starts inside the training annulus, but with a brisk launch.",
+    label: "Where they trained",
+    hint: "This starts at a distance they practised on, a little fast.",
     launch: Object.freeze({ radius: 1.1, angleRadians: 0, tangentialSpeedRatio: 1.08 }),
   }),
   Object.freeze({
     id: "inner",
-    label: "TOO CLOSE IN",
-    hint: "Starts inside the inner edge of the training annulus.",
+    label: "Close in",
+    hint: "This starts closer in than anything they practised on.",
     launch: Object.freeze({ radius: .48, angleRadians: .4487989505128276, tangentialSpeedRatio: 1 }),
   }),
 ]);
 
 const PREDICTIONS: readonly Readonly<{ id: Prediction; label: string }>[] = Object.freeze([
-  Object.freeze({ id: "structured", label: "ONLY THE LAW LEARNER" }),
-  Object.freeze({ id: "both", label: "BOTH STAY BOUNDED" }),
-  Object.freeze({ id: "baseline", label: "ONLY THE ARROW LEARNER" }),
-  Object.freeze({ id: "neither", label: "NEITHER" }),
+  Object.freeze({ id: "structured", label: "Only the energy AI" }),
+  Object.freeze({ id: "both", label: "Both" }),
+  Object.freeze({ id: "baseline", label: "Only the push AI" }),
+  Object.freeze({ id: "neither", label: "Neither" }),
 ]);
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -120,17 +119,17 @@ function assertEvidence(value: unknown): asserts value is RawEvidence {
 }
 
 function format(value: number | null, digits = 3): string {
-  if (value === null || !Number.isFinite(value)) return "NULL — TRAJECTORY STOPPED";
+  if (value === null || !Number.isFinite(value)) return "None, it stopped";
   if (value === 0) return "0";
   if (Math.abs(value) < .001 || Math.abs(value) >= 1000) return value.toExponential(2);
   return value.toFixed(digits);
 }
 
 function eventLabel(event: LawDuelResult["structured"]["event"]): string {
-  if (event === "finite") return "STAYED BOUNDED FOR THE PREVIEW";
-  if (event === "escape") return "ESCAPED THE TEST DOMAIN";
-  if (event === "collision") return "CROSSED THE INNER STOP";
-  return "BECAME NON-FINITE";
+  if (event === "finite") return "Stayed in orbit";
+  if (event === "escape") return "Flew away";
+  if (event === "collision") return "Fell in";
+  return "Broke down";
 }
 
 function observedPrediction(result: LawDuelResult): Prediction {
@@ -150,36 +149,24 @@ function escapedCount(run: EvidenceRun): number {
   return run.rollouts.filter((rollout) => rollout.metrics.event?.kind === "escape").length;
 }
 
-function resultCopy(result: LawDuelResult | null, complete: boolean): Readonly<{ eyebrow: string; title: string; body: string }> {
+function resultCopy(result: LawDuelResult | null, complete: boolean): Readonly<{ title: string; body: string }> {
   if (!result) return {
-    eyebrow: "ONE LAUNCH · TWO LEARNERS",
-    title: "Did the network learn a law—or learn the examples?",
-    body: "Both learners saw the same exact force examples. One was forced to build a scalar energy landscape. One could predict two push arrows directly. Choose a launch, commit your expectation, then make both face it.",
+    title: "Two AIs learn gravity",
+    body: "Both saw the same examples. One had to learn a single energy landscape and roll down it. The other could guess any push it liked. Give both the same launch and see who stays in orbit.",
   };
-  if (!complete) return {
-    eyebrow: `BROWSER INFERENCE · SEED ${result.seed}`,
-    title: "The same launch is running through both learned forces.",
-    body: "Lime is the scalar-law learner. Vermilion is the direct-arrow learner. The pale dashed path is the hidden synthetic target used only for measurement.",
-  };
+  if (!complete) return { title: "Both are flying your launch", body: "The pale line is the right answer. Neither AI can see it." };
   if (result.structured.event === "finite" && result.baseline.event === "escape") return {
-    eyebrow: `OBSERVED · SEED ${result.seed}`,
-    title: "One learner left the map. The constrained one stayed.",
-    body: "The extra freedom looked useful during fitting. Here it let the direct-arrow learner invent a persistent outward error. The scalar-law learner could only create a radial force from one learned potential, so its mistakes had less freedom to compound.",
+    title: "The push AI flew away",
+    body: "Its freedom let small mistakes add up in one direction. The energy AI makes mistakes too, but every push has to come from one landscape, so they can’t pile up the same way.",
   };
   if (result.structured.event === "finite" && result.baseline.event === "finite") return {
-    eyebrow: `OBSERVED · SEED ${result.seed}`,
-    title: "Both survived this three-orbit preview.",
-    body: "This launch does not separate the learners here. Try an edge launch or inspect the sealed 20-orbit trial; NOETHER does not turn an inconclusive preview into support for either model.",
+    title: "Both stayed in orbit",
+    body: "Three orbits aren’t enough to separate them from here. Try starting far out, where neither has practised.",
   };
-  return {
-    eyebrow: `OBSERVED · SEED ${result.seed}`,
-    title: "This launch found a different failure boundary.",
-    body: "The event labels below say exactly where each preview stopped. Change one input and run the same test again; the sealed evidence remains unchanged.",
-  };
+  return { title: "This launch broke something", body: "The results show where each one stopped. Change one thing and try again." };
 }
 
-export function LawDuelLab({ onOpenCaseFile }: { readonly onOpenCaseFile: () => void }) {
-  const firstPredictionRef = useRef<HTMLButtonElement>(null);
+export function LawDuelLab() {
   const [models, setModels] = useState<ModelStore | null>(null);
   const [evidence, setEvidence] = useState<RawEvidence | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -195,7 +182,6 @@ export function LawDuelLab({ onOpenCaseFile }: { readonly onOpenCaseFile: () => 
   const [progress, setProgress] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [computing, setComputing] = useState(false);
-  const [shots, setShots] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const progressRef = useRef(0);
 
@@ -231,7 +217,7 @@ export function LawDuelLab({ onOpenCaseFile }: { readonly onOpenCaseFile: () => 
         setEvidence(evidenceValue);
       }
     }).catch((error: unknown) => {
-      if (!cancelled) setLoadError(error instanceof Error ? error.message : "The trained learners could not be loaded.");
+      if (!cancelled) setLoadError(error instanceof Error ? error.message : "The trained AIs could not be loaded.");
     });
     return () => { cancelled = true; };
   }, []);
@@ -309,7 +295,7 @@ export function LawDuelLab({ onOpenCaseFile }: { readonly onOpenCaseFile: () => 
   const activePair = checkpoint === "best" ? models?.[seed] ?? null : replayPair?.key === replayKey ? replayPair.pair : null;
 
   const fire = useCallback(() => {
-    if (!activePair || !prediction || computing) return;
+    if (!activePair || computing) return;
     setComputing(true);
     setPlaying(false);
     requestAnimationFrame(() => {
@@ -324,14 +310,13 @@ export function LawDuelLab({ onOpenCaseFile }: { readonly onOpenCaseFile: () => 
         progressRef.current = reducedMotion ? 1 : 0;
         setProgress(reducedMotion ? 1 : 0);
         setPlaying(!reducedMotion);
-        setShots((current) => current + 1);
       } catch (error: unknown) {
-        setLoadError(error instanceof Error ? error.message : "The browser preview failed closed.");
+        setLoadError(error instanceof Error ? error.message : "The AIs could not run in this browser.");
       } finally {
         setComputing(false);
       }
     });
-  }, [activePair, checkpoint, computing, launch, prediction, reducedMotion]);
+  }, [activePair, checkpoint, computing, launch, reducedMotion]);
 
   const complete = Boolean(result && progress >= 1);
   const copy = resultCopy(result, complete);
@@ -340,20 +325,9 @@ export function LawDuelLab({ onOpenCaseFile }: { readonly onOpenCaseFile: () => 
     baseline: evidence.runs.baseline[String(seed)],
   } : null;
   const observation = result ? observedPrediction(result) : null;
-  const predictionChanged = Boolean(result && (
-    result.seed !== seed
-    || runMetadata?.checkpoint !== checkpoint
-    || result.launch.radius !== launch.radius
-    || result.launch.angleRadians !== launch.angleRadians
-    || result.launch.tangentialSpeedRatio !== launch.tangentialSpeedRatio
-  ));
   const activePreset = PRESETS.find((preset) => preset.launch.radius === launch.radius
     && preset.launch.angleRadians === launch.angleRadians
-    && preset.launch.tangentialSpeedRatio === launch.tangentialSpeedRatio)?.id ?? "custom";
-
-  const updateLaunch = (next: PinnH3Launch) => {
-    prepareLaunch(next);
-  };
+    && preset.launch.tangentialSpeedRatio === launch.tangentialSpeedRatio)?.id ?? null;
 
   const selectSeed = (next: PinnH3Seed) => {
     setSeed(next);
@@ -385,110 +359,72 @@ export function LawDuelLab({ onOpenCaseFile }: { readonly onOpenCaseFile: () => 
     setPlaying(false);
   };
 
-  return <main className={styles.lab} style={DESIGN_CSS_VARIABLES} data-complete={complete}>
-    <header className={styles.topbar}>
-      <div className={styles.routeTitle}><span>NEURAL ORBIT LAB</span><b>LAW DUEL</b></div>
-      <nav aria-label="Other NOETHER worlds">
-        <Link href="/gravity">Cannonball</Link>
-        <Link href="/mission">Artemis</Link>
-        <button type="button" onClick={onOpenCaseFile}>June case file</button>
-      </nav>
-    </header>
-
-    <section className={styles.world}>
-      <LawDuelCanvas launch={launch} result={result} progress={progress} onLaunchChange={updateLaunch} />
-
-      <section className={styles.story} aria-live="polite">
-        <span>{copy.eyebrow}</span>
-        <h1>{copy.title}</h1>
-        <p>{copy.body}</p>
-      </section>
-
-      <div className={styles.legend} aria-label="Computed path legend">
-        <span><i data-lane="learner" />YOUR LAUNCH</span>
-        {result && <><span><i data-lane="structured" />LAW LEARNER</span><span><i data-lane="baseline" />ARROW LEARNER</span><span><i data-lane="target" />MEASURING TARGET</span></>}
-      </div>
-
-      {complete && result && <aside className={styles.resultCard}>
-        <span>YOUR EXPECTATION VS THIS PREVIEW</span>
-        <div><b>{prediction ? predictionLabel(prediction) : "NO PREDICTION"}</b><i aria-hidden="true">→</i><b>{observation ? predictionLabel(observation) : "—"}</b></div>
-        <p>{prediction === observation ? "The preview matched your committed expectation." : "The preview changed the expected outcome."} This sentence records a comparison; it is not a praise badge.</p>
-        <Link href="/cosmos">CONTINUE · M-THEORY + HOLOGRAPHY →</Link>
-      </aside>}
-
-      {!result && <button className={styles.launchPrompt} type="button" disabled={!activePair || computing} onClick={() => prediction ? fire() : firstPredictionRef.current?.focus()}>
-        <span>{prediction ? "PREDICTION LOCKED" : "YOUR MOVE"}</span>
-        <b>{prediction ? "RUN BOTH FROM THIS LAUNCH" : "1 · DRAG THE AMBER LAUNCH  2 · PICK AN EXPECTATION BELOW"}</b>
-      </button>}
-
-      {result && <section className={styles.laneReadout} data-complete={complete}>
-        <article data-lane="structured"><span>LAW LEARNER · 1,153 PARAMETERS · REAL STEP {runMetadata?.structuredStep ?? "—"}</span><b>{complete ? eventLabel(result.structured.event) : "RUNNING THE LEARNED POTENTIAL"}</b><small>Position RMSE {complete ? format(result.structured.positionRmseVsTarget) : "…"} · Δ target energy {complete ? format(result.structured.targetEnergyEnvelope) : "…"}</small></article>
-        <article data-lane="baseline"><span>ARROW LEARNER · 1,149 PARAMETERS · REAL STEP {runMetadata?.baselineStep ?? "—"}</span><b>{complete ? eventLabel(result.baseline.event) : "RUNNING THE LEARNED X/Y PUSH"}</b><small>Position RMSE {complete ? format(result.baseline.positionRmseVsTarget) : "…"} · Δ target energy {complete ? format(result.baseline.targetEnergyEnvelope) : "…"}</small></article>
-      </section>}
-
-      <section className={styles.controls} data-earned={shots > 0} data-first-touch={shots === 0}>
-        <div className={styles.presetRow}>
-          <span>CHOOSE A TEST</span>
-          {PRESETS.map((preset) => <button key={preset.id} type="button" aria-pressed={activePreset === preset.id} title={preset.hint} onClick={() => prepareLaunch(preset.launch)}>{preset.label}</button>)}
-        </div>
-
-        {shots > 0 && <div className={styles.launchControls}>
-          <label><span>STARTING DISTANCE</span><output>{launch.radius.toFixed(2)} · {launch.radius >= .6 && launch.radius <= 1.6 ? "inside lessons" : "outside lessons"}</output>
-            <input type="range" min="0.42" max="2" step="0.01" value={launch.radius} onChange={(event) => updateLaunch({ ...launch, radius: Number(event.target.value) })} /></label>
-          <label><span>SIDEWAYS SPEED</span><output>{launch.tangentialSpeedRatio.toFixed(2)} × local circular</output>
-            <input type="range" min="0.75" max="1.25" step="0.01" value={launch.tangentialSpeedRatio} onChange={(event) => updateLaunch({ ...launch, tangentialSpeedRatio: Number(event.target.value) })} /></label>
-          <label><span>STARTING ANGLE</span><output>{(launch.angleRadians * 180 / Math.PI).toFixed(0)}°</output>
-            <input type="range" min={-Math.PI} max={Math.PI} step="0.01" value={launch.angleRadians} onChange={(event) => updateLaunch({ ...launch, angleRadians: Number(event.target.value) })} /></label>
-        </div>}
-
-        <fieldset className={styles.prediction}>
-          <legend>COMMIT: WHO STAYS BOUNDED FOR THREE ORBITS?</legend>
-          {PREDICTIONS.map((candidate, index) => <button ref={index === 0 ? firstPredictionRef : undefined} key={candidate.id} type="button" disabled={Boolean(result)} aria-pressed={prediction === candidate.id} onClick={() => setPrediction(candidate.id)}>{candidate.label}</button>)}
-        </fieldset>
-
-        <button className={styles.fireButton} type="button" disabled={!activePair || !prediction || computing || Boolean(loadError) || Boolean(replayError)} onClick={fire}>
-          {loadError ? "MODELS REFUSED TO LOAD" : replayError ? "CHECKPOINT REFUSED TO LOAD" : replayLoading ? "LOADING THE REAL CHECKPOINT…" : !activePair ? "LOADING TRAINED WEIGHTS…" : !prediction ? "COMMIT AN EXPECTATION FIRST" : computing ? "RUNNING WEIGHTS IN THIS BROWSER…" : result ? "RUN THIS LAUNCH AGAIN" : "RUN THE SAME LAUNCH THROUGH BOTH"}
-        </button>
-
-        {result && <div className={styles.transport}>
-          <button type="button" onClick={() => setPlaying((current) => !current)} disabled={progress >= 1}>{playing ? "PAUSE" : "PLAY"}</button>
-          <button type="button" onClick={() => { progressRef.current = Math.min(1, progressRef.current + .025); setProgress(progressRef.current); setPlaying(false); }} disabled={progress >= 1}>STEP</button>
-          <button type="button" onClick={skipAnimation} disabled={progress >= 1}>SHOW RESULT</button>
-          {predictionChanged && <span>INPUTS CHANGED · THE VISIBLE RESULT BELONGS TO THE PRIOR LAUNCH</span>}
-        </div>}
-
-        {shots > 0 && <div className={styles.earnedControls}>
-          <label><span>REPEAT WITH ANOTHER TRAINING SEED</span><select value={seed} onChange={(event) => selectSeed(Number(event.target.value) as PinnH3Seed)}>
-            {PINN_H3_SEEDS.map((candidate) => <option key={candidate} value={candidate}>Seed {candidate}</option>)}
-          </select></label>
-          <label><span>REPLAY A REAL SAVED CHECKPOINT</span><select value={checkpoint} onChange={(event) => selectCheckpoint(event.target.value as CheckpointLabel)}>
-            {CHECKPOINTS.map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.label}</option>)}
-          </select></label>
-          <details className={styles.explanation}><summary>WHY DOES “ONE NUMBER” CHANGE THE FAILURE?</summary><p>The law learner outputs a scalar correction potential ΔV(r). Its force is the downhill direction −∇ΔV, so a single learned landscape controls both x and y. The arrow learner outputs x-force and y-force separately. Both saw the same 4,096 exact training examples, batches, optimizer, and 4,000-step budget; their parameter counts differ by four. Structure is a constraint, not magic—and this trial was allowed to find no advantage or a baseline advantage.</p></details>
-        </div>}
-      </section>
-
-      {complete && evidence && selectedEvidence && <details className={styles.sealedEvidence}>
-        <summary><span>SEALED 20-ORBIT TRIAL</span><b>STRUCTURED_ADVANTAGE · 144 CLASSIFIED TRIALS + 12 CONTROLS REPORTED</b></summary>
-        <div className={styles.evidenceBody}>
-          <p>The animation above is a live three-orbit browser preview. This drawer is the preregistered CPU-float64 result: 24 classified launches × 3 seeds × 2 learners, plus two numerical controls per learner and seed. No failed classified launch was dropped. All 72 law-learner trials remained finite; the arrow learner escaped on 18 of 72.</p>
-          <table><caption>20-period primary outcomes by seed</caption><thead><tr><th>Seed</th><th>Law position RMSE</th><th>Law target-energy envelope</th><th>Law |ΔL|</th><th>Arrow learner</th></tr></thead><tbody>
-            {PINN_H3_SEEDS.map((modelSeed) => {
-              const structured = evidence.runs.structured[String(modelSeed)];
-              const baseline = evidence.runs.baseline[String(modelSeed)];
-              return <tr key={modelSeed}><th>{modelSeed}</th><td>{format(structured.primary_aggregates.rollout_position_rmse_at_20_periods)}</td><td>{format(structured.primary_aggregates.true_target_energy_envelope_at_20_periods)}</td><td>{format(structured.primary_aggregates.absolute_angular_momentum_drift_at_20_periods)}</td><td>{escapedCount(baseline)}/24 escaped · primaries NULL</td></tr>;
-            })}
-          </tbody></table>
-
-          <table><caption>Seed {seed} held-out force and potential tests</caption><thead><tr><th>Split</th><th>Law force RMSE</th><th>Arrow force RMSE</th><th>Law aligned-potential RMSE</th><th>Arrow potential</th></tr></thead><tbody>
-            {(["id_test", "inner_ood_test", "outer_ood_test"] as const).map((split) => <tr key={split}><th>{split.replaceAll("_", " ")}</th><td>{format(selectedEvidence.structured.static_metrics[split].correction_force_rmse)}</td><td>{format(selectedEvidence.baseline.static_metrics[split].correction_force_rmse)}</td><td>{format(selectedEvidence.structured.static_metrics[split].aligned_potential_rmse)}</td><td>not applicable · direct vector field</td></tr>)}
-          </tbody></table>
-          <div className={styles.evidenceLinks}><a href="/data/pinn-h3/evidence/raw-results.v1.json" target="_blank" rel="noreferrer">OPEN EVERY SEED, LAUNCH, HORIZON, EVENT, AND METRIC</a><span>Preregistration {evidence.preregistration_sha256.slice(0, 12)}… · synthetic altered central force · nondimensional · planar · no real-gravity discovery</span></div>
-        </div>
-      </details>}
-
-      {(loadError || replayError) && <div className={styles.error} role="alert"><b>THE TRAINED-WEIGHT PATH FAILED CLOSED</b><p>{loadError ?? replayError}</p><button type="button" onClick={onOpenCaseFile}>OPEN THE JUNE CASE FILE WITHOUT THESE MODELS</button></div>}
-      <p className={styles.semanticStatus} aria-live="polite">{result ? `Seed ${result.seed} browser preview. ${Math.round(progress * 100)} percent shown. Law learner ${result.structured.event}. Arrow learner ${result.baseline.event}.` : "Choose a launch and commit which learner you expect to remain bounded."}</p>
-    </section>
-  </main>;
+  const trained = launch.radius >= .6 && launch.radius <= 1.6;
+  const failed = loadError ?? replayError;
+  return <World id="ai-duel"
+    stage={<DuelScene launch={launch} result={result} progress={progress} still={reducedMotion} onLaunchChange={prepareLaunch} />}
+    tools={result && !complete && <>
+      <button type="button" onClick={() => setPlaying((current) => !current)}>{playing ? "Pause" : "Play"}</button>
+      <button type="button" onClick={() => { progressRef.current = Math.min(1, progressRef.current + .025); setProgress(progressRef.current); setPlaying(false); }}>Step</button>
+      <button type="button" onClick={skipAnimation}>Skip to the end</button>
+    </>}>
+    <div className={complete ? "result" : "intro"} aria-live="polite"><h1>{copy.title}</h1><p>{copy.body}</p></div>
+    {failed && <p role="alert" className="warn">{failed} Reload the page to try again.</p>}
+    <Choice label="Start" value={activePreset} onChange={(id) => prepareLaunch(PRESETS.find((preset) => preset.id === id)!.launch)} options={PRESETS} />
+    <Slider label="Distance" shown={launch.radius.toFixed(2)} min={.42} max={2} step={.01} value={launch.radius} onChange={(radius) => prepareLaunch({ ...launch, radius })}
+      hint={trained ? "They practised at this distance." : "They never practised at this distance."} />
+    <Slider label="Speed" shown={`${launch.tangentialSpeedRatio.toFixed(2)} × orbit speed`} min={.75} max={1.25} step={.01} value={launch.tangentialSpeedRatio} onChange={(tangentialSpeedRatio) => prepareLaunch({ ...launch, tangentialSpeedRatio })} />
+    {!result && <Choice label="Who stays in orbit? Guess if you like" value={prediction} onChange={setPrediction} options={PREDICTIONS} />}
+    <button type="button" className="main" disabled={!activePair || computing || Boolean(failed)} onClick={fire}>
+      {failed ? "Not available" : replayLoading || !activePair ? "Loading the AIs…" : result ? "Launch again" : "Launch both"}
+    </button>
+    <LineKey items={[[DESIGN_COLORS.engine, "Energy AI"], [DESIGN_COLORS.vermilion, "Push AI"], [DESIGN_COLORS.paper, "Right answer"], [DESIGN_COLORS.learner, "Your launch"]]} />
+    {complete && result && <Facts items={[
+      ["Energy AI", eventLabel(result.structured.event)],
+      ["Push AI", eventLabel(result.baseline.event)],
+      ...(prediction && observation ? [["Your guess", prediction === observation ? "Right" : `${predictionLabel(prediction)}. Not this time`] as const] : []),
+    ]} />}
+    <More title="Change the AIs">
+      <Slider label="Starting angle" shown={`${(launch.angleRadians * 180 / Math.PI).toFixed(0)}°`} min={-Math.PI} max={Math.PI} step={.01} value={launch.angleRadians} onChange={(angleRadians) => prepareLaunch({ ...launch, angleRadians })} />
+      <Choice label="Training run" value={seed} onChange={selectSeed} options={PINN_H3_SEEDS.map((candidate) => ({ id: candidate, label: `Run ${candidate}` }))} />
+      <label className="field"><span>How far through training</span><select value={checkpoint} onChange={(event) => selectCheckpoint(event.target.value as CheckpointLabel)}>
+        {CHECKPOINTS.map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.label}</option>)}
+      </select></label>
+      <p>These are real saved versions of both networks, running in your browser.</p>
+    </More>
+    {complete && result && <More title="The numbers for this flight">
+      <div className="scroll"><table>
+        <thead><tr><th /><th>Energy AI</th><th>Push AI</th></tr></thead>
+        <tbody>
+          <tr><th>Average position error</th><td>{format(result.structured.positionRmseVsTarget)}</td><td>{format(result.baseline.positionRmseVsTarget)}</td></tr>
+          <tr><th>Energy error</th><td>{format(result.structured.targetEnergyEnvelope)}</td><td>{format(result.baseline.targetEnergyEnvelope)}</td></tr>
+          <tr><th>Training step</th><td>{runMetadata?.structuredStep ?? "–"}</td><td>{runMetadata?.baselineStep ?? "–"}</td></tr>
+          <tr><th>Size of the network</th><td>1,153 numbers</td><td>1,149 numbers</td></tr>
+        </tbody>
+      </table></div>
+    </More>}
+    <More title="Why does the energy AI do better?">
+      <p>The energy AI outputs one number for each distance, and its push is simply “downhill” on that landscape. The push AI outputs a sideways push and an up-down push separately, so nothing makes them agree. Both trained on the same 4,096 examples for the same 4,000 steps.</p>
+      <p>The rule helps here. It isn’t magic, and the test was free to come out the other way.</p>
+    </More>
+    {evidence && selectedEvidence && <More title="The full test: 144 flights, 20 orbits each">
+      <p>The test was fixed in writing before it was run, and no failed flight was dropped. The energy AI stayed in orbit in all 72 of its flights. The push AI escaped in 18 of 72.</p>
+      <div className="scroll"><table>
+        <caption>After 20 orbits</caption>
+        <thead><tr><th>Run</th><th>Energy AI position error</th><th>Energy error</th><th>Spin error</th><th>Push AI escaped</th></tr></thead>
+        <tbody>{PINN_H3_SEEDS.map((modelSeed) => {
+          const { primary_aggregates: totals } = evidence.runs.structured[String(modelSeed)];
+          return <tr key={modelSeed}><th>{modelSeed}</th><td>{format(totals.rollout_position_rmse_at_20_periods)}</td><td>{format(totals.true_target_energy_envelope_at_20_periods)}</td><td>{format(totals.absolute_angular_momentum_drift_at_20_periods)}</td><td>{escapedCount(evidence.runs.baseline[String(modelSeed)])} of 24</td></tr>;
+        })}</tbody>
+      </table></div>
+      <div className="scroll"><table>
+        <caption>Error in the push itself, run {seed}</caption>
+        <thead><tr><th>Distance</th><th>Energy AI</th><th>Push AI</th><th>Energy AI landscape</th></tr></thead>
+        <tbody>{([["id_test", "Practised"], ["inner_ood_test", "Closer in"], ["outer_ood_test", "Farther out"]] as const).map(([split, label]) => <tr key={split}><th>{label}</th><td>{format(selectedEvidence.structured.static_metrics[split].correction_force_rmse)}</td><td>{format(selectedEvidence.baseline.static_metrics[split].correction_force_rmse)}</td><td>{format(selectedEvidence.structured.static_metrics[split].aligned_potential_rmse)}</td></tr>)}</tbody>
+      </table></div>
+      <a href="/data/pinn-h3/evidence/raw-results.v1.json" target="_blank" rel="noreferrer">Open every raw result</a>
+      <p>Fingerprint of the written plan: {evidence.preregistration_sha256.slice(0, 12)}…</p>
+    </More>}
+    <Truth items={[["Both networks", "are really trained, and run live on this page."], ["The gravity here", "is a made-up, slightly changed version, so neither could know the answer already."], ["The funnel’s shape", "is the energy of that gravity. Lower means deeper in its pull."], ["This isn’t", "a discovery about real gravity."]]} />
+  </World>;
 }

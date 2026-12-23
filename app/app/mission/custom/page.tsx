@@ -7,7 +7,7 @@ import { CustomMissionLab } from "./custom-mission-lab";
 export const metadata: Metadata = {
   title: "Build a Moon Flight — NOETHER",
   description:
-    "Commit a prediction, compare three nearby Earth–Moon trajectories, then fly the exact 2D educational model you designed.",
+    "Choose one engine burn and see whether it takes you around the Moon and home again.",
 };
 
 interface CustomMissionPageProps {
@@ -34,15 +34,14 @@ export default async function CustomMissionPage({ searchParams }: CustomMissionP
       params.ignition,
       CUSTOM_MISSION_LIMITS.ignitionDelayMinutes.minimum,
       CUSTOM_MISSION_LIMITS.ignitionDelayMinutes.maximum,
-      90,
+      96,
     ),
     burnDeltaVMps: boundedInteger(
       params.dv,
       CUSTOM_MISSION_LIMITS.burnDeltaVMps.minimum,
       CUSTOM_MISSION_LIMITS.burnDeltaVMps.maximum,
-      3_155,
+      3_090,
     ),
   };
-  const source = params.source === "mission-branch" ? "mission-branch" : "direct";
-  return <CustomMissionLab initialPlan={initialPlan} entrySource={source} />;
+  return <CustomMissionLab initialPlan={initialPlan} />;
 }
