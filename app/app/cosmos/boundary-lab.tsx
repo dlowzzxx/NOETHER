@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from "@/lib/site-path";
 import { useState } from "react";
 import { useStill } from "@/components/scene/stage";
 import { Truth, World } from "@/components/ui/kit";
@@ -29,7 +30,7 @@ export function BoundaryLab() {
     <p aria-live="polite">{scene.text}</p>
     {scene.id === "area" && <p className="quote">S = k<sub>B</sub>c³A / 4Gℏ</p>}
     {next ? <button type="button" className="main" onClick={() => setAt(at + 1)}>Next: {next.label.toLowerCase().replace("m-theory", "M-theory")}</button>
-      : <a className="button main" href="/gravity/light">Fly into a black hole</a>}
+      : <a className="button main" href={sitePath("/gravity/light")}>Fly into a black hole</a>}
     <Truth items={[
       ["Area and entropy:", "worked out by Bekenstein and Hawking in the 1970s."],
       ["Holography in AdS:", "proposed by Maldacena in 1997, and strongly supported but not proven."],

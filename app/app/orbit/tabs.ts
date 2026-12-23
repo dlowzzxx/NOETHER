@@ -1,8 +1,8 @@
 import { level } from "@/lib/scene/vector";
 
 export const CASE_TABS = [
-  { id: "story", label: "What happened", href: "/orbit?view=case" },
-  { id: "instrument", label: "Test it yourself", href: "/orbit?view=instrument" },
+  { id: "story", label: "What happened", href: "/orbit/case" },
+  { id: "instrument", label: "Test it yourself", href: "/orbit/test" },
   { id: "evidence", label: "The evidence", href: "/conservation" },
 ] as const;
 

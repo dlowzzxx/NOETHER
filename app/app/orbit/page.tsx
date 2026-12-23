@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OldLinks } from "./old-links";
 import { OrbitLab } from "./orbit-lab";
 
 export const metadata: Metadata = {
@@ -6,7 +7,6 @@ export const metadata: Metadata = {
   description: "Give two neural networks the same launch and see which one stays in orbit.",
 };
 
-export default async function OrbitPage({ searchParams }: Readonly<{ searchParams: Promise<{ view?: string | string[] }> }>) {
-  const { view } = await searchParams;
-  return <OrbitLab view={view === "case" || view === "instrument" ? view : "duel"} />;
+export default function OrbitPage() {
+  return <><OldLinks /><OrbitLab view="duel" /></>;
 }

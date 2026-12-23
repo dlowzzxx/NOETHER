@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { sitePath } from "@/lib/site-path";
 import { useEffect, useRef, type ReactNode, type Ref } from "react";
 import { WORLDS } from "@/lib/worlds";
 
@@ -25,12 +25,12 @@ export function SiteHeader({ current, children }: Readonly<{ current?: string; c
     };
   }, []);
   return <header className="site-header">
-    <Link className="site-name" href="/">Noether</Link>
+    <a className="site-name" href={sitePath("/")}>Noether</a>
     {children}
     <details className="menu" ref={menu}>
       <summary>All worlds</summary>
       <nav aria-label="All worlds">
-        {WORLDS.map((world) => <a key={world.id} href={world.href} aria-current={world.id === current ? "page" : undefined}>{world.name}</a>)}
+        {WORLDS.map((world) => <a key={world.id} href={sitePath(world.href)} aria-current={world.id === current ? "page" : undefined}>{world.name}</a>)}
       </nav>
     </details>
   </header>;
@@ -68,7 +68,7 @@ export function World({ id, tabs, tab, onTab, stage, tools, children }: Readonly
     <SiteHeader current={id}>
       {tabs && <nav className="tabs" ref={strip} aria-label="Parts of this world">
         {tabs.map((item) => item.href
-          ? <Link key={item.id} href={item.href} aria-current={item.id === tab ? "page" : undefined}>{item.label}</Link>
+          ? <a key={item.id} href={sitePath(item.href)} aria-current={item.id === tab ? "page" : undefined}>{item.label}</a>
           : <button key={item.id} type="button" aria-current={item.id === tab ? "step" : undefined} onClick={() => onTab?.(item.id)}>{item.label}</button>)}
       </nav>}
     </SiteHeader>

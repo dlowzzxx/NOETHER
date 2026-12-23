@@ -1,20 +1,22 @@
+import { sitePath } from "@/lib/site-path";
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/jost";
 import "./globals.css";
 
-const SITE_ORIGIN = "https://noether-intuition-lab.aanisakrasniqi.chatgpt.site";
+const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN ?? "https://noether-intuition-lab.aanisakrasniqi.chatgpt.site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: "Noether",
   description: "Physics you can play with: fly into a black hole, go around the Moon, and break the rules of gravity.",
   applicationName: "Noether",
+  icons: { icon: sitePath("/favicon.svg") },
   openGraph: {
     title: "Noether",
     description: "Physics you can play with: fly into a black hole, go around the Moon, and break the rules of gravity.",
     type: "website",
     images: [{
-      url: "/og-black-hole-v2.png",
+      url: sitePath("/og-black-hole-v2.png"),
       width: 1672,
       height: 941,
       alt: "A black hole bending the light around it",
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Noether",
     description: "Physics you can play with: fly into a black hole, go around the Moon, and break the rules of gravity.",
-    images: ["/og-black-hole-v2.png"],
+    images: [sitePath("/og-black-hole-v2.png")],
   },
 };
 

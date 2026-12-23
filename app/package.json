@@ -10,6 +10,7 @@
     "bundle:pinn-h3": "node scripts/build-pinn-h3-browser-bundle.mjs",
     "dev": "vinext dev --hostname 127.0.0.1",
     "build": "vinext build",
+    "build:pages": "node scripts/build-pages.mjs",
     "start": "node scripts/start-production-worker.mjs",
     "smoke:dev-host": "node tests/dev-host-smoke.mjs",
     "smoke:worker": "node tests/production-worker-smoke.mjs",

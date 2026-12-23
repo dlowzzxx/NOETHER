@@ -18,6 +18,9 @@ npm run typecheck
 npm run smoke:worker  # starts the built site and checks every route
 ```
 
+`npm run build:pages` writes the whole site as plain files into `pages-site/`, for GitHub Pages.
+`.github/workflows/pages.yml` runs it and publishes the result on every push to `main`.
+
 After `npm run build`, `npm run start` serves the built site through Wrangler. Use it instead of `vinext start`,
 which does not work on Windows with this version.
 

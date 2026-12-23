@@ -3,6 +3,7 @@
 // The black hole on the home page. A still picture shows at once. The live one takes over when the
 // page is ready, unless the visitor prefers less motion or the computer can't keep up.
 
+import { sitePath } from "@/lib/site-path";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { useStill } from "@/components/scene/stage";
 
@@ -21,7 +22,7 @@ export function HeroPicture() {
   }, []);
   return <div className="hero-picture" ref={host} aria-hidden="true" inert>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/worlds/black-hole.jpg" alt="" />
+    <img src={sitePath("/worlds/black-hole.jpg")} alt="" />
     {ready && !still && <Suspense fallback={null}><Live paused={!seen} onStop={() => setReady(false)} /></Suspense>}
   </div>;
 }

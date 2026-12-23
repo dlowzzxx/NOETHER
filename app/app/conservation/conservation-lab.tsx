@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { sitePath } from "@/lib/site-path";
 import { useState } from "react";
 import { CASE_ENDS, CASE_TABS } from "@/app/orbit/tabs";
 import { Choice, Facts, LineKey, More, Truth, World } from "@/components/ui/kit";
@@ -83,7 +83,7 @@ export function ConservationLab() {
       </div>
       <p>That doesn’t make the AI right about everything. It only means this test can’t be used against it.</p>
       <button type="button" onClick={() => { setGuess(null); setStep("fair"); }}>Start again</button>
-      <Link className="button" href="/orbit">Meet two better AIs</Link>
+      <a className="button" href={sitePath("/orbit")}>Meet two better AIs</a>
       <More title="Why was the answer sheet wrong?">
         <p>It moved the satellite in big steps, and each step added a little error. Smaller steps fix it:</p>
         <Facts items={(LEGACY_QUARANTINE.referenceAudit?.convergence ?? []).map((point) => [`${point.stepsPerOrbit.toLocaleString("en-US")} steps`, `${number(point.endpointPositionErrorKm, 3)} km off`] as const)} />

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { sitePath } from "@/lib/site-path";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useStill } from "@/components/scene/stage";
 import { Truth, World } from "@/components/ui/kit";
@@ -50,8 +50,8 @@ export function OrbitCaseStory() {
     </>}>
     <h1>The AI looked wrong. The answer sheet was worse.</h1>
     <p aria-live="polite">{COPY[beat]}</p>
-    <Link className="button main" href="/orbit?view=instrument">Test it yourself</Link>
-    <Link className="button" href="/conservation">See the evidence</Link>
+    <a className="button main" href={sitePath("/orbit/test")}>Test it yourself</a>
+    <a className="button" href={sitePath("/conservation")}>See the evidence</a>
     <Truth items={[["This happened", "in this project, in June 2026."], ["The orbit and both end points", "are the real ones from the check, drawn to scale. It’s a simulated orbit, not a real satellite."], ["The satellite", "is drawn far too big, or you couldn’t see it."]]} />
   </World>;
 }

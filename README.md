@@ -20,7 +20,7 @@ Drag to look around, scroll or pinch to zoom, and double-click to go back. Arrow
 | Newton's cannonball | `/gravity` | Fire sideways until falling turns into an orbit |
 | Holography and M-theory | `/cosmos` | Volumes, areas, a world on its own boundary, and hidden dimensions |
 | Two AIs learn gravity | `/orbit` | Give two neural networks the same launch and see which one stays in orbit |
-| The broken test | `/orbit?view=case`, `/conservation` | See how a bad answer sheet made an AI look wrong, and test it yourself |
+| The broken test | `/orbit/case`, `/orbit/test`, `/conservation` | See how a bad answer sheet made an AI look wrong, and test it yourself |
 | Change the rule of gravity | `/lab` | Make gravity fade faster and compare the orbits |
 | Symmetry lab | `/symmetry` | Shape the land, launch a ball, and test Noether's theorem |
 

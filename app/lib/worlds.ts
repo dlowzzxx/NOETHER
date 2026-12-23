@@ -13,7 +13,7 @@ export const WORLDS: readonly WorldInfo[] = [
   { id: "cannonball", href: "/gravity", name: "Newton’s cannonball", line: "Fire sideways until falling turns into an orbit." },
   { id: "holography", href: "/cosmos", name: "Holography and M-theory", line: "Can a surface hold everything that is inside it?" },
   { id: "ai-duel", href: "/orbit", name: "Two AIs learn gravity", line: "Give both the same launch and see which one stays in orbit." },
-  { id: "broken-test", href: "/orbit?view=case", name: "The broken test", line: "An AI looked wrong. The answer sheet was worse." },
+  { id: "broken-test", href: "/orbit/case", name: "The broken test", line: "An AI looked wrong. The answer sheet was worse." },
   { id: "gravity-rule", href: "/lab", name: "Change the rule of gravity", line: "Make gravity fade a little faster and compare the orbits." },
   { id: "symmetry", href: "/symmetry", name: "Symmetry lab", line: "Shape a landscape and see what stays constant." },
 ] as const;

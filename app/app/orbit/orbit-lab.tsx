@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from "@/lib/site-path";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { assertFixedPinnExport, type FixedPinnExport } from "@/lib/conservation";
 import {
@@ -119,7 +120,7 @@ function OrbitInstrument() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/data/pinn/models/highly_elliptical.v1.json")
+    fetch(sitePath("/data/pinn/models/highly_elliptical.v1.json"))
       .then((response) => {
         if (!response.ok) throw new Error(`Frozen weights returned HTTP ${response.status}.`);
         return response.json() as Promise<unknown>;

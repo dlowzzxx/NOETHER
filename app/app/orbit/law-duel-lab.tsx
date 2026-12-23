@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from "@/lib/site-path";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Choice, Facts, LineKey, More, Slider, Truth, World } from "@/components/ui/kit";
 import { DESIGN_COLORS } from "@/lib/design/tokens";
@@ -188,10 +189,10 @@ export function LawDuelLab() {
   useEffect(() => {
     let cancelled = false;
     Promise.all([
-      fetch("/data/pinn-h3/manifest.v1.json").then((response) => response.ok ? response.json() as Promise<unknown> : Promise.reject(new Error(`Browser manifest HTTP ${response.status}`))),
-      fetch("/data/pinn-h3/evidence/raw-results.v1.json").then((response) => response.ok ? response.json() as Promise<unknown> : Promise.reject(new Error(`Evidence HTTP ${response.status}`))),
+      fetch(sitePath("/data/pinn-h3/manifest.v1.json")).then((response) => response.ok ? response.json() as Promise<unknown> : Promise.reject(new Error(`Browser manifest HTTP ${response.status}`))),
+      fetch(sitePath("/data/pinn-h3/evidence/raw-results.v1.json")).then((response) => response.ok ? response.json() as Promise<unknown> : Promise.reject(new Error(`Evidence HTTP ${response.status}`))),
       ...PINN_H3_SEEDS.flatMap((modelSeed) => (["structured", "baseline"] as const).map((kind) =>
-        fetch(`/data/pinn-h3/models/${kind}-seed-${modelSeed}.best.json`).then((response) => response.ok ? response.json() as Promise<unknown> : Promise.reject(new Error(`${kind}/${modelSeed} HTTP ${response.status}`))),
+        fetch(sitePath(`/data/pinn-h3/models/${kind}-seed-${modelSeed}.best.json`)).then((response) => response.ok ? response.json() as Promise<unknown> : Promise.reject(new Error(`${kind}/${modelSeed} HTTP ${response.status}`))),
       )),
     ]).then(([manifestValue, evidenceValue, ...modelValues]) => {
       const manifest = record(manifestValue);
@@ -227,7 +228,7 @@ export function LawDuelLab() {
     let cancelled = false;
     const key = `${seed}/${checkpoint}`;
     Promise.all((["structured", "baseline"] as const).map((kind) =>
-      fetch(`/data/pinn-h3/models/${kind}-seed-${seed}.${checkpoint}.json`).then((response) => response.ok
+      fetch(sitePath(`/data/pinn-h3/models/${kind}-seed-${seed}.${checkpoint}.json`)).then((response) => response.ok
         ? response.json() as Promise<unknown>
         : Promise.reject(new Error(`${kind}/${seed}/${checkpoint} HTTP ${response.status}`))),
     )).then(([structuredValue, baselineValue]) => {
@@ -422,7 +423,7 @@ export function LawDuelLab() {
         <thead><tr><th>Distance</th><th>Energy AI</th><th>Push AI</th><th>Energy AI landscape</th></tr></thead>
         <tbody>{([["id_test", "Practised"], ["inner_ood_test", "Closer in"], ["outer_ood_test", "Farther out"]] as const).map(([split, label]) => <tr key={split}><th>{label}</th><td>{format(selectedEvidence.structured.static_metrics[split].correction_force_rmse)}</td><td>{format(selectedEvidence.baseline.static_metrics[split].correction_force_rmse)}</td><td>{format(selectedEvidence.structured.static_metrics[split].aligned_potential_rmse)}</td></tr>)}</tbody>
       </table></div>
-      <a href="/data/pinn-h3/evidence/raw-results.v1.json" target="_blank" rel="noreferrer">Open every raw result</a>
+      <a href={sitePath("/data/pinn-h3/evidence/raw-results.v1.json")} target="_blank" rel="noreferrer">Open every raw result</a>
       <p>Fingerprint of the written plan: {evidence.preregistration_sha256.slice(0, 12)}…</p>
     </More>}
     <Truth items={[["Both networks", "are really trained, and run live on this page."], ["The gravity here", "is a made-up, slightly changed version, so neither could know the answer already."], ["The funnel’s shape", "is the energy of that gravity. Lower means deeper in its pull."], ["This isn’t", "a discovery about real gravity."]]} />

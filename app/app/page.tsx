@@ -1,3 +1,4 @@
+import { sitePath } from "@/lib/site-path";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/ui/kit";
 import { WORLDS } from "@/lib/worlds";
@@ -13,7 +14,7 @@ export default function HomePage() {
   return <>
     <SiteHeader />
     <main className="home">
-      <a className="hero" href={first!.href}>
+      <a className="hero" href={sitePath(first!.href)}>
         <HeroPicture />
         <div>
           <h1>Physics you can play with</h1>
@@ -22,9 +23,9 @@ export default function HomePage() {
         </div>
       </a>
       <h2>Pick a world</h2>
-      <ul className="grid">{rest.map((world) => <li key={world.id}><a href={world.href}>
+      <ul className="grid">{rest.map((world) => <li key={world.id}><a href={sitePath(world.href)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/worlds/${world.id}.jpg`} alt="" loading="lazy" />
+        <img src={sitePath(`/worlds/${world.id}.jpg`)} alt="" loading="lazy" />
         <h3>{world.name}</h3>
         <p>{world.line}</p>
       </a></li>)}</ul>

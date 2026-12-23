@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from "@/lib/site-path";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -195,7 +196,7 @@ export function MissionLab() {
   useEffect(() => {
     if (referenceStatus !== "loading") return;
     const controller = new AbortController();
-    fetch("/data/artemis-ii/artemis-ii-eme2000.v1.json", {
+    fetch(sitePath("/data/artemis-ii/artemis-ii-eme2000.v1.json"), {
       signal: controller.signal,
       credentials: "same-origin",
     })

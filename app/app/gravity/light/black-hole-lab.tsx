@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from "@/lib/site-path";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Choice, Facts, More, Slider, Truth, World } from "@/components/ui/kit";
 import {
@@ -463,7 +464,7 @@ export function BlackHoleLab() {
       {bridgePhase === "attack" && <button type="button" className="main" onClick={() => setBridgePhase("open")}>Then what could open it?</button>}
       {bridgePhase === "open" && <>
         <button type="button" className="main" onClick={() => setChapter("bender")}>Bend some light</button>
-        <a className="button" href="/cosmos">Can a surface hold a volume?</a>
+        <a className="button" href={sitePath("/cosmos")}>Can a surface hold a volume?</a>
       </>}
       <Truth items={[["Matching results:", "tested many times."], ["No messages this way:", "a theorem."], ["ER = EPR:", "a conjecture."], ["The open wormhole:", "a toy model in a different kind of space."]]} />
     </>}
