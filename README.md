@@ -6,7 +6,7 @@ and says what is measured, what is theory and what was simplified.
 
 ![A black hole with a glowing disk, drawn by following light through curved space](app/public/worlds/black-hole.jpg)
 
-**Try it:** <https://noether-intuition-lab.aanisakrasniqi.chatgpt.site>
+**Try it:** <https://dlowzzxx.github.io/NOETHER/>
 
 Drag to look around, scroll or pinch to zoom, and double-click to go back. Arrow keys, plus and minus work too.
 
