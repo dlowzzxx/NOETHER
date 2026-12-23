@@ -1,0 +1,258 @@
+{
+  "schema_version": "pinn-h3.preregistration.v1",
+  "status": "FROZEN_BEFORE_DATA_GENERATION_OR_OUTCOME_INSPECTION",
+  "frozen_at": "2026-07-16",
+  "scope": {
+    "claim": "A preregistered comparison of a scalar radial-potential learner and a parameter-matched direct acceleration-correction learner on one explicitly synthetic central-force law.",
+    "forbidden_claims": [
+      "SympNet",
+      "exact energy conservation",
+      "discovered gravity",
+      "validated truth",
+      "the structured model is required to win"
+    ],
+    "outcome_policy": "No architecture, data, split, seed, schedule, checkpoint, metric, threshold, or classification change after this file is frozen. Corrections require a new preregistration version and invalidate comparison with v1."
+  },
+  "physics": {
+    "dimension": 2,
+    "units": "nondimensional",
+    "mu": 1.0,
+    "reference_radius_r0": 1.0,
+    "epsilon": 0.1,
+    "target_acceleration": "a*(q) = -q / ||q||^3.1",
+    "target_potential": "V*(r) = -1 / (1.1 * r^1.1)",
+    "base_acceleration": "a0(q) = -q / ||q||^3",
+    "base_potential": "V0(r) = -1/r",
+    "target_correction_potential": "DeltaV*(r) = V*(r) - V0(r) = 1/r - 1/(1.1*r^1.1)",
+    "target_correction_acceleration": "Deltaa*(q) = a*(q) - a0(q)",
+    "target_energy": "E*(q,p) = ||p||^2/2 + V*(||q||)",
+    "angular_momentum": "L(q,p) = q_x*p_y - q_y*p_x",
+    "target_circular_speed": "v_c(r) = r^-0.55",
+    "base_period": 6.283185307179586
+  },
+  "models": {
+    "structured": {
+      "id": "structured_delta_potential_mlp.v1",
+      "hamiltonian": "H_theta(q,p) = ||p||^2/2 - 1/||q|| + DeltaV_theta(||q||)",
+      "network": {
+        "input": "r",
+        "layers": [1, 32, 32, 1],
+        "activation": "tanh",
+        "output": "DeltaV_theta(r)",
+        "parameter_count": 1153
+      },
+      "correction_acceleration": "-grad_q DeltaV_theta(||q||)",
+      "qdot": "p",
+      "rollout": "fixed-step kick-drift-kick using the base plus learned gradient force"
+    },
+    "baseline": {
+      "id": "unstructured_direct_acceleration_mlp.v1",
+      "network": {
+        "input": "(q_x,q_y)",
+        "layers": [2, 31, 31, 2],
+        "activation": "tanh",
+        "output": "g_phi(q)",
+        "parameter_count": 1149
+      },
+      "acceleration": "a0(q) + g_phi(q)",
+      "qdot": "p",
+      "rollout": "the same fixed-step kick-drift-kick-style schedule using the base plus learned direct correction",
+      "fairness_note": "The baseline sees the same states, exact correction labels, batches, optimizer, schedule, steps, dtype, rollout dt, and reporting. It is not required to lose and is not described as Hamiltonian or symplectic."
+    },
+    "parameter_count_difference": 4,
+    "initialization": "torch.nn.Linear default reset_parameters under the pinned Torch build, after torch.manual_seed(model_seed); CPU deterministic algorithms; float64; one thread"
+  },
+  "data": {
+    "sampler": "four-dimensional Latin hypercube with NumPy PCG64; one independent permutation and one uniform within-stratum jitter per dimension",
+    "state_construction": "q=r*(cos(angle),sin(angle)); p=v_r*r_hat+v_t*tangent_hat",
+    "labels": "exact target correction acceleration Deltaa*(q); no noisy or rollout-derived training labels",
+    "common_ranges": {
+      "angle_rad": [0.0, 6.283185307179586],
+      "radial_speed_over_target_circular_speed": [-0.25, 0.25],
+      "tangential_speed_over_target_circular_speed": [0.75, 1.25]
+    },
+    "splits": {
+      "train": {"seed": 1601, "count": 4096, "radius": [0.6, 1.6]},
+      "validation": {"seed": 1602, "count": 1024, "radius": [0.6, 1.6]},
+      "id_test": {"seed": 1603, "count": 2048, "radius": [0.6, 1.6]},
+      "inner_ood_test": {"seed": 1604, "count": 2048, "radius": [0.42, 0.58]},
+      "outer_ood_test": {"seed": 1605, "count": 2048, "radius": [1.65, 2.0]}
+    },
+    "count_resolution_note": "The two OOD static-test counts were frozen at 2048 each during preregistration before data generation or outcome inspection."
+  },
+  "rollouts": {
+    "id": {
+      "count": 16,
+      "radii": [0.7, 0.9, 1.1, 1.35],
+      "angles_rad": [0.0, 1.0471975511965976],
+      "radial_speed_over_target_circular_speed": [0.0],
+      "tangential_speed_over_target_circular_speed": [0.85, 1.08],
+      "cartesian_product": true
+    },
+    "ood": {
+      "count": 8,
+      "radii": [0.48, 0.54, 1.75, 1.95],
+      "angles_rad": [0.4487989505128276, 2.243994752564138],
+      "radial_speed_over_target_circular_speed": [0.0],
+      "tangential_speed_over_target_circular_speed": [1.0],
+      "cartesian_product": true
+    },
+    "named_controls": [
+      {"id": "circular_trap", "q": [1.0, 0.0], "p": [0.0, 1.0]},
+      {"id": "eccentric_control", "q": [0.6, 0.0], "p": [0.0, 1.5275252316519468], "p_y_exact": "sqrt(7/3)"}
+    ],
+    "duration_base_periods": 20,
+    "report_at_base_periods": [1, 5, 20],
+    "learned_dt": 0.0015339807878856412,
+    "learned_dt_exact": "2*pi/4096",
+    "target_reference_dt": 0.00019174759848570515,
+    "target_reference_dt_exact": "2*pi/32768",
+    "target_reference_crosscheck_dt": 0.00009587379924285257,
+    "target_reference_crosscheck_dt_exact": "2*pi/65536",
+    "integrator": "fixed-step kick-drift-kick",
+    "learned_inference_backend": "NumPy 2.3.5 CPU float64 dense/tanh evaluation using weights copied exactly from the Torch checkpoint before each rollout; no float32 or browser inference enters scientific classification.",
+    "structured_numpy_derivative": "Analytic chain rule d(DeltaV_theta)/dr through the exact 1-32-32-1 tanh layers, then correction acceleration = -(dDeltaV/dr)*q/r.",
+    "inference_equivalence_guard": {
+      "probe_states": "first 64 frozen validation q states in stored order",
+      "reference": "Torch 2.7.0 CPU float64; structured force by autograd, baseline by direct forward",
+      "absolute_tolerance": 1e-12,
+      "relative_tolerance": 1e-12,
+      "policy": "Refuse evaluation if the NumPy rollout evaluator is not elementwise allclose to the Torch reference; report maximum absolute difference per model and seed."
+    },
+    "event_reporting": {
+      "nonfinite": "any non-finite q or p component",
+      "collision_radius_le": 0.25,
+      "escape_radius_ge": 8.0,
+      "boundary_provenance": "Inherited before outcome inspection from the already checked-in NOETHER Orbit adapter domain boundaries; not tuned for this comparison.",
+      "policy": "Collision and escape are domain-stop events. Events are reported, never silently dropped or clipped. Metrics after the first stop or non-finite sample are null with an explicit status."
+    }
+  },
+  "training": {
+    "device": "cpu",
+    "dtype": "float64",
+    "runtime": {
+      "python_preflight": "3.12.13",
+      "numpy": "2.3.5",
+      "torch": "2.7.0",
+      "torch_build": "cpu-only",
+      "cuda_runtime": null,
+      "note": "Pinned before data generation; the bundled preflight had Python 3.12.13 and NumPy 2.3.5 but no Torch, so Torch is a deferred owner-authorized CPU install."
+    },
+    "model_seeds": [17, 29, 43],
+    "optimizer": "Adam",
+    "steps": 4000,
+    "batch_size": 512,
+    "learning_rate_initial": 0.001,
+    "schedule": "cosine annealing over exactly 4000 optimizer steps",
+    "learning_rate_final": 0.00001,
+    "gradient_clip_global_norm": 1.0,
+    "loss": "mean squared error of the two-component correction acceleration against exact Deltaa*(q)",
+    "batch_indices": "PCG64(model_seed), materialized before either architecture is trained; the identical 4000x512 index schedule is consumed by both architectures for that seed",
+    "validation_every_steps": 100,
+    "validation_steps": "0,100,...,4000",
+    "best_checkpoint": "lowest full-validation correction-force MSE; exact ties choose the earliest step",
+    "fixed_checkpoints": [0, 250, 1000, 2000, 4000],
+    "checkpoint_labels": ["step-0000", "step-0250", "step-1000", "step-2000", "step-4000", "best"],
+    "post_preregistration_tuning": false
+  },
+  "metrics": {
+    "static_splits": ["train", "validation", "id_test", "inner_ood_test", "outer_ood_test"],
+    "per_seed_per_split": [
+      "correction_force_rmse",
+      "aligned_potential_rmse"
+    ],
+    "aligned_potential_error": "[DeltaV_model(r)-DeltaV_model(1)]-[DeltaV*(r)-DeltaV*(1)]; baseline is NOT assigned a scalar potential, so aligned_potential_rmse is null/not_applicable for the baseline",
+    "correction_force_rmse_definition": "sqrt(mean_i ||Deltaa_model(q_i)-Deltaa*(q_i)||^2)",
+    "aligned_potential_rmse_definition": "sqrt(mean_i aligned_potential_error(r_i)^2)",
+    "position_error_definitions": {
+      "mean": "mean over sampled times 0..T of ||q_model(t)-q_reference(t)||",
+      "rmse": "sqrt(mean over sampled times 0..T of ||q_model(t)-q_reference(t)||^2)",
+      "max": "max over sampled times 0..T of ||q_model(t)-q_reference(t)||"
+    },
+    "rollout_per_seed_per_suite": [
+      "position_error_mean_at_1_5_20_periods",
+      "position_error_rmse_at_1_5_20_periods",
+      "position_error_max_at_1_5_20_periods",
+      "true_target_energy_envelope_at_1_5_20_periods",
+      "absolute_angular_momentum_drift_at_1_5_20_periods",
+      "nonfinite_collision_escape_status"
+    ],
+    "energy_envelope": "max_{0<=t<=T}|E*(q(t),p(t))-E*(q(0),p(0))|",
+    "angular_momentum_drift": "max_{0<=t<=T}|L(t)-L(0)|",
+    "reference_convergence": "For every rollout compare target-reference trajectories at 2*pi/32768 and 2*pi/65536 and report mean, RMSE, and max position separation at 1, 5, and 20 base periods.",
+    "all_raw_per_seed_visible": true
+  },
+  "classification": {
+    "primary_long_horizon_metrics": [
+      "rollout_position_rmse_at_20_periods",
+      "true_target_energy_envelope_at_20_periods",
+      "absolute_angular_momentum_drift_at_20_periods"
+    ],
+    "aggregation": "For each model seed and metric, median across all 24 preregistered ID and OOD rollouts. The 10% test compares the median across the three resulting seed medians; seed wins compare the paired per-seed medians.",
+    "lower_is_better": true,
+    "minimum_relative_advantage": 0.1,
+    "per_metric_seed_wins_required": 2,
+    "seeds_total": 3,
+    "invalid_rollout_aggregation": "If any one of the 24 preregistered ID/OOD rollouts has a null primary at 20 periods because of collision, escape, or non-finite state, that model/seed primary aggregate is null; no rollout is dropped and no median is taken over a surviving subset.",
+    "structured_advantage": "STRUCTURED_ADVANTAGE only if structured has at least 10% lower median on all three primary metrics and wins at least 2 of 3 model seeds on each primary metric.",
+    "baseline_advantage": "BASELINE_ADVANTAGE uses the exact same at-least-10%-on-all-three and win-at-least-2-of-3 rule with model names reversed.",
+    "otherwise": "NON_DISCRIMINATING",
+    "invalid_primary_policy": "A null primary caused by collision, escape, or non-finite state is a loss against a finite primary for that seed/metric; two null primaries produce no seed win. Null cross-seed medians cannot satisfy a 10% advantage unless the candidate is finite across all seeds and only the opponent is null."
+  },
+  "paths": {
+    "repository_root_marker": "app/training/pinn-h3/preregistration.v1.json",
+    "artifact_root_from_repository": "app/training/pinn-h3/artifacts/pinn-h3.v1",
+    "source_manifest": "source-manifest.json",
+    "dataset_manifest": "dataset-manifest.json",
+    "dataset_directory": "datasets",
+    "batch_schedule_directory": "batch-schedules",
+    "checkpoint_directory": "checkpoints",
+    "evaluation_directory": "evaluation",
+    "export_directory": "exports"
+  },
+  "artifacts": {
+    "manifest_schema": "pinn-h3.artifact-manifest.v1",
+    "required_provenance_by_stage": {
+      "source": ["preregistration_sha256", "created_utc", "python_version", "files"],
+      "dataset": ["preregistration_sha256", "source_manifest_sha256", "created_utc", "python_version", "numpy_version", "device", "dtype", "artifacts"],
+      "training": ["preregistration_sha256", "source_manifest_sha256", "dataset_manifest_sha256", "batch_schedule", "created_utc", "python_version", "numpy_version", "torch_version", "device", "dtype", "model_id", "model_seed", "training_step", "checkpoints"],
+      "evaluation": ["preregistration_sha256", "source_manifest_sha256", "dataset_manifest_sha256", "created_utc", "python_version", "numpy_version", "torch_version", "device", "dtype", "model_id", "model_seed", "training_step", "classification", "artifacts"],
+      "export": ["preregistration_sha256", "source_manifest_sha256", "dataset_manifest_sha256", "evaluation_manifest_sha256", "created_utc", "python_version", "numpy_version", "torch_version", "device", "dtype", "model_id", "model_seed", "training_step", "artifacts"]
+    },
+    "artifact_record_fields": ["relative_path", "sha256", "byte_length"],
+    "result_schema": {
+      "schema_version": "pinn-h3.evaluation.v1",
+      "classification_enum": ["STRUCTURED_ADVANTAGE", "BASELINE_ADVANTAGE", "NON_DISCRIMINATING"],
+      "requires_raw_per_seed_records": true,
+      "requires_reference_convergence_records": true,
+      "requires_event_records": true
+    }
+  },
+  "integrity": {
+    "hash_algorithm": "sha256",
+    "hash_scope": "Raw UTF-8 preregistration file bytes with the unique JSON string value of integrity.preregistration_sha256 replaced by exactly 64 ASCII zero bytes; no other normalization.",
+    "preregistration_sha256": "72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d",
+    "required_source_files": [
+      "preregistration.v1.json",
+      "README.md",
+      "requirements.lock.txt",
+      "dataset.py",
+      "models.py",
+      "integrators.py",
+      "train.py",
+      "evaluate.py",
+      "export.py"
+    ],
+    "source_hash_policy": "preregistration.v1.json is bound by integrity.preregistration_sha256 using the normalized self-hash scope; every other required source is bound by exact raw-file SHA-256 below before any data generation.",
+    "frozen_source_sha256": {
+      "README.md": "0761511cb45eb38db7f4885e29e3219853606d1964094241c91b9747adaaf55f",
+      "requirements.lock.txt": "e7ddce654b3302b6fc2a15692527f865f67640789f608152e6665b6304217af2",
+      "dataset.py": "e4e16267e8e7a7f7e3936cf3e6b13e03024a82751911dc24f68aeff7eb6da84a",
+      "models.py": "da9594c06c458cc97999c3f23df83693bc98144ed381717841d311d8ec5b606d",
+      "integrators.py": "ae4110a1eb3ea1e266df3189b7a11e38ae8ef29e83e24d3e316bca2001c714e5",
+      "train.py": "a8e7955d07778f7953ab2fe9bf6d6e3205ec6f4c72574b9a93304fb9ae61019a",
+      "evaluate.py": "d33dbb77235b49f60d8cfcdb975a090c3efd9502aa0d21d6142e23e6f14e9f88",
+      "export.py": "fc012bb329ab0f18abc8b06f3146c9662e492f549f5c708fae300a889bd39f3d"
+    }
+  }
+}

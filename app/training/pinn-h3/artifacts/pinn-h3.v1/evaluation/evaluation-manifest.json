@@ -1,0 +1,24 @@
+{
+  "artifacts": [
+    {
+      "byte_length": 304914,
+      "relative_path": "evaluation/raw-results.json",
+      "sha256": "8bb384bcbfe0e2ca5d77c6acef881b9a01ef79b56b825b140c2a46e705bd0693"
+    }
+  ],
+  "classification": "STRUCTURED_ADVANTAGE",
+  "created_utc": "2026-07-17T13:58:28.580218Z",
+  "dataset_manifest_sha256": "a6d5e366551c56f0553b4c3cf191728b0d39bd7a8fe0bf56e3557a1bb6168c27",
+  "device": "cpu",
+  "dtype": "float64",
+  "manifest_sha256": "3e40691a45820ec2dabbf80a0e9a3b387f3cb083e0866572a111708f9a81f266",
+  "model_id": "structured_delta_potential_mlp.v1 + unstructured_direct_acceleration_mlp.v1",
+  "model_seed": "17,29,43",
+  "numpy_version": "2.3.5",
+  "preregistration_sha256": "72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d",
+  "python_version": "3.12.13",
+  "schema_version": "pinn-h3.evaluation-manifest.v1",
+  "source_manifest_sha256": "ce9370277c5a6c5ccfdbcdf97635443de53ef2d59fd5e31c686c7ac74099a8c9",
+  "torch_version": "2.7.0+cpu",
+  "training_step": "best-by-preregistered-validation"
+}

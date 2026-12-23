@@ -1,0 +1,201 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE REAL LENS II — full-screen real-time Schwarzschild · probe 047</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  #gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+  .ui{position:fixed;font:11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.13em;color:#f2eee4;z-index:3}
+  #brand{top:14px;left:18px}#brand b{color:#f0c96a}
+  #hon{top:34px;left:18px;color:#8fa0ab;max-width:72vw}
+  #stat{bottom:16px;left:18px;color:#8fa0ab}
+  #ctl{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;z-index:3;align-items:center}
+  .btn{background:rgba(16,22,27,.8);border:1px solid #2a3640;color:#f2eee4;font:12px ui-monospace,Consolas,monospace;
+       letter-spacing:.11em;padding:10px 13px;cursor:pointer}
+  .btn:hover,.btn.on{border-color:#f0c96a;color:#f0c96a}
+  #exp{width:120px;accent-color:#f0c96a}
+</style>
+<canvas id="gl"></canvas>
+<div class="ui" id="brand"><b>NOETHER</b> · PROBE 047 · THE REAL LENS II</div>
+<div class="ui" id="hon">REAL-TIME SCHWARZSCHILD RAY TRACER — EVERY PIXEL INTEGRATES A NULL GEODESIC, IN YOUR GPU, EVERY FRAME.
+NON-SPINNING (GARGANTUA WAS KERR) · VOLUMETRIC FLARED DISK, INNER EDGE AT ISCO — REAL DISKS HAVE THICKNESS; THE FLAT
+"PANCAKE" IS THE TEXTBOOK THIN-DISK IDEALIZATION · δ⁴ BEAMING + GRAVITATIONAL SHIFT PER SAMPLE, DISPLAY-COMPRESSED ·
+PROCEDURAL STAR/NEBULA SKY (LENSED) · SPACETIME GRID = COORDINATE GRID ON THE EQUATORIAL PLANE, BENT BY THE SAME GEODESICS</div>
+<div class="ui" id="stat"></div>
+<div class="ui" id="ctl">
+  <button class="btn" id="drift">DRIFT: ON</button>
+  <label for="exp" style="color:#8fa0ab">EXPOSURE</label><input id="exp" type="range" min="0.4" max="3" step="0.05" value="1.55">
+  <button class="btn" id="pause">PAUSE</button>
+</div>
+<script>
+(() => {
+'use strict';
+const cv=document.getElementById('gl');
+const gl=cv.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true});
+if(!gl){document.getElementById('hon').textContent='WEBGL2 UNAVAILABLE — this probe requires GPU rendering.';return;}
+const VS=`#version 300 es
+in vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }`;
+const FS=`#version 300 es
+precision highp float;
+out vec4 O;
+uniform vec2 R; uniform float T; uniform float EXPO; uniform float CAMD; uniform float TILT; uniform float QM;
+// M=1, r_s=2. Exact orbit-shape force: a = -3 h^2 r / |r|^5  (verified vs b_crit=sqrt(27), 4M/b, photon sphere)
+const float RIN=6.0, ROUT=15.5, RCAP=2.06, RESC=42.0;
+float h21(vec2 q){ q=fract(q*vec2(123.34,456.21)); q+=dot(q,q+45.32); return fract(q.x*q.y); }
+float vnoise(vec2 q){ vec2 i=floor(q), f=fract(q); f=f*f*(3.-2.*f);
+  float a=h21(i),b=h21(i+vec2(1,0)),c=h21(i+vec2(0,1)),d=h21(i+vec2(1,1));
+  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y); }
+vec3 ramp(float t){ t=clamp(t,0.,1.);
+  vec3 c1=vec3(.28,.06,.02),c2=vec3(.88,.36,.07),c3=vec3(1.,.69,.35),c4=vec3(1.,.93,.81),c5=vec3(.84,.89,1.);
+  if(t<.3)return mix(c1,c2,t/.3); if(t<.55)return mix(c2,c3,(t-.3)/.25);
+  if(t<.78)return mix(c3,c4,(t-.55)/.23); return mix(c4,c5,(t-.78)/.22); }
+vec3 sky(vec3 d){
+  float th=asin(clamp(d.y,-1.,1.)), ph=atan(d.z,d.x);
+  vec3 col=vec3(.012,.016,.028);
+  float band=exp(-pow((th+.16*sin(ph*1.3))*2.6,2.));
+  col+=vec3(.10,.088,.078)*band;                                   // milky band
+  float nb=vnoise(vec2(ph*2.1,th*3.2))*vnoise(vec2(ph*4.7+8.,th*6.1));
+  col+=vec3(.11,.05,.13)*pow(nb,2.2)*1.7;                          // warm nebula
+  col+=vec3(.03,.065,.11)*pow(vnoise(vec2(ph*3.3+19.,th*4.4)),3.)*1.4; // cold nebula
+  vec2 cell=vec2(ph*57.29578/1.1, (th+1.6)*57.29578/1.1);
+  float u=h21(floor(cell));
+  if(u>.86){ float m=pow((u-.86)/.14,3.)* (0.6+0.4*sin(T*.6+u*40.));
+    float warm=h21(floor(cell)+7.7);
+    vec2 fc=fract(cell)-.5; float dot2=exp(-dot(fc,fc)*30.);
+    col+=1.6*m*dot2*mix(vec3(.75,.85,1.2),vec3(1.2,1.,.72),warm); } // dense stars: lensing arcs become visible
+  return col; }
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;
+  // camera: distance CAMD, tilt above disk plane, slow orbital drift folded into disk phase instead
+  float ct=cos(TILT), st=sin(TILT);
+  vec3 ro=vec3(0., st, -ct)*CAMD;
+  vec3 fw=normalize(-ro), rt=normalize(cross(vec3(0,1,0),fw)), up=cross(fw,rt);
+  vec3 rd=normalize(fw*1.35 + uv.x*rt + uv.y*up);
+  vec3 p=ro, v=rd;
+  vec3 hv=cross(p,v); float h2=dot(hv,hv);
+  vec3 col=vec3(0); vec3 acc=vec3(0.); vec3 skyCol=vec3(0.);
+  float trans=1.0; float prevY=p.y;
+  for(int i=0;i<900;i++){
+    if(float(i)>=900.*QM) break;                       // warm-up quality ramp (honest: fewer steps = rougher frame)
+    float r2=dot(p,p), r=sqrt(r2);
+    if(r<RCAP) break;                                  // captured
+    if(r>RESC && dot(p,v)>0.){ skyCol=sky(normalize(v)); break; }
+    float dt = r<4.0 ? 0.028 : (r<9.0 ? 0.07 : 0.22);
+    /* ---- volumetric flared disk: real disks have thickness; the pancake was the idealization ---- */
+    float rxz=length(p.xz);
+    if(rxz>5.5 && rxz<ROUT && abs(p.y)<1.7 && trans>0.02){
+      float hh=0.14+0.8*pow((rxz-5.5)/(ROUT-5.5),1.35);        // flare: thicker outward
+      float phi=atan(p.z,p.x);
+      float om=3.6*pow(rxz,-1.5);
+      float un=phi/6.2831853 - om*T*.21;                        // visible Keplerian shear (owner: "the disk doesnt orbit")
+      float vv=(rxz-RIN)/(ROUT-RIN);
+      float nz=vnoise(vec2(un*38.,vv*5.))*.6+vnoise(vec2(un*90.+9.7,vv*11.))*.4; // azimuthally-stretched streaks that sweep
+      float wisp=vnoise(vec2(un*45.+p.y*1.9, vv*11.+3.3));      // vertical wisp structure
+      float dens=exp(-pow(p.y/(hh*(.5+.85*wisp)),2.))*(0.3+1.2*nz*nz)*smoothstep(5.5,6.4,rxz);
+      if(dens>0.004){
+        float beta=sqrt(1.0/(rxz-2.0));
+        vec3 tang=vec3(-sin(phi),0.,cos(phi));
+        float cosA=dot(tang,-normalize(v));
+        float dop=sqrt(max(1.-beta*beta,0.))/(1.-beta*cosA);
+        float g=dop*sqrt(max(1.-2./rxz,0.));
+        float g4=g*g*g*g;
+        float emis=pow(RIN/rxz,2.2);
+        float Tn=clamp(0.62*g*pow(RIN/rxz,0.75),0.,1.);
+        float dI=g4*emis*dens*dt*1.35*trans;
+        acc+=ramp(Tn)*dI + vec3(1.,.98,.92)*dI*dI*3.5;          // self-glow on dense cores
+        trans*=exp(-dens*dt*0.5);                                // absorption
+      }
+    }
+    float f=-3.0*h2/(r2*r2*r);
+    vec3 a=f*p;
+    vec3 pn=p+v*dt+a*(.5*dt*dt);
+    float rn2=dot(pn,pn), rn=sqrt(rn2);
+    float fn=-3.0*h2/(rn2*rn2*rn);
+    vec3 vn=v+(a+fn*pn)*(.5*dt);
+    if(prevY*pn.y<0.){
+      float s=prevY/(prevY-pn.y);
+      vec3 hp=mix(p,pn,s);
+      float hr=length(hp.xz);
+      if((hr>2.15&&hr<5.3)||(hr>ROUT+0.4&&hr<34.)){
+        // spacetime: coordinate grid on the equatorial plane, lensed by the SAME geodesics (translucent)
+        float phig=atan(hp.z,hp.x);
+        float gr=step(fract(hr*0.5),0.05)+step(fract(phig*3.8197),0.05);
+        acc+=vec3(.045,.09,.14)*gr*trans*exp(-hr*0.028);
+      }
+    }
+    p=pn; v=vn; prevY=p.y;
+  }
+  col = skyCol*trans + (1.-exp(-acc*EXPO*2.2));
+  col=pow(col,vec3(0.92));
+  col*=clamp(1.-0.36*dot(uv,uv),0.,1.);   // filmic vignette
+  O=vec4(col,1.);
+}`;
+function mk(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));return sh;}
+const pr=gl.createProgram();
+gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));
+gl.useProgram(pr);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U={R:gl.getUniformLocation(pr,'R'),T:gl.getUniformLocation(pr,'T'),EXPO:gl.getUniformLocation(pr,'EXPO'),
+  CAMD:gl.getUniformLocation(pr,'CAMD'),TILT:gl.getUniformLocation(pr,'TILT'),QM:gl.getUniformLocation(pr,'QM')};
+let qm=1;
+let W=0,H=0;
+function fit(w,h){W=w;H=h;cv.width=W;cv.height=H;gl.viewport(0,0,W,H);}
+function fitScreen(){const d=Math.min(2,devicePixelRatio||1);
+  fit(Math.max(640,Math.floor((innerWidth||1280)*d)),Math.max(360,Math.floor((innerHeight||720)*d)));}
+addEventListener('resize',fitScreen);fitScreen();
+let t0=performance.now(),paused=false,drift=true,painted=0,frames=0,fpsT=performance.now(),fps=0;
+const qs=new URLSearchParams(location.search),STILL=qs.has('still');
+function draw(tsec){
+  gl.uniform2f(U.R,W,H);gl.uniform1f(U.T,tsec);
+  gl.uniform1f(U.EXPO,+document.getElementById('exp').value);
+  qm=STILL?1:Math.min(1,0.20+0.80*Math.max(0,tsec-0.1)/2.8);   // opening ritual: quality resolves over ~3s
+  gl.uniform1f(U.QM,qm);
+  const base=14.5, d=drift&&!STILL?base+1.8*Math.sin(tsec*0.05):base;
+  gl.uniform1f(U.CAMD,d);gl.uniform1f(U.TILT,0.10+(drift&&!STILL?0.02*Math.sin(tsec*0.033):0));
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function frame(now,force){
+  if(document.hidden&&painted>2&&!force){requestAnimationFrame(frame);return;}
+  if(!paused)draw((now-t0)*0.001);
+  painted++;frames++;
+  if(qm<1){document.getElementById('stat').textContent=
+    `RESOLVING SPACETIME — ${Math.round(900*qm)} GEODESIC STEPS/PIXEL…`;}
+  else if(now-fpsT>1000){fps=frames;frames=0;fpsT=now;
+    document.getElementById('stat').textContent=`${W}×${H} NATIVE · ${fps} FPS · UP TO 900 GEODESIC STEPS/PIXEL · VOLUMETRIC DISK`;}
+  requestAnimationFrame(frame);
+}
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'RESUME':'PAUSE';};
+document.getElementById('drift').onclick=e=>{drift=!drift;e.target.textContent='DRIFT: '+(drift?'ON':'OFF');};
+/* verification API: readPixels-based physics checks */
+window.__probe047={
+  paint(t){draw(t??((performance.now()-t0)*0.001));},
+  stats(){
+    draw(1.0);
+    const row=new Uint8Array(W*4);gl.readPixels(0,Math.floor(H/2),W,1,gl.RGBA,gl.UNSIGNED_BYTE,row);
+    const bright=x=>{const k=x*4;return row[k]+row[k+1]+row[k+2];};
+    let Lx=Math.floor(W/2),Rx=Lx;                 // contiguous dark core from center (sky base is dark too — walk outward)
+    while(Lx>0&&bright(Lx)<40)Lx--; while(Rx<W-1&&bright(Rx)<40)Rx++;
+    const capMin=Lx,capMax=Rx;
+    // close-observer shadow: sin(th)=sqrt(27)*sqrt(1-2/D)/D · pinhole focal = 1.35*H px
+    const D=14.5, theta=Math.asin(Math.sqrt(27)*Math.sqrt(1-2/D)/D);
+    const predicted=Math.tan(theta)*1.35*H;
+    // beaming: sum brightness left vs right half
+    const img=new Uint8Array(W*H*4);gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    let L=0,Rr=0;
+    for(let y=0;y<H;y+=3)for(let x=0;x<W;x+=3){const k=(y*W+x)*4,s=img[k]+img[k+1]+img[k+2];
+      if(x<W/2)L+=s;else Rr+=s;}
+    const h1=this.hash(2.0),h2=this.hash(6.0);
+    return {W,H,shadowPx:+(((capMax-capMin)/2)).toFixed(1),predictedPx:+predicted.toFixed(1),
+      err:+((100*((capMax-capMin)/2-predicted)/predicted)).toFixed(1)+'%',
+      beamLR:+(L/Math.max(1,Rr)).toFixed(2),animates:h1!==h2,fps};
+  },
+  hash(t){draw(t);const px=new Uint8Array(W*4);gl.readPixels(0,Math.floor(H*0.55),W,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
+    let h=0;for(let i=0;i<px.length;i+=7)h=(h*31+px[i])>>>0;return h;}
+};
+frame(performance.now());
+})();
+</script>

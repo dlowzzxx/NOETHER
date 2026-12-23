@@ -1,0 +1,2474 @@
+{
+  "schemaVersion": "noether.conservation.evidence.v1",
+  "artifactId": "hybrid-in-domain-e072-a24m-v1",
+  "title": "Parametric hybrid in-domain audit",
+  "status": "canonical",
+  "classifications": [
+    "measured_export",
+    "regenerated_reference",
+    "synthetic"
+  ],
+  "scenario": {
+    "id": "hybrid-in-domain-e072-a24m-v1",
+    "eccentricity": 0.72,
+    "semiMajorAxisM": 24414000,
+    "periapsisRadiusM": 6835920.000000001,
+    "apoapsisRadiusM": 41992080,
+    "periapsisAltitudeKm": 464.9200000000009,
+    "apoapsisAltitudeKm": 35621.08,
+    "physicalDomain": "exterior_orbit",
+    "trainingRelation": "in_domain",
+    "trainingBounds": {
+      "eccentricity": [
+        0,
+        0.8
+      ],
+      "semiMajorAxisM": [
+        6600000,
+        45000000
+      ]
+    }
+  },
+  "interval": {
+    "startMeanAnomalyRad": 0,
+    "endMeanAnomalyRad": 6.283185307179586,
+    "orbitCount": 1,
+    "traceSampleCount": 181
+  },
+  "sources": [
+    {
+      "id": "prior-parametric-kepler-export",
+      "classification": "measured_export",
+      "publicLabel": "MEASURED EXPORT · PRIOR FROZEN HYBRID WEIGHTS",
+      "priorWork": true,
+      "originalPath": "PINN/models/parametric_kepler.json",
+      "runtimePath": "/data/pinn/models/parametric_kepler.v1.json",
+      "sha256": "a50785ad9044d3eb3a61031e7e59b35cdd6f6807a47c4d31ebb3ddfd5168c8b7",
+      "method": "Forward inference using the exported PyTorch architecture: analytic Kepler baseline plus a bounded learned residual.",
+      "limitations": [
+        "The exact Kepler baseline is embedded; accuracy is not evidence that the neural network discovered gravity.",
+        "Training code records a NumPy generator seed but no explicit torch seed, so the prior training run is not fully reproducible."
+      ]
+    },
+    {
+      "id": "analytic-kepler-v1",
+      "classification": "regenerated_reference",
+      "publicLabel": "REGENERATED REFERENCE · ANALYTIC KEPLER",
+      "priorWork": false,
+      "originalPath": null,
+      "runtimePath": null,
+      "sha256": null,
+      "method": "Solve M = E - e sin(E) to 1e-14 in normalized two-body coordinates; convert with the named semi-major axis.",
+      "limitations": [
+        "Synthetic unperturbed point-mass two-body dynamics, not empirical Earth-orbit telemetry.",
+        "Earth is used only as a physical-domain radius check and display scale."
+      ]
+    },
+    {
+      "id": "synthetic-kepler-scenario-v1",
+      "classification": "synthetic",
+      "publicLabel": "SYNTHETIC ORBIT SCENARIO",
+      "priorWork": false,
+      "originalPath": null,
+      "runtimePath": null,
+      "sha256": null,
+      "method": "Deterministic normalized Kepler initial condition at periapsis.",
+      "limitations": [
+        "No drag, oblateness, third-body force, relativity, or measurement noise."
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "orbitFraction": 0,
+      "meanAnomalyRad": 0,
+      "modelPositionKm": [
+        6835.976255,
+        -0.337292
+      ],
+      "referencePositionKm": [
+        6835.92,
+        0
+      ],
+      "positionErrorKm": 0.341951
+    },
+    {
+      "orbitFraction": 0.005555556,
+      "meanAnomalyRad": 0.034906585,
+      "modelPositionKm": [
+        6648.859943,
+        2092.838927
+      ],
+      "referencePositionKm": [
+        6648.90982,
+        2093.03777
+      ],
+      "positionErrorKm": 0.205003
+    },
+    {
+      "orbitFraction": 0.011111111,
+      "meanAnomalyRad": 0.06981317,
+      "modelPositionKm": [
+        6117.504585,
+        4079.753685
+      ],
+      "referencePositionKm": [
+        6117.548735,
+        4079.751567
+      ],
+      "positionErrorKm": 0.0442
+    },
+    {
+      "orbitFraction": 0.016666667,
+      "meanAnomalyRad": 0.104719755,
+      "modelPositionKm": [
+        5313.963144,
+        5888.455205
+      ],
+      "referencePositionKm": [
+        5314.017904,
+        5888.370929
+      ],
+      "positionErrorKm": 0.100504
+    },
+    {
+      "orbitFraction": 0.022222222,
+      "meanAnomalyRad": 0.13962634,
+      "modelPositionKm": [
+        4320.313677,
+        7490.544281
+      ],
+      "referencePositionKm": [
+        4320.448752,
+        7490.350933
+      ],
+      "positionErrorKm": 0.235857
+    },
+    {
+      "orbitFraction": 0.027777778,
+      "meanAnomalyRad": 0.174532925,
+      "modelPositionKm": [
+        3206.560231,
+        8888.398596
+      ],
+      "referencePositionKm": [
+        3206.759647,
+        8888.121052
+      ],
+      "positionErrorKm": 0.341756
+    },
+    {
+      "orbitFraction": 0.033333333,
+      "meanAnomalyRad": 0.20943951,
+      "modelPositionKm": [
+        2024.097934,
+        10099.747308
+      ],
+      "referencePositionKm": [
+        2024.288951,
+        10099.421669
+      ],
+      "positionErrorKm": 0.37753
+    },
+    {
+      "orbitFraction": 0.038888889,
+      "meanAnomalyRad": 0.244346095,
+      "modelPositionKm": [
+        807.832657,
+        11147.173053
+      ],
+      "referencePositionKm": [
+        807.980209,
+        11146.791609
+      ],
+      "positionErrorKm": 0.408988
+    },
+    {
+      "orbitFraction": 0.044444444,
+      "meanAnomalyRad": 0.27925268,
+      "modelPositionKm": [
+        -419.539245,
+        12052.805737
+      ],
+      "referencePositionKm": [
+        -419.259816,
+        12052.359374
+      ],
+      "positionErrorKm": 0.526612
+    },
+    {
+      "orbitFraction": 0.05,
+      "meanAnomalyRad": 0.314159265,
+      "modelPositionKm": [
+        -1643.280217,
+        12836.337407
+      ],
+      "referencePositionKm": [
+        -1642.699037,
+        12835.838322
+      ],
+      "positionErrorKm": 0.766065
+    },
+    {
+      "orbitFraction": 0.055555556,
+      "meanAnomalyRad": 0.34906585,
+      "modelPositionKm": [
+        -2853.835347,
+        13514.591521
+      ],
+      "referencePositionKm": [
+        -2852.981615,
+        13514.06242
+      ],
+      "positionErrorKm": 1.004394
+    },
+    {
+      "orbitFraction": 0.061111111,
+      "meanAnomalyRad": 0.383972435,
+      "modelPositionKm": [
+        -4045.236136,
+        14101.700608
+      ],
+      "referencePositionKm": [
+        -4044.250697,
+        14101.150987
+      ],
+      "positionErrorKm": 1.128349
+    },
+    {
+      "orbitFraction": 0.066666667,
+      "meanAnomalyRad": 0.41887902,
+      "modelPositionKm": [
+        -5213.893939,
+        14609.444787
+      ],
+      "referencePositionKm": [
+        -5212.925723,
+        14608.876921
+      ],
+      "positionErrorKm": 1.122459
+    },
+    {
+      "orbitFraction": 0.072222222,
+      "meanAnomalyRad": 0.453785606,
+      "modelPositionKm": [
+        -6357.754956,
+        15047.636558
+      ],
+      "referencePositionKm": [
+        -6356.912298,
+        15047.060375
+      ],
+      "positionErrorKm": 1.020813
+    },
+    {
+      "orbitFraction": 0.077777778,
+      "meanAnomalyRad": 0.488692191,
+      "modelPositionKm": [
+        -7475.740468,
+        15424.498833
+      ],
+      "referencePositionKm": [
+        -7475.090351,
+        15423.922813
+      ],
+      "positionErrorKm": 0.868591
+    },
+    {
+      "orbitFraction": 0.083333333,
+      "meanAnomalyRad": 0.523598776,
+      "modelPositionKm": [
+        -8567.411179,
+        15746.957865
+      ],
+      "referencePositionKm": [
+        -8566.980145,
+        15746.384276
+      ],
+      "positionErrorKm": 0.717492
+    },
+    {
+      "orbitFraction": 0.088888889,
+      "meanAnomalyRad": 0.558505361,
+      "modelPositionKm": [
+        -9632.747799,
+        16020.874249
+      ],
+      "referencePositionKm": [
+        -9632.522374,
+        16020.305341
+      ],
+      "positionErrorKm": 0.611942
+    },
+    {
+      "orbitFraction": 0.094444444,
+      "meanAnomalyRad": 0.593411946,
+      "modelPositionKm": [
+        -10671.98997,
+        16251.246393
+      ],
+      "referencePositionKm": [
+        -10671.932025,
+        16250.681382
+      ],
+      "positionErrorKm": 0.567975
+    },
+    {
+      "orbitFraction": 0.1,
+      "meanAnomalyRad": 0.628318531,
+      "modelPositionKm": [
+        -11685.535093,
+        16442.371285
+      ],
+      "referencePositionKm": [
+        -11685.60045,
+        16441.797776
+      ],
+      "positionErrorKm": 0.577222
+    },
+    {
+      "orbitFraction": 0.105555556,
+      "meanAnomalyRad": 0.663225116,
+      "modelPositionKm": [
+        -12673.883596,
+        16597.956747
+      ],
+      "referencePositionKm": [
+        -12674.029285,
+        16597.353932
+      ],
+      "positionErrorKm": 0.620171
+    },
+    {
+      "orbitFraction": 0.111111111,
+      "meanAnomalyRad": 0.698131701,
+      "modelPositionKm": [
+        -13637.609308,
+        16721.209691
+      ],
+      "referencePositionKm": [
+        -13637.785634,
+        16720.562688
+      ],
+      "positionErrorKm": 0.6706
+    },
+    {
+      "orbitFraction": 0.116666667,
+      "meanAnomalyRad": 0.733038286,
+      "modelPositionKm": [
+        -14577.334399,
+        16814.922408
+      ],
+      "referencePositionKm": [
+        -14577.471616,
+        16814.230323
+      ],
+      "positionErrorKm": 0.705557
+    },
+    {
+      "orbitFraction": 0.122222222,
+      "meanAnomalyRad": 0.767944871,
+      "modelPositionKm": [
+        -15493.690316,
+        16881.551863
+      ],
+      "referencePositionKm": [
+        -15493.703673,
+        16880.821315
+      ],
+      "positionErrorKm": 0.73067
+    },
+    {
+      "orbitFraction": 0.127777778,
+      "meanAnomalyRad": 0.802851456,
+      "modelPositionKm": [
+        -16387.277672,
+        16923.275455
+      ],
+      "referencePositionKm": [
+        -16387.09859,
+        16922.511055
+      ],
+      "positionErrorKm": 0.785097
+    },
+    {
+      "orbitFraction": 0.133333333,
+      "meanAnomalyRad": 0.837758041,
+      "modelPositionKm": [
+        -17258.656722,
+        16942.026687
+      ],
+      "referencePositionKm": [
+        -17258.264157,
+        16941.229011
+      ],
+      "positionErrorKm": 0.889041
+    },
+    {
+      "orbitFraction": 0.138888889,
+      "meanAnomalyRad": 0.872664626,
+      "modelPositionKm": [
+        -18108.367231,
+        16939.52233
+      ],
+      "referencePositionKm": [
+        -18107.793034,
+        16938.694298
+      ],
+      "positionErrorKm": 1.00764
+    },
+    {
+      "orbitFraction": 0.144444444,
+      "meanAnomalyRad": 0.907571211,
+      "modelPositionKm": [
+        -18936.948644,
+        16917.291088
+      ],
+      "referencePositionKm": [
+        -18936.258876,
+        16916.445139
+      ],
+      "positionErrorKm": 1.091517
+    },
+    {
+      "orbitFraction": 0.15,
+      "meanAnomalyRad": 0.942477796,
+      "modelPositionKm": [
+        -19744.945598,
+        16876.706961
+      ],
+      "referencePositionKm": [
+        -19744.214008,
+        16875.863431
+      ],
+      "positionErrorKm": 1.116587
+    },
+    {
+      "orbitFraction": 0.155555556,
+      "meanAnomalyRad": 0.977384381,
+      "modelPositionKm": [
+        -20532.902483,
+        16819.017692
+      ],
+      "referencePositionKm": [
+        -20532.188198,
+        16818.195331
+      ],
+      "positionErrorKm": 1.089257
+    },
+    {
+      "orbitFraction": 0.161111111,
+      "meanAnomalyRad": 1.012290966,
+      "modelPositionKm": [
+        -21301.35261,
+        16745.361181
+      ],
+      "referencePositionKm": [
+        -21300.688179,
+        16744.568595
+      ],
+      "positionErrorKm": 1.034245
+    },
+    {
+      "orbitFraction": 0.166666667,
+      "meanAnomalyRad": 1.047197551,
+      "modelPositionKm": [
+        -22050.805471,
+        16656.774454
+      ],
+      "referencePositionKm": [
+        -22050.197697,
+        16656.007269
+      ],
+      "positionErrorKm": 0.978755
+    },
+    {
+      "orbitFraction": 0.172222222,
+      "meanAnomalyRad": 1.082104136,
+      "modelPositionKm": [
+        -22781.737971,
+        16554.20102
+      ],
+      "referencePositionKm": [
+        -22781.177905,
+        16553.444191
+      ],
+      "positionErrorKm": 0.941521
+    },
+    {
+      "orbitFraction": 0.177777778,
+      "meanAnomalyRad": 1.117010721,
+      "modelPositionKm": [
+        -23494.594582,
+        16438.497702
+      ],
+      "referencePositionKm": [
+        -23494.067989,
+        16437.731674
+      ],
+      "positionErrorKm": 0.929569
+    },
+    {
+      "orbitFraction": 0.183333333,
+      "meanAnomalyRad": 1.151917306,
+      "modelPositionKm": [
+        -24189.79334,
+        16310.441614
+      ],
+      "referencePositionKm": [
+        -24189.285949,
+        16309.650685
+      ],
+      "positionErrorKm": 0.939688
+    },
+    {
+      "orbitFraction": 0.188888889,
+      "meanAnomalyRad": 1.186823891,
+      "modelPositionKm": [
+        -24867.729207,
+        16170.739637
+      ],
+      "referencePositionKm": [
+        -24867.229456,
+        16169.918766
+      ],
+      "positionErrorKm": 0.961031
+    },
+    {
+      "orbitFraction": 0.194444444,
+      "meanAnomalyRad": 1.221730476,
+      "modelPositionKm": [
+        -25528.771999,
+        16020.041012
+      ],
+      "referencePositionKm": [
+        -25528.276763,
+        16019.196884
+      ],
+      "positionErrorKm": 0.978678
+    },
+    {
+      "orbitFraction": 0.2,
+      "meanAnomalyRad": 1.256637061,
+      "modelPositionKm": [
+        -26173.268002,
+        15858.948955
+      ],
+      "referencePositionKm": [
+        -26172.787626,
+        15858.095393
+      ],
+      "positionErrorKm": 0.979453
+    },
+    {
+      "orbitFraction": 0.205555556,
+      "meanAnomalyRad": 1.291543646,
+      "modelPositionKm": [
+        -26801.551552,
+        15688.026979
+      ],
+      "referencePositionKm": [
+        -26801.104222,
+        15687.179238
+      ],
+      "positionErrorKm": 0.958524
+    },
+    {
+      "orbitFraction": 0.211111111,
+      "meanAnomalyRad": 1.326450232,
+      "modelPositionKm": [
+        -27413.954816,
+        15507.801412
+      ],
+      "referencePositionKm": [
+        -27413.552043,
+        15506.972501
+      ],
+      "positionErrorKm": 0.921585
+    },
+    {
+      "orbitFraction": 0.216666667,
+      "meanAnomalyRad": 1.361356817,
+      "modelPositionKm": [
+        -28010.804374,
+        15318.763591
+      ],
+      "referencePositionKm": [
+        -28010.440761,
+        15317.962409
+      ],
+      "positionErrorKm": 0.879834
+    },
+    {
+      "orbitFraction": 0.222222222,
+      "meanAnomalyRad": 1.396263402,
+      "modelPositionKm": [
+        -28592.408796,
+        15121.372688
+      ],
+      "referencePositionKm": [
+        -28592.065063,
+        15120.602858
+      ],
+      "positionErrorKm": 0.843084
+    },
+    {
+      "orbitFraction": 0.227777778,
+      "meanAnomalyRad": 1.431169987,
+      "modelPositionKm": [
+        -29159.04987,
+        14916.058559
+      ],
+      "referencePositionKm": [
+        -29158.705441,
+        14915.317529
+      ],
+      "positionErrorKm": 0.817164
+    },
+    {
+      "orbitFraction": 0.233333333,
+      "meanAnomalyRad": 1.466076572,
+      "modelPositionKm": [
+        -29710.986172,
+        14703.22358
+      ],
+      "referencePositionKm": [
+        -29710.628944,
+        14702.50266
+      ],
+      "positionErrorKm": 0.804573
+    },
+    {
+      "orbitFraction": 0.238888889,
+      "meanAnomalyRad": 1.500983157,
+      "modelPositionKm": [
+        -30248.464057,
+        14483.243328
+      ],
+      "referencePositionKm": [
+        -30248.089888,
+        14482.529496
+      ],
+      "positionErrorKm": 0.805952
+    },
+    {
+      "orbitFraction": 0.244444444,
+      "meanAnomalyRad": 1.535889742,
+      "modelPositionKm": [
+        -30771.724669,
+        14256.467298
+      ],
+      "referencePositionKm": [
+        -30771.330524,
+        14255.746492
+      ],
+      "positionErrorKm": 0.821531
+    },
+    {
+      "orbitFraction": 0.25,
+      "meanAnomalyRad": 1.570796327,
+      "modelPositionKm": [
+        -31281.002854,
+        14023.220263
+      ],
+      "referencePositionKm": [
+        -31280.581671,
+        14022.481266
+      ],
+      "positionErrorKm": 0.850595
+    },
+    {
+      "orbitFraction": 0.255555556,
+      "meanAnomalyRad": 1.605702912,
+      "modelPositionKm": [
+        -31776.521857,
+        13783.803813
+      ],
+      "referencePositionKm": [
+        -31776.063308,
+        13783.042361
+      ],
+      "positionErrorKm": 0.888862
+    },
+    {
+      "orbitFraction": 0.261111111,
+      "meanAnomalyRad": 1.640609497,
+      "modelPositionKm": [
+        -32258.488885,
+        13538.498476
+      ],
+      "referencePositionKm": [
+        -32257.985126,
+        13537.720826
+      ],
+      "positionErrorKm": 0.926559
+    },
+    {
+      "orbitFraction": 0.266666667,
+      "meanAnomalyRad": 1.675516082,
+      "modelPositionKm": [
+        -32727.094911,
+        13287.568637
+      ],
+      "referencePositionKm": [
+        -32726.547052,
+        13286.791633
+      ],
+      "positionErrorKm": 0.950729
+    },
+    {
+      "orbitFraction": 0.272222222,
+      "meanAnomalyRad": 1.710422667,
+      "modelPositionKm": [
+        -33182.520284,
+        13031.270522
+      ],
+      "referencePositionKm": [
+        -33181.939734,
+        13030.514966
+      ],
+      "positionErrorKm": 0.952839
+    },
+    {
+      "orbitFraction": 0.277777778,
+      "meanAnomalyRad": 1.745329252,
+      "modelPositionKm": [
+        -33624.943153,
+        12769.857484
+      ],
+      "referencePositionKm": [
+        -33624.345002,
+        12769.137382
+      ],
+      "positionErrorKm": 0.936126
+    },
+    {
+      "orbitFraction": 0.283333333,
+      "meanAnomalyRad": 1.780235837,
+      "modelPositionKm": [
+        -34054.542089,
+        12503.57741
+      ],
+      "referencePositionKm": [
+        -34053.93629,
+        12502.892863
+      ],
+      "positionErrorKm": 0.914111
+    },
+    {
+      "orbitFraction": 0.288888889,
+      "meanAnomalyRad": 1.815142422,
+      "modelPositionKm": [
+        -34471.489131,
+        12232.666407
+      ],
+      "referencePositionKm": [
+        -34470.879039,
+        12232.003775
+      ],
+      "positionErrorKm": 0.900718
+    },
+    {
+      "orbitFraction": 0.294444444,
+      "meanAnomalyRad": 1.850049007,
+      "modelPositionKm": [
+        -34875.943252,
+        11957.345384
+      ],
+      "referencePositionKm": [
+        -34875.331074,
+        11956.68174
+      ],
+      "positionErrorKm": 0.902877
+    },
+    {
+      "orbitFraction": 0.3,
+      "meanAnomalyRad": 1.884955592,
+      "modelPositionKm": [
+        -35268.053542,
+        11677.819864
+      ],
+      "referencePositionKm": [
+        -35267.442949,
+        11677.128426
+      ],
+      "positionErrorKm": 0.922448
+    },
+    {
+      "orbitFraction": 0.305555556,
+      "meanAnomalyRad": 1.919862177,
+      "modelPositionKm": [
+        -35647.966637,
+        11394.280919
+      ],
+      "referencePositionKm": [
+        -35647.358281,
+        11393.53628
+      ],
+      "positionErrorKm": 0.961553
+    },
+    {
+      "orbitFraction": 0.311111111,
+      "meanAnomalyRad": 1.954768762,
+      "modelPositionKm": [
+        -36015.828483,
+        11106.906892
+      ],
+      "referencePositionKm": [
+        -36015.214053,
+        11106.089188
+      ],
+      "positionErrorKm": 1.022822
+    },
+    {
+      "orbitFraction": 0.316666667,
+      "meanAnomalyRad": 1.989675347,
+      "modelPositionKm": [
+        -36371.778881,
+        10815.865939
+      ],
+      "referencePositionKm": [
+        -36371.140901,
+        10814.96309
+      ],
+      "positionErrorKm": 1.105511
+    },
+    {
+      "orbitFraction": 0.322222222,
+      "meanAnomalyRad": 2.024581932,
+      "modelPositionKm": [
+        -36715.944502,
+        10521.318572
+      ],
+      "referencePositionKm": [
+        -36715.263387,
+        10520.326535
+      ],
+      "positionErrorKm": 1.203351
+    },
+    {
+      "orbitFraction": 0.327777778,
+      "meanAnomalyRad": 2.059488517,
+      "modelPositionKm": [
+        -37048.436557,
+        10223.419291
+      ],
+      "referencePositionKm": [
+        -37047.700248,
+        10222.341203
+      ],
+      "positionErrorKm": 1.305535
+    },
+    {
+      "orbitFraction": 0.333333333,
+      "meanAnomalyRad": 2.094395102,
+      "modelPositionKm": [
+        -37369.354935,
+        9922.317072
+      ],
+      "referencePositionKm": [
+        -37368.564632,
+        9921.162377
+      ],
+      "positionErrorKm": 1.399249
+    },
+    {
+      "orbitFraction": 0.338888889,
+      "meanAnomalyRad": 2.129301687,
+      "modelPositionKm": [
+        -37678.795624,
+        9618.155501
+      ],
+      "referencePositionKm": [
+        -37677.964319,
+        9616.939385
+      ],
+      "positionErrorKm": 1.473095
+    },
+    {
+      "orbitFraction": 0.344444444,
+      "meanAnomalyRad": 2.164208272,
+      "modelPositionKm": [
+        -37976.856254,
+        9311.073738
+      ],
+      "referencePositionKm": [
+        -37976.001927,
+        9309.816006
+      ],
+      "positionErrorKm": 1.520448
+    },
+    {
+      "orbitFraction": 0.35,
+      "meanAnomalyRad": 2.199114858,
+      "modelPositionKm": [
+        -38263.636597,
+        9001.208564
+      ],
+      "referencePositionKm": [
+        -38262.775109,
+        8999.930849
+      ],
+      "positionErrorKm": 1.541012
+    },
+    {
+      "orbitFraction": 0.355555556,
+      "meanAnomalyRad": 2.234021443,
+      "modelPositionKm": [
+        -38539.234592,
+        8688.696371
+      ],
+      "referencePositionKm": [
+        -38538.376728,
+        8687.417704
+      ],
+      "positionErrorKm": 1.539779
+    },
+    {
+      "orbitFraction": 0.361111111,
+      "meanAnomalyRad": 2.268928028,
+      "modelPositionKm": [
+        -38803.741482,
+        8373.673741
+      ],
+      "referencePositionKm": [
+        -38802.895032,
+        8372.405864
+      ],
+      "positionErrorKm": 1.524464
+    },
+    {
+      "orbitFraction": 0.366666667,
+      "meanAnomalyRad": 2.303834613,
+      "modelPositionKm": [
+        -39057.240413,
+        8056.275762
+      ],
+      "referencePositionKm": [
+        -39056.41381,
+        8055.020436
+      ],
+      "positionErrorKm": 1.503036
+    },
+    {
+      "orbitFraction": 0.372222222,
+      "meanAnomalyRad": 2.338741198,
+      "modelPositionKm": [
+        -39299.809859,
+        7736.632299
+      ],
+      "referencePositionKm": [
+        -39299.01254,
+        7735.382619
+      ],
+      "positionErrorKm": 1.482369
+    },
+    {
+      "orbitFraction": 0.377777778,
+      "meanAnomalyRad": 2.373647783,
+      "modelPositionKm": [
+        -39531.528079,
+        7414.864991
+      ],
+      "referencePositionKm": [
+        -39530.766529,
+        7413.609971
+      ],
+      "positionErrorKm": 1.468003
+    },
+    {
+      "orbitFraction": 0.383333333,
+      "meanAnomalyRad": 2.408554368,
+      "modelPositionKm": [
+        -39752.47365,
+        7091.087451
+      ],
+      "referencePositionKm": [
+        -39751.74704,
+        7089.816661
+      ],
+      "positionErrorKm": 1.463854
+    },
+    {
+      "orbitFraction": 0.388888889,
+      "meanAnomalyRad": 2.443460953,
+      "modelPositionKm": [
+        -39962.721802,
+        6765.407649
+      ],
+      "referencePositionKm": [
+        -39962.021418,
+        6764.1137
+      ],
+      "positionErrorKm": 1.471341
+    },
+    {
+      "orbitFraction": 0.394444444,
+      "meanAnomalyRad": 2.478367538,
+      "modelPositionKm": [
+        -40162.34043,
+        6437.930428
+      ],
+      "referencePositionKm": [
+        -40161.653197,
+        6436.609158
+      ],
+      "positionErrorKm": 1.489309
+    },
+    {
+      "orbitFraction": 0.4,
+      "meanAnomalyRad": 2.513274123,
+      "modelPositionKm": [
+        -40351.388906,
+        6108.759453
+      ],
+      "referencePositionKm": [
+        -40350.702208,
+        6107.40838
+      ],
+      "positionErrorKm": 1.51557
+    },
+    {
+      "orbitFraction": 0.405555556,
+      "meanAnomalyRad": 2.548180708,
+      "modelPositionKm": [
+        -40529.919813,
+        5777.998196
+      ],
+      "referencePositionKm": [
+        -40529.224677,
+        5776.614172
+      ],
+      "positionErrorKm": 1.548786
+    },
+    {
+      "orbitFraction": 0.411111111,
+      "meanAnomalyRad": 2.583087293,
+      "modelPositionKm": [
+        -40697.981594,
+        5445.749187
+      ],
+      "referencePositionKm": [
+        -40697.273314,
+        5444.326993
+      ],
+      "positionErrorKm": 1.588804
+    },
+    {
+      "orbitFraction": 0.416666667,
+      "meanAnomalyRad": 2.617993878,
+      "modelPositionKm": [
+        -40855.62046,
+        5112.111222
+      ],
+      "referencePositionKm": [
+        -40854.897398,
+        5110.645127
+      ],
+      "positionErrorKm": 1.634702
+    },
+    {
+      "orbitFraction": 0.422222222,
+      "meanAnomalyRad": 2.652900463,
+      "modelPositionKm": [
+        -41002.881503,
+        4777.176246
+      ],
+      "referencePositionKm": [
+        -41002.142858,
+        4775.664852
+      ],
+      "positionErrorKm": 1.682232
+    },
+    {
+      "orbitFraction": 0.427777778,
+      "meanAnomalyRad": 2.687807048,
+      "modelPositionKm": [
+        -41139.809282,
+        4441.029278
+      ],
+      "referencePositionKm": [
+        -41139.05234,
+        4439.4806
+      ],
+      "positionErrorKm": 1.723765
+    },
+    {
+      "orbitFraction": 0.433333333,
+      "meanAnomalyRad": 2.722713633,
+      "modelPositionKm": [
+        -41266.447263,
+        4103.753079
+      ],
+      "referencePositionKm": [
+        -41265.665275,
+        4102.185104
+      ],
+      "positionErrorKm": 1.752155
+    },
+    {
+      "orbitFraction": 0.438888889,
+      "meanAnomalyRad": 2.757620218,
+      "modelPositionKm": [
+        -41382.83601,
+        3765.434953
+      ],
+      "referencePositionKm": [
+        -41382.017943,
+        3763.869553
+      ],
+      "positionErrorKm": 1.76627
+    },
+    {
+      "orbitFraction": 0.444444444,
+      "meanAnomalyRad": 2.792526803,
+      "modelPositionKm": [
+        -41489.011156,
+        3426.170377
+      ],
+      "referencePositionKm": [
+        -41488.143522,
+        3424.623721
+      ],
+      "positionErrorKm": 1.773395
+    },
+    {
+      "orbitFraction": 0.45,
+      "meanAnomalyRad": 2.827433388,
+      "modelPositionKm": [
+        -41585.002498,
+        3086.060528
+      ],
+      "referencePositionKm": [
+        -41584.072144,
+        3084.536111
+      ],
+      "positionErrorKm": 1.785891
+    },
+    {
+      "orbitFraction": 0.455555556,
+      "meanAnomalyRad": 2.862339973,
+      "modelPositionKm": [
+        -41670.834774,
+        2745.205939
+      ],
+      "referencePositionKm": [
+        -41669.830939,
+        2743.694078
+      ],
+      "positionErrorKm": 1.814776
+    },
+    {
+      "orbitFraction": 0.461111111,
+      "meanAnomalyRad": 2.897246558,
+      "modelPositionKm": [
+        -41746.529197,
+        2403.700674
+      ],
+      "referencePositionKm": [
+        -41745.444072,
+        2402.183958
+      ],
+      "positionErrorKm": 1.864919
+    },
+    {
+      "orbitFraction": 0.466666667,
+      "meanAnomalyRad": 2.932153143,
+      "modelPositionKm": [
+        -41812.103882,
+        2061.629726
+      ],
+      "referencePositionKm": [
+        -41810.932784,
+        2060.091192
+      ],
+      "positionErrorKm": 1.933535
+    },
+    {
+      "orbitFraction": 0.472222222,
+      "meanAnomalyRad": 2.967059728,
+      "modelPositionKm": [
+        -41867.572102,
+        1719.069767
+      ],
+      "referencePositionKm": [
+        -41866.315421,
+        1717.50044
+      ],
+      "positionErrorKm": 2.010481
+    },
+    {
+      "orbitFraction": 0.477777778,
+      "meanAnomalyRad": 3.001966313,
+      "modelPositionKm": [
+        -41912.940292,
+        1376.092176
+      ],
+      "referencePositionKm": [
+        -41911.607462,
+        1374.495701
+      ],
+      "positionErrorKm": 2.079704
+    },
+    {
+      "orbitFraction": 0.483333333,
+      "meanAnomalyRad": 3.036872898,
+      "modelPositionKm": [
+        -41948.209812,
+        1032.767653
+      ],
+      "referencePositionKm": [
+        -41946.821538,
+        1031.160426
+      ],
+      "positionErrorKm": 2.123791
+    },
+    {
+      "orbitFraction": 0.488888889,
+      "meanAnomalyRad": 3.071779484,
+      "modelPositionKm": [
+        -41973.383317,
+        689.171659
+      ],
+      "referencePositionKm": [
+        -41971.967457,
+        687.577628
+      ],
+      "positionErrorKm": 2.13204
+    },
+    {
+      "orbitFraction": 0.494444444,
+      "meanAnomalyRad": 3.106686069,
+      "modelPositionKm": [
+        -41988.470488,
+        345.388282
+      ],
+      "referencePositionKm": [
+        -41987.052213,
+        343.829996
+      ],
+      "positionErrorKm": 2.107073
+    },
+    {
+      "orbitFraction": 0.5,
+      "meanAnomalyRad": 3.141592654,
+      "modelPositionKm": [
+        -41993.486643,
+        1.509333
+      ],
+      "referencePositionKm": [
+        -41992.08,
+        0
+      ],
+      "positionErrorKm": 2.063185
+    },
+    {
+      "orbitFraction": 0.505555556,
+      "meanAnomalyRad": 3.176499239,
+      "modelPositionKm": [
+        -41988.444786,
+        -342.371152
+      ],
+      "referencePositionKm": [
+        -41987.052213,
+        -343.829996
+      ],
+      "positionErrorKm": 2.0168
+    },
+    {
+      "orbitFraction": 0.511111111,
+      "meanAnomalyRad": 3.211405824,
+      "modelPositionKm": [
+        -41973.349762,
+        -686.162001
+      ],
+      "referencePositionKm": [
+        -41971.967457,
+        -687.577628
+      ],
+      "positionErrorKm": 1.978577
+    },
+    {
+      "orbitFraction": 0.516666667,
+      "meanAnomalyRad": 3.246312409,
+      "modelPositionKm": [
+        -41948.199548,
+        -1029.776023
+      ],
+      "referencePositionKm": [
+        -41946.821538,
+        -1031.160426
+      ],
+      "positionErrorKm": 1.953327
+    },
+    {
+      "orbitFraction": 0.522222222,
+      "meanAnomalyRad": 3.281218994,
+      "modelPositionKm": [
+        -41912.988859,
+        -1373.128848
+      ],
+      "referencePositionKm": [
+        -41911.607462,
+        -1374.495701
+      ],
+      "positionErrorKm": 1.943334
+    },
+    {
+      "orbitFraction": 0.527777778,
+      "meanAnomalyRad": 3.316125579,
+      "modelPositionKm": [
+        -41867.709552,
+        -1716.137522
+      ],
+      "referencePositionKm": [
+        -41866.315421,
+        -1717.50044
+      ],
+      "positionErrorKm": 1.949653
+    },
+    {
+      "orbitFraction": 0.533333333,
+      "meanAnomalyRad": 3.351032164,
+      "modelPositionKm": [
+        -41812.348386,
+        -2058.718979
+      ],
+      "referencePositionKm": [
+        -41810.932784,
+        -2060.091192
+      ],
+      "positionErrorKm": 1.971522
+    },
+    {
+      "orbitFraction": 0.538888889,
+      "meanAnomalyRad": 3.385938749,
+      "modelPositionKm": [
+        -41746.886097,
+        -2400.788947
+      ],
+      "referencePositionKm": [
+        -41745.444072,
+        -2402.183958
+      ],
+      "positionErrorKm": 2.006363
+    },
+    {
+      "orbitFraction": 0.544444444,
+      "meanAnomalyRad": 3.420845334,
+      "modelPositionKm": [
+        -41671.2995,
+        -2742.262321
+      ],
+      "referencePositionKm": [
+        -41669.830939,
+        -2743.694078
+      ],
+      "positionErrorKm": 2.050999
+    },
+    {
+      "orbitFraction": 0.55,
+      "meanAnomalyRad": 3.455751919,
+      "modelPositionKm": [
+        -41585.564573,
+        -3083.054747
+      ],
+      "referencePositionKm": [
+        -41584.072144,
+        -3084.536111
+      ],
+      "positionErrorKm": 2.102803
+    },
+    {
+      "orbitFraction": 0.555555556,
+      "meanAnomalyRad": 3.490658504,
+      "modelPositionKm": [
+        -41489.657447,
+        -3423.083809
+      ],
+      "referencePositionKm": [
+        -41488.143522,
+        -3424.623721
+      ],
+      "positionErrorKm": 2.159467
+    },
+    {
+      "orbitFraction": 0.561111111,
+      "meanAnomalyRad": 3.525565089,
+      "modelPositionKm": [
+        -41383.552298,
+        -3762.268568
+      ],
+      "referencePositionKm": [
+        -41382.017943,
+        -3763.869553
+      ],
+      "positionErrorKm": 2.217521
+    },
+    {
+      "orbitFraction": 0.566666667,
+      "meanAnomalyRad": 3.560471674,
+      "modelPositionKm": [
+        -41267.21807,
+        -4100.527455
+      ],
+      "referencePositionKm": [
+        -41265.665275,
+        -4102.185104
+      ],
+      "positionErrorKm": 2.271337
+    },
+    {
+      "orbitFraction": 0.572222222,
+      "meanAnomalyRad": 3.595378259,
+      "modelPositionKm": [
+        -41140.617738,
+        -4437.775578
+      ],
+      "referencePositionKm": [
+        -41139.05234,
+        -4439.4806
+      ],
+      "positionErrorKm": 2.314642
+    },
+    {
+      "orbitFraction": 0.577777778,
+      "meanAnomalyRad": 3.630284844,
+      "modelPositionKm": [
+        -41003.71197,
+        -4773.922869
+      ],
+      "referencePositionKm": [
+        -41002.142858,
+        -4775.664852
+      ],
+      "positionErrorKm": 2.344487
+    },
+    {
+      "orbitFraction": 0.583333333,
+      "meanAnomalyRad": 3.665191429,
+      "modelPositionKm": [
+        -40856.464606,
+        -5108.874217
+      ],
+      "referencePositionKm": [
+        -40854.897398,
+        -5110.645127
+      ],
+      "positionErrorKm": 2.364796
+    },
+    {
+      "orbitFraction": 0.588888889,
+      "meanAnomalyRad": 3.700098014,
+      "modelPositionKm": [
+        -40698.845038,
+        -5442.531607
+      ],
+      "referencePositionKm": [
+        -40697.273314,
+        -5444.326993
+      ],
+      "positionErrorKm": 2.386153
+    },
+    {
+      "orbitFraction": 0.594444444,
+      "meanAnomalyRad": 3.735004599,
+      "modelPositionKm": [
+        -40530.824224,
+        -5774.796837
+      ],
+      "referencePositionKm": [
+        -40529.224677,
+        -5776.614172
+      ],
+      "positionErrorKm": 2.421003
+    },
+    {
+      "orbitFraction": 0.6,
+      "meanAnomalyRad": 3.769911184,
+      "modelPositionKm": [
+        -40352.365272,
+        -6105.573004
+      ],
+      "referencePositionKm": [
+        -40350.702208,
+        -6107.40838
+      ],
+      "positionErrorKm": 2.476769
+    },
+    {
+      "orbitFraction": 0.605555556,
+      "meanAnomalyRad": 3.804817769,
+      "modelPositionKm": [
+        -40163.414924,
+        -6434.76376
+      ],
+      "referencePositionKm": [
+        -40161.653197,
+        -6436.609158
+      ],
+      "positionErrorKm": 2.551308
+    },
+    {
+      "orbitFraction": 0.611111111,
+      "meanAnomalyRad": 3.839724354,
+      "modelPositionKm": [
+        -39963.903329,
+        -6762.270441
+      ],
+      "referencePositionKm": [
+        -39962.021418,
+        -6764.1137
+      ],
+      "positionErrorKm": 2.634234
+    },
+    {
+      "orbitFraction": 0.616666667,
+      "meanAnomalyRad": 3.874630939,
+      "modelPositionKm": [
+        -39753.752178,
+        -7087.988688
+      ],
+      "referencePositionKm": [
+        -39751.74704,
+        -7089.816661
+      ],
+      "positionErrorKm": 2.713313
+    },
+    {
+      "orbitFraction": 0.622222222,
+      "meanAnomalyRad": 3.909537524,
+      "modelPositionKm": [
+        -39532.883406,
+        -7411.807364
+      ],
+      "referencePositionKm": [
+        -39530.766529,
+        -7413.609971
+      ],
+      "positionErrorKm": 2.780389
+    },
+    {
+      "orbitFraction": 0.627777778,
+      "meanAnomalyRad": 3.94444411,
+      "modelPositionKm": [
+        -39301.221571,
+        -7733.611005
+      ],
+      "referencePositionKm": [
+        -39299.01254,
+        -7735.382619
+      ],
+      "positionErrorKm": 2.831684
+    },
+    {
+      "orbitFraction": 0.633333333,
+      "meanAnomalyRad": 3.979350695,
+      "modelPositionKm": [
+        -39058.691153,
+        -8053.282953
+      ],
+      "referencePositionKm": [
+        -39056.41381,
+        -8055.020436
+      ],
+      "positionErrorKm": 2.864461
+    },
+    {
+      "orbitFraction": 0.638888889,
+      "meanAnomalyRad": 4.01425728,
+      "modelPositionKm": [
+        -38805.215792,
+        -8370.704844
+      ],
+      "referencePositionKm": [
+        -38802.895032,
+        -8372.405864
+      ],
+      "positionErrorKm": 2.877394
+    },
+    {
+      "orbitFraction": 0.644444444,
+      "meanAnomalyRad": 4.049163865,
+      "modelPositionKm": [
+        -38540.722094,
+        -8685.752765
+      ],
+      "referencePositionKm": [
+        -38538.376728,
+        -8687.417704
+      ],
+      "positionErrorKm": 2.876241
+    },
+    {
+      "orbitFraction": 0.65,
+      "meanAnomalyRad": 4.08407045,
+      "modelPositionKm": [
+        -38265.141092,
+        -8998.295603
+      ],
+      "referencePositionKm": [
+        -38262.775109,
+        -8999.930849
+      ],
+      "positionErrorKm": 2.876092
+    },
+    {
+      "orbitFraction": 0.655555556,
+      "meanAnomalyRad": 4.118977035,
+      "modelPositionKm": [
+        -37978.400955,
+        -9308.198123
+      ],
+      "referencePositionKm": [
+        -37976.001927,
+        -9309.816006
+      ],
+      "positionErrorKm": 2.893593
+    },
+    {
+      "orbitFraction": 0.661111111,
+      "meanAnomalyRad": 4.15388362,
+      "modelPositionKm": [
+        -37680.416658,
+        -9615.324274
+      ],
+      "referencePositionKm": [
+        -37677.964319,
+        -9616.939385
+      ],
+      "positionErrorKm": 2.936418
+    },
+    {
+      "orbitFraction": 0.666666667,
+      "meanAnomalyRad": 4.188790205,
+      "modelPositionKm": [
+        -37371.08592,
+        -9919.537105
+      ],
+      "referencePositionKm": [
+        -37368.564632,
+        -9921.162377
+      ],
+      "positionErrorKm": 2.999734
+    },
+    {
+      "orbitFraction": 0.672222222,
+      "meanAnomalyRad": 4.22369679,
+      "modelPositionKm": [
+        -37050.292617,
+        -10220.696745
+      ],
+      "referencePositionKm": [
+        -37047.700248,
+        -10222.341203
+      ],
+      "positionErrorKm": 3.069954
+    },
+    {
+      "orbitFraction": 0.677777778,
+      "meanAnomalyRad": 4.258603375,
+      "modelPositionKm": [
+        -36717.914515,
+        -10518.658758
+      ],
+      "referencePositionKm": [
+        -36715.263387,
+        -10520.326535
+      ],
+      "positionErrorKm": 3.132085
+    },
+    {
+      "orbitFraction": 0.683333333,
+      "meanAnomalyRad": 4.29350996,
+      "modelPositionKm": [
+        -36373.832028,
+        -10813.272743
+      ],
+      "referencePositionKm": [
+        -36371.140901,
+        -10814.96309
+      ],
+      "positionErrorKm": 3.177961
+    },
+    {
+      "orbitFraction": 0.688888889,
+      "meanAnomalyRad": 4.328416545,
+      "modelPositionKm": [
+        -36017.932111,
+        -11104.380366
+      ],
+      "referencePositionKm": [
+        -36015.214053,
+        -11106.089188
+      ],
+      "positionErrorKm": 3.210594
+    },
+    {
+      "orbitFraction": 0.694444444,
+      "meanAnomalyRad": 4.36332313,
+      "modelPositionKm": [
+        -35650.102589,
+        -11391.814462
+      ],
+      "referencePositionKm": [
+        -35647.358281,
+        -11393.53628
+      ],
+      "positionErrorKm": 3.239735
+    },
+    {
+      "orbitFraction": 0.7,
+      "meanAnomalyRad": 4.398229715,
+      "modelPositionKm": [
+        -35270.221017,
+        -11675.400914
+      ],
+      "referencePositionKm": [
+        -35267.442949,
+        -11677.128426
+      ],
+      "positionErrorKm": 3.271385
+    },
+    {
+      "orbitFraction": 0.705555556,
+      "meanAnomalyRad": 4.4331363,
+      "modelPositionKm": [
+        -34878.147931,
+        -11954.960284
+      ],
+      "referencePositionKm": [
+        -34875.331074,
+        -11956.68174
+      ],
+      "positionErrorKm": 3.301227
+    },
+    {
+      "orbitFraction": 0.711111111,
+      "meanAnomalyRad": 4.468042885,
+      "modelPositionKm": [
+        -34473.730683,
+        -12230.304707
+      ],
+      "referencePositionKm": [
+        -34470.879039,
+        -12232.003775
+      ],
+      "positionErrorKm": 3.319444
+    },
+    {
+      "orbitFraction": 0.716666667,
+      "meanAnomalyRad": 4.50294947,
+      "modelPositionKm": [
+        -34056.813704,
+        -12501.232109
+      ],
+      "referencePositionKm": [
+        -34053.93629,
+        -12502.892863
+      ],
+      "positionErrorKm": 3.322292
+    },
+    {
+      "orbitFraction": 0.722222222,
+      "meanAnomalyRad": 4.537856055,
+      "modelPositionKm": [
+        -33627.242997,
+        -12767.524185
+      ],
+      "referencePositionKm": [
+        -33624.345002,
+        -12769.137382
+      ],
+      "positionErrorKm": 3.316742
+    },
+    {
+      "orbitFraction": 0.727777778,
+      "meanAnomalyRad": 4.57276264,
+      "modelPositionKm": [
+        -33184.860789,
+        -13028.949201
+      ],
+      "referencePositionKm": [
+        -33181.939734,
+        -13030.514966
+      ],
+      "positionErrorKm": 3.31424
+    },
+    {
+      "orbitFraction": 0.733333333,
+      "meanAnomalyRad": 4.607669225,
+      "modelPositionKm": [
+        -32729.498367,
+        -13285.265388
+      ],
+      "referencePositionKm": [
+        -32726.547052,
+        -13286.791633
+      ],
+      "positionErrorKm": 3.322602
+    },
+    {
+      "orbitFraction": 0.738888889,
+      "meanAnomalyRad": 4.64257581,
+      "modelPositionKm": [
+        -32260.973366,
+        -13536.222738
+      ],
+      "referencePositionKm": [
+        -32257.985126,
+        -13537.720826
+      ],
+      "positionErrorKm": 3.34273
+    },
+    {
+      "orbitFraction": 0.744444444,
+      "meanAnomalyRad": 4.677482395,
+      "modelPositionKm": [
+        -31779.091999,
+        -13781.563766
+      ],
+      "referencePositionKm": [
+        -31776.063308,
+        -13783.042361
+      ],
+      "positionErrorKm": 3.370343
+    },
+    {
+      "orbitFraction": 0.75,
+      "meanAnomalyRad": 4.71238898,
+      "modelPositionKm": [
+        -31283.653804,
+        -14021.022104
+      ],
+      "referencePositionKm": [
+        -31280.581671,
+        -14022.481266
+      ],
+      "positionErrorKm": 3.401052
+    },
+    {
+      "orbitFraction": 0.755555556,
+      "meanAnomalyRad": 4.747295565,
+      "modelPositionKm": [
+        -30774.454511,
+        -14254.316308
+      ],
+      "referencePositionKm": [
+        -30771.330524,
+        -14255.746492
+      ],
+      "positionErrorKm": 3.4358
+    },
+    {
+      "orbitFraction": 0.761111111,
+      "meanAnomalyRad": 4.78220215,
+      "modelPositionKm": [
+        -30251.28322,
+        -14481.141907
+      ],
+      "referencePositionKm": [
+        -30248.089888,
+        -14482.529496
+      ],
+      "positionErrorKm": 3.481778
+    },
+    {
+      "orbitFraction": 0.766666667,
+      "meanAnomalyRad": 4.817108736,
+      "modelPositionKm": [
+        -29713.914966,
+        -14701.168594
+      ],
+      "referencePositionKm": [
+        -29710.628944,
+        -14702.50266
+      ],
+      "positionErrorKm": 3.546501
+    },
+    {
+      "orbitFraction": 0.772222222,
+      "meanAnomalyRad": 4.852015321,
+      "modelPositionKm": [
+        -29162.104698,
+        -14914.042337
+      ],
+      "referencePositionKm": [
+        -29158.705441,
+        -14915.317529
+      ],
+      "positionErrorKm": 3.630573
+    },
+    {
+      "orbitFraction": 0.777777778,
+      "meanAnomalyRad": 4.886921906,
+      "modelPositionKm": [
+        -28595.586401,
+        -15119.385968
+      ],
+      "referencePositionKm": [
+        -28592.065063,
+        -15120.602858
+      ],
+      "positionErrorKm": 3.725674
+    },
+    {
+      "orbitFraction": 0.783333333,
+      "meanAnomalyRad": 4.921828491,
+      "modelPositionKm": [
+        -28014.075788,
+        -15316.796964
+      ],
+      "referencePositionKm": [
+        -28010.44076,
+        -15317.962409
+      ],
+      "positionErrorKm": 3.817288
+    },
+    {
+      "orbitFraction": 0.788888889,
+      "meanAnomalyRad": 4.956735076,
+      "modelPositionKm": [
+        -27417.274771,
+        -15505.847112
+      ],
+      "referencePositionKm": [
+        -27413.552043,
+        -15506.972501
+      ],
+      "positionErrorKm": 3.889114
+    },
+    {
+      "orbitFraction": 0.794444444,
+      "meanAnomalyRad": 4.991641661,
+      "modelPositionKm": [
+        -26804.87774,
+        -15686.085792
+      ],
+      "referencePositionKm": [
+        -26801.104222,
+        -15687.179238
+      ],
+      "positionErrorKm": 3.928748
+    },
+    {
+      "orbitFraction": 0.8,
+      "meanAnomalyRad": 5.026548246,
+      "modelPositionKm": [
+        -26176.577929,
+        -15857.039932
+      ],
+      "referencePositionKm": [
+        -26172.787626,
+        -15858.095393
+      ],
+      "positionErrorKm": 3.934513
+    },
+    {
+      "orbitFraction": 0.805555556,
+      "meanAnomalyRad": 5.061454831,
+      "modelPositionKm": [
+        -25532.068118,
+        -16018.202617
+      ],
+      "referencePositionKm": [
+        -25528.276763,
+        -16019.196884
+      ],
+      "positionErrorKm": 3.919559
+    },
+    {
+      "orbitFraction": 0.811111111,
+      "meanAnomalyRad": 5.096361416,
+      "modelPositionKm": [
+        -24871.032232,
+        -16169.01602
+      ],
+      "referencePositionKm": [
+        -24867.229456,
+        -16169.918766
+      ],
+      "positionErrorKm": 3.908459
+    },
+    {
+      "orbitFraction": 0.816666667,
+      "meanAnomalyRad": 5.131268001,
+      "modelPositionKm": [
+        -24193.13232,
+        -16308.862614
+      ],
+      "referencePositionKm": [
+        -24189.285949,
+        -16309.650685
+      ],
+      "positionErrorKm": 3.926273
+    },
+    {
+      "orbitFraction": 0.822222222,
+      "meanAnomalyRad": 5.166174586,
+      "modelPositionKm": [
+        -23497.996728,
+        -16437.067053
+      ],
+      "referencePositionKm": [
+        -23494.067989,
+        -16437.731674
+      ],
+      "positionErrorKm": 3.984558
+    },
+    {
+      "orbitFraction": 0.827777778,
+      "meanAnomalyRad": 5.201081171,
+      "modelPositionKm": [
+        -22785.214184,
+        -16552.899333
+      ],
+      "referencePositionKm": [
+        -22781.177905,
+        -16553.444191
+      ],
+      "positionErrorKm": 4.072888
+    },
+    {
+      "orbitFraction": 0.833333333,
+      "meanAnomalyRad": 5.235987756,
+      "modelPositionKm": [
+        -22054.339704,
+        -16655.571667
+      ],
+      "referencePositionKm": [
+        -22050.197697,
+        -16656.007269
+      ],
+      "positionErrorKm": 4.164849
+    },
+    {
+      "orbitFraction": 0.838888889,
+      "meanAnomalyRad": 5.270894341,
+      "modelPositionKm": [
+        -21304.911635,
+        -16744.229064
+      ],
+      "referencePositionKm": [
+        -21300.688179,
+        -16744.568595
+      ],
+      "positionErrorKm": 4.237081
+    },
+    {
+      "orbitFraction": 0.844444444,
+      "meanAnomalyRad": 5.305800926,
+      "modelPositionKm": [
+        -20536.466253,
+        -16817.937814
+      ],
+      "referencePositionKm": [
+        -20532.188198,
+        -16818.195331
+      ],
+      "positionErrorKm": 4.285799
+    },
+    {
+      "orbitFraction": 0.85,
+      "meanAnomalyRad": 5.340707511,
+      "modelPositionKm": [
+        -19748.5362,
+        -16875.675331
+      ],
+      "referencePositionKm": [
+        -19744.214008,
+        -16875.863431
+      ],
+      "positionErrorKm": 4.326283
+    },
+    {
+      "orbitFraction": 0.855555556,
+      "meanAnomalyRad": 5.375614096,
+      "modelPositionKm": [
+        -18940.635233,
+        -16916.320602
+      ],
+      "referencePositionKm": [
+        -18936.258876,
+        -16916.445139
+      ],
+      "positionErrorKm": 4.378129
+    },
+    {
+      "orbitFraction": 0.861111111,
+      "meanAnomalyRad": 5.410520681,
+      "modelPositionKm": [
+        -18112.242294,
+        -16938.641075
+      ],
+      "referencePositionKm": [
+        -18107.793034,
+        -16938.694298
+      ],
+      "positionErrorKm": 4.449578
+    },
+    {
+      "orbitFraction": 0.866666667,
+      "meanAnomalyRad": 5.445427266,
+      "modelPositionKm": [
+        -17262.794808,
+        -16941.272096
+      ],
+      "referencePositionKm": [
+        -17258.264157,
+        -16941.229011
+      ],
+      "positionErrorKm": 4.530856
+    },
+    {
+      "orbitFraction": 0.872222222,
+      "meanAnomalyRad": 5.480333851,
+      "modelPositionKm": [
+        -16391.697078,
+        -16922.687792
+      ],
+      "referencePositionKm": [
+        -16387.09859,
+        -16922.511055
+      ],
+      "positionErrorKm": 4.601883
+    },
+    {
+      "orbitFraction": 0.877777778,
+      "meanAnomalyRad": 5.515240436,
+      "modelPositionKm": [
+        -15498.342222,
+        -16881.167976
+      ],
+      "referencePositionKm": [
+        -15493.703673,
+        -16880.821315
+      ],
+      "positionErrorKm": 4.651485
+    },
+    {
+      "orbitFraction": 0.883333333,
+      "meanAnomalyRad": 5.550147021,
+      "modelPositionKm": [
+        -14582.128848,
+        -16814.769455
+      ],
+      "referencePositionKm": [
+        -14577.471616,
+        -16814.230323
+      ],
+      "positionErrorKm": 4.688333
+    },
+    {
+      "orbitFraction": 0.888888889,
+      "meanAnomalyRad": 5.585053606,
+      "modelPositionKm": [
+        -13642.457491,
+        -16721.299854
+      ],
+      "referencePositionKm": [
+        -13637.785634,
+        -16720.562688
+      ],
+      "positionErrorKm": 4.729657
+    },
+    {
+      "orbitFraction": 0.894444444,
+      "meanAnomalyRad": 5.619960191,
+      "modelPositionKm": [
+        -12678.722333,
+        -16598.279901
+      ],
+      "referencePositionKm": [
+        -12674.029285,
+        -16597.353932
+      ],
+      "positionErrorKm": 4.783526
+    },
+    {
+      "orbitFraction": 0.9,
+      "meanAnomalyRad": 5.654866776,
+      "modelPositionKm": [
+        -11690.320267,
+        -16442.887873
+      ],
+      "referencePositionKm": [
+        -11685.60045,
+        -16441.797776
+      ],
+      "positionErrorKm": 4.844066
+    },
+    {
+      "orbitFraction": 0.905555556,
+      "meanAnomalyRad": 5.689773362,
+      "modelPositionKm": [
+        -10676.681981,
+        -16251.89437
+      ],
+      "referencePositionKm": [
+        -10671.932025,
+        -16250.681382
+      ],
+      "positionErrorKm": 4.90239
+    },
+    {
+      "orbitFraction": 0.911111111,
+      "meanAnomalyRad": 5.724679947,
+      "modelPositionKm": [
+        -9637.314438,
+        -16021.5944
+      ],
+      "referencePositionKm": [
+        -9632.522374,
+        -16020.305341
+      ],
+      "positionErrorKm": 4.962413
+    },
+    {
+      "orbitFraction": 0.916666667,
+      "meanAnomalyRad": 5.759586532,
+      "modelPositionKm": [
+        -8571.842001,
+        -15747.722509
+      ],
+      "referencePositionKm": [
+        -8566.980145,
+        -15746.384276
+      ],
+      "positionErrorKm": 5.042668
+    },
+    {
+      "orbitFraction": 0.922222222,
+      "meanAnomalyRad": 5.794493117,
+      "modelPositionKm": [
+        -7480.055153,
+        -15425.322719
+      ],
+      "referencePositionKm": [
+        -7475.090351,
+        -15423.922813
+      ],
+      "positionErrorKm": 5.158391
+    },
+    {
+      "orbitFraction": 0.927777778,
+      "meanAnomalyRad": 5.829399702,
+      "modelPositionKm": [
+        -6361.988241,
+        -15048.568554
+      ],
+      "referencePositionKm": [
+        -6356.912298,
+        -15047.060375
+      ],
+      "positionErrorKm": 5.295261
+    },
+    {
+      "orbitFraction": 0.933333333,
+      "meanAnomalyRad": 5.864306287,
+      "modelPositionKm": [
+        -5218.049922,
+        -14610.539273
+      ],
+      "referencePositionKm": [
+        -5212.925723,
+        -14608.876921
+      ],
+      "positionErrorKm": 5.387099
+    },
+    {
+      "orbitFraction": 0.938888889,
+      "meanAnomalyRad": 5.899212872,
+      "modelPositionKm": [
+        -4049.271482,
+        -14102.953066
+      ],
+      "referencePositionKm": [
+        -4044.250697,
+        -14101.150987
+      ],
+      "positionErrorKm": 5.334395
+    },
+    {
+      "orbitFraction": 0.944444444,
+      "meanAnomalyRad": 5.934119457,
+      "modelPositionKm": [
+        -2857.713476,
+        -13515.912051
+      ],
+      "referencePositionKm": [
+        -2852.981615,
+        -13514.06242
+      ],
+      "positionErrorKm": 5.080516
+    },
+    {
+      "orbitFraction": 0.95,
+      "meanAnomalyRad": 5.969026042,
+      "modelPositionKm": [
+        -1647.031643,
+        -12837.615965
+      ],
+      "referencePositionKm": [
+        -1642.699037,
+        -12835.838322
+      ],
+      "positionErrorKm": 4.683107
+    },
+    {
+      "orbitFraction": 0.955555556,
+      "meanAnomalyRad": 6.003932627,
+      "modelPositionKm": [
+        -423.297695,
+        -12053.957839
+      ],
+      "referencePositionKm": [
+        -419.259816,
+        -12052.359374
+      ],
+      "positionErrorKm": 4.342759
+    },
+    {
+      "orbitFraction": 0.961111111,
+      "meanAnomalyRad": 6.038839212,
+      "modelPositionKm": [
+        803.971539,
+        -11148.165322
+      ],
+      "referencePositionKm": [
+        807.980209,
+        -11146.791609
+      ],
+      "positionErrorKm": 4.237514
+    },
+    {
+      "orbitFraction": 0.966666667,
+      "meanAnomalyRad": 6.073745797,
+      "modelPositionKm": [
+        2020.190461,
+        -10100.590473
+      ],
+      "referencePositionKm": [
+        2024.288951,
+        -10099.421669
+      ],
+      "positionErrorKm": 4.261892
+    },
+    {
+      "orbitFraction": 0.972222222,
+      "meanAnomalyRad": 6.108652382,
+      "modelPositionKm": [
+        3202.729864,
+        -8889.090049
+      ],
+      "referencePositionKm": [
+        3206.759647,
+        -8888.121052
+      ],
+      "positionErrorKm": 4.144648
+    },
+    {
+      "orbitFraction": 0.977777778,
+      "meanAnomalyRad": 6.143558967,
+      "modelPositionKm": [
+        4316.789723,
+        -7491.143996
+      ],
+      "referencePositionKm": [
+        4320.448752,
+        -7490.350933
+      ],
+      "positionErrorKm": 3.743987
+    },
+    {
+      "orbitFraction": 0.983333333,
+      "meanAnomalyRad": 6.178465552,
+      "modelPositionKm": [
+        5310.976889,
+        -5889.080495
+      ],
+      "referencePositionKm": [
+        5314.017904,
+        -5888.370929
+      ],
+      "positionErrorKm": 3.1227
+    },
+    {
+      "orbitFraction": 0.988888889,
+      "meanAnomalyRad": 6.213372137,
+      "modelPositionKm": [
+        6115.362467,
+        -4080.404243
+      ],
+      "referencePositionKm": [
+        6117.548735,
+        -4079.751567
+      ],
+      "positionErrorKm": 2.281612
+    },
+    {
+      "orbitFraction": 0.994444444,
+      "meanAnomalyRad": 6.248278722,
+      "modelPositionKm": [
+        6648.014386,
+        -2093.519204
+      ],
+      "referencePositionKm": [
+        6648.90982,
+        -2093.03777
+      ],
+      "positionErrorKm": 1.016651
+    },
+    {
+      "orbitFraction": 1,
+      "meanAnomalyRad": 6.283185307,
+      "modelPositionKm": [
+        6835.976255,
+        -0.337292
+      ],
+      "referencePositionKm": [
+        6835.92,
+        0
+      ],
+      "positionErrorKm": 0.341951
+    }
+  ],
+  "metrics": {
+    "evaluationSampleCount": 1441,
+    "meanPositionErrorKm": 2.268273,
+    "maxPositionErrorKm": 5.391093,
+    "maxEnergyDriftPct": 0.161334,
+    "maxAngularMomentumDriftPct": 0.031144,
+    "metricDefinitions": {
+      "positionError": "Euclidean distance between model and analytic reference in the Earth-centered configuration plane",
+      "energyDrift": "Maximum absolute relative error from normalized Kepler specific energy -0.5",
+      "angularMomentumDrift": "Maximum absolute relative error from normalized Kepler angular momentum sqrt(1-e^2)"
+    }
+  },
+  "referenceAudit": {
+    "authority": "analytic_kepler",
+    "equation": "M = E - e sin(E)",
+    "solverTolerance": 1e-14,
+    "velocityVerletRole": "convergence_cross_check_only",
+    "convergence": [
+      {
+        "stepsPerOrbit": 4320,
+        "endpointPositionErrorKm": 40.043036
+      },
+      {
+        "stepsPerOrbit": 20000,
+        "endpointPositionErrorKm": 1.868016
+      },
+      {
+        "stepsPerOrbit": 100000,
+        "endpointPositionErrorKm": 0.07472
+      }
+    ]
+  },
+  "legacyMetricAudit": null,
+  "quarantine": null,
+  "limitations": [
+    "The analytic Kepler baseline is part of the model; the learned residual is the quantity being audited.",
+    "In-domain denotes parameter bounds, not proof of accuracy or structure preservation."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "created_utc": "2026-07-17T13:41:54.188671Z",
+  "files": [
+    {
+      "byte_length": 14692,
+      "hash_scope": "normalized_preregistration_self_hash",
+      "relative_path": "app/training/pinn-h3/preregistration.v1.json",
+      "sha256": "72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d"
+    },
+    {
+      "byte_length": 4849,
+      "hash_scope": "raw_file_sha256",
+      "relative_path": "app/training/pinn-h3/README.md",
+      "sha256": "0761511cb45eb38db7f4885e29e3219853606d1964094241c91b9747adaaf55f"
+    },
+    {
+      "byte_length": 505,
+      "hash_scope": "raw_file_sha256",
+      "relative_path": "app/training/pinn-h3/requirements.lock.txt",
+      "sha256": "e7ddce654b3302b6fc2a15692527f865f67640789f608152e6665b6304217af2"
+    },
+    {
+      "byte_length": 22915,
+      "hash_scope": "raw_file_sha256",
+      "relative_path": "app/training/pinn-h3/dataset.py",
+      "sha256": "e4e16267e8e7a7f7e3936cf3e6b13e03024a82751911dc24f68aeff7eb6da84a"
+    },
+    {
+      "byte_length": 10321,
+      "hash_scope": "raw_file_sha256",
+      "relative_path": "app/training/pinn-h3/models.py",
+      "sha256": "da9594c06c458cc97999c3f23df83693bc98144ed381717841d311d8ec5b606d"
+    },
+    {
+      "byte_length": 8946,
+      "hash_scope": "raw_file_sha256",
+      "relative_path": "app/training/pinn-h3/integrators.py",
+      "sha256": "ae4110a1eb3ea1e266df3189b7a11e38ae8ef29e83e24d3e316bca2001c714e5"
+    },
+    {
+      "byte_length": 14573,
+      "hash_scope": "raw_file_sha256",
+      "relative_path": "app/training/pinn-h3/train.py",
+      "sha256": "a8e7955d07778f7953ab2fe9bf6d6e3205ec6f4c72574b9a93304fb9ae61019a"
+    },
+    {
+      "byte_length": 23015,
+      "hash_scope": "raw_file_sha256",
+      "relative_path": "app/training/pinn-h3/evaluate.py",
+      "sha256": "d33dbb77235b49f60d8cfcdb975a090c3efd9502aa0d21d6142e23e6f14e9f88"
+    },
+    {
+      "byte_length": 10973,
+      "hash_scope": "raw_file_sha256",
+      "relative_path": "app/training/pinn-h3/export.py",
+      "sha256": "fc012bb329ab0f18abc8b06f3146c9662e492f549f5c708fae300a889bd39f3d"
+    }
+  ],
+  "manifest_sha256": "ce9370277c5a6c5ccfdbcdf97635443de53ef2d59fd5e31c686c7ac74099a8c9",
+  "preregistration_sha256": "72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d",
+  "python_version": "3.12.13",
+  "schema_version": "pinn-h3.source-manifest.v1"
+}

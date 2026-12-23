@@ -1,0 +1,414 @@
+{
+  "preregistration_sha256": "72d06f5b3ebd0cdd4f0da6717c134b5ef6a6cc01b58ced262cba64cde97f0d2d",
+  "schema_version": "pinn-h3.rollout-initial-conditions.v1",
+  "states": [
+    {
+      "angle_rad": 0.0,
+      "id": "id-00",
+      "p": [
+        0.0,
+        1.0342249335062481
+      ],
+      "q": [
+        0.7,
+        0.0
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.7,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 0.85
+    },
+    {
+      "angle_rad": 0.0,
+      "id": "id-01",
+      "p": [
+        0.0,
+        1.31407403316088
+      ],
+      "q": [
+        0.7,
+        0.0
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.7,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 1.08
+    },
+    {
+      "angle_rad": 1.0471975511965976,
+      "id": "id-02",
+      "p": [
+        -0.8956650656436826,
+        0.5171124667531242
+      ],
+      "q": [
+        0.35000000000000003,
+        0.606217782649107
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.7,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 0.85
+    },
+    {
+      "angle_rad": 1.0471975511965976,
+      "id": "id-03",
+      "p": [
+        -1.1380214951707968,
+        0.6570370165804401
+      ],
+      "q": [
+        0.35000000000000003,
+        0.606217782649107
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.7,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 1.08
+    },
+    {
+      "angle_rad": 0.0,
+      "id": "id-04",
+      "p": [
+        0.0,
+        0.9007111636210194
+      ],
+      "q": [
+        0.9,
+        0.0
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.9,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 0.85
+    },
+    {
+      "angle_rad": 0.0,
+      "id": "id-05",
+      "p": [
+        0.0,
+        1.1444330078949425
+      ],
+      "q": [
+        0.9,
+        0.0
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.9,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 1.08
+    },
+    {
+      "angle_rad": 1.0471975511965976,
+      "id": "id-06",
+      "p": [
+        -0.7800387491680449,
+        0.45035558181050983
+      ],
+      "q": [
+        0.4500000000000001,
+        0.7794228634059948
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.9,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 0.85
+    },
+    {
+      "angle_rad": 1.0471975511965976,
+      "id": "id-07",
+      "p": [
+        -0.9911080577664572,
+        0.5722165039474714
+      ],
+      "q": [
+        0.4500000000000001,
+        0.7794228634059948
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.9,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 1.08
+    },
+    {
+      "angle_rad": 0.0,
+      "id": "id-08",
+      "p": [
+        0.0,
+        0.8065902145113386
+      ],
+      "q": [
+        1.1,
+        0.0
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.1,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 0.85
+    },
+    {
+      "angle_rad": 0.0,
+      "id": "id-09",
+      "p": [
+        0.0,
+        1.0248440372614656
+      ],
+      "q": [
+        1.1,
+        0.0
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.1,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 1.08
+    },
+    {
+      "angle_rad": 1.0471975511965976,
+      "id": "id-10",
+      "p": [
+        -0.698527616210759,
+        0.4032951072556694
+      ],
+      "q": [
+        0.5500000000000002,
+        0.9526279441628825
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.1,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 0.85
+    },
+    {
+      "angle_rad": 1.0471975511965976,
+      "id": "id-11",
+      "p": [
+        -0.887540971185435,
+        0.5124220186307329
+      ],
+      "q": [
+        0.5500000000000002,
+        0.9526279441628825
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.1,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 1.08
+    },
+    {
+      "angle_rad": 0.0,
+      "id": "id-12",
+      "p": [
+        0.0,
+        0.7206681902337361
+      ],
+      "q": [
+        1.35,
+        0.0
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.35,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 0.85
+    },
+    {
+      "angle_rad": 0.0,
+      "id": "id-13",
+      "p": [
+        0.0,
+        0.9156725240616883
+      ],
+      "q": [
+        1.35,
+        0.0
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.35,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 1.08
+    },
+    {
+      "angle_rad": 1.0471975511965976,
+      "id": "id-14",
+      "p": [
+        -0.6241169604417719,
+        0.3603340951168681
+      ],
+      "q": [
+        0.6750000000000002,
+        1.1691342951089922
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.35,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 0.85
+    },
+    {
+      "angle_rad": 1.0471975511965976,
+      "id": "id-15",
+      "p": [
+        -0.7929956673848397,
+        0.45783626203084427
+      ],
+      "q": [
+        0.6750000000000002,
+        1.1691342951089922
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.35,
+      "suite": "id",
+      "tangential_speed_over_target_circular_speed": 1.08
+    },
+    {
+      "angle_rad": 0.4487989505128276,
+      "id": "ood-00",
+      "p": [
+        -0.649666830025764,
+        1.3490470731918223
+      ],
+      "q": [
+        0.4324650565931612,
+        0.20826419477642788
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.48,
+      "suite": "ood",
+      "tangential_speed_over_target_circular_speed": 1.0
+    },
+    {
+      "angle_rad": 2.243994752564138,
+      "id": "ood-01",
+      "p": [
+        -1.1706591767241321,
+        -0.9335695408884784
+      ],
+      "q": [
+        -0.29927510489219206,
+        0.3752791115846543
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.48,
+      "suite": "ood",
+      "tangential_speed_over_target_circular_speed": 1.0
+    },
+    {
+      "angle_rad": 0.4487989505128276,
+      "id": "ood-02",
+      "p": [
+        -0.6089151874124866,
+        1.2644254153598828
+      ],
+      "q": [
+        0.48652318866730637,
+        0.2342972191234814
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.54,
+      "suite": "ood",
+      "tangential_speed_over_target_circular_speed": 1.0
+    },
+    {
+      "angle_rad": 2.243994752564138,
+      "id": "ood-03",
+      "p": [
+        -1.097227254103235,
+        -0.8750095367038413
+      ],
+      "q": [
+        -0.3366844930037161,
+        0.42218900053273617
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 0.54,
+      "suite": "ood",
+      "tangential_speed_over_target_circular_speed": 1.0
+    },
+    {
+      "angle_rad": 0.4487989505128276,
+      "id": "ood-04",
+      "p": [
+        -0.31893519530448444,
+        0.662275757169739
+      ],
+      "q": [
+        1.5766955188292335,
+        0.7592965434557267
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.75,
+      "suite": "ood",
+      "tangential_speed_over_target_circular_speed": 1.0
+    },
+    {
+      "angle_rad": 2.243994752564138,
+      "id": "ood-05",
+      "p": [
+        -0.5747013636954367,
+        -0.4583090441015388
+      ],
+      "q": [
+        -1.0911071532527836,
+        1.3682050943190522
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.75,
+      "suite": "ood",
+      "tangential_speed_over_target_circular_speed": 1.0
+    },
+    {
+      "angle_rad": 0.4487989505128276,
+      "id": "ood-06",
+      "p": [
+        -0.3005068235622455,
+        0.6240088489429908
+      ],
+      "q": [
+        1.7568892924097173,
+        0.8460732912792384
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.95,
+      "suite": "ood",
+      "tangential_speed_over_target_circular_speed": 1.0
+    },
+    {
+      "angle_rad": 2.243994752564138,
+      "id": "ood-07",
+      "p": [
+        -0.5414945852436568,
+        -0.43182752195573065
+      ],
+      "q": [
+        -1.2158051136245303,
+        1.5245713908126584
+      ],
+      "radial_speed_over_target_circular_speed": 0.0,
+      "radius": 1.95,
+      "suite": "ood",
+      "tangential_speed_over_target_circular_speed": 1.0
+    },
+    {
+      "id": "circular_trap",
+      "p": [
+        0.0,
+        1.0
+      ],
+      "q": [
+        1.0,
+        0.0
+      ],
+      "suite": "control"
+    },
+    {
+      "id": "eccentric_control",
+      "p": [
+        0.0,
+        1.5275252316519468
+      ],
+      "q": [
+        0.6,
+        0.0
+      ],
+      "suite": "control"
+    }
+  ]
+}

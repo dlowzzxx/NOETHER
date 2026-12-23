@@ -1,0 +1,404 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE ONE-WAY SKY — a black hole, honestly · probe 042</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1216;overflow:hidden}
+  #stage{position:fixed;inset:0;display:block;cursor:pointer}
+  .ui{position:fixed;font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:#f2eee4}
+  #brand{top:14px;left:18px;opacity:.92}
+  #brand b{color:#f0c96a;font-weight:600}
+  #phase{top:14px;right:18px;text-align:right;opacity:.8}
+  #ctrl{bottom:14px;right:18px;display:flex;gap:8px}
+  .btn{background:#151d23;border:1px solid #2a3640;color:#f2eee4;font:12px ui-monospace,Consolas,monospace;
+       letter-spacing:.12em;padding:10px 14px;cursor:pointer;user-select:none}
+  .btn:hover{border-color:#f0c96a;color:#f0c96a}
+  #rail{position:fixed;left:18px;bottom:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:60vw}
+  .pip{background:none;border:1px solid #2a3640;color:#8fa0ab;font:10px ui-monospace,Consolas,monospace;
+       letter-spacing:.1em;padding:7px 9px;cursor:pointer}
+  .pip.on{border-color:#f0c96a;color:#f0c96a}
+  #bender{position:fixed;left:50%;transform:translateX(-50%);bottom:64px;display:none;align-items:center;gap:14px;
+          background:rgba(13,18,22,.85);border:1px solid #2a3640;padding:12px 16px}
+  #bender label{font:12px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:#f0c96a}
+  #aim{width:240px;accent-color:#f0c96a}
+  #fire{background:#f0c96a;border:none;color:#11171b;font:700 13px ui-monospace,Consolas,monospace;
+        letter-spacing:.12em;padding:12px 18px;cursor:pointer}
+  #fire:hover{background:#ffe093}
+  #verdict{font:12px ui-monospace,Consolas,monospace;letter-spacing:.1em;min-width:230px}
+  @media (max-width:760px){#bender{flex-wrap:wrap;max-width:92vw}}
+</style>
+<canvas id="stage"></canvas>
+<div class="ui" id="brand"><b>NOETHER</b> · PROBE 042 · THE ONE-WAY SKY</div>
+<div class="ui" id="phase"></div>
+<div class="ui" id="ctrl">
+  <button class="btn" id="pause">PAUSE</button>
+  <button class="btn" id="next">SKIP TO NEXT</button>
+</div>
+<div id="rail" class="ui"></div>
+<div id="bender">
+  <label for="aim">AIM b/r_s</label>
+  <input id="aim" type="range" min="0.6" max="6" step="0.02" value="3.4">
+  <span id="aimv" style="font:12px ui-monospace,Consolas,monospace;color:#f0c96a;min-width:46px">3.40</span>
+  <button id="fire">FIRE LIGHT</button>
+  <span id="verdict" class="ui" style="position:static"></span>
+</div>
+<script>
+(() => {
+'use strict';
+/* ---------- deterministic rng ---------- */
+function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd = mulberry32(20260717);
+
+/* ---------- palette (tokens) ---------- */
+const NIGHT='#0d1216', PAPER='#f2eee4', AMBER='#f0c96a', LIME='#d7f542',
+      VERM='#ff715b', BLUE='#7192ff', DIM='#8fa0ab';
+
+/* ---------- scenes ----------
+   Pacing law (owner 2026-07-17: "goes way too fast"): >=13s per caption scene. */
+const PH=[
+ {t:'THE ONE-WAY DOOR', d:15000,
+  s:'A horizon is not a surface you hit and not a speed you fail to reach. It is a one-way boundary of cause and effect: cross it, and every direction that exists points inward. Light never slows down — spacetime tilts.'},
+ {t:'THE GLOW FROM NOTHING', d:15000,
+  s:'Hawking, 1974: horizons should glow. The cartoon — vacuum pairs split, one falls, one escapes — is a HEURISTIC PICTURE, and Hawking said so himself. The honest statement: observers who cannot share notes across a horizon disagree about what "empty" means.'},
+ {t:'COLDER THAN THE SKY', d:16000,
+  s:'The glow obeys T ∝ 1/M: bigger holes are colder. A solar-mass black hole sits near 60 billionths of a kelvin — the night sky itself (2.7 K) outglows it about forty-five-million-fold. Every black hole we know is currently absorbing more than it emits. Evaporation has not begun.'},
+ {t:'THE LONG GOODBYE', d:15000,
+  s:'Smaller means hotter means faster: the end accelerates. A solar-mass hole needs ~10⁶⁷ years to evaporate — the universe is 1.4×10¹⁰ years old. The final flash is a prediction about a future almost nothing will survive to check.'},
+ {t:'KEEP THE LABELS STRAIGHT', d:16000,
+  s:'Light bending — MEASURED, 1919. Horizons colliding — HEARD, 2015. The shadow at the photon-ring scale — IMAGED, 2019. The Hawking glow — DERIVED, 1974 · NEVER YET MEASURED. Physics is not the subject that knows everything; it is the subject that labels what it knows. That is NOETHER’s only law.'},
+ {t:'THE LIGHT BENDER', d:1e12,
+  s:'Newton’s cannonball, with light. Exact Schwarzschild null-geodesic shape: d²u/dφ² + u = 3Mu². Your aim is the only free parameter. Find the edge below which no aim escapes.'},
+];
+
+/* ---------- runtime flags ---------- */
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const qs=new URLSearchParams(location.search);
+const STILL=qs.has('still')?Math.max(0,Math.min(5,+qs.get('still')||0)):null;
+let P=STILL!==null?STILL:0, tP=0, paused=false, FROZEN=false, settleFrames=0;
+
+/* ---------- canvas ---------- */
+const cv=document.getElementById('stage'), cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;
+  cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',fit);fit();
+
+/* ---------- shared scenography ---------- */
+const STARS=[...Array(340)].map(()=>({a:rnd()*Math.PI*2, r:0.08+rnd()*0.62, m:0.25+rnd()*0.75, tw:rnd()*Math.PI*2}));
+function cen(){return {x:W*0.5, y:H*0.44};}
+function scale(){return Math.min(W,H)*0.052;}   // px per M (r_s = 2M)
+
+/* Lensing-ish starfield: radial displacement grows near the ring. VISUAL, labeled staged. */
+function drawSky(t, lens){
+  const {x:cxp,y:cyp}=cen(), S=scale(), R=Math.max(W,H)*0.75;
+  for(const s of STARS){
+    let r=s.r*R+S*3.2, a=s.a;
+    if(lens){const q=(S*5.196)/r; r += S*2.2*q*q; }
+    const px=cxp+Math.cos(a)*r, py=cyp+Math.sin(a)*r;
+    const tw=0.55+0.45*Math.sin(t*0.0011+s.tw);
+    cx.fillStyle=`rgba(242,238,228,${0.14*s.m*tw})`;
+    cx.fillRect(px,py,1.5,1.5);
+  }
+}
+function drawHole(t, ringGlow){
+  const {x,y}=cen(), S=scale(), rs=2*S;
+  const g=cx.createRadialGradient(x,y,rs*0.6,x,y,rs*3.4);
+  g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(x,y,rs*3.4,0,7);cx.fill();
+  cx.fillStyle='#000';cx.beginPath();cx.arc(x,y,rs,0,7);cx.fill();
+  if(ringGlow>0){ // photon sphere r = 1.5 rs
+    cx.strokeStyle=`rgba(242,238,228,${0.5*ringGlow})`;
+    cx.lineWidth=1.2;cx.setLineDash([2,5]);
+    cx.beginPath();cx.arc(x,y,rs*1.5,0,7);cx.stroke();cx.setLineDash([]);
+    const gl=cx.createRadialGradient(x,y,rs*1.35,x,y,rs*1.8);
+    gl.addColorStop(0,'rgba(240,201,106,0)');gl.addColorStop(0.5,`rgba(240,201,106,${0.16*ringGlow})`);
+    gl.addColorStop(1,'rgba(240,201,106,0)');
+    cx.fillStyle=gl;cx.beginPath();cx.arc(x,y,rs*1.9,0,7);cx.fill();
+  }
+  cx.strokeStyle='rgba(143,160,171,0.85)';cx.lineWidth=1;
+  cx.beginPath();cx.arc(x,y,rs,0,7);cx.stroke();
+}
+function tag(x,y,txt,col,size){cx.font=`${size||10}px ui-monospace,Consolas,monospace`;
+  cx.fillStyle=col;cx.textAlign='center';cx.fillText(txt,x,y);cx.textAlign='left';}
+
+/* ---------- scene 0: tilting light cones ---------- */
+function scene0(t){
+  drawSky(t,true); drawHole(t,0.8);
+  const {x,y}=cen(), S=scale(), rs=2*S;
+  tag(x, y-rs-10, 'r_s — THE HORIZON', DIM);
+  tag(x, y-rs*1.5-10, 'PHOTON SPHERE · 1.5 r_s', 'rgba(240,201,106,0.75)');
+  // five light cones along an infall line, tilting inward
+  for(let i=0;i<5;i++){
+    const rr=rs*(3.4-i*0.58), px=x+rr, py=y;
+    const tilt=Math.min(1.25, 0.16+ (rs/rr)*(rs/rr)*1.9 );      // staged tilt, monotone inward
+    const open=0.62-0.34*Math.min(1,(rs/rr)*1.15);              // cones narrow approaching r_s
+    const wob=REDUCED?0:0.05*Math.sin(t*0.001+i);
+    for(const sgn of [1,-1]){
+      const a=Math.PI - tilt + sgn*open + wob;                  // PI = pointing at hole
+      cx.strokeStyle=rr<rs*1.02?VERM:(i>2?AMBER:PAPER);
+      cx.globalAlpha=0.85;cx.lineWidth=1.4;
+      cx.beginPath();cx.moveTo(px,py);
+      cx.lineTo(px+Math.cos(a)*S*1.35, py+Math.sin(a)*S*1.35);cx.stroke();
+      cx.globalAlpha=1;
+    }
+    cx.fillStyle=PAPER;cx.beginPath();cx.arc(px,py,2,0,7);cx.fill();
+  }
+  tag(x+rs*3.4, y+22, 'FUTURES STILL OPEN', DIM);
+  tag(x+rs*1.05, y+34, 'ALL FUTURES POINT IN', VERM);
+  tag(20+0, H-96, '', DIM);
+  cx.fillStyle=DIM;cx.font='10px ui-monospace,Consolas,monospace';
+  cx.fillText('VISUAL: STAGED GEOMETRY · cone tilt illustrative, not to scale', 18, 58);
+}
+
+/* ---------- scene 1: vacuum flicker + split pairs ---------- */
+const PAIRS=[...Array(120)].map(()=>({a:rnd()*Math.PI*2, r:1.2+rnd()*2.6, ph:rnd()*Math.PI*2, sp:0.5+rnd()}));
+let split=[]; let lastSplit=0;
+function scene1(t){
+  drawSky(t,true); drawHole(t,0.55);
+  const {x,y}=cen(), S=scale(), rs=2*S;
+  for(const p of PAIRS){
+    const life=(Math.sin(t*0.002*p.sp+p.ph)+1)/2; if(life<0.42) continue;
+    const rr=p.r*rs, px=x+Math.cos(p.a)*rr, py=y+Math.sin(p.a)*rr, d=3*life;
+    cx.fillStyle=`rgba(240,201,106,${0.5*life})`;cx.fillRect(px-d,py,2,2);
+    cx.fillStyle=`rgba(113,146,255,${0.5*life})`;cx.fillRect(px+d,py,2,2);
+  }
+  if(!FROZEN && !paused && t-lastSplit>640){lastSplit=t;
+    const a=rnd()*Math.PI*2;
+    split.push({a, r:1.04, out:0, born:t});
+    if(split.length>10)split.shift();
+  }
+  for(const s of split){
+    const age=(t-s.born)/2400, rr=rs*(s.r-0.35*Math.min(1,age)),
+          ro=rs*(1.04+2.6*Math.min(1,age));
+    const ix=x+Math.cos(s.a)*rr, iy=y+Math.sin(s.a)*rr;
+    const ox=x+Math.cos(s.a)*ro, oy=y+Math.sin(s.a)*ro;
+    cx.fillStyle=`rgba(255,113,91,${Math.max(0,0.9-age)})`;cx.beginPath();cx.arc(ix,iy,2.2,0,7);cx.fill();
+    cx.fillStyle=`rgba(215,245,66,${Math.max(0,0.9-age*0.55)})`;cx.beginPath();cx.arc(ox,oy,2.2,0,7);cx.fill();
+  }
+  tag(x, y+rs*3.6, 'ONE FALLS · ONE LEAVES — THE CARTOON', DIM);
+  cx.fillStyle=AMBER;cx.font='10px ui-monospace,Consolas,monospace';
+  cx.fillText('HEURISTIC PICTURE — Hawking’s own caution. Not the mechanism.', 18, 58);
+}
+
+/* ---------- scene 2: colder than the sky ---------- */
+function bar(x,y,w,h,frac,col,label,sub){
+  cx.strokeStyle='#2a3640';cx.strokeRect(x,y,w,h);
+  cx.fillStyle=col;cx.fillRect(x,y+h*(1-frac),w,h*frac);
+  tag(x+w/2,y+h+16,label,PAPER,11); if(sub)tag(x+w/2,y+h+30,sub,DIM,10);
+}
+function scene2(t){
+  drawSky(t,false);
+  const {x,y}=cen(), S=scale(), rs=2*S*0.8;
+  // small cold hole absorbing sky arrows
+  cx.save();cx.translate(-W*0.18,0); drawHole(t,0.3); cx.restore();
+  const hx=x-W*0.18, hy=y;
+  const n=REDUCED?6:10;
+  for(let i=0;i<n;i++){
+    const a=(i/n)*Math.PI*2 + (REDUCED?0:t*0.00012);
+    const rr=rs*3.1 - ((t*0.05)%(rs*1.6));
+    const px=hx+Math.cos(a)*rr, py=hy+Math.sin(a)*rr;
+    cx.fillStyle='rgba(242,238,228,0.5)';cx.beginPath();cx.arc(px,py,1.6,0,7);cx.fill();
+  }
+  tag(hx, hy+rs*3.9, 'ENERGY FLOWS IN — THE HOLE IS GAINING', LIME, 10);
+  // thermometers (log scale, labeled)
+  const bx=x+W*0.10, by=y-H*0.16, bw=44, bh=H*0.34;
+  bar(bx,by,bw,bh, 0.9, BLUE, 'THE SKY (CMB)', '2.7 K');
+  bar(bx+120,by,bw,bh, 0.06, VERM, 'SOLAR-MASS HOLE', '~6×10⁻⁸ K');
+  tag(bx+82, by-14, 'LOG SCALE — HONEST AXIS', DIM, 9);
+  tag(bx+82, by+bh+52, '≈ 45,000,000× COLDER', AMBER, 12);
+}
+
+/* ---------- scene 3: the long goodbye ---------- */
+function scene3(t){
+  drawSky(t,false);
+  const {x,y}=cen();
+  const gx=W*0.16, gy=H*0.70, gw=W*0.68, gh=H*0.42;
+  cx.strokeStyle='#2a3640';cx.beginPath();cx.moveTo(gx,gy);cx.lineTo(gx+gw,gy);cx.stroke();
+  tag(gx+gw/2, gy+22, 'TIME (LOG) → 10⁶⁷ YEARS', DIM, 10);
+  tag(gx-4, gy-gh-10, 'MASS', DIM, 10);
+  const prog=FROZEN?0.86:Math.min(1,(tP/PH[3].d)*1.12);
+  cx.strokeStyle=VERM;cx.lineWidth=2;cx.beginPath();
+  let fx=0,fy=0;
+  for(let i=0;i<=240;i++){
+    const u=i/240; if(u>prog)break;
+    const m=Math.pow(1-Math.pow(u,6),1/3);          // M(t) ∝ (1 − t/T)^{1/3} on stretched axis
+    const px=gx+u*gw, py=gy-m*gh*0.9;
+    i?cx.lineTo(px,py):cx.moveTo(px,py); fx=px;fy=py;
+  }
+  cx.stroke();
+  const m=Math.pow(Math.max(0,1-Math.pow(prog,6)),1/3);
+  const S=scale()*1.1, hr=Math.max(1.5, m*S*1.6);
+  cx.fillStyle='#000';cx.beginPath();cx.arc(x,y-H*0.06,hr,0,7);cx.fill();
+  cx.strokeStyle='rgba(143,160,171,0.85)';cx.beginPath();cx.arc(x,y-H*0.06,hr,0,7);cx.stroke();
+  const heat=Math.min(1,(1/Math.max(m,0.04))*0.06);
+  const gl=cx.createRadialGradient(x,y-H*0.06,hr,x,y-H*0.06,hr+26+60*heat);
+  gl.addColorStop(0,`rgba(255,225,160,${0.35+0.6*heat})`);gl.addColorStop(1,'rgba(255,225,160,0)');
+  cx.fillStyle=gl;cx.beginPath();cx.arc(x,y-H*0.06,hr+26+60*heat,0,7);cx.fill();
+  if(prog>0.985){cx.fillStyle=`rgba(255,255,240,${0.75})`;cx.fillRect(0,0,W,H);}
+  tag(x, y-H*0.06+S*2.6, 'SMALLER → HOTTER → FASTER', AMBER, 11);
+  cx.fillStyle=fx?VERM:VERM; cx.beginPath();cx.arc(fx,fy,3,0,7);cx.fill();
+  cx.fillStyle=DIM;cx.font='10px ui-monospace,Consolas,monospace';
+  cx.fillText('CURVE: M(t) ∝ (1 − t/T)^⅓ · axis compressed for display', 18, 58);
+}
+
+/* ---------- scene 4: labels straight ---------- */
+function scene4(t){
+  drawSky(t,true); drawHole(t,0.8);
+  const {x,y}=cen(), S=scale(), rs=2*S;
+  const rows=[
+    ['LIGHT BENDING','MEASURED · 1919 · EDDINGTON',LIME],
+    ['HORIZONS COLLIDING','HEARD · 2015 · LIGO',LIME],
+    ['SHADOW AT THE PHOTON-RING SCALE','IMAGED · 2019 · EHT',LIME],
+    ['THE HAWKING GLOW','DERIVED · 1974 — NEVER YET MEASURED',VERM],
+  ];
+  const bx=x-rs*0.2+rs*2.0, by=y-rs*2.2;
+  rows.forEach((r,i)=>{
+    const yy=by+i*54, on=tP>800+i*900||FROZEN;
+    if(!on)return;
+    cx.font='12px ui-monospace,Consolas,monospace';cx.fillStyle=PAPER;
+    cx.fillText(r[0], bx, yy);
+    cx.font='11px ui-monospace,Consolas,monospace';cx.fillStyle=r[2];
+    cx.fillText(r[1], bx, yy+18);
+    cx.strokeStyle='#2a3640';cx.beginPath();cx.moveTo(bx,yy+28);cx.lineTo(bx+300,yy+28);cx.stroke();
+  });
+  tag(x-rs*2.6, y-rs*1.5, '', DIM);
+}
+
+/* ---------- scene 5: THE LIGHT BENDER (interactive, exact shape) ----------
+   r'' = -3 M h² r_vec / |r|^5  (G=c=M=1, r_s=2). Verified against b_crit=3√3 and 4M/b. */
+const beams=[]; let discovered={cap:false,esc:false}, fired=0, autoQ=null;
+function launch(b_rs){
+  const b=b_rs*2;                    // b in M units (r_s = 2M)
+  const {x,y}=cen(), S=scale();
+  const x0=-(W*0.5)/S - 4;           // world coords in M, origin at hole
+  beams.push({x:x0, y:-b, vx:1, vy:0, h:(x0*0)-(-b*1), b_rs, trail:[], fate:null, born:performance.now()});
+  if(beams.length>7){beams.shift();}
+  fired++;
+}
+function stepBeam(bm){
+  if(bm.fate)return;
+  const h2=bm.b_rs*2*bm.b_rs*2;      // |h| = b (launched with |v|=1 horizontal)
+  let n=REDUCED?40:60;               // substeps/frame — paced for drama, physics dt unchanged near hole
+  while(n--){
+    const r2=bm.x*bm.x+bm.y*bm.y, r=Math.sqrt(r2);
+    const dt=r<10?0.0035:0.012;
+    const f=-3*h2/(r2*r2*r);
+    const ax=f*bm.x, ay=f*bm.y;
+    bm.x+=bm.vx*dt+0.5*ax*dt*dt; bm.y+=bm.vy*dt+0.5*ay*dt*dt;
+    const r2b=bm.x*bm.x+bm.y*bm.y, rb=Math.sqrt(r2b);
+    const fb=-3*h2/(r2b*r2b*rb);
+    bm.vx+=0.5*(ax+fb*bm.x)*dt; bm.vy+=0.5*(ay+fb*bm.y)*dt;
+    if(rb<2.03){bm.fate='CAPTURED';discovered.cap=true;break;}
+    if(rb>Math.max(46,(Math.max(W,H)/scale())*0.62) && (bm.x*bm.vx+bm.y*bm.vy)>0){
+      bm.fate='ESCAPED';discovered.esc=true;break;}
+  }
+  const S=scale(), {x,y}=cen();
+  bm.trail.push([x+bm.x*S, y+bm.y*S]);
+  if(bm.trail.length>2600)bm.trail.shift();
+  if(bm.fate){
+    const v=document.getElementById('verdict');
+    v.textContent=`b = ${bm.b_rs.toFixed(2)} r_s → ${bm.fate}`;
+    v.style.color=bm.fate==='CAPTURED'?VERM:LIME;
+  }
+}
+function scene5(t){
+  drawSky(t,true); drawHole(t,1.0);
+  const {x,y}=cen(), S=scale(), rs=2*S;
+  // critical-aim guides appear once bracketed
+  if(discovered.cap&&discovered.esc){
+    const bC=2.598*rs;
+    cx.strokeStyle='rgba(240,201,106,0.5)';cx.setLineDash([1,6]);
+    cx.beginPath();cx.moveTo(0,y-bC);cx.lineTo(x,y-bC);cx.stroke();cx.setLineDash([]);
+    tag(x*0.28, y-bC-8, 'THE EDGE OF LIGHT · b_crit = (3√3/2)·r_s ≈ 2.60 r_s', AMBER, 10);
+  }
+  for(const bm of beams){
+    stepBeam(bm);
+    const col=bm.fate==='CAPTURED'?VERM:bm.fate==='ESCAPED'?LIME:PAPER;
+    cx.strokeStyle=col;cx.globalAlpha=0.85;cx.lineWidth=1.4;
+    cx.beginPath();
+    bm.trail.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));
+    cx.stroke();cx.globalAlpha=1;
+    const last=bm.trail[bm.trail.length-1];
+    if(last&&!bm.fate){cx.fillStyle=PAPER;cx.beginPath();cx.arc(last[0],last[1],2.4,0,7);cx.fill();}
+  }
+  // aim preview line
+  const b=+document.getElementById('aim').value;
+  cx.strokeStyle='rgba(240,201,106,0.65)';cx.setLineDash([4,4]);
+  cx.beginPath();cx.moveTo(0,y-b*rs);cx.lineTo(Math.min(80,x*0.3),y-b*rs);cx.stroke();cx.setLineDash([]);
+  tag(46, y-b*rs-8, 'YOUR AIM', AMBER, 10);
+  if(discovered.cap&&discovered.esc)
+    tag(x, H-118, 'YOU BRACKETED THE EDGE — the 2019 image’s bright ring lives there', PAPER, 11);
+  cx.fillStyle=DIM;cx.font='10px ui-monospace,Consolas,monospace';
+  cx.fillText('EXACT NULL-GEODESIC SHAPE (SCHWARZSCHILD) · d²u/dφ² + u = 3Mu² · verified: b_crit, 4M/b, photon sphere', 18, 58);
+  // auto-demo
+  if(autoQ&&autoQ.length&&t-autoQ.t0>autoQ.next){
+    const b_=autoQ.shift();autoQ.next+=2600;launch(b_);
+    document.getElementById('aim').value=b_;document.getElementById('aimv').textContent=b_.toFixed(2);
+  }
+}
+
+/* ---------- caption ---------- */
+function caption(t){
+  const ph=PH[P];
+  const boxW=Math.min(W-48,860), bx=(W-boxW)/2, by=H-104;
+  cx.fillStyle='rgba(13,18,22,0.82)';cx.fillRect(bx-14,by-30,boxW+28,84);
+  cx.font='13px ui-monospace,Consolas,monospace';cx.fillStyle=AMBER;
+  cx.fillText(`0${P+1} / 06 · ${ph.t}`, bx, by-10);
+  const chars=FROZEN?ph.s.length:Math.floor(tP/16);
+  const txt=ph.s.slice(0,chars);
+  cx.font='13.5px ui-monospace,Consolas,monospace';cx.fillStyle=PAPER;
+  // wrap
+  const words=txt.split(' ');let line='',yy=by+10;
+  for(const w of words){
+    if(cx.measureText(line+w).width>boxW){cx.fillText(line,bx,yy);line=w+' ';yy+=19;}
+    else line+=w+' ';
+  }
+  cx.fillText(line,bx,yy);
+}
+
+/* ---------- main loop ---------- */
+const SCN=[scene0,scene1,scene2,scene3,scene4,scene5];
+let last=performance.now(), painted=0;
+function setPhase(p){
+  P=Math.max(0,Math.min(5,p));tP=0;FROZEN=false;settleFrames=0;painted=0;
+  if(STILL!==null||REDUCED){tP=Math.min(PH[P].d*0.9,20000);if(P!==5)FROZEN=true;}
+  document.getElementById('bender').style.display=P===5?'flex':'none';
+  if(P===5&&fired===0&&!autoQ){autoQ=[4.0,2.0,2.62];autoQ.t0=performance.now();autoQ.next=400;}
+  rail();
+}
+function rail(){
+  const r=document.getElementById('rail');r.innerHTML='';
+  PH.forEach((ph,i)=>{const b=document.createElement('button');b.className='pip'+(i===P?' on':'');
+    b.textContent=ph.t;b.onclick=()=>setPhase(i);r.appendChild(b);});
+  document.getElementById('phase').textContent=
+    P===5?'AIM · FIRE · FIND THE EDGE':'CLICK CANVAS · NEXT / R · REPLAY / ESC · SKIP';
+}
+function frame(now,force){
+  const dt=now-last;last=now;
+  if(document.hidden&&painted>2&&!force){requestAnimationFrame(frame);return;}
+  if(!paused&&!FROZEN)tP+=Math.min(dt,120);
+  cx.fillStyle=NIGHT;cx.fillRect(0,0,W,H);
+  SCN[P](now);caption(now);painted++;
+  if(STILL!==null||REDUCED){if(++settleFrames>8&&P!==5)FROZEN=true;}
+  if(!FROZEN&&!paused&&tP>PH[P].d&&P<5)setPhase(P+1);
+  requestAnimationFrame(frame);
+}
+/* ---------- input ---------- */
+cv.addEventListener('click',()=>{if(P<5)setPhase(P+1);});
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='Enter'){if(P<5)setPhase(P+1);}
+  if(e.key==='r'||e.key==='R')setPhase(0);
+  if(e.key==='Escape')setPhase(5);
+});
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'RESUME':'PAUSE';};
+document.getElementById('next').onclick=()=>{if(P<5)setPhase(P+1);};
+const aim=document.getElementById('aim');
+aim.oninput=()=>document.getElementById('aimv').textContent=(+aim.value).toFixed(2);
+document.getElementById('fire').onclick=()=>launch(+aim.value);
+/* verification hook (Luna/reviewer): manual paint + state, works with RAF throttled */
+window.__probe042={paint:()=>frame(performance.now(),true),go:setPhase,launch,
+  state:()=>({P,fired,painted,beams:beams.map(b=>({b:b.b_rs,fate:b.fate,pts:b.trail.length})),discovered})};
+setPhase(P);frame(performance.now());
+})();
+</script>

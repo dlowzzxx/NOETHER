@@ -1,0 +1,8 @@
+# Raw-byte hashes in the PINN-H-3 preregistration require stable scientific source bytes.
+app/training/pinn-h3/*.py text eol=lf
+app/training/pinn-h3/*.md text eol=lf
+app/training/pinn-h3/*.txt text eol=lf
+app/training/pinn-h3/*.json text eol=lf
+app/training/pinn-h3/artifacts/**/*.json text eol=lf
+app/training/pinn-h3/artifacts/**/*.npz binary
+app/training/pinn-h3/artifacts/**/*.pt binary

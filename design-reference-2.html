@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOETHER — design reference 2 · Midnight Ledger</title>
+<style>
+/* ============================================================
+   NOETHER · design reference 2 · "Midnight Ledger"
+   Point of view: MATERIAL ENCODES AUTHORSHIP.
+   - Learner-authored artifacts  = warm paper (serif, bright)
+   - GPT-5.6 proposals           = graphite panels (cool, quiet)
+   - Deterministic evidence      = phosphor readouts on night
+   The learner's ledger runs through a dark observatory.
+   Interaction/accessibility/responsive contract identical to V3;
+   only visual expression differs (H7 comparison candidate).
+   ============================================================ */
+:root {
+  --night:        #10141c;
+  --night-raised: #161d29;
+  --night-line:   #29323f;
+  --graphite:     #1d2634;
+  --graphite-line:#39455a;
+  --ink-night:    #e9e5d9;
+  --muted-night:  #97a0af;
+  --paper:        #f3ead7;
+  --paper-raised: #faf4e5;
+  --paper-line:   #d3c6a5;
+  --paper-edge:   #b9a87e;
+  --ink-paper:    #241d10;
+  --muted-paper:  #6f6650;
+  --gold:         #e2a94c;   /* reference trace · focus · primary action */
+  --icefloe:      #8ec6ea;   /* candidate trace */
+  --verm:         #ff5a3c;   /* reference disagreement only */
+  --phosphor:     #7cd3a2;   /* scoped internal pass */
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-ui: system-ui, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--night);
+  color: var(--ink-night);
+  font: 400 14px/1.45 var(--font-ui);
+}
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 2px;
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font: 600 10px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.muted { color: var(--muted-night); }
+
+/* ---------- persistent frame: 54 / 86 / flex / 78 ---------- */
+.frame { display: grid; grid-template-rows: 54px 86px minmax(0,1fr) 78px; height: 100svh; max-width: 1600px; margin: 0 auto; }
+
+/* header */
+.top { display: flex; align-items: center; gap: 20px; padding: 0 20px; border-bottom: 1px solid var(--night-line); min-width: 0; }
+.brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.brand strong { font: 400 21px var(--font-display); letter-spacing: .08em; }
+.brand .runid { color: var(--muted-night); font-size: 11px; }
+.actrail { display: flex; gap: 4px; margin: 0 auto; min-width: 0; }
+.actrail button {
+  background: none; border: 1px solid transparent; border-radius: 2px; color: var(--muted-night);
+  padding: 6px 10px; font: 600 10px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 7px; white-space: nowrap;
+}
+.actrail button .n { display:inline-block; width: 15px; height: 15px; border: 1px solid var(--muted-night); border-radius: 50%; font: 600 9px/15px var(--font-mono); text-align: center; }
+.actrail button[aria-current="step"] { color: var(--gold); border-color: var(--night-line); background: var(--night-raised); }
+.actrail button[aria-current="step"] .n { border-color: var(--gold); }
+.actrail button.done { color: var(--ink-night); }
+.actrail button.done .n { background: var(--ink-night); color: var(--night); border-color: var(--ink-night); }
+.actrail button.locked { opacity: .45; cursor: not-allowed; }
+.stamp { border: 1px solid var(--night-line); border-radius: 2px; padding: 5px 8px; font: 500 10px var(--font-mono); letter-spacing: .08em; color: var(--muted-night); white-space: nowrap; }
+
+/* source ribbon — a strip of paper through the dark */
+.ribbon { display: grid; grid-template-columns: 168px minmax(0,1fr) auto; align-items: center; gap: 18px;
+  background: var(--paper); color: var(--ink-paper); border-bottom: 1px solid var(--paper-edge); padding: 0 20px; }
+.ribbon .eyebrow { color: #8a7a54; }
+.ribbon .who { border-left: 3px solid var(--gold); padding-left: 9px; }
+.ribbon .who small { display: block; font: 400 10px var(--font-ui); color: var(--muted-paper); text-transform: none; letter-spacing: 0; margin-top: 3px; }
+.ribbon .words { font: 400 clamp(16px, 1.6vw, 21px)/1.25 var(--font-display); min-width: 0; overflow-wrap: anywhere; }
+.ribbon .words .phrase { border-bottom: 2px solid var(--gold); background: rgba(226,169,76,.14); padding: 0 2px; }
+.ribbon .note { font: 500 10px var(--font-mono); color: var(--muted-paper); text-align: right; letter-spacing: .06em; }
+
+/* workbench */
+.workbench { display: grid; grid-template-columns: minmax(380px, 430px) minmax(0,1fr); gap: 0; min-height: 0; }
+
+/* left: learner task column (paper) */
+.task { background: var(--paper); color: var(--ink-paper); border-right: 1px solid var(--paper-edge);
+  padding: 18px 20px; overflow-y: auto; min-height: 0; }
+.task h2 { font: 400 clamp(21px, 1.9vw, 26px)/1.08 var(--font-display); margin: 6px 0 4px; }
+.task .acthead .eyebrow { color: #8a7a54; }
+.task .lead { color: var(--muted-paper); margin: 0 0 14px; }
+.card { background: var(--paper-raised); border: 1px solid var(--paper-line); border-radius: 2px; padding: 12px; margin: 10px 0; }
+.card + .card { margin-top: 8px; }
+.owner { display: inline-flex; align-items: center; gap: 6px; font: 600 9px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.owner i { width: 10px; height: 10px; border-radius: 1px; display: inline-block; }
+.owner.learner i { background: var(--paper); border: 1px solid var(--ink-paper); }
+.owner.gpt i { background: var(--graphite); border: 1px solid var(--graphite-line); }
+.owner.engine i { background: var(--night); border: 1px solid var(--phosphor); }
+.owner.gpt { color: #52607a; } .owner.engine { color: #3e6b55; } .owner.learner { color: #8a7a54; }
+
+label.field { display: block; margin: 10px 0; }
+label.field span.k { display: block; font: 600 11px var(--font-ui); margin-bottom: 5px; }
+textarea, input[type="text"] {
+  width: 100%; border: 1px solid var(--paper-line); border-radius: 2px; background: #fffdf4;
+  color: var(--ink-paper); font: 400 13px/1.45 var(--font-ui); padding: 8px 9px; resize: vertical;
+}
+textarea[readonly] { background: var(--paper); color: #4c422c; }
+.hint { font: 400 11px var(--font-ui); color: var(--muted-paper); margin-top: 4px; }
+
+.unit { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: start; }
+.unit .q { font: 400 14px/1.4 var(--font-display); }
+.unit .q code { font: 500 11px var(--font-mono); color: #8a7a54; display: block; margin-top: 3px; }
+.unit .kind { font: 600 9px var(--font-mono); letter-spacing: .1em; color: #52607a; text-transform: uppercase; }
+.approve { display: flex; gap: 5px; }
+.approve button { border: 1px solid var(--paper-line); background: var(--paper); border-radius: 2px; padding: 5px 8px; font: 600 10px var(--font-mono); letter-spacing: .06em; color: var(--ink-paper); }
+.approve button[aria-pressed="true"] { background: var(--ink-paper); color: var(--paper); border-color: var(--ink-paper); }
+
+.world { width: 100%; text-align: left; display: grid; grid-template-columns: 26px minmax(0,1fr) auto; gap: 10px; align-items: baseline;
+  background: var(--paper-raised); border: 1px solid var(--paper-line); border-radius: 2px; padding: 11px 12px; margin: 6px 0; color: var(--ink-paper); }
+.world .l { font: 400 17px var(--font-display); }
+.world .d { min-width: 0; }
+.world .d strong { font: 400 15px var(--font-display); display: block; }
+.world .d small { color: var(--muted-paper); display: block; margin-top: 2px; }
+.world .tag { font: 600 9px var(--font-mono); letter-spacing: .1em; color: #52607a; white-space: nowrap; }
+.world[aria-pressed="true"] { border: 2px solid var(--ink-paper); padding: 10px 11px; background: #fffdf4; }
+.world[aria-pressed="true"] .tag::after { content: " · SELECTED"; color: #8a7a54; }
+.world.outside { opacity: .78; }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 2px; }
+.choices button { border: 1px solid var(--paper-line); background: var(--paper-raised); border-radius: 2px; padding: 10px 8px; color: var(--ink-paper); font: 600 12px var(--font-ui); min-height: 44px; }
+.choices button small { display: block; font: 400 10px var(--font-mono); color: var(--muted-paper); margin-top: 3px; letter-spacing: .02em; }
+.choices button[aria-pressed="true"] { border: 2px solid var(--ink-paper); background: #fffdf4; padding: 9px 7px; }
+
+.range-row { display: flex; align-items: center; gap: 10px; }
+input[type="range"] { flex: 1; accent-color: #241d10; }
+
+.primary {
+  width: 100%; margin-top: 12px; background: var(--gold); color: var(--night); border: 1px solid #a9761f;
+  border-radius: 2px; padding: 13px 14px; font: 700 13px var(--font-ui); letter-spacing: .04em; min-height: 44px;
+}
+.primary:disabled { background: var(--paper-raised); color: var(--muted-paper); border-color: var(--paper-line); cursor: not-allowed; }
+.gate-note { font: 500 11px var(--font-mono); color: var(--muted-paper); margin-top: 7px; letter-spacing: .02em; }
+
+.locked-card { border-left: 3px solid var(--gold); }
+.locked-card dl { margin: 6px 0 0; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 3px 12px; }
+.locked-card dt { font: 600 10px var(--font-mono); letter-spacing: .08em; color: var(--muted-paper); text-transform: uppercase; }
+.locked-card dd { margin: 0; font: 400 13px var(--font-ui); overflow-wrap: anywhere; }
+
+.gptcard { background: var(--graphite); border: 1px solid var(--graphite-line); color: var(--ink-night); border-radius: 2px; padding: 12px; margin: 10px 0; }
+.gptcard .hint { color: var(--muted-night); }
+.gptcard h3 { font: 400 16px var(--font-display); margin: 6px 0 4px; }
+.gptcard .diff-row { display: grid; grid-template-columns: minmax(0,1fr) 20px minmax(0,1fr); gap: 6px; font: 500 11px var(--font-mono); padding: 7px 0 0; overflow-wrap: anywhere; }
+.gptcard .decide { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.gptcard .decide button { min-height: 44px; border-radius: 2px; border: 1px solid var(--graphite-line); background: var(--night-raised); color: var(--ink-night); font: 600 12px var(--font-ui); }
+.gptcard .decide button.accept[aria-pressed="true"] { border-color: var(--phosphor); color: var(--phosphor); }
+
+/* right: chamber (night instrument) */
+.chamber { position: relative; display: grid; grid-template-rows: 44px minmax(0,1fr) auto; min-height: 0; min-width: 0; }
+.chamber-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 18px; border-bottom: 1px solid var(--night-line); min-width: 0; }
+.legend { display: flex; gap: 16px; font: 500 10px var(--font-mono); letter-spacing: .06em; color: var(--muted-night); white-space: nowrap; }
+.legend .sw { display: inline-block; width: 22px; margin-right: 6px; vertical-align: middle; border-top: 2px solid var(--gold); }
+.legend .cand .sw { border-top: 2px dashed var(--icefloe); }
+.stage { position: relative; min-height: 0; }
+canvas#orbit { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stencil {
+  position: absolute; left: 18px; right: 18px; top: 14px; border: 1px solid var(--night-line);
+  background: rgba(16,20,28,.93); padding: 12px 14px; display: none;
+}
+.stencil.show { display: block; }
+.stencil .big { font: 400 clamp(17px, 1.7vw, 23px)/1.15 var(--font-display); margin: 4px 0 6px; }
+.stencil .why { font: 500 11px var(--font-mono); color: var(--muted-night); overflow-wrap: anywhere; }
+.stencil .verdict { font: 700 11px var(--font-mono); letter-spacing: .14em; }
+.stencil .verdict.non { color: var(--gold); }
+.stencil .verdict.fail { color: var(--verm); }
+.chamber-foot { border-top: 1px solid var(--night-line); padding: 10px 18px 12px; display: grid; gap: 8px; }
+.foot-row1 { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.equation { font: 500 12px var(--font-mono); color: var(--ink-night); overflow-wrap: anywhere; }
+.equation .cls { color: var(--muted-night); }
+.playline { display: flex; align-items: center; gap: 8px; min-width: 220px; flex: 1; max-width: 420px; }
+.playline button { background: var(--night-raised); border: 1px solid var(--night-line); color: var(--ink-night); border-radius: 2px; padding: 6px 10px; font: 600 10px var(--font-mono); letter-spacing: .08em; }
+.playline .t { font: 500 10px var(--font-mono); color: var(--muted-night); white-space: nowrap; }
+
+.lever { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.lever button { border: 1px solid var(--night-line); background: var(--night-raised); color: var(--ink-night); border-radius: 2px; padding: 9px 10px; font: 600 11px var(--font-ui); min-height: 44px; text-align: left; }
+.lever button small { display: block; font: 400 9px var(--font-mono); color: var(--muted-night); margin-top: 2px; letter-spacing: .04em; }
+.lever button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.lever button:disabled { opacity: .4; cursor: not-allowed; }
+
+.evidence { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 6px; }
+.evi { border: 1px solid var(--night-line); border-radius: 2px; padding: 9px 11px; background: var(--night-raised); min-width: 0; }
+.evi .k { font: 600 9px var(--font-mono); letter-spacing: .12em; color: var(--muted-night); text-transform: uppercase; }
+.evi .v { font: 500 12px var(--font-mono); margin-top: 4px; overflow-wrap: anywhere; }
+.evi .s { font: 700 10px var(--font-mono); letter-spacing: .1em; float: right; }
+.evi .s.pass { color: var(--phosphor); } .evi .s.fail { color: var(--verm); } .evi .s.na { color: var(--muted-night); }
+.evi.dominant { grid-row: span 3; border-color: var(--verm); background: #1c1410; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.evi.dominant .big { font: 400 clamp(15px, 1.35vw, 19px)/1.2 var(--font-display); color: var(--ink-night); }
+.evi.dominant .v { font-size: 13px; }
+.evi.dominant .prov { font: 400 10px var(--font-mono); color: var(--muted-night); overflow-wrap: anywhere; }
+
+/* the shutter — paper physically covering the instrument */
+.shutter { position: absolute; inset: 0; background: var(--paper); color: var(--ink-paper);
+  border-left: 1px solid var(--paper-edge); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; text-align: center; padding: 24px; transition: transform .5s ease; z-index: 4; }
+.shutter.hairline { background:
+  repeating-linear-gradient(0deg, transparent 0 23px, rgba(185,168,126,.35) 23px 24px), var(--paper); }
+.shutter .seal { width: 62px; height: 62px; border: 2px solid var(--ink-paper); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font: 400 26px var(--font-display); }
+.shutter h3 { font: 400 clamp(20px, 2vw, 27px)/1.12 var(--font-display); margin: 4px 0 0; max-width: 480px; }
+.shutter .sealed-list { font: 500 10px var(--font-mono); letter-spacing: .1em; color: var(--muted-paper); text-transform: uppercase; }
+.shutter.open { transform: translateY(-101%); }
+@media (prefers-reduced-motion: reduce) {
+  .shutter { transition: none; }
+  .shutter.open { display: none; }
+}
+
+/* belief tape */
+.tape { border-top: 1px solid var(--night-line); display: flex; align-items: center; gap: 10px; padding: 0 20px; min-width: 0; overflow-x: auto; }
+.tape .eyebrow { color: var(--muted-night); white-space: nowrap; }
+.stub { flex-shrink: 0; border-radius: 2px; padding: 7px 10px; font: 500 10px var(--font-mono); letter-spacing: .04em; border: 1px solid; }
+.stub.learner { background: var(--paper); color: var(--ink-paper); border-color: var(--paper-edge); }
+.stub.gpt { background: var(--graphite); color: var(--ink-night); border-color: var(--graphite-line); }
+.stub.engine { background: var(--night-raised); color: var(--phosphor); border-color: var(--night-line); }
+.stub small { display: block; font-size: 8px; letter-spacing: .12em; opacity: .75; text-transform: uppercase; margin-bottom: 2px; }
+.tape-legend { margin-left: auto; display: flex; gap: 12px; white-space: nowrap; }
+.tape-legend .owner { font-size: 8px; }
+.tape-legend .owner.gpt { color: var(--muted-night); } .tape-legend .owner.engine { color: var(--phosphor); } .tape-legend .owner.learner { color: var(--paper-line); }
+
+section[data-act] { display: none; }
+section[data-act].on { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- mobile: one act per screen, fixed shell ---------- */
+@media (max-width: 760px) {
+  .frame { grid-template-rows: 54px auto minmax(0,1fr) auto; height: 100svh; }
+  .actrail { display: none; }
+  .mobile-act { display: block !important; }
+  .ribbon { grid-template-columns: minmax(0,1fr); gap: 4px; padding: 10px 14px; }
+  .ribbon .who, .ribbon .note { display: none; }
+  .workbench { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); overflow: hidden; }
+  .task { border-right: 0; padding: 14px; padding-bottom: 76px; }
+  .chamber { display: none; }
+  .chamber.mobile-show { display: grid; position: fixed; inset: 54px 0 0 0; z-index: 6; background: var(--night); }
+  .stage { min-height: 350px; }
+  .choices { grid-template-columns: 1fr 1fr; }
+  .tape { display: none; }
+  .primary { position: fixed; left: 12px; right: 12px; bottom: 12px; width: auto; z-index: 7; }
+}
+.mobile-act { display: none; font: 600 10px var(--font-mono); letter-spacing: .12em; color: var(--gold); }
+.stamp-short { display: none; }
+@media (max-width: 760px) {
+  .stamp-full { display: none; }
+  .stamp-short { display: inline; }
+  .top { gap: 10px; }
+  .brand .runid { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <!-- 54px header -->
+  <header class="top">
+    <div class="brand"><strong>NOETHER</strong><span class="runid mono">RUN / 001</span></div>
+    <nav class="actrail" aria-label="Intuition Loop">
+      <button data-goto="1" aria-current="step"><span class="n">1</span>Capture</button>
+      <button data-goto="2" class="locked"><span class="n">2</span>Fork</button>
+      <button data-goto="3" class="locked"><span class="n">3</span>Commit</button>
+      <button data-goto="4" class="locked"><span class="n">4</span>Break</button>
+      <button data-goto="5" class="locked"><span class="n">5</span>Rebuild</button>
+    </nav>
+    <span class="mobile-act" id="mobileAct">ACT 1 / CAPTURE</span>
+    <span class="stamp"><span class="stamp-full">PLANNING FIXTURE · SYNTHETIC REFERENCE</span><span class="stamp-short">PLANNING FIXTURE</span></span>
+  </header>
+
+  <!-- 86px source ribbon: the paper strip -->
+  <div class="ribbon">
+    <div class="who">
+      <span class="eyebrow">Original words</span>
+      <small>never replaced · corrections overlay</small>
+    </div>
+    <p class="words">“I have this eccentric orbit dataset. What if <span class="phrase">gravity is a little different around this orbit</span>?”</p>
+    <span class="note">EDIT STARTS A NEW CAPTURE<br>REQUEST SNAPSHOT FROZEN 18:42:07Z</span>
+  </div>
+
+  <!-- workbench -->
+  <main class="workbench">
+    <div class="task" id="task">
+
+      <!-- ACT 1 · CAPTURE -->
+      <section data-act="1" class="on" aria-label="Act 1: Capture">
+        <div class="acthead">
+          <span class="eyebrow">Act 1 · Preserve the unfinished thought</span>
+          <h2>Do not answer it yet.</h2>
+          <p class="lead">First, make sure the AI preserved what you actually meant.</p>
+        </div>
+        <div class="card">
+          <span class="owner learner"><i></i>Learner</span>
+          <label class="field"><span class="k">Thought buffer · max 500 characters</span>
+            <textarea rows="3" readonly>I have this eccentric orbit dataset. What if gravity is a little different around this orbit?</textarea>
+          </label>
+          <p class="hint">Frozen request snapshot. Start a new run to change these words; this run never rewrites them.</p>
+        </div>
+        <div class="gptcard">
+          <span class="owner gpt"><i></i>GPT-5.6 · proposal</span>
+          <p class="hint">Two load-bearing thought units. Approve, correct, or reject each — your words stay beside every paraphrase.</p>
+          <div class="card" style="background:var(--night-raised);border-color:var(--graphite-line);color:var(--ink-night)">
+            <div class="unit">
+              <div class="q"><span class="kind">Causal claim</span><br>The force law near this orbit may deviate from standard gravity.
+                <code>source: “gravity is a little different”</code></div>
+              <div class="approve" data-unit="a">
+                <button aria-pressed="false" data-v="approve">APPROVE</button>
+                <button aria-pressed="false" data-v="correct">CORRECT</button>
+                <button aria-pressed="false" data-v="reject">REJECT</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="background:var(--night-raised);border-color:var(--graphite-line);color:var(--ink-night)">
+            <div class="unit">
+              <div class="q"><span class="kind">Observation</span><br>The available dataset is one eccentric orbit.
+                <code>source: “this eccentric orbit dataset”</code></div>
+              <div class="approve" data-unit="b">
+                <button aria-pressed="false" data-v="approve">APPROVE</button>
+                <button aria-pressed="false" data-v="correct">CORRECT</button>
+                <button aria-pressed="false" data-v="reject">REJECT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="primary" id="toFork" disabled>Separate meanings</button>
+        <p class="gate-note" id="captureGate">REVIEW BOTH THOUGHT UNITS TO CONTINUE.</p>
+      </section>
+
+      <!-- ACT 2 · FORK -->
+      <section data-act="2" aria-label="Act 2: Fork">
+        <div class="acthead">
+          <span class="eyebrow">Act 2 · Make the hidden choices visible</span>
+          <h2>Your words contain more than one universe.</h2>
+          <p class="lead">A generic answer silently chooses one meaning. Pick the world you meant, then name the contrast yourself.</p>
+        </div>
+        <button class="world" aria-pressed="false" data-world="A">
+          <span class="l">A</span>
+          <span class="d"><strong>The source is weaker everywhere</strong><small>inverse-square shape kept · strength μ lowered</small></span>
+          <span class="tag">EXECUTABLE</span>
+        </button>
+        <button class="world" aria-pressed="false" data-world="B">
+          <span class="l">B</span>
+          <span class="d"><strong>The force falls off differently with distance</strong><small>strength scale kept · radial exponent changed · needs reference length r₀</small></span>
+          <span class="tag">EXECUTABLE</span>
+        </button>
+        <button class="world outside" aria-pressed="false" data-world="C">
+          <span class="l">C</span>
+          <span class="d"><strong>An environmental correction changes the law</strong><small>depends on surroundings · stays visible · no invented mathematics</small></span>
+          <span class="tag">OUTSIDE V1 — NOT RUN</span>
+        </button>
+        <div class="card">
+          <span class="owner learner"><i></i>Learner · contrast</span>
+          <label class="field"><span class="k">This differs from the other world because — what changes?</span>
+            <input type="text" id="forkChanges" placeholder="Describe one property precisely"></label>
+          <label class="field"><span class="k">…while — what stays fixed?</span>
+            <input type="text" id="forkFixed" placeholder="Name one condition held constant"></label>
+        </div>
+        <button class="primary" id="toCommit" disabled>Continue to prediction</button>
+        <p class="gate-note">SELECT AN EXECUTABLE WORLD AND COMPLETE THE CONTRAST.</p>
+      </section>
+
+      <!-- ACT 3 · COMMIT -->
+      <section data-act="3" aria-label="Act 3: Commit">
+        <div class="acthead">
+          <span class="eyebrow">Act 3 · Predict before reveal</span>
+          <h2>Evidence stays closed until you make a prediction.</h2>
+          <p class="lead">GPT’s prediction and every trajectory are still sealed. “Unsure” is valid. Skipping is not.</p>
+        </div>
+        <div class="card">
+          <span class="owner learner"><i></i>Learner · sealed before GPT sees it</span>
+          <span class="k" style="display:block;font-weight:600;font-size:11px;margin:8px 0 5px">Expected signature</span>
+          <div class="choices" id="sig">
+            <button aria-pressed="false" data-sig="closes">Closes</button>
+            <button aria-pressed="false" data-sig="precesses">Precesses</button>
+            <button aria-pressed="false" data-sig="escapes">Escapes</button>
+            <button aria-pressed="false" data-sig="unsure">Unsure</button>
+          </div>
+          <span class="k" style="display:block;font-weight:600;font-size:11px;margin:12px 0 5px">Which test should separate the worlds?</span>
+          <div class="choices" id="expChoice">
+            <button aria-pressed="false" data-exp="circular">Experiment A<small>r = 1.00 · tangential speed 1.00</small></button>
+            <button aria-pressed="false" data-exp="eccentric">Experiment B<small>r = 0.60 · tangential speed √(7/3)</small></button>
+          </div>
+          <label class="field"><span class="k">Your reason</span>
+            <input type="text" id="reason" placeholder="Why should this setup reveal the difference?"></label>
+          <label class="field"><span class="k">Confidence · <span id="confVal" class="mono">3 / 5</span></span>
+            <div class="range-row"><span class="mono" style="font-size:10px">1</span><input type="range" id="conf" min="1" max="5" value="3"><span class="mono" style="font-size:10px">5</span></div>
+          </label>
+        </div>
+        <button class="primary" id="lockBtn" disabled>Lock my prediction</button>
+        <p class="gate-note">SIGNATURE + EXPERIMENT + REASON REQUIRED. THE COMPILE REQUEST NEVER CONTAINS THEM.</p>
+      </section>
+
+      <!-- ACT 4 · BREAK -->
+      <section data-act="4" aria-label="Act 4: Break">
+        <div class="acthead">
+          <span class="eyebrow">Act 4 · Attack the model</span>
+          <h2>Now the worlds are allowed to speak.</h2>
+          <p class="lead">Same candidate model. Two controlled experiments. Deterministic code owns every verdict.</p>
+        </div>
+        <div class="card locked-card">
+          <span class="owner learner"><i></i>Your locked prediction</span>
+          <dl>
+            <dt>Signature</dt><dd id="ledgerSig">—</dd>
+            <dt>Experiment</dt><dd id="ledgerExp">—</dd>
+            <dt>Reason</dt><dd id="ledgerReason">—</dd>
+            <dt>Confidence</dt><dd id="ledgerConf">—</dd>
+          </dl>
+        </div>
+        <div class="gptcard">
+          <span class="owner gpt"><i></i>GPT-5.6 · independent proposal · generated without your commitment</span>
+          <dl style="margin:6px 0 0" class="mono">
+            <div style="font-size:12px">signature: precesses · discriminator: eccentric probe</div>
+          </dl>
+          <p class="hint">A proposal, not the answer. The redacted request trace is inspectable.</p>
+        </div>
+        <div class="card">
+          <span class="owner engine"><i></i>Engine · run the experiment on the instrument →</span>
+          <p class="hint" id="breakHint">Run your chosen experiment first. Switching experiments never changes the model and never consumes an API call.</p>
+        </div>
+        <button class="primary" id="toRebuild" disabled>Continue to rebuild</button>
+        <p class="gate-note">RUN BOTH EXPERIMENTS TO CONTINUE.</p>
+      </section>
+
+      <!-- ACT 5 · REBUILD -->
+      <section data-act="5" aria-label="Act 5: Rebuild">
+        <div class="acthead">
+          <span class="eyebrow">Act 5 · Explain the change, then transfer it</span>
+          <h2>You close the loop. Not the AI.</h2>
+          <p class="lead">Run 001 stays immutable. Explain the evidence and commit your belief diff — GPT’s revision stays sealed until you do.</p>
+        </div>
+        <div class="card">
+          <span class="owner learner"><i></i>Learner · evidence explanations</span>
+          <label class="field"><span class="k">Why could the circular overlap not distinguish the models?</span>
+            <input type="text" id="ex1" placeholder="Explain the result in your own words"></label>
+          <label class="field"><span class="k">How is internal coherence different from agreement with the named reference?</span>
+            <input type="text" id="ex2" placeholder="State the distinction in your own words"></label>
+        </div>
+        <div class="card">
+          <span class="owner learner"><i></i>Learner · belief diff</span>
+          <label class="field"><span class="k">I meant before…</span><input type="text" id="bd1" placeholder="Write the meaning you committed to"></label>
+          <label class="field"><span class="k">I mean now…</span><input type="text" id="bd2" placeholder="Write the meaning you hold now"></label>
+          <label class="field"><span class="k">I changed this because…</span><input type="text" id="bd3" placeholder="Name the evidence or clarification"></label>
+          <label class="field"><span class="k">This still does not test…</span><input type="text" id="bd4" placeholder="State the remaining uncertainty"></label>
+          <button class="primary" id="commitDiff" disabled>Commit belief diff</button>
+        </div>
+        <div class="gptcard" id="revisionCard" hidden>
+          <span class="owner gpt"><i></i>GPT-5.6 · formal revision proposal · sealed until your diff</span>
+          <h3>Change the meaning, not just a number.</h3>
+          <div class="diff-row"><span>radial_exponent_change</span><span>→</span><span>source_strength_change</span></div>
+          <div class="diff-row"><span>power_law · ε=0.1 · r₀=1</span><span>→</span><span>inverse_square · μ=0.8</span></div>
+          <div class="decide">
+            <button class="accept" id="acceptRev" aria-pressed="false">Accept · run as Run 002</button>
+            <button id="declineRev" aria-pressed="false">Decline · keep Run 001 only</button>
+          </div>
+          <p class="hint" id="rev002" hidden>RUN 002 · reported · planning fixture — inverse_square μ=0.8: position RMSE 2.923 &gt; 0.050 → still DOES NOT AGREE with kepler-eccentric-a1-e04-v1. A revision is a new hypothesis, not an automatic pass.</p>
+        </div>
+        <div class="card" id="transferCard" hidden>
+          <span class="owner learner"><i></i>Unseen transfer · answer before feedback</span>
+          <p class="hint">Orbit A spans r = 0.95–1.05. Orbit B spans r = 0.55–1.45. Which better tests a changed radial falloff — and why?</p>
+          <div class="choices" style="grid-template-columns:1fr 1fr 1fr">
+            <button aria-pressed="false">Orbit A</button><button aria-pressed="false">Orbit B</button><button aria-pressed="false">Unsure</button>
+          </div>
+          <label class="field"><span class="k">Mechanism</span><input type="text" placeholder="Give the mechanism before feedback appears"></label>
+        </div>
+      </section>
+    </div>
+
+    <!-- chamber -->
+    <aside class="chamber" id="chamber" aria-label="Counterfactual chamber">
+      <div class="chamber-head">
+        <span class="eyebrow" style="color:var(--muted-night)" id="chamberTitle">World chamber · awaiting commitment</span>
+        <div class="legend"><span class="ref"><span class="sw"></span>REFERENCE · KEPLER</span><span class="cand"><span class="sw"></span>CANDIDATE · WORLD B</span></div>
+      </div>
+      <div class="stage">
+        <canvas id="orbit" aria-label="Orbit instrument: reference and candidate trajectories. Values are in the adjacent evidence table."></canvas>
+        <div class="stencil" id="stencil" role="status">
+          <span class="verdict non" id="stencilVerdict">NON-DISCRIMINATING</span>
+          <p class="big" id="stencilBig">The lines overlap. This test cannot tell the worlds apart.</p>
+          <p class="why" id="stencilWhy">at r = r₀ the modified factor (r₀/r)^ε = 1 for every ε in range · engine-owned status · GPT cannot award it</p>
+        </div>
+        <!-- the evidence shutter: paper over the instrument -->
+        <div class="shutter hairline" id="shutter">
+          <div class="seal" aria-hidden="true">N</div>
+          <h3>Evidence stays closed until you make a prediction.</h3>
+          <span class="sealed-list">SEALED · GPT PREDICTION · TRAJECTORIES · EVIDENCE</span>
+          <span class="mono" style="font-size:10px;color:var(--muted-paper)" id="shutterState">WAITING FOR ACT 3 COMMITMENT</span>
+        </div>
+      </div>
+      <div class="chamber-foot">
+        <div class="foot-row1">
+          <span class="equation"><span class="cls">world B · power_law ·</span> a(r) = −μ (r₀/|r|)<sup>ε</sup> r/|r|³ <span class="cls">· ε=0.1 · r₀=1 · μ=1</span></span>
+          <div class="playline">
+            <button id="pauseBtn" aria-pressed="false">PAUSE</button>
+            <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Scrub trajectory time">
+            <span class="t mono" id="tReadout">t = 0.000 / 25.133</span>
+          </div>
+        </div>
+        <div class="lever" id="lever">
+          <button data-run="circular" disabled>NEAR-CIRCULAR<small id="labA">r=1.00 · v=1.00 · awaiting reveal</small></button>
+          <button data-run="eccentric" disabled>ECCENTRIC<small id="labB">r=0.60 · v=√(7/3) · awaiting reveal</small></button>
+        </div>
+        <div class="evidence" id="evidence" hidden>
+          <div class="evi dominant">
+            <span class="k">Reference-model agreement <span class="s fail" id="domStatus">FAIL</span></span>
+            <p class="big" id="domBig">Internally coherent. Does not agree with this named benchmark.</p>
+            <p class="v" id="domV">position RMSE 0.934 &gt; tolerance 0.050 · four periods</p>
+            <p class="prov">kepler-eccentric-a1-e04-v1 · synthetic reference model · held out · not observational evidence</p>
+          </div>
+          <div class="evi"><span class="k">Numerical credibility <span class="s pass">PASS</span></span><p class="v">Verlet↔RK4 RMSE 9.16×10⁻⁶ ≤ 10⁻³</p></div>
+          <div class="evi"><span class="k">Formal validity <span class="s pass">PASS</span></span><p class="v">schema · domain · dimensions · r₀ explicit · 0 errors</p></div>
+          <div class="evi"><span class="k">Structural consequences <span class="s na">DESCRIPTIVE</span></span><p class="v">max ΔE/E 3.44×10⁻⁷ · max ΔL/L 2.37×10⁻¹⁴</p></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 78px belief tape -->
+  <footer class="tape" aria-label="Belief tape — immutable snapshots">
+    <span class="eyebrow">Belief tape</span>
+    <span class="stub learner" id="stubWords"><small>Learner</small>WORDS · FROZEN</span>
+    <div class="tape-legend">
+      <span class="owner learner"><i></i>Learner paper</span>
+      <span class="owner gpt"><i></i>GPT graphite</span>
+      <span class="owner engine"><i></i>Engine phosphor</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const state = { act: 1, unitA: null, unitB: null, world: null, sig: null, exp: null,
+                  locked: false, ranCircular: false, ranEccentric: false, diff: false, revision: null };
+
+  /* ---------- act navigation ---------- */
+  const rail = $$(".actrail button");
+  function setAct(n) {
+    state.act = n;
+    $$("section[data-act]").forEach(s => s.classList.toggle("on", +s.dataset.act === n));
+    rail.forEach((b, i) => {
+      b.classList.toggle("done", i + 1 < n);
+      if (i + 1 === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+    $("#mobileAct").textContent = "ACT " + n + " / " + ["", "CAPTURE", "FORK", "COMMIT", "BREAK", "REBUILD"][n];
+    $("#task").scrollTop = 0;
+    $("#chamber").classList.toggle("mobile-show", n === 4);
+    $("#chamberTitle").textContent = n < 4 ? "World chamber · awaiting commitment"
+      : n === 4 ? "Experiment chamber · Run 001" : "Experiment chamber · inspect only";
+  }
+  rail.forEach((b, i) => b.addEventListener("click", () => {
+    const n = i + 1;
+    const unlocked = n <= maxUnlocked();
+    if (unlocked) setAct(n);
+  }));
+  function maxUnlocked() {
+    if (!state.unitA || !state.unitB) return 1;
+    if (!(state.world && $("#forkChanges").value.trim() && $("#forkFixed").value.trim())) return 2;
+    if (!state.locked) return 3;
+    if (!(state.ranCircular && state.ranEccentric)) return 4;
+    return 5;
+  }
+  function refreshRail() {
+    const m = maxUnlocked();
+    rail.forEach((b, i) => b.classList.toggle("locked", i + 1 > m));
+  }
+
+  /* ---------- act 1: review gates ---------- */
+  $$(".approve").forEach(group => group.addEventListener("click", e => {
+    const btn = e.target.closest("button"); if (!btn) return;
+    $$("button", group).forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+    state["unit" + (group.dataset.unit === "a" ? "A" : "B")] = btn.dataset.v;
+    const ok = state.unitA && state.unitB;
+    $("#toFork").disabled = !ok;
+    $("#captureGate").textContent = ok ? "REQUEST SNAPSHOT VERIFIED AGAINST FROZEN WORDS." : "REVIEW BOTH THOUGHT UNITS TO CONTINUE.";
+    refreshRail();
+  }));
+  $("#toFork").addEventListener("click", () => { addStub("gpt", "MAP · REVIEWED"); setAct(2); });
+
+  /* ---------- act 2: fork gates ---------- */
+  $$(".world").forEach(w => w.addEventListener("click", () => {
+    if (w.dataset.world === "C") return; /* visible, honest boundary, not selectable to run */
+    $$(".world").forEach(x => x.setAttribute("aria-pressed", x === w ? "true" : "false"));
+    state.world = w.dataset.world;
+    forkGate();
+  }));
+  ["forkChanges", "forkFixed"].forEach(id => $("#" + id).addEventListener("input", forkGate));
+  function forkGate() {
+    $("#toCommit").disabled = !(state.world && $("#forkChanges").value.trim() && $("#forkFixed").value.trim());
+    refreshRail();
+  }
+  $("#toCommit").addEventListener("click", () => { addStub("learner", "MEANING · WORLD " + state.world); setAct(3); });
+
+  /* ---------- act 3: commitment gates the shutter ---------- */
+  $("#sig").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("#sig button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    state.sig = b.dataset.sig; commitGate();
+  });
+  $("#expChoice").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("#expChoice button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    state.exp = b.dataset.exp; commitGate();
+  });
+  $("#reason").addEventListener("input", commitGate);
+  $("#conf").addEventListener("input", () => $("#confVal").textContent = $("#conf").value + " / 5");
+  function commitGate() {
+    $("#lockBtn").disabled = !(state.sig && state.exp && $("#reason").value.trim());
+  }
+  $("#lockBtn").addEventListener("click", () => {
+    state.locked = true;
+    $("#ledgerSig").textContent = state.sig;
+    $("#ledgerExp").textContent = state.exp === "circular" ? "Experiment A · near-circular" : "Experiment B · eccentric";
+    $("#ledgerReason").textContent = $("#reason").value.trim();
+    $("#ledgerConf").textContent = $("#conf").value + " / 5";
+    addStub("learner", "PREDICTION · LOCKED");
+    $("#shutter").classList.add("open");
+    $("#shutterState").textContent = "OPENED BY COMMITMENT " + new Date().toISOString().slice(11, 19) + "Z";
+    $$("#lever button").forEach(b => b.disabled = false);
+    setAct(4); refreshRail();
+  });
+
+  /* ---------- orbit instrument ---------- */
+  const canvas = $("#orbit"), ctx = canvas.getContext("2d");
+  const T4 = 8 * Math.PI;
+  function integrate(kind, mu, eps, x, y, vx, vy, total, dt) {
+    const pts = [[x, y]]; let ax, ay;
+    const acc = (px, py) => { const r = Math.hypot(px, py); const s = -mu * Math.pow(1 / r, kind === "pl" ? eps : 0) / (r * r * r); return [s * px, s * py]; };
+    [ax, ay] = acc(x, y);
+    const steps = Math.round(total / dt);
+    for (let i = 1; i <= steps; i++) {
+      vx += 0.5 * dt * ax; vy += 0.5 * dt * ay; x += dt * vx; y += dt * vy;
+      [ax, ay] = acc(x, y); vx += 0.5 * dt * ax; vy += 0.5 * dt * ay;
+      if (i % 4 === 0) pts.push([x, y]);
+    }
+    return pts;
+  }
+  const runs = {
+    circular: { ref: integrate("is", 1, 0, 1, 0, 0, 1, T4, .004), cand: integrate("pl", 1, .1, 1, 0, 0, 1, T4, .004), scale: .40 },
+    eccentric: { ref: integrate("is", 1, 0, .6, 0, 0, Math.sqrt(7 / 3), T4, .004), cand: integrate("pl", 1, .1, .6, 0, 0, Math.sqrt(7 / 3), T4, .004), scale: .42 },
+  };
+  let current = null, frac = 0, playing = false, timer = 0, lastTs = 0;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fit() {
+    const r = canvas.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    canvas.width = Math.max(2, r.width * dpr); canvas.height = Math.max(2, r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (current) draw();
+  }
+  addEventListener("resize", fit);
+  function draw() {
+    const r = canvas.getBoundingClientRect(), w = r.width, h = r.height;
+    ctx.clearRect(0, 0, w, h);
+    const css = getComputedStyle(document.documentElement);
+    ctx.strokeStyle = css.getPropertyValue("--night-line"); ctx.lineWidth = 1;
+    for (let gx = w / 2 % 44; gx < w; gx += 44) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+    for (let gy = h / 2 % 44; gy < h; gy += 44) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+    const run = runs[current], S = Math.min(w, h) * run.scale, cx = w / 2, cy = h / 2;
+    const P = ([x, y]) => [cx + x * S, cy - y * S];
+    const trace = (pts, n, color, dash) => {
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.setLineDash(dash);
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) { const [px, py] = P(pts[i]); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+      ctx.stroke(); ctx.setLineDash([]);
+      if (n > 0) { const [px, py] = P(pts[n - 1]); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(px, py, 3.5, 0, 7); ctx.fill(); }
+    };
+    const n = Math.max(2, Math.floor(frac * runs[current].ref.length));
+    const nc = Math.max(2, Math.floor(frac * runs[current].cand.length));
+    ctx.fillStyle = css.getPropertyValue("--gold");
+    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.fill();
+    trace(run.ref, n, css.getPropertyValue("--gold"), []);
+    trace(run.cand, nc, css.getPropertyValue("--icefloe"), [7, 5]);
+    $("#tReadout").textContent = "t = " + (frac * T4).toFixed(3) + " / " + T4.toFixed(3);
+    $("#scrub").value = Math.round(frac * 1000);
+  }
+  /* wall-clock driver: completes on schedule even in throttled/hidden tabs,
+     and always terminates — no infinite repaint loop */
+  function stopTimer() { clearInterval(timer); timer = 0; }
+  function tick() {
+    if (!playing) return;
+    const now = performance.now();
+    frac = Math.min(1, frac + (now - lastTs) / 6000); /* full trace in 6 s */
+    lastTs = now;
+    draw();
+    if (frac >= 1) { playing = false; stopTimer(); onTraceDone(); }
+  }
+  function startTimer() { stopTimer(); lastTs = performance.now(); timer = setInterval(tick, 33); }
+  function startRun(which) {
+    current = which; frac = reduced ? 1 : 0; playing = !reduced;
+    fit(); draw();
+    if (playing) startTimer(); else { stopTimer(); onTraceDone(); }
+  }
+  $("#pauseBtn").addEventListener("click", () => {
+    playing = !playing;
+    $("#pauseBtn").textContent = playing ? "PAUSE" : "PLAY";
+    $("#pauseBtn").setAttribute("aria-pressed", String(!playing));
+    if (playing && frac < 1) startTimer(); else stopTimer();
+  });
+  $("#scrub").addEventListener("input", () => { playing = false; $("#pauseBtn").textContent = "PLAY"; frac = $("#scrub").value / 1000; if (current) draw(); });
+
+  /* ---------- experiments & verdicts (engine-owned) ---------- */
+  $("#lever").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    $$("#lever button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    $("#stencil").classList.remove("show");
+    $("#evidence").hidden = true;
+    startRun(b.dataset.run);
+  });
+  function onTraceDone() {
+    if (current === "circular") {
+      state.ranCircular = true;
+      $("#stencilVerdict").textContent = "NON-DISCRIMINATING"; $("#stencilVerdict").className = "verdict non";
+      $("#stencilBig").textContent = "The lines overlap. This test cannot tell the worlds apart.";
+      $("#stencilWhy").textContent = "at r = r₀ the factor (r₀/r)^ε = 1 for every ε in range · radial span 1.39×10⁻⁷ · engine-owned status";
+      $("#stencil").classList.add("show");
+      $("#labA").textContent = "CIRCULAR TRAP · internally clean, cannot expose distance dependence";
+      const ecc = $$("#lever button")[1];
+      ecc.querySelector("small").textContent = "OPEN THE RADIAL RANGE →";
+      addStub("engine", "EXP A · NON-DISCRIM");
+    } else if (current === "eccentric") {
+      state.ranEccentric = true;
+      $("#stencilVerdict").textContent = "DISCRIMINATING · REFERENCE DISAGREEMENT"; $("#stencilVerdict").className = "verdict fail";
+      $("#stencilBig").textContent = "Internally coherent. Does not agree with this named benchmark.";
+      $("#stencilWhy").textContent = "periapsis advance ≈ 20.2°/orbit (0.353 rad) · reference closes · engine-owned status";
+      $("#stencil").classList.add("show");
+      $("#evidence").hidden = false;
+      $("#labB").textContent = "ECCENTRIC PROBE · samples multiple radii";
+      addStub("engine", "EXP B · DISAGREES 0.934>0.050");
+    }
+    $("#breakHint").textContent = state.ranCircular && state.ranEccentric
+      ? "Both experiments reported. A non-discriminating result is a successful learning result, not an error."
+      : "One experiment reported. Run the other to compare what each can and cannot decide.";
+    $("#toRebuild").disabled = !(state.ranCircular && state.ranEccentric);
+    refreshRail();
+  }
+  $("#toRebuild").addEventListener("click", () => setAct(5));
+
+  /* ---------- act 5: rebuild gates ---------- */
+  const rebuildIds = ["ex1", "ex2", "bd1", "bd2", "bd3", "bd4"];
+  rebuildIds.forEach(id => $("#" + id).addEventListener("input", () => {
+    $("#commitDiff").disabled = !rebuildIds.every(i => $("#" + i).value.trim());
+  }));
+  $("#commitDiff").addEventListener("click", () => {
+    state.diff = true;
+    $("#commitDiff").textContent = "Belief diff committed · immutable";
+    $("#commitDiff").disabled = true;
+    rebuildIds.forEach(i => $("#" + i).readOnly = true);
+    $("#revisionCard").hidden = false;
+    addStub("learner", "BELIEF DIFF · COMMITTED");
+  });
+  $("#acceptRev").addEventListener("click", () => {
+    state.revision = "accepted";
+    $("#acceptRev").setAttribute("aria-pressed", "true");
+    $("#rev002").hidden = false;
+    $("#transferCard").hidden = false;
+    addStub("gpt", "REVISION · PROPOSED");
+    addStub("engine", "RUN 002 · STILL DISAGREES");
+  });
+  $("#declineRev").addEventListener("click", () => {
+    state.revision = "declined";
+    $("#declineRev").setAttribute("aria-pressed", "true");
+    $("#transferCard").hidden = false;
+    addStub("learner", "REVISION · DECLINED");
+  });
+
+  /* ---------- belief tape ---------- */
+  function addStub(owner, text) {
+    const s = document.createElement("span");
+    s.className = "stub " + owner;
+    s.innerHTML = "<small>" + (owner === "gpt" ? "GPT-5.6" : owner) + "</small>" + text;
+    $(".tape-legend").before(s);
+  }
+
+  fit();
+})();
+</script>
+</body>
+</html>
