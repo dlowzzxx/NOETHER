@@ -19,3 +19,5 @@ export const WORLDS: readonly WorldInfo[] = [
 ] as const;
 
 export type WorldId = (typeof WORLDS)[number]["id"];
+
+export const CODE_URL = "https://github.com/dlowzzxx/NOETHER";

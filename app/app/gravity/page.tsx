@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { CannonballLab } from "./cannonball-lab";
 
 export const metadata: Metadata = {
-  title: "Newton's Cannonball — NOETHER",
-  description: "Fire, fall, orbit, and escape in a direct-manipulation Newtonian gravity world.",
+  title: "Newton's cannonball",
+  description: "Fire a cannonball sideways, faster and faster, until falling turns into an orbit.",
 };
 
 export default function GravityPage() {

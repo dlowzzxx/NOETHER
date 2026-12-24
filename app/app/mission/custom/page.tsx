@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CustomMissionLab } from "./custom-mission-lab";
 
 export const metadata: Metadata = {
-  title: "Build a Moon Flight — NOETHER",
+  title: "Build a Moon flight",
   description:
     "Choose one engine burn and see whether it takes you around the Moon and home again.",
 };

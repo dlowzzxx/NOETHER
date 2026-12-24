@@ -52,6 +52,13 @@ input[type="text"], textarea { width: 100%; padding: 10px 13px; border: 1.5px so
 /* Header and menu */
 .site-header { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: var(--head); padding-inline: max(16px, env(safe-area-inset-left)); }
 .site-name { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
+.star { display: flex; align-items: center; gap: 8px; }
+.site-header > .star { min-height: 40px; margin-left: auto; padding: 0 15px; border: 1.5px solid var(--line); border-radius: 10px; text-decoration: none; }
+.site-header > .star span { margin-left: -4px; }
+.site-header > .star:hover { background: var(--press); }
+.site-header > .star + .menu { margin-left: 8px; }
+@media (max-width: 480px) { .site-header > .star span { display: none; } }
+.menu nav .star { margin-top: 6px; border-top: 1.5px solid var(--line); border-radius: 0 0 8px 8px; }
 .menu { position: relative; }
 .menu summary { display: flex; align-items: center; min-height: 40px; padding: 0 15px; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; list-style: none; }
 .menu summary::-webkit-details-marker { display: none; }

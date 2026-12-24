@@ -2,7 +2,11 @@
 
 import { sitePath } from "@/lib/site-path";
 import { useEffect, useRef, type ReactNode, type Ref } from "react";
-import { WORLDS } from "@/lib/worlds";
+import { CODE_URL, WORLDS } from "@/lib/worlds";
+
+function Star() {
+  return <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.6L12 17.4l-5.9 3.2 1.2-6.6L2.5 9.4l6.6-.9z" /></svg>;
+}
 
 /** The bar at the top of every page: the name, and a menu with every world. */
 export function SiteHeader({ current, children }: Readonly<{ current?: string; children?: ReactNode }>) {
@@ -27,10 +31,12 @@ export function SiteHeader({ current, children }: Readonly<{ current?: string; c
   return <header className="site-header">
     <a className="site-name" href={sitePath("/")}>Noether</a>
     {children}
+    {!current && <a className="star" href={CODE_URL}><Star />Star<span> on GitHub</span></a>}
     <details className="menu" ref={menu}>
       <summary>All worlds</summary>
       <nav aria-label="All worlds">
         {WORLDS.map((world) => <a key={world.id} href={sitePath(world.href)} aria-current={world.id === current ? "page" : undefined}>{world.name}</a>)}
+        <a className="star" href={CODE_URL}><Star />Star on GitHub</a>
       </nav>
     </details>
   </header>;

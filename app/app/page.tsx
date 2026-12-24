@@ -1,7 +1,7 @@
 import { sitePath } from "@/lib/site-path";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/ui/kit";
-import { WORLDS } from "@/lib/worlds";
+import { CODE_URL, WORLDS } from "@/lib/worlds";
 import { HeroPicture } from "./hero-picture";
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export default function HomePage() {
         <p>{world.line}</p>
       </a></li>)}</ul>
       <footer className="foot">
-        <p>Every world says what is measured, what is theory and what was simplified. Named after Emmy Noether, who showed why symmetry keeps things constant. <a href="https://github.com/dlowzzxx/NOETHER">See the code</a></p>
+        <p>Every world says what is measured, what is theory and what was simplified. Named after Emmy Noether, who showed why symmetry keeps things constant. <a href={CODE_URL}>See the code</a></p>
       </footer>
     </main>
   </>;

@@ -1,12 +1,17 @@
 # NOETHER
 
-Physics you can play with. Fly into a black hole, take Orion around the Moon, fire Newton's cannon, or
-reshape a landscape and watch what symmetry keeps constant. Every world runs in your browser, in real 3D,
-and says what is measured, what is theory and what was simplified.
+**Fall into a black hole in your browser.** Every ray of light is really bent, and you can look back out from inside.
 
-![A black hole with a glowing disk, drawn by following light through curved space](app/public/worlds/black-hole.jpg)
+[![Falling into the black hole and looking back out from inside](media/fall.webp)](https://dlowzzxx.github.io/NOETHER/gravity/light/)
 
-**Try it:** <https://dlowzzxx.github.io/NOETHER/>
+### [▶ Try it](https://dlowzzxx.github.io/NOETHER/)
+
+Nothing to install, no account, and it works on a phone. The clip is sped up.
+[How the black hole works](HOW-THE-BLACK-HOLE-WORKS.md)
+
+There are eight more worlds: take Orion around the Moon, fire Newton's cannon, or reshape a landscape and watch what
+symmetry keeps constant. Each one runs in real 3D and says what is measured, what is theory and what was simplified.
+If you like it, a star helps other people find it.
 
 Drag to look around, scroll or pinch to zoom, and double-click to go back. Arrow keys, plus and minus work too.
 
